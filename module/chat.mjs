@@ -814,7 +814,7 @@ async function aplicarRegraElemental(actor, dados) {
   const valor = Math.max(0, Math.round(Number(dados.valor) || 0));
   switch (dados.regra) {
     case "queimando": return aplicarQueimando(actor, valor);
-    case "sangramento": return aplicarSangramento(actor, valor);
+    case "sangramento": return aplicarSangramento(actor, valor, dados.turnos || undefined);
     case "molhado": return aplicarMolhado(actor, valor);
     // Friagem não empilha: uma aplicação menor que a atual não muda nada, e
     // é isso que o false diz a quem chamou.

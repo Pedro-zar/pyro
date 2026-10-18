@@ -689,8 +689,8 @@ export class PyroActor extends Actor {
     opts.vantagem += vontade.beneficio;
 
     /*
-     * Friagem cobra estamina de cada reação, o quadrado das pilhas (SRD
-     * Magia). É cobrado aqui, e não lembrado ao jogador, porque uma reação
+     * Friagem cobra estamina de cada reação, 2 x as pilhas (SRD 6.3). É
+     * cobrado aqui, e não lembrado ao jogador, porque uma reação
      * acontece no meio do turno de outra pessoa — é exatamente o momento em
      * que ninguém quer parar para conferir uma condição.
      */

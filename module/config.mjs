@@ -255,7 +255,7 @@ PYRO.elementosPadrao = {
             extras: [{ nome: "PYRO.Scaling.Corrente", base: 0.5, porIntencao: 0.5, faces: 0 }] },
   vida:   { label: "PYRO.Elementos.vida",   grupo: "vida",       tipoDano: "cura",    base: 2, porIntencao: 1,    faces: 8,  efeito: "PYRO.Elementos.Efeito.vida" },
   mente:  { label: "PYRO.Elementos.mente",  grupo: "mente",      tipoDano: "mental",  base: 1, porIntencao: 1,    faces: 6,  efeito: "PYRO.Elementos.Efeito.mente",
-            extras: [{ nome: "PYRO.Scaling.CondicoesMentais", base: 1, porIntencao: 1, faces: 0 }] },
+            extras: [{ nome: "PYRO.Scaling.CondicoesMentais", base: 0, porIntencao: 1, faces: 0 }] },
   morte:  { label: "PYRO.Elementos.morte",  grupo: "morte",      tipoDano: "indefinido", base: 2, porIntencao: 1, faces: 12, efeito: "PYRO.Elementos.Efeito.morte", subjulgar: true },
   espaco: { label: "PYRO.Elementos.espaco", grupo: "espaco",     tipoDano: "",        base: 0, porIntencao: 0,   faces: 0,  efeito: "PYRO.Elementos.Efeito.espaco" }
 };
@@ -405,7 +405,9 @@ PYRO.regraDosSeis = { fogo: { regra: "queimando" } };
  * técnica não tem.
  */
 PYRO.condicoesDeTraco = {
-  sangramento: { regra: "sangramento" }
+  // O corte do traço é curto: 3 turnos, e não o minuto do Sangramento de
+  // outras fontes (a Adaga Serrilhada).
+  sangramento: { regra: "sangramento", turnos: 3 }
 };
 
 /**
@@ -665,17 +667,17 @@ PYRO.avancoPorUso = foundry.utils.deepClone(PYRO.avancoPorUsoPadrao);
 /* -------------------------------------------------------------------------- */
 
 /**
- * Curva de custo das habilidades (SRD §3): custoBase x fator^(ranque - 1), o que
- * dá 3, 6, 12, 24, 48... A mesa muda os dois em Configurações > Progressão
+ * Curva de custo das habilidades (SRD §4.3): custoBase x fator^(ranque - 1), o
+ * que dá 4, 8, 16, 32, 64... A mesa muda os dois em Configurações > Progressão
  * para campanhas mais épicas ou mais aceleradas.
  */
-PYRO.curvaXpPadrao = { custoBase: 3, fator: 2 };
+PYRO.curvaXpPadrao = { custoBase: 4, fator: 2 };
 
 PYRO.curvaXp = foundry.utils.deepClone(PYRO.curvaXpPadrao);
 
 /**
  * Custo em XP de um ranque, já com o multiplicador do Caminho. Arredonda para
- * cima porque o SRD lista a metade do Humano como 2/3/6/12/24.
+ * cima: o multiplicador de um Caminho pode cair numa fração.
  */
 PYRO.custoDoRanque = (ranque, multiplicador = 1, curva = PYRO.curvaXp) => {
   const t = Math.max(1, Math.round(Number(ranque) || 1));
@@ -1092,13 +1094,14 @@ const OFENSIVAS = ["atacar", "agarrar"];
 
 PYRO.tracosTecnicaPadrao = {
   // Ofensivos (ação base Atacar ou Agarrar).
-  // Um quarto de multiplicador por vez, aplicado ao TOTAL rolado do golpe:
+  // Um décimo de multiplicador por vez, aplicado ao TOTAL rolado do golpe:
   // floor(base x mult), junto com os multiplicadores de efeito.
-  potencia:     traco("ofensivo", 0.25, 0.25, "PYRO.Tecnica.Un.multDano", { bases: OFENSIVAS, regra: "danoMult" }),
+  potencia:     traco("ofensivo", 0.1, 0.1, "PYRO.Tecnica.Un.multDano", { bases: OFENSIVAS, regra: "danoMult" }),
   area:         traco("ofensivo", 1, 1, "PYRO.Tecnica.Un.raio", { bases: OFENSIVAS }),
   cone:         traco("ofensivo", 2, 1, "PYRO.Tecnica.Un.cone", { bases: OFENSIVAS }),
-  linha:        traco("ofensivo", 2, 1, "PYRO.Tecnica.Un.linha", { bases: OFENSIVAS }),
-  alcance:      traco("ofensivo", 1, 1, "PYRO.Tecnica.Un.metros", { bases: OFENSIVAS, regra: "mira" }),
+  linha:        traco("ofensivo", 3, 2, "PYRO.Tecnica.Un.linha", { bases: OFENSIVAS }),
+  // O número é o alcance menor; o maior é o dobro, como numa arma de tiro.
+  alcance:      traco("ofensivo", 5, 5, "PYRO.Tecnica.Un.alcanceMira", { bases: OFENSIVAS, regra: "mira" }),
   alvos:        traco("ofensivo", 1, 1, "PYRO.Tecnica.Un.alvos", { bases: OFENSIVAS }),
   empurrao:     traco("ofensivo", 1, 1, "PYRO.Tecnica.Un.metros", { bases: OFENSIVAS }),
   // O grau 1 é o teste em si; os dados extras começam no grau 2.
@@ -1111,11 +1114,11 @@ PYRO.tracosTecnicaPadrao = {
 
   // Mobilidade e utilidade (qualquer ação base).
   passo:        traco("mobilidade", 2, 2, "PYRO.Tecnica.Un.metros"),
-  corrida:      traco("mobilidade", 2, 2, "PYRO.Tecnica.Un.metros", { bases: ["mover"] }),
+  corrida:      traco("mobilidade", 3, 3, "PYRO.Tecnica.Un.metros", { bases: ["mover"] }),
   salto:        traco("mobilidade", 2, 1, "PYRO.Tecnica.Un.multSalto"),
   vertical:     traco("mobilidade", 2, 2, "PYRO.Tecnica.Un.metrosVertical"),
   queda:        traco("mobilidade", 1, 1, "PYRO.Tecnica.Un.dadosQueda"),
-  arrombar:     traco("mobilidade", 1, 1, "PYRO.Tecnica.Un.dadosForca"),
+  arrombar:     traco("mobilidade", 1, 1, "PYRO.Tecnica.Un.multObjetos"),
   silencioso:   traco("mobilidade", 1, 1, "PYRO.Tecnica.Un.dadosFurtividade"),
 
   // Reação e defesa (ação base Bloquear ou Esquivar).
@@ -1125,7 +1128,7 @@ PYRO.tracosTecnicaPadrao = {
   // em PYRO.reacoes, que é como a execução acha o traço da reação que abriu.
   guarda:       traco("defesa", 0.1, 0.1, "PYRO.Tecnica.Un.dadosBloqueio", { bases: ["bloquear"], regra: "bloqueio" }),
   evasao:       traco("defesa", 0.1, 0.1, "PYRO.Tecnica.Un.dadosEsquiva", { bases: ["esquivar"], regra: "esquiva" }),
-  firmeza:      traco("defesa", 1, 1, "PYRO.Tecnica.Un.dadosFirmeza")
+  firmeza:      traco("defesa", 1, 1, "PYRO.Tecnica.Un.dadosFirmeza", { bases: ["bloquear", "esquivar"] })
 };
 
 // O nome de cada traço segue a chave, então não vale repeti-lo linha a linha

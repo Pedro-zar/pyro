@@ -16,7 +16,8 @@ export function poolDoAtributo(valor) {
 /**
  * Monta a fórmula final de um teste de atributo.
  * Vantagem soma dados na pool, desvantagem remove (SRD §6).
- * Retorna null se a pool cair a 0 dados (falha automática).
+ * Retorna null quando o teste falha sem rolar: atributo 1 (SRD 1.4) ou pool
+ * reduzida a 0 dados.
  *
  * `explode` é o dado das perícias que só progridem com sucesso: cada dado
  * no máximo rola mais um, e o dado extra no máximo rola outro. Quem só
@@ -29,10 +30,8 @@ export function formulaTeste(valor, { vantagem = 0, desvantagem = 0, bonus = 0, 
   const comBonus = base => (!bonus ? base
     : bonus > 0 ? `${base} + ${bonus}` : `${base} - ${-bonus}`);
   const pool = poolDoAtributo(valor);
-  if (pool.faces === 0) {
-    // Atributo 1: valor fixo. Vantagem/desvantagem não se aplicam a um dado fixo.
-    return comBonus("1");
-  }
+  // Atributo 1 não tem dado: nem vantagem nem bônus tiram o teste da falha.
+  if (pool.faces === 0) return null;
   const n = pool.n + vantagem - desvantagem;
   if (n <= 0) return null;
   return comBonus(`${n}d${pool.faces}${explode ? "x" : ""}`);

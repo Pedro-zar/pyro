@@ -162,7 +162,7 @@ export function valorDoTraco(cfg, grau, esforco) {
    */
   const graus = (g - 1) + g * (esforco - 1);
   const valor = (Number(cfg.base) || 0) + porGrau * graus;
-  // Traço de quarto em quarto (a Potência) não pode virar 0,7500000000000001.
+  // Traço fracionado (a Potência, de 0,1 em 0,1) não pode virar 0,30000000000000004.
   return Math.round(valor * 1000) / 1000;
 }
 
@@ -523,7 +523,7 @@ export function tracosDaTecnica(sys) {
 }
 
 /**
- * Número de traço em texto. A Potência anda de 0,25 em 0,25, e "0.75" com
+ * Número de traço em texto. A Potência anda de 0,1 em 0,1, e "0.3" com
  * ponto não é como se escreve um número aqui.
  *
  * A vírgula não vem de game.i18n.lang: o Foundry pode estar em inglês com o
@@ -613,7 +613,7 @@ export function resumoDaTecnica(actor, item, calc, ataque) {
   return {
     mult,
     dano,
-    // A Potência já está no dano; repetir "0,25 x dados de dano" ao lado dele
+    // A Potência já está no dano; repetir "1,1 x dano total" ao lado dele
     // seria a mesma informação duas vezes.
     // Traço com Esforço 0 (só na técnica básica) não entra nesta execução.
     caracteristicas: calc.linhas
@@ -646,6 +646,9 @@ export function condicoesDosTracos(calc) {
     saida.push({
       regra: cfg.regra,
       valor,
+      // Prazo próprio do traço, quando ele não dura o mesmo que a condição
+      // vinda de outra fonte.
+      ...(cfg.turnos ? { turnos: cfg.turnos } : {}),
       // O golpe tem alvo marcado; quem golpeia tem o próprio token na mão.
       noAlvoMarcado: true,
       img: PYRO.condicoes[cfg.regra]?.img ?? "icons/svg/aura.svg",
@@ -900,7 +903,8 @@ export async function usarTecnica(actor, item, {
    * zona livre da criatura, a técnica pede o teste; sem alvo, só quando ela
    * tem como chegar além dela — pelo traço Alcance ou pela arma do golpe.
    */
-  const alcanceDoGolpe = calc.alcance || ataque?.alcanceMaximo || ataque?.alcanceMenor || 0;
+  // O traço Alcance dá o alcance menor, e o maior é o dobro dele.
+  const alcanceDoGolpe = calc.alcance * 2 || ataque?.alcanceMaximo || ataque?.alcanceMenor || 0;
   const mira = conferirMira(actor, alcanceDoGolpe);
   if (mira.pede) {
     partes.push(htmlBotaoMira({

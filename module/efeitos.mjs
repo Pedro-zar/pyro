@@ -195,8 +195,10 @@ export function alcanceAjustado(partes, ops = []) {
  * Alcance de uma arma: o do corpo mais o da arma, e o que os efeitos fizerem
  * com os dois.
  *
- * O braço entra antes da arma (SRD: o alcance do tamanho), então a adaga de
- * 0m de um médio chega ao adjacente e a alabarda de 2m chega a 3m. Quem tem
+ * O braço entra antes da arma corpo a corpo (SRD 7.4: o alcance do tamanho),
+ * então a adaga de 0m de um médio chega ao adjacente e a alabarda de 2m chega
+ * a 3m. Na arma à distância os dois números já são o alcance do disparo, e o
+ * braço não estica a flecha. Quem tem
  * alcance de corpo 0 — o minúsculo — ataca com a adaga no próprio quadrado, e
  * é assim que a tabela de tamanhos fecha.
  *
@@ -217,7 +219,8 @@ export function alcanceAjustado(partes, ops = []) {
  */
 export function alcanceDaArma(actor, arma, { extras = [], efeitos = true } = {}) {
   const sys = arma?.system ?? {};
-  const corpo = { ordem: PYRO.ORDEM_CORPO, valor: actor?.system?.alcanceTamanho ?? 0 };
+  const distancia = (Number(sys.alcanceMaximo) || 0) > 0;
+  const corpo = { ordem: PYRO.ORDEM_CORPO, valor: distancia ? 0 : (actor?.system?.alcanceTamanho ?? 0) };
   const partes = metros => [corpo, { ordem: PYRO.ORDEM_BASE, valor: metros }];
   const ops = efeitos ? operacoesDeAlcance(actor, [arma, ...extras]) : [];
 

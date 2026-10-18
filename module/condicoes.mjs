@@ -206,7 +206,10 @@ export function reduzirCondicao(actor, chave, pilhas = Infinity) {
 export const TURNOS_QUEIMANDO = 2;
 /** Friagem dura um minuto, que na mesa são dez turnos. */
 export const TURNOS_FRIAGEM = PYRO.turnosDeSegundos(60);
-/** Sangramento também dura um minuto (SRD Técnicas: o traço diz isso). */
+/**
+ * Sangramento dura um minuto quando a fonte não diz outra coisa (a Adaga
+ * Serrilhada). O traço de técnica traz o prazo dele (ver PYRO.condicoesDeTraco).
+ */
 export const TURNOS_SANGRAMENTO = PYRO.turnosDeSegundos(60);
 
 /**
@@ -227,23 +230,22 @@ export function aplicarMolhado(actor, pilhas) {
 }
 
 /**
- * Sangramento: cada pilha tira 1 de PV por turno, direto, por um minuto. O
- * corte acumula — dois golpes que sangram somam as pilhas e o relógio volta
- * ao minuto cheio, como no Queimando.
+ * Sangramento: cada pilha tira 1 de PV por turno, direto. O corte acumula —
+ * dois golpes que sangram somam as pilhas e o relógio fica com o prazo maior,
+ * como no Queimando.
  */
-export function aplicarSangramento(actor, pilhas) {
-  return empilharCondicao(actor, "sangramento", pilhas, TURNOS_SANGRAMENTO);
+export function aplicarSangramento(actor, pilhas, turnos = TURNOS_SANGRAMENTO) {
+  return empilharCondicao(actor, "sangramento", pilhas, turnos);
 }
 
-/** Friagem: cada reação custa pilhas² de estamina a mais, por um minuto. */
+/** Friagem: cada reação custa 2 x pilhas de estamina a mais, por um minuto. */
 export function aplicarFriagem(actor, pilhas) {
   return empilharCondicao(actor, "friagem", pilhas, TURNOS_FRIAGEM, { pilhas: "maior" });
 }
 
-/** Estamina que a Friagem cobra de uma reação: pilhas ao quadrado. */
+/** Estamina que a Friagem cobra de uma reação (SRD 6.3: 2X). */
 export function custoDeFriagem(actor) {
-  const pilhas = pilhasDe(actor, "friagem");
-  return pilhas * pilhas;
+  return 2 * pilhasDe(actor, "friagem");
 }
 
 /**
@@ -406,7 +408,7 @@ function linhaDaCondicao(actor, chave) {
   if (!efeito) return null;
   const pilhas = pilhasDe(actor, chave);
   const descricao = chave === "friagem"
-    ? loc("PYRO.Efeito.friagem", { custo: pilhas })
+    ? loc("PYRO.Efeito.friagem", { custo: custoDeFriagem(actor) })
     : loc(`PYRO.Efeito.${chave}`, { n: pilhas });
   return linha(
     chave,

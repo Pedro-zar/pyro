@@ -51,7 +51,7 @@ const ELEMENTOS = [
   { tipoDano: "impacto", chave: "agua", nome: "Água", dano: [4, 1, 4], extras: [escala("Molhado", 1, 1)],
     desc: "Adiciona dados ao próximo dano de Frio que o alvo receber, iguais ao Molhado acumulado." },
   { tipoDano: "frio", chave: "gelo", nome: "Gelo", dano: [4, 0.5, 8], extras: [escala("Friagem", 1, 1)],
-    desc: "O alvo sofre Friagem X por 1 minuto: cada reação custa X de estamina a mais." },
+    desc: "O alvo sofre Friagem X por 1 minuto: cada reação custa 2X de estamina a mais." },
   { tipoDano: "impacto", chave: "vento", nome: "Vento", dano: [4, 1, 4], extras: [escala("Empurrado (metros)", 1, 1)],
     desc: "Empurra o alvo. Contra uma parede, causa 1d4 adicional para cada metro que restar." },
   { tipoDano: "impacto", chave: "terra", nome: "Terra", dano: [3, 0.5, 12], extras: [escala("Defesa Física", 1, 1)],

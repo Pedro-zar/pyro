@@ -15,11 +15,19 @@ import { camposDeTeste, campoCheckbox } from "./teste.mjs";
 
 const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
-/** Opções do tipo de dano: sem tipo primeiro, porque sem tipo não há defesa. */
+/** Dano mental não se esquiva nem se bloqueia (SRD 5.2). */
+const reagivel = tipo => PYRO.tiposDano[tipo]?.categoria !== "mental";
+
+/**
+ * Opções do tipo de dano: sem tipo primeiro, porque sem tipo não há defesa.
+ * O dano mental fica fora da lista, porque a reação não vale contra ele.
+ */
 function opcoesDeTipo(selecionado = "") {
   const opcoes = {
     "": loc("PYRO.Reacao.SemTipo"),
-    ...Object.fromEntries(Object.entries(PYRO.tiposDano).map(([k, v]) => [k, loc(v.label)]))
+    ...Object.fromEntries(Object.entries(PYRO.tiposDano)
+      .filter(([k]) => reagivel(k))
+      .map(([k, v]) => [k, loc(v.label)]))
   };
   return Object.entries(opcoes).map(([valor, rotulo]) =>
     `<option value="${valor}"${valor === selecionado ? " selected" : ""}>${esc(rotulo)}</option>`).join("");
@@ -134,7 +142,7 @@ export function lerDanoRecebido(resposta, defesas = {}) {
   for (const indice of Object.keys(bruto).sort((a, b) => Number(a) - Number(b))) {
     const { valor, tipo = "" } = bruto[indice] ?? {};
     const texto = String(valor ?? "").trim();
-    if (!texto) continue;
+    if (!texto || !reagivel(tipo)) continue;
     const dano = Math.max(0, Math.floor(calcularFormula(texto)));
     const defesa = tipo ? Math.max(0, Number(defesas?.[tipo]) || 0) : 0;
     linhas.push({ tipo, texto, dano, defesa, liquido: Math.max(0, dano - defesa) });
