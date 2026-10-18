@@ -51,7 +51,7 @@ export class PyroItem extends Item {
     </header>`;
   }
 
-  /** Runas criadas num ator nascem na língua nativa dele (elfo -> élfica). */
+  /** Runas criadas num ator nascem num elemento que ele tem afinidade. */
   async _preCreate(data, options, user) {
     const permitido = await super._preCreate(data, options, user);
     if (permitido === false) return false;
@@ -74,9 +74,6 @@ export class PyroItem extends Item {
     }
     if (this.type === "runa" && this.actor) {
       const alteracoes = {};
-      if (!data.system?.lingua) {
-        alteracoes["system.lingua"] = this.actor.system.linguaNativa ?? "humana";
-      }
       // Elemento nasce num que o personagem tem afinidade, não no fogo fixo.
       const afinidades = this.actor.system.afinidadesElementos ?? [];
       if (this.system.tipoRuna === "elemento" && !data.system?.subtipo
@@ -152,7 +149,7 @@ export class PyroItem extends Item {
 
   /**
    * Caminhos têm nome derivado (raça/profissão) e, ao trocar de raça,
-   * herdam o preset de potencial mágico e as marcações de magia/feitiçaria.
+   * herdam os recursos e as marcações de magia/feitiçaria do preset.
    */
   async _preUpdate(changed, options, user) {
     const permitido = await super._preUpdate(changed, options, user);
@@ -274,7 +271,6 @@ export class PyroItem extends Item {
     if (sys.raca && sys.raca !== this.system.raca) {
       const preset = PYRO.racas[sys.raca];
       if (preset) {
-        sys.potencial = preset.potencial;
         sys.recursos = [...(preset.recursos ?? [])];
         if (preset.custom) {
           // Raça aberta: o jogador decide nas checkboxes.

@@ -577,7 +577,6 @@ export class RunaData extends BaseItemData {
       subtipo: str("fogo"),
       // A palavra/gesto em si ("Chamas", "Brasa").
       palavra: str(""),
-      lingua: str("humana"), // línguas são configuráveis pelo mestre
       // Subjulgar: a rolagem compara com a vida do alvo, sem dano direto.
       // Nasce ligado no elemento Morte; magias de morte utilitárias desligam.
       subjulgar: new fields.BooleanField({ initial: false }),
@@ -702,8 +701,6 @@ export class CaminhoData extends BaseItemData {
       // Qualquer caminho (racial ou de classe) pode conceder magia/feitiçaria.
       usaMagia: new fields.BooleanField({ initial: false }),
       usaFeiticaria: new fields.BooleanField({ initial: false }),
-      // Potencial mágico: mesma escala das línguas rúnicas (humana, élfica...).
-      potencial: str("humana"),
       // Recursos personalizados concedidos por este caminho (Energia Natural etc).
       recursos: new fields.ArrayField(new fields.StringField({ required: true }), { initial: [] }),
       /*

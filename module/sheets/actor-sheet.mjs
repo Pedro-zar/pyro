@@ -549,8 +549,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         resumo: [
           { label: loc("PYRO.Item.TipoRuna"), valor: loc(PYRO.tiposRuna[sys.tipoRuna] ?? "") },
           ...(subtipo ? [{ label: loc("PYRO.Item.Subtipo"), valor: subtipo }] : []),
-          { label: loc("PYRO.Item.Palavra"), valor: sys.palavra || "—" },
-          { label: loc("PYRO.Item.Lingua"), valor: loc(PYRO.linguas[sys.lingua]?.label ?? "") }
+          { label: loc("PYRO.Item.Palavra"), valor: sys.palavra || "—" }
         ]
       };
     });
@@ -609,8 +608,8 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         ],
         /*
          * Só o que não dá para ler em outro lugar da linha. Raça e detalhe já
-         * estão no nome do caminho, logo acima; potencial mágico e curva de
-         * progressão são configuração do mundo, não característica do
+         * estão no nome do caminho, logo acima; a curva de progressão é
+         * configuração do mundo, não característica do
          * personagem. Sobra o que muda de ficha para ficha.
          */
         resumo: [

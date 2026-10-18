@@ -799,7 +799,6 @@
 }
 .pyro .chip.com-cor { border-left: 3px solid var(--cor-item); }
 .pyro .chip:not(.com-cor) { border-left: 3px solid var(--pyro-borda-forte); }
-.pyro .chip-lingua { font-size: var(--pyro-t-xs); color: var(--pyro-acento-alto); }
 
 .pyro .conjurador-rodape {
   display: flex; align-items: center; gap: var(--pyro-e-3); flex-wrap: wrap;

@@ -76,11 +76,11 @@ export function escalonamentoComPassos(scaling, passos = 0) {
 
 /**
  * A Intenção com que os números da runa são calculados: a efetiva (já com o
- * que o Toque emprestou) vezes o multiplicador da língua e do reforço.
+ * que o Toque emprestou) vezes o multiplicador do reforço.
  *
  * O multiplicador conta como Intenção a mais, e não como fator sobre o
  * valor, como o Esforço das técnicas soma graus em vez de multiplicar o
- * traço: uma Linha de 6 com +4 por Intenção, élfica (x2), vale 10 na
+ * traço: uma Linha de 6 com +4 por Intenção, reforçada (x2), vale 10 na
  * Intenção 1 e ganha 8 por Intenção, e não 12 com +8. A base não dobra.
  * Limite seguro, sobrecarga e custo continuam lendo a Intenção declarada,
  * e o dano também: nele o multiplicador dobra os dados (ver dadosDeDano).
@@ -111,8 +111,8 @@ export function fatorDeDano(pr, scaling) {
 }
 
 /**
- * Quantos dados o dano rola: a base vezes o multiplicador da língua e do
- * reforço. O elfo rola 6d6 onde o humano rola 3d6.
+ * Quantos dados o dano rola: a base vezes o multiplicador do reforço. O Fogo
+ * reforçado rola 6d6 onde o comum rola 3d6.
  */
 export function dadosDeDano(pr, scaling) {
   return Math.max(1, Math.round((Number(scaling.base) || 0) * (pr.efeitoMult ?? 1)));
@@ -424,14 +424,14 @@ export function resumoDaFrase(calc, { bonusDano = [], opsAlcance = [] } = {}) {
       if (sc.faces > 0) {
         if (semDano) continue;
         /*
-         * Dano não escala em dados: a base é fixa e a Intenção (com a
-         * língua) multiplica o TOTAL. O floor mora na própria fórmula,
+         * Dano não escala em dados: a base é fixa e a Intenção multiplica
+         * o TOTAL. O floor mora na própria fórmula,
          * então o total da rolagem já sai certo para tudo que o lê — os
          * botões de aplicar, as @variáveis, os 6 do fogo.
          */
         const dados = dadosDeDano(pr, sc);
         const fator = fatorDeDano(pr, sc);
-        // A fórmula fica só com os dados (já com o potencial da língua); o
+        // A fórmula fica só com os dados (já com o reforço); o
         // fator da Intenção viaja ao lado e multiplica o total na hora de
         // rolar — o card mostra "6d6" e a linha do multiplicador embaixo.
         const formula = `${dados}d${sc.faces}`;
@@ -591,7 +591,6 @@ export function tabelaSubjulgar(det, total) {
  *   custo diferente do que vai ser cobrado.
  */
 export function calcular(actor, escolhas, itemMagia = null, { reforco = false } = {}) {
-  const fatorRaca = actor.system.fatorLinguistico ?? 1;
   const fatorReforco = reforco ? (Number(PYRO.reforcoDeMagia?.fator) || 1) : 1;
   const limiteBase = actor.system.sobrecargaLimite;
 
@@ -603,12 +602,8 @@ export function calcular(actor, escolhas, itemMagia = null, { reforco = false } 
 
   for (const { item, intencao, scalings, subjulgar, tipoDano, alvoToque } of escolhas) {
     const sys = item.system;
-    const lingua = PYRO.linguas[sys.lingua];
-    const custoBase = PYRO.custoIntencao(intencao);
-    // Custo relativo: fator da língua / fator da raça, arredondado pra baixo, mínimo 1.
-    const custo = Math.max(1, Math.floor(custoBase * lingua.fator / fatorRaca));
-    // Limite seguro por runa: escala quando a raça supera a língua.
-    const limite = Math.floor(limiteBase * Math.max(1, fatorRaca / lingua.fator));
+    const custo = PYRO.custoIntencao(intencao);
+    const limite = limiteBase;
     const excesso = Math.max(0, intencao - limite);
 
     custoTotal += custo;
@@ -626,7 +621,7 @@ export function calcular(actor, escolhas, itemMagia = null, { reforco = false } 
       scalings: scalings ?? sys.scalings ?? [],
       subjulgar: subjulgar ?? sys.subjulgar ?? false,
       tipoDano: tipoDano ?? sys.tipoDano ?? "",
-      efeitoMult: lingua.efeito * fatorReforco
+      efeitoMult: fatorReforco
     });
   }
 
@@ -849,13 +844,11 @@ export async function conjurar(actor, escolhas, {
       calc.acoes > calc.acoesBase ? ` · ${loc("PYRO.Mental.ConfusaoAcao")}` : ""}</span>
   </header>`);
 
-  const nativa = actor.system.linguaNativa;
   const linhas = calc.porRuna.map(pr => {
     const sys = pr.item.system;
     const tipo = loc(PYRO.tiposRuna[sys.tipoRuna]);
-    const lingua = sys.lingua !== nativa ? ` · ${loc(PYRO.linguas[sys.lingua].label)}` : "";
     return `<li><strong>${esc(sys.palavra || pr.item.name)}</strong>
-      <span class="pyro-runa-meta">${tipo}${lingua} · ${loc("PYRO.Magia.Intencao")} ${pr.intencao}
+      <span class="pyro-runa-meta">${tipo} · ${loc("PYRO.Magia.Intencao")} ${pr.intencao}
       · ${pr.custo} ${loc("PYRO.Recursos.mana")}</span></li>`;
   }).join("");
   partes.push(`<ul class="pyro-runas-usadas">${linhas}</ul>`);

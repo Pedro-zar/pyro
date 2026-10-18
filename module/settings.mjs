@@ -7,19 +7,11 @@ import { ConfigTracosApp } from "./apps/config-tracos.mjs";
 import { SYSTEM_ID } from "./sistema.mjs";
 
 /**
- * Configurações do mundo: as tabelas de regras que o mestre edita (línguas,
- * elementos, raças, recursos, progressões) e os menus que as abrem. Ficam em
+ * Configurações do mundo: as tabelas de regras que o mestre edita
+ * (elementos, raças, recursos, progressões) e os menus que as abrem. Ficam em
  * settings pra cada mesa poder ajustar sem editar o código do sistema.
  */
 export function registrarSettings() {
-  game.settings.register(SYSTEM_ID, "linguas", {
-    scope: "world",
-    config: false,
-    type: Object,
-    default: foundry.utils.deepClone(PYRO.linguasPadrao),
-    requiresReload: true
-  });
-
   game.settings.register(SYSTEM_ID, "elementos", {
     scope: "world",
     config: false,
@@ -112,7 +104,7 @@ export function registrarSettings() {
 
   /*
    * Uma tela por assunto. Elementos é a tabela de dano da magia; Caminhos
-   * Raciais junta raças, potenciais e recursos, que se referenciam entre si;
+   * Raciais junta raças e recursos, que se referenciam entre si;
    * Traços é a tabela das técnicas; Progressão é a curva de XP.
    */
   game.settings.registerMenu(SYSTEM_ID, "configMagia", {
@@ -201,7 +193,6 @@ function comFormula(recursos) {
 
 /** Aplica o que estiver salvo por cima das tabelas padrão. */
 export function aplicarSettings() {
-  PYRO.linguas = mesclar(PYRO.linguasPadrao, game.settings.get(SYSTEM_ID, "linguas"));
   PYRO.elementos = mesclar(PYRO.elementosPadrao, game.settings.get(SYSTEM_ID, "elementos"));
   PYRO.racas = mesclar(PYRO.racasPadrao, game.settings.get(SYSTEM_ID, "racas"));
   PYRO.recursosCustom = comFormula(

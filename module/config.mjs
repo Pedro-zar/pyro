@@ -1,6 +1,6 @@
 /**
  * Dados de configuração do PYRO. Tudo que é tabela de regras vive aqui.
- * Línguas/potenciais e elementos podem ser editados pelo mestre nas
+ * Raças, recursos e elementos podem ser editados pelo mestre nas
  * configurações do mundo (ver settings.mjs) — por isso são dados puros,
  * sem funções, e reconstruídos no init.
  */
@@ -261,39 +261,6 @@ PYRO.elementosPadrao = {
 };
 
 PYRO.elementos = foundry.utils.deepClone(PYRO.elementosPadrao);
-
-/**
- * Línguas rúnicas e potenciais mágicos — a mesma escala.
- * fator: peso na escala de mana. Custo de uma runa é relativo:
- *   custo = base x (fator da língua / fator mágico do conjurador).
- * efeito: multiplica a Intenção com que os números da runa são calculados
- *   (ver intencaoDosNumeros), sem mexer no limite seguro nem no custo.
- * povo: rótulo usado no campo "Potencial mágico" dos caminhos.
- */
-PYRO.linguasPadrao = {
-  humana:    { label: "PYRO.Linguas.humana",    povo: "PYRO.Povos.humana",    fator: 1, efeito: 1 },
-  elfica:    { label: "PYRO.Linguas.elfica",    povo: "PYRO.Povos.elfica",    fator: 2, efeito: 2 },
-  draconica: { label: "PYRO.Linguas.draconica", povo: "PYRO.Povos.draconica", fator: 4, efeito: 4 },
-  angelical: { label: "PYRO.Linguas.angelical", povo: "PYRO.Povos.angelical", fator: 5, efeito: 5 }
-};
-
-PYRO.linguas = foundry.utils.deepClone(PYRO.linguasPadrao);
-
-/**
- * Sobe (ou desce) um potencial na escada das línguas, na ordem em que estão
- * configuradas: humana → élfica → dracônica → angelical. É o degrau que o
- * efeito "potencial mágico" percorre — um Milagre com +1 faz o humano conjurar
- * como um elfo, sem trocar de raça. Passos além das pontas param nelas, e
- * língua fora da tabela fica onde está.
- */
-PYRO.subirPotencial = (chave, passos) => {
-  const n = Math.round(Number(passos) || 0);
-  if (!n) return chave;
-  const ordem = Object.keys(PYRO.linguas);
-  const i = ordem.indexOf(chave);
-  if (i < 0) return chave;
-  return ordem[Math.clamp(i + n, 0, ordem.length - 1)];
-};
 
 /**
  * Afinidades: derivadas dos elementos pelo campo grupo. Um grupo com mais de
@@ -562,9 +529,9 @@ PYRO.aparenciasSentido = {
  */
 PYRO.racasPadrao = {
   // Humano é uma entrada só: magia e feitiçaria ficam nas checkboxes.
-  humano:           { label: "PYRO.Racas.humano",           nome: "PYRO.Racas.Nome.humano",           potencial: "humana", magia: false, feiticos: false, detalhe: false, custom: true,  tamanhoMin: "pequeno",   tamanhoMax: "medio" },
-  elfo:             { label: "PYRO.Racas.elfo",             nome: "PYRO.Racas.Nome.elfo",             potencial: "elfica", magia: true,  feiticos: false, detalhe: true,  custom: false, tamanhoMin: "medio",     tamanhoMax: "medio", recursos: ["energiaNatural"] },
-  demiHumano:       { label: "PYRO.Racas.demiHumano",       nome: "PYRO.Racas.Nome.demiHumano",       potencial: "humana", magia: false, feiticos: false, detalhe: true,  custom: true,  tamanhoMin: "pequeno",   tamanhoMax: "grande" },
+  humano:           { label: "PYRO.Racas.humano",           nome: "PYRO.Racas.Nome.humano",           magia: false, feiticos: false, detalhe: false, custom: true,  tamanhoMin: "pequeno",   tamanhoMax: "medio" },
+  elfo:             { label: "PYRO.Racas.elfo",             nome: "PYRO.Racas.Nome.elfo",             magia: true,  feiticos: false, detalhe: true,  custom: false, tamanhoMin: "medio",     tamanhoMax: "medio", recursos: ["energiaNatural"] },
+  demiHumano:       { label: "PYRO.Racas.demiHumano",       nome: "PYRO.Racas.Nome.demiHumano",       magia: false, feiticos: false, detalhe: true,  custom: true,  tamanhoMin: "pequeno",   tamanhoMax: "grande" },
 };
 
 PYRO.racas = foundry.utils.deepClone(PYRO.racasPadrao);
@@ -1387,10 +1354,7 @@ PYRO.alvosEfeito = {
       // Alcance do corpo, o que a criatura toca sem arma nenhuma. Entra em
       // todo ataque de arma (ver alcanceDaArma) e, multiplicado por quatro,
       // na zona em que se acerta sem teste de mira.
-      "system.alcanceBonus": "PYRO.Efeitos.Alvos.alcanceBonus",
-      // Conta degraus na escada das línguas, não pontos de fator: +1 sobe
-      // humano para élfico em tudo que o potencial decide.
-      "system.potencialBonus": "PYRO.Efeitos.Alvo.potencialBonus"
+      "system.alcanceBonus": "PYRO.Efeitos.Alvos.alcanceBonus"
     }
   }
 };

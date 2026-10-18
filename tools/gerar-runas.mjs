@@ -152,7 +152,6 @@ function documento({
        * mostrar um traço onde deveria estar "Toque".
        */
       palavra: tipoRuna === "elemento" ? palavra : nome,
-      lingua: "humana",
       subjulgar,
       maos: tipoRuna === "elemento" ? 0 : 1,
       // Tipo concreto, e não herdado: é o que faz duas runas de calor somarem

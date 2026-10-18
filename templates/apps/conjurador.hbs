@@ -32,7 +32,6 @@
 
         <div class="ficha-meta">
           <span>{{f.tipo}}</span>
-          {{#if f.lingua}}<span class="destaque-lingua">{{f.lingua}}</span>{{/if}}
         </div>
 
         <div class="intencao-ctrl">
@@ -191,7 +190,7 @@
         <button type="button" class="chip{{#if r.cor}} com-cor{{/if}}" data-action="adicionarRuna"
                 data-runa-id="{{r.id}}" {{#if r.cor}}style="--cor-item: var(--pyro-el-{{r.cor}})"{{/if}}
                 title="{{r.limiteTexto}}" {{#if r.usada}}disabled{{/if}}>
-          {{r.nome}}{{#if r.lingua}} <span class="chip-lingua">{{r.lingua}}</span>{{/if}}
+          {{r.nome}}
         </button>
         {{/each}}
       </div>
@@ -206,7 +205,7 @@
         <button type="button" class="chip" data-action="adicionarRuna" data-runa-id="{{r.id}}"
                 title="{{#if r.bloqueada}}{{localize 'PYRO.Conjurador.SemMaosLivres'}}{{else}}{{r.limiteTexto}}{{/if}}"
                 {{#if r.usada}}disabled{{/if}}{{#if r.bloqueada}}disabled{{/if}}>
-          {{r.nome}}{{#if r.lingua}} <span class="chip-lingua">{{r.lingua}}</span>{{/if}}
+          {{r.nome}}
         </button>
         {{/each}}
       </div>
@@ -222,7 +221,7 @@
         <button type="button" class="chip" data-action="adicionarRuna" data-runa-id="{{r.id}}"
                 title="{{#if r.bloqueada}}{{localize 'PYRO.Conjurador.SemMaosLivres'}}{{else}}{{r.limiteTexto}}{{/if}}"
                 {{#if r.usada}}disabled{{/if}}{{#if r.bloqueada}}disabled{{/if}}>
-          {{r.nome}}{{#if r.lingua}} <span class="chip-lingua">{{r.lingua}}</span>{{/if}}
+          {{r.nome}}
         </button>
         {{/each}}
       </div>

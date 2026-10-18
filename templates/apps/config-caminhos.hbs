@@ -1,37 +1,8 @@
 <div class="config-corpo">
   {{!--
-    Ordem de leitura: primeiro as línguas, porque a raça escolhe um potencial
-    delas; depois os recursos, porque a raça marca quais concede; e a raça por
-    último, já com as duas listas prontas para escolher.
+    Ordem de leitura: primeiro os recursos, porque a raça marca quais
+    concede; e a raça por último, já com a lista pronta para escolher.
   --}}
-  <section>
-    <header class="lista-cabecalho">
-      <h3>{{localize "PYRO.Config.Linguas"}}</h3>
-      <button type="button" class="icone" data-action="adicionarLingua"
-              title="{{localize 'PYRO.Criar'}}"><i class="fa-solid fa-plus"></i></button>
-    </header>
-    <p class="pyro-nota">{{localize "PYRO.Config.LinguasDica"}}</p>
-    <div class="config-cab linguas">
-      <span>{{localize "PYRO.Config.Chave"}}</span>
-      <span>{{localize "PYRO.Config.NomeLingua"}}</span>
-      <span>{{localize "PYRO.Config.NomePovo"}}</span>
-      <span>{{localize "PYRO.Config.Fator"}}</span>
-      <span>{{localize "PYRO.Config.Efeito"}}</span>
-      <span></span>
-    </div>
-    {{#each linguas as |l|}}
-    <div class="config-linha linguas">
-      <code>{{l.chave}}</code>
-      <input type="text" name="lingua.{{l.chave}}.label" value="{{l.label}}" />
-      <input type="text" name="lingua.{{l.chave}}.povo" value="{{l.povo}}" />
-      <input type="number" step="any" name="lingua.{{l.chave}}.fator" value="{{l.fator}}" min="0.1" />
-      <input type="number" step="any" name="lingua.{{l.chave}}.efeito" value="{{l.efeito}}" min="0.1" />
-      <button type="button" class="icone perigo" data-action="removerLingua" data-chave="{{l.chave}}"
-              title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    {{/each}}
-  </section>
-
   <section>
     <header class="lista-cabecalho">
       <h3>{{localize "PYRO.Config.Recursos"}}</h3>
@@ -103,8 +74,6 @@
       <div class="config-el-campos">
         <label class="largo"><span>{{localize "PYRO.Config.PadraoNome"}}</span>
           <input type="text" name="raca.{{r.chave}}.nome" value="{{r.nome}}" /></label>
-        <label><span>{{localize "PYRO.Item.Potencial"}}</span>
-          <select name="raca.{{r.chave}}.potencial">{{selectOptions @root.potenciais selected=r.potencial}}</select></label>
         {{!-- Faixa de tamanho: é ela que monta o dropdown na ficha do caminho,
               então um humano nem chega a ver a opção Gigante. --}}
         <label><span>{{localize "PYRO.Config.TamanhoMin"}}</span>

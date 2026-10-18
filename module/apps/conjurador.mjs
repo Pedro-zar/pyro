@@ -67,12 +67,6 @@ export class ConjuradorApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /* ---------------------------------------------------------------------- */
 
-  /** Limite seguro de Intenção desta runa: escala quando a raça supera a língua. */
-  #limiteDaRuna(item) {
-    const fatorRaca = this.actor.system.fatorLinguistico ?? 1;
-    const lingua = PYRO.linguas[item.system.lingua];
-    return Math.floor(this.actor.system.sobrecargaLimite * Math.max(1, fatorRaca / lingua.fator));
-  }
 
   #escolhas() {
     // scalings vem preenchido quando a frase nasce de uma magia salva: são a
@@ -180,7 +174,6 @@ export class ConjuradorApp extends HandlebarsApplicationMixin(ApplicationV2) {
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const actor = this.actor;
-    const nativa = actor.system.linguaNativa;
     const mana = actor.system.recursos.mana;
     const estamina = actor.system.recursos.estamina;
     const loc = k => game.i18n.localize(k);
@@ -211,7 +204,6 @@ export class ConjuradorApp extends HandlebarsApplicationMixin(ApplicationV2) {
         limiteTexto: game.i18n.format("PYRO.Conjurador.LimiteRuna", { n: pr.limite }),
         // O que esta runa produz na Intenção escolhida (cópia da magia, se houver).
         previa: previaRuna(pr, calc.passosAlcance),
-        lingua: sys.lingua !== nativa ? loc(PYRO.linguas[sys.lingua]?.label ?? "") : null,
         // Toque escolhe quem recebe a Intenção emprestada.
         ehToque,
         alvosToque: !ehToque ? null : calc.porRuna
@@ -234,15 +226,13 @@ export class ConjuradorApp extends HandlebarsApplicationMixin(ApplicationV2) {
         id: runa.id,
         nome: runa.system.palavra || runa.name,
         cor: tipo === "elemento" && PYRO.elementos[runa.system.subtipo] ? runa.system.subtipo : null,
-        lingua: runa.system.lingua !== nativa
-          ? loc(PYRO.linguas[runa.system.lingua]?.label ?? "") : null,
         // Cada runa entra uma vez só na frase.
         usada: naFrase.has(runa.id),
         // Gesto sem mão livre não entra: o botão explica o porquê.
         bloqueada: tipo !== "elemento" && !naFrase.has(runa.id)
           && calc.maos + (runa.system.maos ?? 1) > maosDisponiveis,
-        limite: this.#limiteDaRuna(runa),
-        limiteTexto: game.i18n.format("PYRO.Conjurador.LimiteRuna", { n: this.#limiteDaRuna(runa) })
+        limite: actor.system.sobrecargaLimite,
+        limiteTexto: game.i18n.format("PYRO.Conjurador.LimiteRuna", { n: actor.system.sobrecargaLimite })
       }));
 
     /* --- Medidores -------------------------------------------------------- */

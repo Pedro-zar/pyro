@@ -336,7 +336,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       subtipos,
       caminhoOpts,
       tiposDano: Object.fromEntries(Object.entries(PYRO.tiposDano).map(([k, v]) => [k, v.label])),
-      linguaOpts: Object.fromEntries(Object.entries(PYRO.linguas).map(([k, v]) => [k, v.label])),
       racaOpts: Object.fromEntries(Object.entries(PYRO.racas).map(([k, v]) => [k, game.i18n.localize(v.label)])),
       // Checkboxes de magia/feitiçaria só em caminhos de profissão/classe e
       // em raças abertas — nas raças fechadas o preset já define.
@@ -409,15 +408,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         : null,
       rotuloPalavra: ehElemento || item.type !== "runa" ? "PYRO.Item.Palavra" : "PYRO.Item.Gesto",
       afinidadeOpts: Object.fromEntries(Object.entries(PYRO.afinidades).map(([k, v]) => [k, v.label])),
-      potencialOpts: Object.fromEntries(Object.entries(PYRO.linguas).map(([k, v]) => [k, v.povo ?? v.label])),
-      /*
-       * Raça pré-definida já traz o potencial mágico da tabela do mundo, e
-       * trocar a raça reescreve o campo. Mostrar o select ali seria repetir
-       * uma configuração que o jogador não decide. Sobra para caminho de
-       * profissão/classe e para raça que o mestre tirou da tabela.
-       */
-      mostrarPotencial: item.type === "caminho" && sys.usaMagia
-        && !(sys.ehRacial && !!PYRO.racas[sys.raca]),
       rotuloAbaCaminho,
       // Em raças fechadas o preset define os recursos: nada de checkbox.
       mostrarChecksRecursos: item.type === "caminho"
@@ -524,35 +514,24 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         && (sys.danos ?? []).some(d => PYRO.tiposDano[d.tipo]?.categoria === "mental"),
       recursosMentaisOpts: Object.fromEntries(Object.entries(PYRO.recursosDrenaveis())
         .map(([k, label]) => [k, game.i18n.localize(label)])),
-      // Prévia do que a runa produz nas primeiras Intenções, já com o
-      // multiplicador de efeito da língua (a mesma conta da conjuração).
+      // Prévia do que a runa produz nas primeiras Intenções, sem reforço (a
+      // mesma conta da conjuração).
       previaIntencoes: [1, 2, 3, 4, 5],
-      previaMult: item.type === "runa" && (PYRO.linguas[sys.lingua]?.efeito ?? 1) !== 1
-        ? PYRO.linguas[sys.lingua].efeito : null,
       previaScalings: item.type === "runa"
         // Marcada como "não causa dano", a runa não rola: some da prévia.
         ? (sys.scalings ?? []).filter(sc => !(sc.faces > 0 && sys.tipoDano === SEM_DANO)).map(sc => {
-            const mult = PYRO.linguas[sys.lingua]?.efeito ?? 1;
             return {
               nome: sc.nome || game.i18n.localize("PYRO.Scaling.Efeito"),
               valores: [1, 2, 3, 4, 5].map(n => {
-                /*
-                 * A mesma conta da conjuração: no dano a língua multiplica
-                 * os dados e a Intenção declarada multiplica o total (ver
-                 * dadosDeDano). No resto ela conta como Intenção a mais
-                 * (ver intencaoDosNumeros).
-                 */
-                const intencao = n * mult;
+                // No dano a Intenção multiplica o total rolado (ver dadosDeDano).
                 if (sc.faces > 0) {
-                  const dados = Math.max(1, Math.round(sc.base * mult));
+                  const dados = Math.max(1, Math.round(sc.base));
                   const fator = 1 + (Number(sc.porIntencao) || 0) * (n - 1);
                   const x = fator === 1 ? "" :
                     ` x${fator.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}`;
                   return `${dados}d${sc.faces}${x}`;
                 }
-                let v = Math.floor(sc.base + sc.porIntencao * (intencao - 1));
-                if (mult !== 1) v = Math.max(0, v);
-                return v;
+                return Math.floor(sc.base + sc.porIntencao * (n - 1));
               })
             };
           })
@@ -903,7 +882,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
           if (sys.tipoDano === SEM_DANO) partes.push(loc("PYRO.Dano.nenhum"));
           if (sys.subjulgar) partes.push(loc("PYRO.Item.SubjulgarCurto"));
         }
-        partes.push(loc(PYRO.linguas[sys.lingua]?.label ?? ""));
         break;
       }
       case "magia": {
