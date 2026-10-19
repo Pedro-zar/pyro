@@ -73,6 +73,17 @@
         {{/each}}
       </select>
     </label>
+    {{!-- Outra mão (SRD 5.3): custo da arma mais cara, dano pela metade. --}}
+    {{#if temOutraMao}}
+    <label class="campo largo"><span class="rotulo">{{localize "PYRO.Executor.OutraMao"}}</span>
+      <select name="segundaArma">
+        <option value="">{{localize "PYRO.Executor.SemOutraMao"}}</option>
+        {{#each outrasMaos as |a|}}
+        <option value="{{a.id}}" {{#if a.ativo}}selected{{/if}}>{{a.nome}}</option>
+        {{/each}}
+      </select>
+    </label>
+    {{/if}}
     {{!-- A arma que dispara gasta munição, e a escolha mora aqui: a técnica
           não abre uma segunda janela no meio da execução. --}}
     {{#if semMunicao}}

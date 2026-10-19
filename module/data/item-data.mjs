@@ -92,12 +92,33 @@ export function configDoRecurso(caminho, chave) {
   };
 }
 
-/** Nível que alimenta [NVL] na fórmula de um recurso: o da habilidade escolhida. */
+/**
+ * Nível que alimenta [NVL] na fórmula de um recurso: o da habilidade
+ * escolhida, ou o da habilidade base do Caminho quando ninguém escolheu. A
+ * mana do SRD sobe com a Conjuração Divina, que é a base do Caminho mágico.
+ */
 export function nivelDoRecurso(actor, caminho, chave) {
   const { habilidadeId } = configDoRecurso(caminho, chave);
-  if (!habilidadeId) return 0;
-  const habilidade = actor?.items?.get(habilidadeId);
+  const habilidade = habilidadeId ? actor?.items?.get(habilidadeId) : habilidadeBase(actor, caminho);
   return Number(habilidade?.system?.nivel) || 0;
+}
+
+/** A habilidade base do Caminho na ficha (a Conjuração Divina do mago). */
+export function habilidadeBase(actor, caminho) {
+  if (!caminho) return null;
+  return actor?.items?.find(i => i.type === "habilidade" && i.system.ehBase
+    && i.system.caminho === caminho.id) ?? null;
+}
+
+/**
+ * Quantas afinidades o Caminho mágico tem (SRD 3.3): uma, e a segunda no
+ * nível 5 da habilidade base. Fora de uma ficha não há nível para ler, e a
+ * lista fica livre.
+ */
+export function afinidadesPermitidas(actor, caminho) {
+  if (!actor) return Infinity;
+  const nivel = Number(habilidadeBase(actor, caminho)?.system?.nivel) || 0;
+  return nivel >= 5 ? 2 : 1;
 }
 
 /**
@@ -318,11 +339,12 @@ export class HabilidadeData extends BaseItemData {
       // Ranque (SRD §3): escopo do que a habilidade faz, e o que fixa o custo.
       ranque: num(1, { min: 1, max: 9 }),
       /*
-       * Nível (SRD §3): quão bem o personagem faz aquilo. O SRD ainda não
-       * fechou como ele sobe, então é editado à mão; escalaPorNivel é o texto
-       * do que muda a cada nível ("+25% de dano desarmado").
+       * Nível (SRD §3): quão bem o personagem faz aquilo. Nasce no 0, como
+       * tudo que sobe de nível (SRD 2.4), e por enquanto é editado à mão;
+       * escalaPorNivel é o texto do que muda a cada nível ("+25% de dano
+       * desarmado").
        */
-      nivel: num(1, { min: 1 }),
+      nivel: num(0, { min: 0 }),
       nivelMax: num(15, { min: 1 }),
       escalaPorNivel: str(""),
       /*
@@ -511,12 +533,23 @@ export class TecnicaData extends BaseItemData {
        * copiada para outro personagem. Sem o ônus, o campo não vale nada.
        */
       postura: new fields.SchemaField({ id: str(""), nome: str("") }),
-      progresso: nivelPorUso(1),
+      progresso: nivelPorUso(0),
       area: campoDeArea()
     };
   }
 
   prepareDerivedData() {
+    /*
+     * Técnica básica: os pontos do nível vão todos para o grau do traço fixo
+     * (SRD 9.1). O grau é o maior que os pontos pagam, e nunca menos que o 1
+     * com que ela nasce.
+     */
+    if (this.basica) {
+      const disponiveis = pontosDaTecnica(this).disponiveis;
+      let grau = 1;
+      while (PYRO.custoDoGrau(grau + 1) <= disponiveis) grau++;
+      for (const traco of this.tracos) traco.grau = grau;
+    }
     this.pontos = pontosDaTecnica(this);
   }
 }
@@ -586,6 +619,12 @@ export class RunaData extends BaseItemData {
       // trocar para tipos físicos via gestos).
       tipoDano: str(""),
       /*
+       * Gesto modificador que troca o tipo do dano da frase inteira (SRD
+       * 8.6): só dano físico muda, e só para outro físico. Vazio não troca
+       * nada. Ver tipoDanoDaRuna em magia.mjs.
+       */
+      trocaTipoDano: str(""),
+      /*
        * O que esta runa produz por Intenção:
        *   valor = floor(base + porIntencao x (Intenção - 1))
        * faces > 0 rola (valor)d(faces); faces 0 é um número plano (metros,
@@ -621,7 +660,7 @@ export class MagiaData extends BaseItemData {
   static defineSchema() {
     return {
       ...super.defineSchema(),
-      progresso: nivelPorUso(1),
+      progresso: nivelPorUso(0),
       /*
        * A magia impõe um teste de resistência? Escolhido na conjuração que a
        * salvou e editável aqui depois. Nem toda frase pede resistência, e a

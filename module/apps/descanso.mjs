@@ -5,12 +5,23 @@
  */
 import { caminho } from "../sistema.mjs";
 import {
-  QUALIDADES, acoesParaEscolher, acoesGastas, descansar, textoDeAcoes, opcoesDeEscolha
+  QUALIDADES, acoesParaEscolher, acoesGastas, descansar, textoDeAcoes, opcoesDeEscolha, textoDaExaustao
 } from "../descanso.mjs";
 import { pintarTema } from "../tema.mjs";
+import { novoAprendizado } from "../aprendizado.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
+
+/** O rótulo do select de cada tipo de escolha, e o aviso quando a lista está vazia. */
+const ROTULO_DA_ESCOLHA = {
+  recurso: "PYRO.Descanso.Recurso", praticavel: "PYRO.Descanso.Praticavel",
+  pericia: "PYRO.Descanso.Pericia", aprendizado: "PYRO.Aprendizado.Rotulo"
+};
+const SEM_OPCOES = {
+  recurso: "PYRO.Descanso.SemRecursos", praticavel: "PYRO.Descanso.SemPraticaveis",
+  pericia: "PYRO.Descanso.SemPericias", aprendizado: "PYRO.Aprendizado.Nenhum"
+};
 
 export class DescansoApp extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor({ actor, qualidade, mensagemId, ...options } = {}) {
@@ -33,7 +44,8 @@ export class DescansoApp extends HandlebarsApplicationMixin(ApplicationV2) {
     form: { handler: DescansoApp.#aoDescansar, closeOnSubmit: false },
     actions: {
       mais: DescansoApp.#mais,
-      menos: DescansoApp.#menos
+      menos: DescansoApp.#menos,
+      novoAprendizado: DescansoApp.#novoAprendizado
     }
   };
 
@@ -75,9 +87,10 @@ export class DescansoApp extends HandlebarsApplicationMixin(ApplicationV2) {
         podeMenos: vezes > 0,
         // Sem o que escolher (ficha sem perícia, ou sem recurso para
         // meditar), a linha diz isso em vez de mostrar um select vazio.
-        semOpcoes: quantas > 0 && !lista.length
-          ? loc(a.escolhe === "recurso" ? "PYRO.Descanso.SemRecursos" : "PYRO.Descanso.SemPericias") : "",
-        rotuloDaEscolha: loc(a.escolhe === "recurso" ? "PYRO.Descanso.Recurso" : "PYRO.Descanso.Pericia"),
+        semOpcoes: quantas > 0 && !lista.length ? loc(SEM_OPCOES[a.escolhe] ?? "PYRO.Descanso.SemPericias") : "",
+        rotuloDaEscolha: loc(ROTULO_DA_ESCOLHA[a.escolhe] ?? "PYRO.Descanso.Pericia"),
+        // O aprendizado novo é criado aqui mesmo, sem sair do descanso.
+        criaAprendizado: a.escolhe === "aprendizado",
         escolhas: lista.length ? Array.from({ length: quantas }, (_, i) => ({
           i,
           opcoes: lista.map(o => ({ ...o, marcada: o.id === (escolhidas[i] ?? lista[0].id) }))
@@ -87,7 +100,7 @@ export class DescansoApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
     return Object.assign(context, {
       qualidade: loc(QUALIDADES[this.qualidade]?.label ?? ""),
-      tiraExaustao: (QUALIDADES[this.qualidade]?.exaustao ?? 0) > 0,
+      exaustaoTexto: textoDaExaustao(this.qualidade),
       semAcoes: this.#limite === 0,
       acoes,
       totalTexto: loc("PYRO.Descanso.Total", { n: gasto, max: this.#limite })
@@ -126,6 +139,13 @@ export class DescansoApp extends HandlebarsApplicationMixin(ApplicationV2) {
     this.render();
   }
 
+  static async #novoAprendizado() {
+    this.#lerAlvos();
+    const id = await novoAprendizado(this.actor);
+    if (id) (this.alvos.aprender ??= [])[0] = id;
+    this.render();
+  }
+
   static #menos(event, target) {
     this.#lerAlvos();
     const chave = target.dataset.chave;
@@ -143,7 +163,10 @@ export class DescansoApp extends HandlebarsApplicationMixin(ApplicationV2) {
     this.#completarAlvos();
     const escolhas = this.#escolhas();
     if (escolhas.praticar && !escolhas.praticar.alvos.filter(Boolean).length) {
-      return ui.notifications.warn(loc("PYRO.Descanso.EscolhaPericia"));
+      return ui.notifications.warn(loc("PYRO.Descanso.EscolhaPratica"));
+    }
+    if (escolhas.aprender && !escolhas.aprender.alvos.filter(Boolean).length) {
+      return ui.notifications.warn(loc("PYRO.Aprendizado.EscolhaUm"));
     }
     const feito = await descansar(this.actor, {
       qualidade: this.qualidade, mensagemId: this.mensagemId, escolhas

@@ -313,8 +313,8 @@ function chavesDasRunas(calc) {
 
 /**
  * A duração que alguma runa da frase escreve, para a área durar o mesmo:
- * o escalonamento "Duração (minutos)" do Persistente, "Duração (turnos)" de
- * outro gesto. A unidade sai do parêntese do nome; sem ela, turnos.
+ * o escalonamento "Duração (minutos)" do Persistente, "Duração (segundos)"
+ * do Imbuir. A unidade sai do parêntese do nome; sem ela, turnos.
  * @returns {{variavel: string, unidade: string}|null}
  */
 export function duracaoDasRunas(calc) {
@@ -322,6 +322,10 @@ export function duracaoDasRunas(calc) {
     const sc = (pr.scalings ?? []).find(s => chaveVariavel(s.nome) === "duracao");
     if (!sc) continue;
     const texto = PYRO.normalizarTexto(sc.nome);
+    // A área conta em turnos, minutos ou horas: segundos viram turnos aqui.
+    if (/seg/.test(texto)) {
+      return { variavel: `runas.${chave}.duracao / ${PYRO.SEGUNDOS_POR_TURNO}`, unidade: "turnos" };
+    }
     const unidade = /hora/.test(texto) ? "horas" : /min/.test(texto) ? "minutos" : "turnos";
     return { variavel: `runas.${chave}.duracao`, unidade };
   }
@@ -337,9 +341,7 @@ export function duracaoDasRunas(calc) {
  * @param {number} [passos] passos de alcance que o gesto Longo somou à frase.
  */
 export function previaRuna(pr, passos = 0) {
-  const sys = pr.item.system;
-  const cfg = sys.tipoRuna === "elemento" ? PYRO.elementos[sys.subtipo] : null;
-  const tipoChave = pr.tipoDano || cfg?.tipoDano || "";
+  const tipoChave = tipoDanoDaRuna(pr);
   const semDano = tipoChave === SEM_DANO;
   const tipo = tipoChave && !semDano
     ? loc(PYRO.tiposDano[tipoChave]?.label ?? `PYRO.Dano.${tipoChave}`) : "";
@@ -412,13 +414,8 @@ export function resumoDaFrase(calc, { bonusDano = [], opsAlcance = [] } = {}) {
     const nomeRuna = sys.palavra || pr.item.name;
     // Tipo "Não causa dano": os dados não são rolados, o resto continua.
     const semDano = pr.tipoDano === SEM_DANO;
-    /*
-     * Só elemento herda tipo de dano da tabela: gesto guarda um subtipo que
-     * não quer dizer nada aqui, e um Toque com dados sairia como dano de
-     * energia.
-     */
+    const tipoDano = tipoDanoDaRuna(pr);
     const elCfg = sys.tipoRuna === "elemento" ? PYRO.elementos[sys.subtipo] : null;
-    const tipoDano = pr.tipoDano || elCfg?.tipoDano || "";
 
     for (const sc of pr.scalings) {
       if (sc.faces > 0) {
@@ -625,6 +622,13 @@ export function calcular(actor, escolhas, itemMagia = null, { reforco = false } 
     });
   }
 
+  // O primeiro modificador da frase que troca o tipo do dano vale para todas
+  // as runas dela (ver tipoDanoDaRuna).
+  const tipoSobreposto = porRuna
+    .map(pr => pr.item.system.tipoRuna === "modificador" ? pr.item.system.trocaTipoDano : "")
+    .find(Boolean) ?? "";
+  for (const pr of porRuna) pr.tipoSobreposto = tipoSobreposto;
+
   /* --- Gestos com comportamento próprio (SRD Magia) ---------------------- */
   const doGesto = chave => porRuna.filter(pr => regraDoGesto(pr.item) === chave);
   const numeroDoGesto = (pr, chave) => {
@@ -712,11 +716,25 @@ export function temRegraMental(calc) {
  * qual recurso do alvo o dano drena (SRD §6).
  */
 export function temDanoMental(porRuna) {
-  return porRuna.some(pr => {
-    const sys = pr.item.system;
-    const cfg = sys.tipoRuna === "elemento" ? PYRO.elementos[sys.subtipo] : null;
-    return (pr.tipoDano || cfg?.tipoDano) === "mental";
-  });
+  return porRuna.some(pr => tipoDanoDaRuna(pr) === "mental");
+}
+
+/**
+ * O tipo do dano que uma runa da frase causa.
+ *
+ * Só elemento herda tipo de dano da tabela: gesto guarda um subtipo que não
+ * quer dizer nada aqui, e um Toque com dados sairia como dano de energia.
+ * Um gesto modificador com troca de tipo na frase (pr.tipoSobreposto, ver
+ * calcular) muda o dano físico para outro físico; energia e mental ficam
+ * como estão (SRD 8.6).
+ */
+export function tipoDanoDaRuna(pr) {
+  const sys = pr.item.system;
+  const elemento = sys.tipoRuna === "elemento" ? PYRO.elementos[sys.subtipo] : null;
+  const tipo = pr.tipoDano || elemento?.tipoDano || "";
+  const novo = pr.tipoSobreposto;
+  const fisico = chave => PYRO.tiposDano[chave]?.categoria === "fisico";
+  return novo && fisico(tipo) && fisico(novo) ? novo : tipo;
 }
 
 /** Quantos 6 saíram na rolagem: é por 6 que o fogo aumenta o Queimando. */
@@ -1062,7 +1080,7 @@ export async function conjurar(actor, escolhas, {
     }
     const seisCfg = sys.tipoRuna === "elemento" ? PYRO.regraDosSeis[sys.subtipo] : null;
     if (!seisCfg) continue;
-    const tipo = pr.tipoDano || PYRO.elementos[sys.subtipo]?.tipoDano;
+    const tipo = tipoDanoDaRuna(pr);
     const intencao = pr.intencaoEfetiva ?? pr.intencao;
     const atual = regraDosSeis.get(tipo);
     if (!atual || intencao > atual.intencao) regraDosSeis.set(tipo, { seisCfg, sys, intencao });

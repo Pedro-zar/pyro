@@ -73,7 +73,7 @@ PYRO.reacoes = {
  *               o sistema não aplica sozinho, quem aplica é quem monta a arma.
  *   alcance     até onde a criatura alcança, em metros, medido do centro do
  *               token. É a base da mira — o dobro disso não pede teste.
- *   vidaPorVig  PV por ponto de VIG.
+ *   vidaPorVig  PV por ponto de VIG antes da DET: PV = VIG x (vidaPorVig + DET).
  *   multCarga   capacidade de carga = FOR x mult.
  *   exato       [mínimo, máximo] de espaços quando o tamanho não é fechado.
  *               Massivo e colossal pedem esse número na raça; máximo null é
@@ -83,14 +83,14 @@ PYRO.reacoes = {
  * é de descrição, não de regra.
  */
 PYRO.tamanhos = {
-  minusculo: { label: "PYRO.Tamanhos.minusculo", token: 0.25, dadosArma: 0.25, alcance: 0,  vidaPorVig: 4,  multCarga: 0.5 },
-  pequenino: { label: "PYRO.Tamanhos.pequenino", token: 0.5,  dadosArma: 0.5,  alcance: 1,  vidaPorVig: 5,  multCarga: 1 },
-  pequeno:   { label: "PYRO.Tamanhos.pequeno",   token: 1,    dadosArma: 1,    alcance: 1,  vidaPorVig: 7,  multCarga: 2 },
-  medio:     { label: "PYRO.Tamanhos.medio",     token: 1,    dadosArma: 1,    alcance: 1,  vidaPorVig: 7,  multCarga: 2 },
-  grande:    { label: "PYRO.Tamanhos.grande",    token: 2,    dadosArma: 2,    alcance: 2,  vidaPorVig: 10, multCarga: 4 },
-  gigante:   { label: "PYRO.Tamanhos.gigante",   token: 4,    dadosArma: 4,    alcance: 4,  vidaPorVig: 14, multCarga: 8 },
-  massivo:   { label: "PYRO.Tamanhos.massivo",   token: 8,    dadosArma: 8,    alcance: 8,  vidaPorVig: 20, multCarga: 16, exato: [8, 15] },
-  colossal:  { label: "PYRO.Tamanhos.colossal",  token: 16,   dadosArma: 16,   alcance: 16, vidaPorVig: 28, multCarga: 32, exato: [16, null] }
+  minusculo: { label: "PYRO.Tamanhos.minusculo", token: 0.25, dadosArma: 0.25, alcance: 0,  vidaPorVig: 3,  multCarga: 0.5 },
+  pequenino: { label: "PYRO.Tamanhos.pequenino", token: 0.5,  dadosArma: 0.5,  alcance: 1,  vidaPorVig: 4,  multCarga: 1 },
+  pequeno:   { label: "PYRO.Tamanhos.pequeno",   token: 1,    dadosArma: 1,    alcance: 1,  vidaPorVig: 6,  multCarga: 2 },
+  medio:     { label: "PYRO.Tamanhos.medio",     token: 1,    dadosArma: 1,    alcance: 1,  vidaPorVig: 6,  multCarga: 2 },
+  grande:    { label: "PYRO.Tamanhos.grande",    token: 2,    dadosArma: 2,    alcance: 2,  vidaPorVig: 9,  multCarga: 4 },
+  gigante:   { label: "PYRO.Tamanhos.gigante",   token: 4,    dadosArma: 4,    alcance: 4,  vidaPorVig: 13, multCarga: 8 },
+  massivo:   { label: "PYRO.Tamanhos.massivo",   token: 8,    dadosArma: 8,    alcance: 8,  vidaPorVig: 19, multCarga: 16, exato: [8, 15] },
+  colossal:  { label: "PYRO.Tamanhos.colossal",  token: 16,   dadosArma: 16,   alcance: 16, vidaPorVig: 27, multCarga: 32, exato: [16, null] }
 };
 
 /** O tamanho pede um número exato de espaços? Massivo e colossal pedem. */
@@ -159,15 +159,16 @@ PYRO.ORDEM_BASE = 2;
 
 /**
  * Quanto o PV precisa acompanhar quando o tamanho muda. Vida por VIG é o
- * único número da tabela que mexe num recurso, então trocar de médio (7) para
- * enorme (14) dobra o PV atual junto com o máximo: quem estava com 3 de 7
- * fica com 6 de 14, e não com 3 de 14.
+ * único número da tabela que mexe num recurso, então trocar de médio para
+ * enorme multiplica o PV atual na mesma razão do máximo: na DET 1, de 7 para
+ * 14 por VIG, quem estava com 3 de 7 fica com 6 de 14, e não com 3 de 14.
  */
-PYRO.razaoVida = (de, para) => {
+PYRO.razaoVida = (de, para, det = 1) => {
   const antes = PYRO.tamanhos[de]?.vidaPorVig;
   const depois = PYRO.tamanhos[para]?.vidaPorVig;
   if (!antes || !depois) return 1;
-  return depois / antes;
+  const d = Number(det) || 0;
+  return (depois + d) / (antes + d);
 };
 
 PYRO.partesCorpo = {
@@ -374,7 +375,10 @@ PYRO.regraDosSeis = { fogo: { regra: "queimando" } };
 PYRO.condicoesDeTraco = {
   // O corte do traço é curto: 3 turnos, e não o minuto do Sangramento de
   // outras fontes (a Adaga Serrilhada).
-  sangramento: { regra: "sangramento", turnos: 3 }
+  sangramento: { regra: "sangramento", turnos: 3 },
+  // O número do traço é o do teste, e não o do efeito: o botão põe um nível
+  // de Atordoado em quem falhou.
+  atordoado: { regra: "atordoado", valorFixo: 1 }
 };
 
 /**
@@ -419,22 +423,27 @@ PYRO.custoIntencao = N => (N * (N + 1)) / 2;
  * como os outros recursos. recAtributo/recPorPonto definem a recuperação por
  * cena (vazio = não recupera).
  *
- * A Energia Natural ainda não tem regra no SRD; SAB x 5 espelha a mana até lá.
+ * A Energia Natural ainda não tem regra no SRD: soma a DET como a energia,
+ * e na DET 1 dá o SAB x 5 de antes.
  */
 /**
  * Fórmulas base do máximo de mana e energia. O Caminho que concede o poder
  * (magia/feitiçaria) pode reescrever a dele e apontar a habilidade cujo
- * nível alimenta [NVL], como um recurso de raça.
+ * nível alimenta [NVL], como um recurso de raça. Sem habilidade apontada,
+ * [NVL] é o nível da habilidade base do Caminho (a Conjuração Divina).
+ *
+ * Mana segue o SRD 2.6. A energia ainda não tem regra lá: soma a DET do
+ * mesmo jeito, e na DET 1 dá o mesmo PRE x 5 de antes.
  */
 PYRO.formulasRecursoBase = {
-  mana: "[SAB] * 5",
-  energia: "[PRE] * 5"
+  mana: "[SAB] * ([NVL] + [DET])",
+  energia: "[PRE] * (4 + [DET])"
 };
 
 PYRO.recursosCustomPadrao = {
   energiaNatural: {
     label: "PYRO.Recursos.energiaNatural",
-    formula: "[SAB] * 5",
+    formula: "[SAB] * (4 + [DET])",
     recAtributo: "int", recPorPonto: 1
   }
 };
@@ -910,12 +919,16 @@ PYRO.tiposCusto = {
  *   ataca      a técnica rola um ataque da ficha (arma ou desarmado).
  *   reacao     é usada fora do próprio turno, gasta reação em vez de ação, e
  *              diz qual reação a técnica abre (a chave em PYRO.reacoes).
+ *   acoes      custo próprio da ação (SRD 5.5 e 5.7): é com ele que a técnica
+ *              se compara para dar ou cobrar pontos. Sem ele quem dá o custo
+ *              é a arma (Atacar).
+ *   estamina   o que a ação cobra por si, somado à estamina dos traços.
  */
 PYRO.acoesBaseTecnica = {
   atacar:   { label: "PYRO.Tecnica.Base.atacar",   ataca: true },
-  agarrar:  { label: "PYRO.Tecnica.Base.agarrar",  ataca: true },
-  mover:    { label: "PYRO.Tecnica.Base.mover" },
-  saltar:   { label: "PYRO.Tecnica.Base.saltar" },
+  agarrar:  { label: "PYRO.Tecnica.Base.agarrar",  ataca: true, acoes: 3, estamina: 10 },
+  mover:    { label: "PYRO.Tecnica.Base.mover",    acoes: 1 },
+  saltar:   { label: "PYRO.Tecnica.Base.saltar",   acoes: 3, estamina: 15 },
   bloquear: { label: "PYRO.Tecnica.Base.bloquear", reacao: "bloqueio" },
   esquivar: { label: "PYRO.Tecnica.Base.esquivar", reacao: "esquiva" }
 };
@@ -1075,7 +1088,9 @@ PYRO.tracosTecnicaPadrao = {
   derrubar:     traco("ofensivo", 0, 1, "PYRO.Tecnica.Un.dadosTeste", { bases: OFENSIVAS }),
   sangramento:  traco("ofensivo", 1, 1, "PYRO.Tecnica.Un.sangramento", { bases: OFENSIVAS, regra: "sangramento" }),
   quebraGuarda: traco("ofensivo", 1, 1, "PYRO.Tecnica.Un.bloqueioIgnorado", { bases: OFENSIVAS }),
-  atordoar:     traco("ofensivo", 1, 1, "PYRO.Tecnica.Un.minutos", { bases: OFENSIVAS }),
+  // Teste de FOR contra VIG do alvo: começa em 2 desvantagens, e cada grau
+  // a mais é uma vantagem. O alvo que falha recebe o botão de Atordoado.
+  atordoar:     traco("ofensivo", -2, 1, "PYRO.Tecnica.Un.vantagensAtordoar", { bases: OFENSIVAS, regra: "atordoado" }),
   // Começa em desvantagem: o grau 2 zera e o 3 já é vantagem.
   desarmar:     traco("ofensivo", -1, 1, "PYRO.Tecnica.Un.vantagens", { bases: OFENSIVAS }),
 
@@ -1191,8 +1206,35 @@ PYRO.condicoes = {
   ensanguentado: { label: "PYRO.Condicoes.ensanguentado", img: "icons/svg/blood.svg" },
   machucado: { label: "PYRO.Condicoes.machucado", img: "icons/svg/bones.svg" },
   // Acumula em níveis: cada nível tira 1 de todos os testes (ver efeitos.mjs).
-  exausto:   { label: "PYRO.Condicoes.exausto",   img: "icons/svg/sleep.svg" }
+  exausto:   { label: "PYRO.Condicoes.exausto",   img: "icons/svg/sleep.svg" },
+  // Nível 1 ou 2, até o fim da rodada (SRD 6.3, ver aplicarAtordoado).
+  atordoado: { label: "PYRO.Condicoes.atordoado", img: "icons/svg/paralysis.svg" },
+  // Vantagem em Furtividade e 2 desvantagens em quem mira nela (SRD 6.3).
+  invisivel: { label: "PYRO.Condicoes.invisivel", img: "icons/svg/invisible.svg" },
+  // Uma vantagem por Mirar no próximo tiro; qualquer outra ação desfaz (SRD 5.4).
+  mirando:   { label: "PYRO.Condicoes.mirando",   img: "icons/svg/target.svg" },
+  // Tomar cobertura: dados de Esquivar e Bloquear dobrados até a próxima
+  // ação (SRD 5.6). Reagir não tira a cobertura.
+  coberto:   { label: "PYRO.Condicoes.coberto",   img: "icons/svg/castle.svg" }
 };
+
+/**
+ * Partes do corpo (SRD 5.4): a penalidade de mirar em cada uma, no lugar da
+ * vantagem do Mirar, e as faces do 1d10 que acertam cada uma num golpe sem
+ * mira.
+ */
+PYRO.partesDoGolpe = {
+  cabeca:        { label: "PYRO.Golpe.cabeca",        mira: -6, faces: [1] },
+  torso:         { label: "PYRO.Golpe.torso",         mira: -1, faces: [2, 3, 4] },
+  bracoDireito:  { label: "PYRO.Golpe.bracoDireito",  mira: -3, faces: [5] },
+  bracoEsquerdo: { label: "PYRO.Golpe.bracoEsquerdo", mira: -3, faces: [6] },
+  pernaDireita:  { label: "PYRO.Golpe.pernaDireita",  mira: -2, faces: [7, 8] },
+  pernaEsquerda: { label: "PYRO.Golpe.pernaEsquerda", mira: -2, faces: [9, 10] }
+};
+
+/** A parte que o 1d10 de localização acertou. */
+PYRO.parteDoDado = face =>
+  Object.keys(PYRO.partesDoGolpe).find(k => PYRO.partesDoGolpe[k].faces.includes(face)) ?? "torso";
 
 /**
  * Alvos disponíveis no construtor de efeitos, por categoria.
@@ -1382,6 +1424,28 @@ PYRO.modosEfeito = {
  */
 PYRO.NOME_PERICIA_SOBRECARGA = "sobrecarga";
 PYRO.NOME_PERICIA_MIRA = "mirar";
+/** Furtividade: a que a Invisibilidade dá vantagem. */
+PYRO.NOME_PERICIA_FURTIVIDADE = "furtividade";
+/** Ensino: o teste do professor em Aprender com professor. */
+PYRO.NOME_PERICIA_ENSINO = "ensino";
+
+/**
+ * Aprender com professor (SRD 4.5): penalidades do ND do teste de Ensino pela
+ * área do que se ensina e pela dificuldade do assunto.
+ */
+PYRO.aprendizado = {
+  areas: {
+    geral:    { label: "PYRO.Aprendizado.Areas.geral",    penalidade: 0 },
+    arte:     { label: "PYRO.Aprendizado.Areas.arte",     penalidade: 2 },
+    medicina: { label: "PYRO.Aprendizado.Areas.medicina", penalidade: 4 },
+    magia:    { label: "PYRO.Aprendizado.Areas.magia",    penalidade: 6 }
+  },
+  dificuldades: {
+    rotineira:    { label: "PYRO.Rolagem.rotineira",    penalidade: 0 },
+    dificil:      { label: "PYRO.Rolagem.dificil",      penalidade: 4 },
+    muitoDificil: { label: "PYRO.Rolagem.muitoDificil", penalidade: 6 }
+  }
+};
 
 /**
  * Modos de uma linha de Custo: somar com sinal ("-2 mana") ou multiplicar
@@ -1405,32 +1469,36 @@ PYRO.modosDeAlcance = {
   multiply: "PYRO.Efeitos.Modo.multiplicar"
 };
 
+/** Altura, em metros, a partir da qual a queda causa dano (SRD 5.5). */
+PYRO.QUEDA_MINIMA = 2;
+
 /** Guia rápido de ações (SRD §5). */
 PYRO.guiaAcoes = [
-  "atacar", "mirar", "mover", "sacarArma", "tomarAr", "salto", "agarrar",
+  "atacar", "mirar", "mover", "sacarArma", "tomarAr", "salto", "queda", "agarrar",
   "escalar", "furtividade", "bloquear", "esquivar", "cobertura",
-  "atrasar", "ajudar", "foraDoTurno"
+  "ajudar", "foraDoTurno"
 ];
 
 /**
  * Ações do Guia que o jogador pode clicar: o custo escrito, o tipo e o que
- * mais cobram. As que já têm um caminho próprio (tomar ar, atrasar) apontam
+ * mais cobram. As que já têm um caminho próprio (mover, tomar ar) apontam
  * para ele, e as que viraram técnica básica (atacar, esquivar, bloquear)
  * abrem a técnica: o gasto sai de lá. As que não têm custo fixo
  * (furtividade, a conversão fora do turno) não são clicáveis.
  */
 PYRO.acoesDoGuia = {
   atacar: { acoes: 2, basica: "atacar" },
-  mirar: { acoes: 1 },
+  mirar: { acoes: 1, metodo: "mirar" },
   mover: { acoes: 1, metodo: "mover" },
   sacarArma: { acoes: 1 },
   tomarAr: { acoes: 1, metodo: "tomarAr" },
   salto: { acoes: 3, estamina: 15 },
+  // Cair não é uma ação: a linha só abre a conta do dano.
+  queda: { acoes: 0, metodo: "sofrerQueda" },
   agarrar: { acoes: 3, estamina: 10 },
   escalar: { acoes: 3, estamina: 20 },
   bloquear: { acoes: 1, tipo: "reacao", basica: "bloquear" },
   esquivar: { acoes: 1, tipo: "reacao", basica: "esquivar" },
-  cobertura: { acoes: 1, tipo: "reacao" },
-  atrasar: { acoes: 2, metodo: "atrasarAcao" },
+  cobertura: { acoes: 1, tipo: "reacao", metodo: "tomarCobertura" },
   ajudar: { acoes: 1, tipo: "reacao" }
 };

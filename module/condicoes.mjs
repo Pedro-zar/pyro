@@ -238,6 +238,38 @@ export function aplicarSangramento(actor, pilhas, turnos = TURNOS_SANGRAMENTO) {
   return empilharCondicao(actor, "sangramento", pilhas, turnos);
 }
 
+/**
+ * Atordoado (SRD 6.3): quem já está atordoado sobe para o nível 2, e o efeito
+ * acaba quando a rodada vira. Não usa a soma de pilhas comum porque o nível
+ * para no 2 e o prazo volta a ser "até o fim desta rodada" a cada golpe.
+ */
+export function aplicarAtordoado(actor) {
+  if (!actor) return null;
+  return naFila(actor, async () => {
+    const existente = efeitoDaCondicao(actor, "atordoado");
+    if (existente) {
+      const nivel = Math.min(2, pilhasDe(actor, "atordoado") + 1);
+      await existente.update({
+        name: nomeDaCondicao("atordoado", nivel),
+        ...updateDePrazo(1, "rodadas"),
+        [`flags.${SYSTEM_ID}.condicao`]: "atordoado",
+        [`flags.${SYSTEM_ID}.pilhas`]: nivel
+      });
+      return { pilhas: nivel, novo: false };
+    }
+    await ActiveEffect.implementation.create(foundry.utils.mergeObject(
+      dadosDePrazo(1, "rodadas", { condicao: "atordoado", pilhas: 1 }),
+      {
+        name: nomeDaCondicao("atordoado", 1),
+        img: PYRO.condicoes.atordoado.img,
+        origin: actor.uuid,
+        statuses: ["atordoado"]
+      }
+    ), { parent: actor });
+    return { pilhas: 1, novo: true };
+  });
+}
+
 /** Friagem: cada reação custa 2 x pilhas de estamina a mais, por um minuto. */
 export function aplicarFriagem(actor, pilhas) {
   return empilharCondicao(actor, "friagem", pilhas, TURNOS_FRIAGEM, { pilhas: "maior" });
@@ -396,7 +428,7 @@ export function listaDeCondicoesMentais() {
  * defesa. Limiares de vida e marcadores soltos ficam na lista completa de
  * efeitos, na aba própria.
  */
-const ELEMENTAIS_DETALHADAS = ["friagem", "queimando", "sangramento", "molhado"];
+const ELEMENTAIS_DETALHADAS = ["friagem", "queimando", "sangramento", "molhado", "atordoado", "invisivel", "mirando", "coberto"];
 
 /** Uma linha da lista da ficha. */
 function linha(chave, nome, valor, descricao, prazo) {

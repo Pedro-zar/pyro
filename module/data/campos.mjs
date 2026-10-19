@@ -19,7 +19,7 @@ export const str = (initial = "", opts = {}) =>
  * guardam o nível atual e quantas rolagens de cada classe já fizeram desde a
  * última subida. A tabela de quanto cada nível exige fica em PYRO.avancoPorUso,
  * escolhida pela trilha do item (ver progressao.mjs).
- * @param {number} nivelInicial 0 para perícia (aprende no primeiro avanço), 1 para magia e técnica.
+ * @param {number} nivelInicial 0 em tudo que sobe de nível (SRD 2.4).
  */
 export const nivelPorUso = nivelInicial => new fields.SchemaField({
   nivel: num(nivelInicial, { min: 0 }),

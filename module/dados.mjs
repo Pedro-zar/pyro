@@ -111,7 +111,8 @@ const DEGRAU_DE_NIVEL = new RegExp(String.raw`\[NVL(\d+)\s*=\s*(${RAMO});(${RAMO
  * Prepara a fórmula escrita na ficha para o Roll do Foundry.
  *
  * Atalhos de atributo: [VIG], [FOR]... viram @vig, @for — o atributo em jogo
- * (com os efeitos somados) entra na conta via getRollData. [NVL] é o nível do
+ * (com os efeitos somados) entra na conta via getRollData. [DET] é a
+ * Determinação de quem usa. [NVL] é o nível do
  * próprio item (a magia, a habilidade, a técnica que está sendo usada), e não
  * um atributo de quem usa: é o que faz "1d6 + [NVL]" crescer com o uso, sem o
  * jogador reescrever a fórmula a cada nível.
@@ -138,7 +139,7 @@ export function prepararFormula(formula, dados = null) {
       const ramo = (nivel >= Number(alvo) ? sim : nao).trim();
       return `(${ramo || 0})`;
     })
-    .replace(/\[(FOR|VIG|DES|AGI|INT|SAB|PRE|NVL)\]/gi, (m, sigla) => `@${sigla.toLowerCase()}`)
+    .replace(/\[(FOR|VIG|DES|AGI|INT|SAB|PRE|NVL|DET)\]/gi, (m, sigla) => `@${sigla.toLowerCase()}`)
     .replace(/\[NVL(\d+)\]/gi, (m, alvo) => `@nvl${alvo}`);
   // Sem o nível nos dados o @nvlN fica escrito: é uma fórmula sendo mostrada,
   // e não resolvida.

@@ -33,7 +33,8 @@ export class PyroGrupoSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       removerMembro: PyroGrupoSheet.#removerMembro,
       passarTempo: PyroGrupoSheet.#passarTempo,
       recuperar: PyroGrupoSheet.#recuperar,
-      pedirDescanso: PyroGrupoSheet.#pedirDescanso
+      pedirDescanso: PyroGrupoSheet.#pedirDescanso,
+      testeOposto: PyroGrupoSheet.#testeOposto
     }
   };
 
@@ -172,6 +173,13 @@ export class PyroGrupoSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static async #pedirDescanso() {
     if (!game.user.isGM) return;
     return pedirDescanso(this.#membros());
+  }
+
+  /** O teste oposto é conduzido pelo mestre: ele rola pelos dois lados. */
+  static async #testeOposto() {
+    if (!game.user.isGM) return;
+    const { TesteOpostoApp } = await import("../apps/teste-oposto.mjs");
+    return new TesteOpostoApp({ membros: this.#membros() }).render(true);
   }
 }
 

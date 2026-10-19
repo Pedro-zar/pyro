@@ -11,10 +11,10 @@ import { PYRO } from "./config.mjs";
 import { formulaTeste, poolDoAtributo } from "./dados.mjs";
 import { classificarRolagem, poolDoTeste, htmlClasseDaRolagem, ndAjustado } from "./progressao.mjs";
 import { formularioDoAtor } from "./ui.mjs";
-import { dicaMental } from "./condicoes.mjs";
+import { dicaMental, pilhasDe } from "./condicoes.mjs";
 import { alcanceDaArma } from "./efeitos.mjs";
 import {
-  campoCheckbox, camposDeTeste, aplicarExaustaoNoTeste, aplicarVontadeNoTeste,
+  campoCheckbox, campoSelect, camposDeTeste, aplicarExaustaoNoTeste, aplicarVontadeNoTeste,
   valorComInspiracao, htmlVontadeGasta, periciaDeMira, ajudaDaPericia, textoDoND,
   distanciaAteAlvo, garantirPericia, nomeDaPericiaDeRegra
 } from "./teste.mjs";
@@ -56,6 +56,12 @@ function ajusteDeAlcance(distancia, alcance) {
  * 2 o desvio é de 1 metro, senão o tiro que quase acertou acertaria mesmo
  * assim, o que não é o que a regra descreve.
  */
+/*
+ * Mirar uma parte de perto (SRD 5.4): o alcance de uma arma corpo a corpo é
+ * sempre o alcance menor, então o teste sempre tem a vantagem do ponto.
+ */
+const AJUSTE_DE_PERTO = { vantagem: 1, desvantagem: 0, nota: "PYRO.Mira.DePerto" };
+
 async function desvioDoTiro(total, nd) {
   const direcao = await new Roll("1d12").evaluate();
   const metros = Math.ceil((nd - total) / 2);
@@ -73,13 +79,16 @@ async function desvioDoTiro(total, nd) {
  * qualquer perícia sem treino. O tiro também treina a perícia, então o card
  * traz o botão de contar o uso.
  */
-async function janelaDeMira(actor, { limite, distanciaSugerida, alcance, pericia }) {
+async function janelaDeMira(actor, { limite, distanciaSugerida, alcance, pericia, mirado = 0, corpo = false }) {
   // A medida do momento do tiro manda; sem ela, mede-se agora.
   const medida = Number.isFinite(distanciaSugerida)
     ? distanciaSugerida : distanciaAteAlvo(actor);
-  // Sem alvo marcado, começa no primeiro metro que já pede teste.
-  const distancia = medida ?? Math.max(limite + 1, alcance ?? 0);
-  const ajuste = ajusteDeAlcance(distancia, alcance);
+  /*
+   * Sem alvo marcado, o tiro começa no primeiro metro que já pede teste. O
+   * golpe de perto começa no alcance da arma: é dali que se bate.
+   */
+  const distancia = medida ?? (corpo ? Math.max(1, alcance ?? 0) : Math.max(limite + 1, alcance ?? 0));
+  const ajuste = corpo ? AJUSTE_DE_PERTO : ajusteDeAlcance(distancia, alcance);
 
   // A perícia clicada manda; do card ela é procurada pelo nome.
   const mirar = ajudaDaPericia(pericia ?? periciaDeMira(actor));
@@ -91,11 +100,27 @@ async function janelaDeMira(actor, { limite, distanciaSugerida, alcance, pericia
    */
   const chave = mirar.pericia?.system?.atributos?.[0] ?? "des";
   const exigeFerramentas = !!mirar.pericia?.system?.exigeFerramentas;
+  // Alvo invisível: 2 desvantagens em quem mira nele (SRD 6.3).
+  const alvoInvisivel = pilhasDe(game.user.targets?.first()?.actor, "invisivel") > 0;
+  /*
+   * Quem mirou escolhe: a vantagem de cada Mirar, ou uma parte do corpo com
+   * a penalidade dela (SRD 5.4). A parte gasta só o primeiro Mirar, e os
+   * outros continuam valendo uma vantagem cada. De perto não há a opção sem
+   * parte: o teste só existe para escolher onde o golpe pega.
+   */
+  const partes = mirado > 0 ? {
+    ...(corpo ? {} : { "": loc("PYRO.Mira.UsarVantagem", { n: mirado }) }),
+    ...Object.fromEntries(Object.entries(PYRO.partesDoGolpe)
+      .map(([k, p]) => [k, `${loc(p.label)} (${p.mira})`]))
+  } : null;
   const dica = [
     medida !== null
       ? loc("PYRO.Mira.AlvoMarcado", { distancia: medida })
-      : loc("PYRO.Mira.SemAlvoLimite", { limite }),
+      // De perto o golpe já acertou: a zona livre não diz nada aqui.
+      : (corpo ? null : loc("PYRO.Mira.SemAlvoLimite", { limite })),
     loc(ajuste.nota),
+    alvoInvisivel ? loc("PYRO.Mira.AlvoInvisivel") : null,
+    mirado > 1 ? loc("PYRO.Mira.ParteDica", { n: mirado - 1 }) : null,
     mirar.dica,
     dicaMental(actor, chave)
   ].filter(Boolean).join(" ");
@@ -108,6 +133,7 @@ async function janelaDeMira(actor, { limite, distanciaSugerida, alcance, pericia
       nd: distancia,
       extras: `<div class="form-group"><label>${loc("PYRO.Mira.Distancia")}</label>
         <input type="number" name="distancia" value="${distancia}" min="0"></div>`
+        + (partes ? campoSelect("parte", "PYRO.Mira.Parte", partes, Object.keys(partes)[0]) : "")
         + (exigeFerramentas ? campoCheckbox("semFerramentas", "PYRO.Pericia.SemFerramentas") : "")
     })
   });
@@ -122,13 +148,21 @@ async function janelaDeMira(actor, { limite, distanciaSugerida, alcance, pericia
    * em 12m está atirando de perto, e merece a vantagem do ponto.
    */
   const distanciaFinal = Number(res.distancia) || 0;
-  const doAlcance = ajusteDeAlcance(distanciaFinal, alcance);
+  const doAlcance = corpo ? AJUSTE_DE_PERTO : ajusteDeAlcance(distanciaFinal, alcance);
   const opts = { ...res, nd: Number(res.nd) || 0 };
   aplicarExaustaoNoTeste(actor, opts, chave);
   opts.vantagem += doAlcance.vantagem;
   opts.desvantagem += doAlcance.desvantagem;
   opts.bonus += mirar.bonus;
   opts.vantagem += mirar.vantagens;
+  if (alvoInvisivel) opts.desvantagem += 2;
+  const parte = PYRO.partesDoGolpe[res.parte] ? res.parte : null;
+  if (parte) {
+    opts.bonus += PYRO.partesDoGolpe[parte].mira;
+    opts.vantagem += Math.max(0, mirado - 1);
+  } else {
+    opts.vantagem += mirado;
+  }
 
   const atributo = actor?.system.atributos[chave];
   /*
@@ -165,8 +199,11 @@ async function janelaDeMira(actor, { limite, distanciaSugerida, alcance, pericia
     pericia: (!mirar.pericia?.system?.contaSoSucesso || acertou) ? mirar.pericia : null,
     textoND: textoDoND(ndEscrito, nd),
     distancia: distanciaFinal,
+    parte,
     acertou,
-    desvio: acertou ? null : await desvioDoTiro(roll.total, nd)
+    // O golpe de perto que erra a parte não sai do lugar: só pega onde o
+    // 1d10 do card caiu.
+    desvio: acertou || corpo ? null : await desvioDoTiro(roll.total, nd)
   };
 }
 
@@ -182,12 +219,17 @@ async function janelaDeMira(actor, { limite, distanciaSugerida, alcance, pericia
  * @param {number|null} [opcoes.distancia] a medida do momento do tiro; sem
  *   ela o diálogo mede de novo.
  * @param {number} [opcoes.limite] até onde o tiro acerta sem teste.
+ * @param {number} [opcoes.mirado] vantagens que o Mirar guardou para este
+ *   tiro (SRD 5.4); com elas a janela oferece mirar numa parte do corpo.
  * @param {number} [opcoes.alcance] até onde o ataque é confortável; nulo
  *   quando não há ataque de onde tirá-lo.
+ * @param {boolean} [opcoes.corpo] o golpe já acertou sem teste (dentro da
+ *   zona livre) e o teste só decide se pega na parte mirada. Errar não perde
+ *   o golpe: vale a localização do 1d10 do card.
  * @returns {Promise<boolean>} false quando o diálogo foi cancelado.
  */
 export async function rolarMira(actor, { item = null, pericia = null, distancia = null,
-                                         limite = null, alcance = null } = {}) {
+                                         limite = null, alcance = null, mirado = 0, corpo = false } = {}) {
   // Sem ficha, ou sem ser dono dela, não há teste: a janela pediria Força de
   // Vontade que o servidor recusaria na hora de gravar.
   if (!actor?.isOwner) return false;
@@ -203,7 +245,9 @@ export async function rolarMira(actor, { item = null, pericia = null, distancia 
     limite: Number.isFinite(limite) ? limite : (actor.system?.miraLivre ?? PYRO.miraLivre("medio")),
     distanciaSugerida: distancia,
     alcance: Number.isFinite(alcance) ? alcance : daArma,
-    pericia
+    pericia,
+    mirado,
+    corpo
   });
   if (!mira) return false;
 
@@ -215,10 +259,14 @@ export async function rolarMira(actor, { item = null, pericia = null, distancia 
   const partes = [
     `<p>${loc("PYRO.Mira.Resultado", { distancia: mira.distancia })}${mira.textoND}
       — <strong><i class="fa-solid ${mira.acertou ? "fa-check" : "fa-xmark"}"></i>
-      ${loc(mira.acertou ? "PYRO.Mira.Acertou" : "PYRO.Mira.Errou")}</strong></p>`,
+      ${loc(mira.acertou ? "PYRO.Mira.Acertou" : "PYRO.Mira.Errou")}</strong>${
+      mira.parte && mira.acertou
+        ? ` · ${loc("PYRO.Golpe.Local", { parte: loc(PYRO.partesDoGolpe[mira.parte].label) })}` : ""}</p>`,
     mira.automatica ? htmlFalhaAutomatica() : await mira.roll.render()
   ];
-  if (!mira.acertou) {
+  if (!mira.acertou && corpo) {
+    partes.push(`<p class="pyro-nota">${loc("PYRO.Mira.ErrouParte")}</p>`);
+  } else if (!mira.acertou) {
     /*
      * Errar não anula o tiro: ele cai em outro lugar, e o que estiver lá
      * vira o novo alvo (SRD §5). O dano já foi rolado no card do ataque — a

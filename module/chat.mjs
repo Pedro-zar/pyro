@@ -11,6 +11,8 @@ import { esc } from "./ui.mjs";
 import { SYSTEM_ID, flagsDe, flagsDoSistema } from "./sistema.mjs";
 import { registrarUso } from "./progressao.mjs";
 import { prepararBotaoDescanso } from "./descanso.mjs";
+import { prepararBotoesDeEnsino } from "./aprendizado.mjs";
+import { prepararBotoesDoOposto, aoCriarMensagemOposto } from "./teste-oposto.mjs";
 
 /** A janela de ações de descanso, importada na hora (ela importa este arquivo). */
 async function abrirDescanso(dados) {
@@ -19,7 +21,7 @@ async function abrirDescanso(dados) {
 }
 import { combateDoAtor } from "./economia.mjs";
 import {
-  aplicarQueimando, aplicarSangramento, aplicarMolhado, aplicarFriagem,
+  aplicarQueimando, aplicarSangramento, aplicarMolhado, aplicarFriagem, aplicarAtordoado,
   efeitoComPrazo, pilhasDe
 } from "./condicoes.mjs";
 
@@ -316,8 +318,13 @@ export function registrarMenuChat() {
     prepararBotaoResistencia(message, element);
     prepararBotaoSorte(message, element);
     prepararBotaoDescanso(message, element, abrirDescanso);
+    prepararBotoesDeEnsino(message, element);
+    prepararBotoesDoOposto(message, element);
     injetarRodape(message, element);
   });
+
+  // As rolagens dos lados de um teste oposto chegam ao pedido do mestre.
+  Hooks.on("createChatMessage", message => aoCriarMensagemOposto(message));
 }
 
 /* -------------------------------------------------------------------------- */
@@ -600,7 +607,9 @@ function prepararBotaoMira(message, element) {
         distancia: Number.isFinite(escrita) && botao.dataset.distancia !== "" ? escrita : null,
         // Sem o dado no botão, quem decide é a criatura (ver rolarMira).
         limite: Number.isFinite(limite) ? limite : null,
-        alcance: Number.isFinite(alcance) ? alcance : null
+        alcance: Number.isFinite(alcance) ? alcance : null,
+        mirado: Number(botao.dataset.mirado) || 0,
+        corpo: botao.dataset.corpo === "1"
       }).catch(erro => {
         console.error("PYRO | falha no teste de mira", erro);
         return false;
@@ -815,6 +824,7 @@ async function aplicarRegraElemental(actor, dados) {
   switch (dados.regra) {
     case "queimando": return aplicarQueimando(actor, valor);
     case "sangramento": return aplicarSangramento(actor, valor, dados.turnos || undefined);
+    case "atordoado": return aplicarAtordoado(actor);
     case "molhado": return aplicarMolhado(actor, valor);
     // Friagem não empilha: uma aplicação menor que a atual não muda nada, e
     // é isso que o false diz a quem chamou.

@@ -1,0 +1,69 @@
+<div class="oposto-corpo">
+  {{#if semAtores}}
+  <p class="pyro-nota">{{localize "PYRO.Oposto.SemAtores"}}</p>
+  {{else}}
+  <p class="hint">{{localize "PYRO.Oposto.DicaPedido"}}</p>
+  <div class="oposto-lados">
+    {{#each lados as |l|}}
+    <fieldset class="oposto-lado">
+      <legend>{{l.titulo}}</legend>
+      <div class="form-group">
+        <label>{{localize "PYRO.Oposto.Ator"}}</label>
+        <select name="{{l.chave}}.uuid" data-redesenha>
+          {{#each l.atores as |a|}}
+          <option value="{{a.uuid}}" {{#if a.marcado}}selected{{/if}}>{{a.nome}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>{{localize "PYRO.Oposto.Teste"}}</label>
+        <select name="{{l.chave}}.teste">
+          <optgroup label="{{localize 'PYRO.Oposto.Atributos'}}">
+            {{#each l.testes.atributos as |t|}}
+            <option value="{{t.valor}}" {{#if t.marcado}}selected{{/if}}>{{t.nome}}</option>
+            {{/each}}
+          </optgroup>
+          {{#if l.testes.pericias.length}}
+          <optgroup label="{{localize 'PYRO.Oposto.Pericias'}}">
+            {{#each l.testes.pericias as |t|}}
+            <option value="{{t.valor}}" {{#if t.marcado}}selected{{/if}}>{{t.nome}}</option>
+            {{/each}}
+          </optgroup>
+          {{/if}}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>{{localize "PYRO.Teste.Bonus"}}</label>
+        <input type="number" name="{{l.chave}}.bonus" value="{{l.estado.bonus}}">
+      </div>
+      <div class="form-group">
+        <label>{{localize "PYRO.Teste.Vantagem"}}</label>
+        <input type="number" name="{{l.chave}}.vantagem" value="{{l.estado.vantagem}}" min="0">
+      </div>
+      <div class="form-group">
+        <label>{{localize "PYRO.Teste.Desvantagem"}}</label>
+        <input type="number" name="{{l.chave}}.desvantagem" value="{{l.estado.desvantagem}}" min="0">
+      </div>
+    </fieldset>
+    {{/each}}
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "PYRO.Oposto.QuemDefende"}}</label>
+    <select name="defensor">
+      {{#each defensores as |d|}}
+      <option value="{{d.valor}}" {{#if d.marcado}}selected{{/if}}>{{d.nome}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <p class="hint">{{localize "PYRO.Oposto.DicaEmpate"}}</p>
+  <div class="form-group">
+    <label>{{localize "PYRO.Oposto.Privado"}}</label>
+    <input type="checkbox" name="privado" {{#if privado}}checked{{/if}}>
+  </div>
+
+  <footer class="oposto-rodape">
+    <button type="submit" class="destaque"><i class="fa-solid fa-paper-plane"></i> {{localize "PYRO.Oposto.Pedir"}}</button>
+  </footer>
+  {{/if}}
+</div>

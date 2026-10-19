@@ -5,7 +5,7 @@
 import { PYRO } from "../config.mjs";
 import { conjurarMagiaSalva, scalingsPadrao, religarRunas } from "../magia.mjs";
 import { executarTecnica } from "../tecnica.mjs";
-import { ehBasica, tecnicaBasica, tracoDaBasica } from "../tecnicas-basicas.mjs";
+import { ehBasica, tecnicaBasica } from "../tecnicas-basicas.mjs";
 import { formulaPool, prepararFormula, comUnidade } from "../dados.mjs";
 import {
   htmlEfeitosDeUso, ajustesDeAtributo, ajustesDeCusto, custoAjustado
@@ -229,29 +229,33 @@ export class PyroItem extends Item {
      * ter pedido: a troca volta para uma, a não ser que venha junto um número.
      */
     /*
-     * Técnica básica: só o grau do traço dela sobe. O resto da técnica é a
-     * régua comum de todo mundo, e a mudança que chegar por fora da ficha
-     * (macro, arrastar dados) é descartada aqui, onde todo caminho passa.
+     * Técnica básica: nada nela é editável. O grau do traço sai do nível
+     * (ver TecnicaData), e o resto é a régua comum de todo mundo. A mudança
+     * que chegar por fora da ficha (macro, arrastar dados) é descartada aqui,
+     * onde todo caminho passa.
      */
     if (this.type === "tecnica" && this.system.basica) {
       for (const campo of ["basica", "acaoBase", "acoes", "especificidade", "filtro", "ataque",
-        "onus", "ranque", "postura", "area"]) delete sys[campo];
-      if ("tracos" in sys) {
-        const fixo = tracoDaBasica(this.system.basica);
-        const pedidos = Object.values(sys.tracos ?? {});
-        const pedido = pedidos.find(t => t?.chave === fixo) ?? pedidos[0];
-        const atual = this.system.tracos.find(t => t.chave === fixo)?.grau ?? 1;
-        sys.tracos = [{ chave: fixo, grau: Math.max(1, Math.round(Number(pedido?.grau) || atual)) }];
-      }
+        "onus", "ranque", "postura", "area", "tracos"]) delete sys[campo];
       changed.system = sys;
     }
 
+    /*
+     * Trocar a ação base leva o custo para o da ação nova: uma reação nas de
+     * reação, o custo próprio no Mover, no Saltar e no Agarrar. Herdar o
+     * número da base anterior daria ou cobraria pontos sem ninguém pedir. A
+     * técnica de reação custa no máximo duas.
+     */
     if (this.type === "tecnica" && ("acaoBase" in sys || "acoes" in sys)) {
       const base = sys.acaoBase ?? this.system.acaoBase;
-      if (PYRO.acoesBaseTecnica[base]?.reacao) {
-        const trocouBase = "acaoBase" in sys && sys.acaoBase !== this.system.acaoBase;
+      const cfg = PYRO.acoesBaseTecnica[base];
+      const trocouBase = "acaoBase" in sys && sys.acaoBase !== this.system.acaoBase;
+      if (cfg?.reacao) {
         const pedidas = "acoes" in sys ? sys.acoes : (trocouBase ? 1 : this.system.acoes);
         sys.acoes = Math.min(PYRO.REACOES_MAX_TECNICA, Math.max(1, Math.round(Number(pedidas) || 1)));
+        changed.system = sys;
+      } else if (trocouBase && !("acoes" in sys) && cfg?.acoes) {
+        sys.acoes = cfg.acoes;
         changed.system = sys;
       }
     }

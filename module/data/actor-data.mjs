@@ -4,7 +4,7 @@
  */
 import { PYRO } from "../config.mjs";
 import { formulaPool, juntarDados, calcularFormula, multiplicarDados } from "../dados.mjs";
-import { rotuloCurtoDoCaminho, configDoRecurso, nivelDoRecurso } from "./item-data.mjs";
+import { rotuloCurtoDoCaminho, configDoRecurso, nivelDoRecurso, afinidadesPermitidas } from "./item-data.mjs";
 import { sentidosDoAtor } from "../percepcao.mjs";
 import { num, dec, str } from "./campos.mjs";
 
@@ -60,8 +60,8 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       /*
        * Determinação (SRD Atributos). Aceita 0 porque a regra opcional do
        * prólogo começa aí; tudo que a DET governa já cai sozinho no lugar
-       * nessa ponta — o multiplicador de recursos vira 0,9, a Força de
-       * Vontade máxima vira 0 e a Intenção e o Esforço seguros também.
+       * nessa ponta — PV e Estamina somam 0 por VIG, a Força de Vontade
+       * máxima vira 0 e a Intenção e o Esforço seguros também.
        */
       det: num(1, { min: 0 }),
       tamanho: new fields.StringField({
@@ -96,11 +96,7 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
        */
       economia: new fields.SchemaField({
         gastas: num(0, { min: 0 }),
-        marca: str(""),
-        // Reações a mais do Atrasar ação e a rodada em que foram ganhas
-        // ("<combate>:<rodada>"): valem até o próximo turno do personagem.
-        extra: num(0, { min: 0 }),
-        extraDe: str("")
+        marca: str("")
       }),
       // Quantas mãos a criatura tem para gestos e armas. Efeitos somam ou
       // tiram (membro extra, braço imobilizado).
@@ -160,10 +156,10 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       atributos: new fields.SchemaField(atributos),
 
       recursos: new fields.SchemaField({
-        pv: recurso(56),        // VIG 8 x 7
-        estamina: recurso(80),  // VIG 8 x 10
-        mana: recurso(40),      // SAB 8 x 5
-        energia: recurso(40),   // PRE 8 x 5
+        pv: recurso(56),        // VIG 8 x (6 + DET 1)
+        estamina: recurso(80),  // VIG 8 x (9 + DET 1)
+        mana: recurso(8),       // SAB 8 x (nível 0 + DET 1)
+        energia: recurso(40),   // PRE 8 x (4 + DET 1)
         // Todo personagem começa a jornada com 0 pontos (SRD Atributos): o
         // máximo é DET x 5, mas eles são conquistados em jogo, não dados.
         vontade: recurso(0),
@@ -217,9 +213,6 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
 
   prepareDerivedData() {
     const det = this.det;
-
-    // Multiplicador de patamar: +10% por DET acima de 1, e −10% na DET 0.
-    this.multi = 1 + 0.1 * (det - 1);
 
     /* --- Atributos: base mais o que os efeitos somaram ------------------- */
     for (const [chave, attr] of Object.entries(this.atributos)) {
@@ -296,32 +289,27 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
 
     /* --- Recursos --------------------------------------------------------- */
     const recursos = this.recursos;
-    const vidaPorVig = PYRO.tamanhos[this.tamanho]?.vidaPorVig ?? 7;
-    recursos.pv.max = Math.floor(atributos.vig.total * vidaPorVig * this.multi)
-      + recursos.pv.bonus;
-    recursos.estamina.max = Math.floor(atributos.vig.total * 10 * this.multi)
-      + recursos.estamina.bonus;
+    // A DET soma por ponto de VIG (SRD 2.6): PV = VIG x (vida do tamanho +
+    // DET) e Estamina = VIG x (9 + DET).
+    const vidaPorVig = PYRO.tamanhos[this.tamanho]?.vidaPorVig ?? 6;
+    recursos.pv.max = atributos.vig.total * (vidaPorVig + det) + recursos.pv.bonus;
+    recursos.estamina.max = atributos.vig.total * (9 + det) + recursos.estamina.bonus;
     /*
      * Mana e energia saem de fórmula, como um recurso de raça: o Caminho de
      * magia (ou feitiçaria) pode reescrever a do mundo na aba de recursos e
      * apontar a habilidade cujo nível alimenta [NVL]. Sem caminho ou sem
-     * fórmula própria, vale a base ([SAB] x 5 / [PRE] x 5).
+     * fórmula própria, vale a base (ver PYRO.formulasRecursoBase).
      */
     const daFormula = this.parent.getRollData();
     const maxDeFormula = (chave, dono) => {
       const { formula } = configDoRecurso(dono, chave);
       return Math.floor(calcularFormula(formula, {
         ...daFormula, nvl: nivelDoRecurso(this.parent, dono, chave)
-      }) * this.multi);
+      }));
     };
     recursos.mana.max = maxDeFormula("mana",
       caminhos.find(c => c.system.usaMagia) ?? null) + recursos.mana.bonus;
-    /*
-     * Mana e energia voltam metade da INT por cena. O
-     * multiplicador de patamar mexe no que cabe no tanque, não no ritmo com
-     * que ele enche: com ele a recuperação pularia a cada ponto de
-     * Determinação.
-     */
+    // Mana e energia voltam metade da INT por cena (SRD 6.1).
     recursos.mana.recuperacao = Math.floor(atributos.int.total / 2);
     recursos.energia.max = maxDeFormula("energia",
       caminhos.find(c => c.system.usaFeiticaria) ?? null) + recursos.energia.bonus;
@@ -344,7 +332,6 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     this.machucado = recursos.pv.value > 0 && recursos.pv.value < this.limiaresPv.machucado;
     this.caido = recursos.pv.value <= 0;
 
-    // A recuperação fica fora do multiplicador, como a da mana.
     /*
      * Recurso de raça: o máximo sai de uma fórmula, e quem manda nela é o
      * Caminho que concede o recurso — a configuração do mundo só dá o ponto de
@@ -358,7 +345,7 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       const bruto = calcularFormula(formula, {
         ...daFormula, nvl: nivelDoRecurso(this.parent, dono, chave)
       });
-      rec.max = Math.floor(bruto * this.multi) + rec.bonus;
+      rec.max = Math.floor(bruto) + rec.bonus;
       const attrRec = atributos[cfg.recAtributo]?.total;
       rec.recuperacao = attrRec
         ? Math.floor((attrRec * (cfg.recPorPonto ?? 0)) / 2) : 0;
@@ -394,7 +381,9 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     const rotulos = [];
     const listaAfinidades = [];
     for (const c of magicos) {
-      for (const af of c.system.afinidades ?? []) {
+      // As que passam do limite do Caminho ficam escritas mas não valem.
+      const permitidas = afinidadesPermitidas(this.parent, c);
+      for (const af of (c.system.afinidades ?? []).slice(0, permitidas)) {
         const cfg = PYRO.afinidades[af.tipo];
         if (af.tipo === "outro") {
           if (af.outro && !rotulos.includes(af.outro)) {
@@ -512,8 +501,8 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
      * terrestre: uma Lentidão que corta o passo pela metade não corta o voo,
      * que é outro deslocamento. Quem quiser mexer neles mexe no campo.
      *
-     * O voo é a única exceção: sobrepeso o desliga (SRD, Regras Gerais), e por
-     * isso ele é lido depois da carga estar fechada.
+     * Voo e natação são a exceção: sobrepeso deixa a criatura só em terra
+     * (SRD 7.3), e por isso os dois são lidos depois da carga estar fechada.
      */
     this.voando = this.deslocamentoAereo > 0 && !this.sobrepeso;
     this.vooBloqueado = this.deslocamentoAereo > 0 && this.sobrepeso;
@@ -526,7 +515,7 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
      * sumir da ficha, e sumir não é a mesma coisa que estar impedido.
      */
     if (this.imobilizado) this.velocidade = 0;
-    this.natacaoBloqueada = this.imobilizado && this.deslocamentoNatacao > 0;
+    this.natacaoBloqueada = (this.imobilizado || this.sobrepeso) && this.deslocamentoNatacao > 0;
 
     /*
      * A penumbra é o raio de fora da luz, então ela nunca fica menor que o da

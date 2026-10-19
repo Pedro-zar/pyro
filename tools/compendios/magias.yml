@@ -257,9 +257,9 @@
             faces: 0
       - nome: Imbuir
         scalings:
-          - nome: Duração (minutos)
-            base: 1
-            porIntencao: 1
+          - nome: Duração (segundos)
+            base: 30
+            porIntencao: 30
             faces: 0
   efeitos:
     - id: SyoftK04vPG5r45B
@@ -278,7 +278,7 @@
         pyro:
           deUso: true
           prazoFormula:
-            formula: 10*@duracao
+            formula: '@duracao / 6'
             unidade: turnos
           prazo:
             valor: 1

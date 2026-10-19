@@ -20,7 +20,7 @@ import { descreverRequisito } from "../progressao.mjs";
 import {
   custoDaLinha, nomeDoRecurso, textosDoCustoDaEscala, limiteDaEscala
 } from "../escala.mjs";
-import { rotuloCurtoDoCaminho, configDoRecurso, nivelDoRecurso } from "../data/item-data.mjs";
+import { rotuloCurtoDoCaminho, configDoRecurso, nivelDoRecurso, afinidadesPermitidas } from "../data/item-data.mjs";
 import {
   tracosCompativeis, valorDoTraco, textoDoValor, ataquesDoAtor, posturasDoAtor, opcoesDoFiltro,
   exigePostura, temEspecificidade,
@@ -182,7 +182,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
           // Item fora de ficha não tem em quem calcular, e a linha não sai.
           temValor: !!dados,
           valor: dados
-            ? Math.floor(calcularFormula(conf.formula, dados) * (actor.system.multi ?? 1))
+            ? Math.floor(calcularFormula(conf.formula, dados))
               + (actor.system.recursos?.[chave]?.bonus ?? 0)
             : 0
         };
@@ -387,6 +387,14 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
        * ele é. Só o elemento tem tipo herdado para oferecer como padrão.
        */
       mostrarTipoDano: item.type === "runa" && produzDano(sys),
+      // Gesto modificador pode trocar o dano físico da frase para outro físico.
+      mostrarTrocaTipo: item.type === "runa" && sys.tipoRuna === "modificador",
+      trocaTipoOpts: {
+        "": game.i18n.localize("PYRO.Item.SemTrocaTipo"),
+        ...Object.fromEntries(Object.entries(PYRO.tiposDano)
+          .filter(([, v]) => v.categoria === "fisico")
+          .map(([k, v]) => [k, game.i18n.localize(v.label)]))
+      },
       tipoDanoSelecionado: item.type === "runa" ? tipoDanoEscolhido(sys) : "",
       tipoDanoOpts: opcoesTipoDano(),
       runasMagia: item.type === "magia"
@@ -408,6 +416,8 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         : null,
       rotuloPalavra: ehElemento || item.type !== "runa" ? "PYRO.Item.Palavra" : "PYRO.Item.Gesto",
       afinidadeOpts: Object.fromEntries(Object.entries(PYRO.afinidades).map(([k, v]) => [k, v.label])),
+      // A segunda afinidade só chega no nível 5 da habilidade base (SRD 3.3).
+      podeAdicionarAfinidade: (sys.afinidades?.length ?? 0) < afinidadesPermitidas(item.actor, item),
       rotuloAbaCaminho,
       // Em raças fechadas o preset define os recursos: nada de checkbox.
       mostrarChecksRecursos: item.type === "caminho"
@@ -600,11 +610,14 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       acoesBaseOpts: Object.fromEntries(
         Object.entries(PYRO.acoesBaseTecnica).map(([k, v]) => [k, v.label])),
       /*
-       * A base da conta de ações é a arma escolhida, e só existe na
-       * especificidade "arma específica" (ver acoesBaseDaArma em tecnica.mjs).
-       * Sem ela o campo mostra o porquê, em vez de um número que não vale.
+       * A base da conta de ações é o custo da ação (Mover, Saltar, Agarrar)
+       * ou a arma escolhida na especificidade "arma específica" (ver
+       * acoesBaseDaArma em tecnica.mjs). Sem nenhuma das duas o campo mostra
+       * o porquê, em vez de um número que não vale.
        */
       acoesDaBase: acoesBaseDaArma(sys),
+      rotuloAcoesDaBase: PYRO.acoesBaseTecnica[sys.acaoBase]?.acoes
+        ? "PYRO.Tecnica.AcoesDaAcaoBase" : "PYRO.Tecnica.AcoesDaArma",
       // A técnica de reação conta reações, com teto e pontos próprios.
       ehReacao: !!PYRO.acoesBaseTecnica[sys.acaoBase]?.reacao,
       acoesMax: PYRO.acoesBaseTecnica[sys.acaoBase]?.reacao

@@ -7,8 +7,7 @@ import {
   formulaTeste, formulaReacao, prepararFormula, poolDoAtributo, calcularFormula
 } from "../dados.mjs";
 import {
-  classificarRolagem, poolDoTeste, htmlClasseDaRolagem, flagsDaClasse, bonusPorNivel, ndAjustado,
-  classeMaisDificil
+  classificarRolagem, poolDoTeste, htmlClasseDaRolagem, flagsDaClasse, bonusPorNivel, ndAjustado
 } from "../progressao.mjs";
 import {
   sincronizarSobrepeso, sincronizarDesmaio, sincronizarEstadoDeVida, aplicarExaustao,
@@ -16,7 +15,7 @@ import {
 } from "../efeitos.mjs";
 import { formularioDoAtor, esc } from "../ui.mjs";
 import {
-  custoDeFriagem, dadosDeMolhado, reduzirCondicao, pilhasDe,
+  custoDeFriagem, dadosDeMolhado, reduzirCondicao, pilhasDe, empilharCondicao, efeitoDaCondicao,
   regraMental, barradoPorMental, dicaMental, dicaMentais
 } from "../condicoes.mjs";
 import {
@@ -41,7 +40,7 @@ import {
   camposDaReacao, ligarCamposDeDano, lerDanoRecebido, htmlContaDoDano, htmlDanoRestante
 } from "../reacao.mjs";
 import {
-  economiaDoAtor, pontosDoCusto, textoDeAcoes, textoDoPagamento, anunciarAcao, dividirGasto
+  economiaDoAtor, pontosDoCusto, textoDeAcoes, textoDoPagamento, anunciarAcao
 } from "../economia.mjs";
 
 export class PyroActor extends Actor {
@@ -169,7 +168,6 @@ export class PyroActor extends Actor {
       data.dados[chave] = attr.pool;
     }
     data.det = this.system.det;
-    data.multi = this.system.multi;
     // [NVL] é nível de item. Numa rolagem do ator não há item nenhum, e sem
     // esta linha a fórmula copiada de uma habilidade quebraria em vez de
     // simplesmente não somar nada.
@@ -207,7 +205,7 @@ export class PyroActor extends Actor {
           mudancas[`prototypeToken.${k}`] = v;
         }
       }
-      const razao = PYRO.razaoVida(PyroActor.#tamanhoDaMarca(anterior), this.system.tamanho);
+      const razao = PYRO.razaoVida(PyroActor.#tamanhoDaMarca(anterior), this.system.tamanho, this.system.det);
       if (razao !== 1) {
         const pv = this.system.recursos.pv;
         mudancas["system.recursos.pv.value"] = Math.max(0, Math.round(pv.value * razao));
@@ -324,8 +322,12 @@ export class PyroActor extends Actor {
    * @param {Item} pericia
    * @param {object} [opcoes]
    * @param {boolean} [opcoes.ajudar] só calcula a ajuda a um aliado, sem rolar.
+   * @param {number} [opcoes.nd] ND que quem pediu o teste já sabe (o Ensino
+   *   do professor); vem escrito e travado na janela.
+   * @param {Function} [opcoes.aoResolver] chamada com { sucesso } depois da
+   *   rolagem, para quem pediu o teste seguir com o resultado.
    */
-  async rolarPericia(pericia, { ajudar = false } = {}) {
+  async rolarPericia(pericia, { ajudar = false, nd: ndPedido = null, aoResolver = null } = {}) {
     /*
      * Sobrecarga e Mirar são perícias com regra própria, e cada uma tem a
      * janela dela — com o preço da falha, com a distância do alvo. Abertas na
@@ -369,7 +371,8 @@ export class PyroActor extends Actor {
       conteudo: campoSelect("atributo", "PYRO.Pericia.Atributo", atributoOpts, aceitos[0])
         + camposDeTeste(this, {
           dica: [dicaNivel, dicaMentais(this)].filter(Boolean).join(" "),
-          extras, comVontade: !ajudar
+          extras, comVontade: !ajudar,
+          ...(ndPedido !== null ? { nd: ndPedido, ndFixo: true } : {})
         }),
       rotuloOk: ajudar ? "PYRO.Pericia.Ajudar" : "PYRO.Rolar"
     });
@@ -383,6 +386,10 @@ export class PyroActor extends Actor {
     aplicarExaustaoNoTeste(this, opts, chave);
     opts.bonus += porNivel.bonus;
     opts.vantagem += porNivel.vantagens;
+    // Invisível se esconde melhor (SRD 6.3): +1 vantagem em Furtividade.
+    const invisivel = pilhasDe(this, "invisivel") > 0
+      && ehPericiaDeRegra(pericia, PYRO.NOME_PERICIA_FURTIVIDADE);
+    if (invisivel) opts.vantagem += 1;
 
     const ndOriginal = Number(res.nd) || 0;
     const semFerramentas = sys.exigeFerramentas && !!res.semFerramentas;
@@ -393,7 +400,8 @@ export class PyroActor extends Actor {
     const rotuloAtributo = loc(PYRO.atributos[chave]);
     const ajustes = [
       !sys.aprendida ? loc("PYRO.Pericia.SemTreinoTag") : null,
-      semFerramentas ? loc("PYRO.Pericia.SemFerramentasTag") : null
+      semFerramentas ? loc("PYRO.Pericia.SemFerramentasTag") : null,
+      invisivel ? loc("PYRO.Condicoes.invisivel") : null
     ].filter(Boolean).join(", ");
     const textoND = textoDoND(ndOriginal, nd, ajustes);
 
@@ -412,18 +420,27 @@ export class PyroActor extends Actor {
     const flavor = game.i18n.format("PYRO.Pericia.TesteDe", { nome: pericia.name, atributo: rotuloAtributo }) + textoND;
     const formula = formulaTeste(valorComInspiracao(attr.total, vontade),
       { ...opts, explode: sys.contaSoSucesso });
-    if (formula === null) return this.#falhaAutomatica(flavor, htmlVontadeGasta(vontade));
+    if (formula === null) {
+      const card = await this.#falhaAutomatica(flavor, htmlVontadeGasta(vontade));
+      await aoResolver?.({ sucesso: false });
+      return card;
+    }
 
     const roll = await new Roll(formula).evaluate();
     let content = "";
+    const sucesso = !!ndOriginal && roll.total >= nd;
     if (ndOriginal) {
-      const sucesso = roll.total >= nd;
       // Percepção só progride com sucesso: sem ele, a classe aparece mas o botão não.
       const conta = !sys.contaSoSucesso || sucesso;
       content = htmlResultadoND(sucesso) + htmlClasseDaRolagem(classe, conta ? pericia : null);
     }
     content += htmlVontadeGasta(vontade);
-    return this.#cardDeTeste(roll, { flavor, html: content, flags: classe ? flagsDaClasse(classe, pericia) : null });
+    const card = await this.#cardDeTeste(roll, {
+      flavor, html: content, flags: classe ? flagsDaClasse(classe, pericia) : null
+    });
+    // Quem pediu o teste segue depois do card, para o resultado vir antes.
+    await aoResolver?.({ sucesso });
+    return card;
   }
 
   /**
@@ -574,13 +591,14 @@ export class PyroActor extends Actor {
     const contaPericia = !pericia?.system?.contaSoSucesso || sucesso;
     html += htmlClasseDaRolagem(classe, [item, contaPericia ? pericia : null], {
       /*
-       * A magia que passou do limite foi, no mínimo, difícil: o teste de
-       * sobrecarga pode sair rotineiro para quem tem a perícia treinada, mas
-       * isso mede a perícia, e não o feitiço que forçou a mão de quem
-       * conjurou. Muito difícil no teste continua muito difícil na magia.
+       * A magia ou técnica que passou do limite sobe um degrau (SRD 4.6): o
+       * teste rotineiro conta como difícil, e o difícil ou muito difícil
+       * conta como muito difícil. O teste mede a perícia de quem segurou o
+       * excesso; o item que forçou a mão foi mais duro que isso.
        */
-      classeDe: alvo => alvo === item && item?.type === "magia"
-        ? classeMaisDificil(classe, "dificil") : classe
+      classeDe: alvo => alvo === item && ["magia", "tecnica"].includes(item?.type)
+        ? (!classe ? classe : classe === "rotineira" ? "dificil" : "muitoDificil")
+        : classe
     });
     html += htmlVontadeGasta(vontade);
 
@@ -640,8 +658,8 @@ export class PyroActor extends Actor {
 
   /**
    * Esquiva e bloqueio são testes como os de atributo: mesma janela (bônus
-   * fixo, vantagens, desvantagens, ND) mais a cobertura, que dobra os dados
-   * (SRD §5), e a mesma exaustão descontando.
+   * fixo, vantagens, desvantagens, ND) e a mesma exaustão descontando. Quem
+   * está Coberto rola os dados dobrados (SRD 5.6).
    * Vantagem e desvantagem mexem no dado da reação — d12 na esquiva, d4 no
    * bloqueio — e os dados que o equipamento soma ficam como estão.
    *
@@ -651,7 +669,7 @@ export class PyroActor extends Actor {
    * @param {object} [opcoes.respostas] os campos já preenchidos no Executor da
    *   técnica. Com eles a janela própria da reação não abre.
    */
-  async #rolarReacao(tipo, { cobertura = false, tecnica = null, respostas = null } = {}) {
+  async #rolarReacao(tipo, { tecnica = null, respostas = null } = {}) {
     if (!this.podeAgir()) return;
     // Insensato não se protege: sem cobertura, sem esquiva e sem bloqueio.
     if (barradoPorMental(this, "semReacoes")) return;
@@ -668,7 +686,7 @@ export class PyroActor extends Actor {
     const titulo = game.i18n.localize(chaves.titulo);
     const res = respostas ?? await formularioDoAtor(this, {
       titulo: tecnica ? `${titulo}: ${tecnica.nome}` : titulo,
-      conteudo: camposDaReacao(this, tipo, { cobertura }),
+      conteudo: camposDaReacao(this, tipo),
       aoRenderizar: ligarCamposDeDano
     });
     if (!res) return;
@@ -678,7 +696,8 @@ export class PyroActor extends Actor {
     const opts = {
       bonus: 0, vantagem: 0, desvantagem: 0, ...res,
       nd: contaDoDano.total,
-      cobertura: !!res.cobertura
+      // A cobertura é a condição de Tomar cobertura, não uma escolha da janela.
+      cobertura: pilhasDe(this, "coberto") > 0
     };
     // Cobrado depois da janela: fechar o diálogo não pode levar a reação. A
     // técnica já cobrou as dela, e cobrar aqui seria pagar a defesa duas vezes.
@@ -900,12 +919,29 @@ export class PyroActor extends Actor {
   /**
    * O contador comporta este custo? Avisa quando não. Fora de combate
    * sempre comporta, porque ali nada é contado.
+   *
+   * Com a estamina em 0 a única coisa que sai é Tomar ar (SRD 6.1), dentro
+   * ou fora de combate: é aqui que toda ação e reação passa antes de cobrar.
    * @param {number} n o custo escrito.
    * @param {string} [opcoes.tipo] "acao" ou "reacao".
+   * @param {boolean} [opcoes.tomarAr] o gasto é o próprio Tomar ar.
    */
-  podeGastarAcoes(n, { tipo = "acao", aviso = true } = {}) {
+  podeGastarAcoes(n, { tipo = "acao", aviso = true, tomarAr = false } = {}) {
+    if (!tomarAr && (this.system.recursos?.estamina?.value ?? 1) <= 0 && Number(n) > 0) {
+      if (aviso) ui.notifications.warn(game.i18n.localize("PYRO.Alerta.SoTomarAr"));
+      return false;
+    }
     const eco = economiaDoAtor(this);
     if (!eco.rastreia) return true;
+    /*
+     * Atordoado não age nem reage até a rodada virar (SRD 6.3). Com turnos
+     * individuais os dois níveis param no mesmo lugar; a diferença entre eles
+     * é de turno de equipe.
+     */
+    if (pilhasDe(this, "atordoado") > 0 && Number(n) > 0) {
+      if (aviso) ui.notifications.warn(game.i18n.localize("PYRO.Alerta.Atordoado"));
+      return false;
+    }
     const pontos = pontosDoCusto(n, tipo, eco.modo);
     if (pontos <= eco.disponivel) return true;
     if (aviso) {
@@ -930,41 +966,31 @@ export class PyroActor extends Actor {
    *   mostra como custo: o que saiu do contador em combate, o custo escrito
    *   fora dele.
    */
-  async gastarAcoes(n, { tipo = "acao", aviso = true } = {}) {
+  async gastarAcoes(n, { tipo = "acao", aviso = true, tomarAr = false, mirar = false } = {}) {
     const q = Math.max(0, Math.round(Number(n) || 0));
-    if (!q) return { ok: true, texto: "" };
+    if (!q) return { ok: true, texto: "", mira: 0 };
     return naFila({ uuid: `${this.uuid}#economia` }, async () => {
+      if (!this.podeGastarAcoes(q, { tipo, aviso, tomarAr })) return { ok: false, texto: "", mira: 0 };
+      /*
+       * Qualquer ação que não seja outro Mirar desfaz a mira (SRD 5.4). Quem
+       * gastou leva as vantagens consigo: se a ação era o ataque, é dela que
+       * o teste de mira tira o bônus.
+       */
+      let mira = 0;
+      if (tipo === "acao" && !mirar) {
+        mira = pilhasDe(this, "mirando");
+        if (mira) await efeitoDaCondicao(this, "mirando")?.delete();
+      }
+      // A cobertura dura até a próxima ação (SRD 5.6); reações não a tiram.
+      if (tipo === "acao") await efeitoDaCondicao(this, "coberto")?.delete();
       const eco = economiaDoAtor(this);
-      if (!eco.rastreia) return { ok: true, texto: textoDeAcoes(q, tipo) };
-      if (!this.podeGastarAcoes(q, { tipo, aviso })) return { ok: false, texto: "" };
-      const { doTurno, doExtra } = dividirGasto(eco, pontosDoCusto(q, tipo, eco.modo));
+      if (!eco.rastreia) return { ok: true, texto: textoDeAcoes(q, tipo), mira };
       await this.update({
-        "system.economia.gastas": eco.gastas + doTurno,
-        "system.economia.marca": eco.marca,
-        ...(doExtra ? { "system.economia.extra": Math.max(0, eco.extra - doExtra) } : {})
+        "system.economia.gastas": eco.gastas + pontosDoCusto(q, tipo, eco.modo),
+        "system.economia.marca": eco.marca
       });
-      return { ok: true, texto: textoDoPagamento(q, tipo, eco.modo) };
+      return { ok: true, texto: textoDoPagamento(q, tipo, eco.modo), mira };
     });
-  }
-
-  /**
-   * Atrasar ação (SRD §5): 2 ações agora por 1 reação a mais até o próximo
-   * turno. Só no próprio turno, porque é dele que as ações saem.
-   */
-  async atrasarAcao() {
-    if (!this.podeAgir()) return;
-    const eco = economiaDoAtor(this);
-    if (eco.rastreia && eco.modo !== "acoes") {
-      return ui.notifications.warn(game.i18n.localize("PYRO.Economia.SoNoTurno"));
-    }
-    const gasto = await this.gastarAcoes(PYRO.acoesDoGuia.atrasar.acoes);
-    if (!gasto.ok) return;
-    if (eco.rastreia) {
-      const de = `${eco.combate.id}:${eco.combate.round}`;
-      const antes = this.system.economia?.extraDe === de ? Number(this.system.economia.extra) || 0 : 0;
-      await this.update({ "system.economia.extra": antes + 1, "system.economia.extraDe": de });
-    }
-    return anunciarAcao(this, game.i18n.localize("PYRO.Guia.atrasar.Feito"), gasto.texto);
   }
 
   /**
@@ -974,9 +1000,34 @@ export class PyroActor extends Actor {
   async ajustarEconomia(delta) {
     const eco = economiaDoAtor(this);
     if (!eco.rastreia) return;
-    // Só o saldo do turno: as reações do Atrasar ação não se devolvem à mão.
     const gastas = Math.clamp(eco.gastas - Math.sign(Number(delta) || 0), 0, eco.max);
     await this.update({ "system.economia.gastas": gastas, "system.economia.marca": eco.marca });
+  }
+
+  /**
+   * Mirar (SRD 5.4): 1 ação, e uma vantagem a mais no próximo teste de
+   * acerto à distância. Mirar de novo acumula; qualquer outra ação desfaz.
+   */
+  async mirar() {
+    if (!this.podeAgir()) return;
+    const gasto = await this.gastarAcoes(PYRO.acoesDoGuia.mirar.acoes, { mirar: true });
+    if (!gasto.ok) return;
+    await empilharCondicao(this, "mirando", 1);
+    return anunciarAcao(this, game.i18n.localize("PYRO.Guia.mirar.Feito"), gasto.texto);
+  }
+
+  /**
+   * Tomar cobertura (SRD 5.6): 1 reação, e os dados de Esquivar e Bloquear
+   * dobram até a próxima ação do personagem.
+   */
+  async tomarCobertura() {
+    if (!this.podeAgir()) return;
+    if (barradoPorMental(this, "semReacoes")) return;
+    const cfg = PYRO.acoesDoGuia.cobertura;
+    const gasto = await this.gastarAcoes(cfg.acoes, { tipo: cfg.tipo });
+    if (!gasto.ok) return;
+    await empilharCondicao(this, "coberto", 1, undefined, { pilhas: "fixa" });
+    return anunciarAcao(this, game.i18n.localize("PYRO.Guia.cobertura.Feito"), gasto.texto);
   }
 
   /** Mover-se: até a velocidade em metros, por 1 ação (SRD §5). */
@@ -987,6 +1038,52 @@ export class PyroActor extends Actor {
     return anunciarAcao(this, game.i18n.format("PYRO.Economia.Moveu", {
       metros: this.system.velocidade ?? 0
     }), gasto.texto);
+  }
+
+  /**
+   * Dano de queda (SRD 5.5): abaixo de 2 metros não há dano, e a partir daí
+   * 1d10 de impacto por metro da queda inteira. Os dados ignorados vêm de
+   * quem amorteceu a queda (o traço Queda de uma técnica, por exemplo), e a
+   * janela só pergunta, porque quem decide se a técnica valeu é a mesa.
+   * Não custa ação: cair acontece com o personagem.
+   */
+  async sofrerQueda() {
+    if (!this.isOwner) return;
+    const res = await formularioDoAtor(this, {
+      titulo: game.i18n.localize("PYRO.Guia.queda.Nome"),
+      rotuloOk: "PYRO.Queda.Rolar",
+      conteudo: campoNumero("metros", "PYRO.Queda.Metros", 2, 0)
+        + campoNumero("ignorados", "PYRO.Queda.Ignorados", 0, 0)
+        + `<p class="pyro-nota">${game.i18n.localize("PYRO.Queda.Dica")}</p>`
+    });
+    if (!res) return;
+    const metros = Math.max(0, Math.floor(Number(res.metros) || 0));
+    const dados = metros < PYRO.QUEDA_MINIMA ? 0
+      : Math.max(0, metros - Math.max(0, Math.floor(Number(res.ignorados) || 0)));
+    const speaker = ChatMessage.getSpeaker({ actor: this });
+    const titulo = game.i18n.format("PYRO.Queda.Caiu", { nome: esc(this.name), metros });
+    if (!dados) {
+      return ChatMessage.create({
+        speaker,
+        content: `<div class="pyro-chat pyro-queda"><p><strong>${titulo}</strong></p>
+          <p class="pyro-nota">${game.i18n.localize(metros < PYRO.QUEDA_MINIMA
+            ? "PYRO.Queda.SemDano" : "PYRO.Queda.Amortecida")}</p></div>`
+      });
+    }
+    const formula = `${dados}d10`;
+    const roll = await new Roll(formula).evaluate();
+    const tipo = "impacto";
+    return ChatMessage.create({
+      speaker,
+      content: `<div class="pyro-chat pyro-queda"><p><strong>${titulo}</strong></p>
+        ${await roll.render()}
+        <p class="pyro-nota">${game.i18n.localize(PYRO.tiposDano[tipo]?.label ?? "")}</p></div>`,
+      rolls: [roll],
+      // Gravado como o dano dos ataques, para o menu do chat descontar a
+      // defesa contra impacto de quem caiu.
+      flags: flagsDoSistema({ danos: [{ tipo, total: roll.total, formula }], cura: 0 }),
+      sound: CONFIG.sounds.dice
+    });
   }
 
   /* ---------------------------------------------------------------------- */
@@ -1348,7 +1445,7 @@ export class PyroActor extends Actor {
   /** Tomar Ar: recupera VIG/2 de estamina, até o máximo. Custa uma ação. */
   async tomarAr() {
     if (!this.podeAgir()) return;
-    const gasto = await this.gastarAcoes(1);
+    const gasto = await this.gastarAcoes(1, { tomarAr: true });
     if (!gasto.ok) return;
     const estamina = this.system.recursos.estamina;
     // A culpa não deixa respirar direito: metade do fôlego de volta.

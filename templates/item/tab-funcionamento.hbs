@@ -300,7 +300,7 @@
       <label class="campo" title="{{localize 'PYRO.Tecnica.AcoesDica'}}">
         <span class="rotulo">{{localize "PYRO.Acoes"}}</span>
         <input type="number" name="system.acoes" value="{{system.acoes}}" min="1" max="6" /></label>
-      <div class="campo"><span class="rotulo">{{localize "PYRO.Tecnica.AcoesDaArma"}}</span>
+      <div class="campo"><span class="rotulo">{{localize rotuloAcoesDaBase}}</span>
         <span class="valor-texto numero">{{acoesDaBase}}
           {{#if pontosDeAcoes}}<span class="pyro-nota">({{pontosDeAcoes}})</span>{{/if}}</span></div>
       {{else unless temEspecificidade}}
@@ -365,11 +365,14 @@
     <div class="config-linha tracos-item">
       {{#if @root.basica}}
       <span class="valor-texto">{{t.nome}}</span>
-      <input type="hidden" name="system.tracos.{{t.indice}}.chave" value="{{t.chave}}" />
       {{else}}
       <select name="system.tracos.{{t.indice}}.chave">{{selectOptions t.opcoes selected=t.chave}}</select>
       {{/if}}
+      {{#if @root.basica}}
+      <span class="valor-texto numero">{{t.grau}}</span>
+      {{else}}
       <input type="number" name="system.tracos.{{t.indice}}.grau" value="{{t.grau}}" min="1" />
+      {{/if}}
       <span class="valor-texto numero">{{t.custo}}</span>
       <span class="valor-texto">{{t.efeito}}</span>
       {{#if @root.basica}}<span></span>{{else}}
@@ -501,6 +504,11 @@
       <label class="campo largo"><span class="rotulo">{{localize "PYRO.Item.TipoDano"}}</span>
         <select name="system.tipoDano">{{selectOptions tipoDanoOpts selected=tipoDanoSelecionado}}</select></label>
       {{/if}}
+      {{#if mostrarTrocaTipo}}
+      <label class="campo largo" title="{{localize 'PYRO.Item.TrocaTipoDica'}}">
+        <span class="rotulo">{{localize "PYRO.Item.TrocaTipo"}}</span>
+        <select name="system.trocaTipoDano">{{selectOptions trocaTipoOpts selected=system.trocaTipoDano}}</select></label>
+      {{/if}}
     </div>
     {{#if mostrarSubjulgar}}
     <div class="campos-check">
@@ -610,9 +618,12 @@
     <h4 class="titulo-secao">{{localize "PYRO.Bloco.Magia"}}</h4>
     <div class="afinidades-lista">
       <span class="rotulo">{{localize "PYRO.Item.Afinidades"}}
+        {{#if podeAdicionarAfinidade}}
         <button type="button" class="icone" data-action="adicionarAfinidade"
                 title="{{localize 'PYRO.Item.AdicionarAfinidade'}}"><i class="fa-solid fa-plus"></i></button>
+        {{/if}}
       </span>
+      <p class="pyro-nota">{{localize "PYRO.Item.AfinidadesLimite"}}</p>
       {{#each system.afinidades as |af ai|}}
       <div class="linha-afinidade">
         <select name="system.afinidades.{{ai}}.tipo">{{selectOptions @root.afinidadeOpts selected=af.tipo}}</select>

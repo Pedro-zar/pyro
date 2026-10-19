@@ -58,28 +58,11 @@ export function combateDoAtor(actor) {
 const inteiro = valor => Math.max(0, Math.floor(Number(valor) || 0));
 
 /**
- * Reações a mais do Atrasar ação que ainda valem: da rodada em que foram
- * ganhas até o próximo turno do personagem.
- * @param {object} guardado o system.economia do ator.
- * @param {object} agora { combateId, rodada, turno, meuTurno } do combate.
- */
-export function extraValido(guardado, { combateId, rodada, turno, meuTurno }) {
-  const extra = inteiro(guardado?.extra);
-  if (!extra) return 0;
-  const [id, r] = String(guardado?.extraDe ?? "").split(":");
-  if (id !== combateId) return 0;
-  const ganha = Number(r);
-  if (rodada === ganha) return extra;
-  if (rodada === ganha + 1 && meuTurno >= 0 && turno < meuTurno) return extra;
-  return 0;
-}
-
-/**
  * O contador do ator agora: em que modo está (ações no próprio turno,
  * reações no dos outros), quanto cabe e quanto sobra.
  *
  * @returns {{rastreia: boolean, modo: string|null, max: number, gastas: number,
- *   extra: number, disponivel: number, marca: string, acoesMax: number,
+ *   disponivel: number, marca: string, acoesMax: number,
  *   reacoesMax: number, combate: Combat|null}}
  */
 export function economiaDoAtor(actor) {
@@ -88,17 +71,13 @@ export function economiaDoAtor(actor) {
   const reacoesMax = inteiro(sys.reacoesMax);
   const combate = combateDoAtor(actor);
   if (!combate) {
-    return { rastreia: false, modo: null, max: acoesMax, gastas: 0, extra: 0,
+    return { rastreia: false, modo: null, max: acoesMax, gastas: 0,
       disponivel: acoesMax, marca: "", acoesMax, reacoesMax, combate: null };
   }
   const modo = combate.combatant?.actor?.uuid === actor.uuid ? "acoes" : "reacoes";
-  const extra = modo === "reacoes" ? extraValido(sys.economia, {
-    combateId: combate.id, rodada: combate.round, turno: combate.turn,
-    meuTurno: combate.turns.findIndex(c => c.actor?.uuid === actor.uuid)
-  }) : 0;
   return {
     ...estadoDoContador({
-      modo, acoesMax, reacoesMax, marca: marcaDoTurno(combate), guardado: sys.economia, extra
+      modo, acoesMax, reacoesMax, marca: marcaDoTurno(combate), guardado: sys.economia
     }),
     combate
   };
@@ -106,26 +85,16 @@ export function economiaDoAtor(actor) {
 
 /**
  * A conta do contador, separada do combate para ser testável: o gasto
- * guardado só vale se a marca for a do turno em andamento. As reações do
- * Atrasar ação ficam por cima do máximo.
+ * guardado só vale se a marca for a do turno em andamento.
  */
-export function estadoDoContador({ modo, acoesMax, reacoesMax, marca, guardado, extra = 0 }) {
+export function estadoDoContador({ modo, acoesMax, reacoesMax, marca, guardado }) {
   const max = modo === "acoes" ? acoesMax : reacoesMax;
   const gastas = guardado?.marca === marca ? inteiro(guardado?.gastas) : 0;
   return {
-    rastreia: true, modo, max, gastas, extra,
-    disponivel: Math.max(0, max - gastas) + extra,
+    rastreia: true, modo, max, gastas,
+    disponivel: Math.max(0, max - gastas),
     marca, acoesMax, reacoesMax
   };
-}
-
-/**
- * Como um gasto de `pontos` se divide: primeiro o que o turno ainda tem,
- * depois as reações a mais do Atrasar ação.
- */
-export function dividirGasto(eco, pontos) {
-  const doTurno = Math.min(pontos, Math.max(0, eco.max - eco.gastas));
-  return { doTurno, doExtra: Math.min(eco.extra ?? 0, pontos - doTurno) };
 }
 
 /**

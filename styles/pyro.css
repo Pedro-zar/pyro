@@ -2059,3 +2059,20 @@ button.selo-poder:hover { opacity: 1; border-color: var(--cor-selo); }
 .pyro.descanso .descanso-rodape button { width: auto; }
 .pyro-chat.pyro-descanso-card ul { margin: 0.3rem 0; padding-left: 1.1rem; }
 .pyro-chat.pyro-descanso-card button { width: 100%; }
+.pyro-chat.pyro-aprendizado button { width: 100%; }
+
+/* Teste oposto: os dois lados lado a lado na janela, um embaixo do outro no card. */
+.pyro.teste-oposto .oposto-corpo { display: flex; flex-direction: column; gap: var(--pyro-e-2); padding: var(--pyro-e-3); }
+.pyro.teste-oposto .oposto-lados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pyro-e-2); }
+.pyro.teste-oposto .oposto-lado {
+  margin: 0; padding: var(--pyro-e-2); background: var(--pyro-painel);
+  border: 1px solid var(--pyro-borda); border-radius: var(--pyro-r-sm);
+}
+.pyro.teste-oposto .oposto-lado legend { font-weight: 700; padding: 0 var(--pyro-e-1); }
+.pyro.teste-oposto .oposto-rodape { display: flex; justify-content: flex-end; }
+.pyro.teste-oposto .oposto-rodape button { width: auto; }
+.pyro-chat.pyro-oposto .pyro-oposto-lado {
+  padding: 0.2rem 0.4rem; margin-bottom: 0.3rem; border-left: 3px solid var(--pyro-borda);
+}
+.pyro-chat.pyro-oposto .pyro-oposto-lado.vencedor { border-left-color: var(--pyro-acento-ficha); }
+.pyro-chat.pyro-oposto .pyro-oposto-nome { margin: 0 0 0.2rem; }

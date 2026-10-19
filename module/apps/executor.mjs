@@ -9,7 +9,8 @@ import { PYRO } from "../config.mjs";
 import {
   tracosDaTecnica, calcularEsforco, ataquesDaTecnica, usarTecnica, textoDoTraco, textoDaCondicao,
   resumoDaTecnica, numeroDoTraco, posturaAtivaVale, posturaExigida, acoesDaExecucao,
-  esforcoMinimo, reacaoDaTecnica, municoesDoAtor
+  esforcoMinimo, reacaoDaTecnica, municoesDoAtor, podeDuasArmas, estaminaDaAcaoBase,
+  armasDaOutraMao
 } from "../tecnica.mjs";
 import { ajustesDeCusto, custoAjustado, textoDeAlcance } from "../efeitos.mjs";
 import { acoesComConfusao, regraMental } from "../condicoes.mjs";
@@ -38,6 +39,8 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
       tracosDaTecnica(item.system).map(t => [t.chave, this.minimo])
     );
     this.ataqueId = ataqueId;
+    /** Arma da outra mão, quando o Atacar golpeia com duas. */
+    this.segundoId = "";
     this.municaoId = null;
   }
 
@@ -92,10 +95,13 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
    * traço estiver rendendo o número errado, é aqui que aparece antes de virar
    * uma rolagem no chat.
    */
-  #previa(calc, ataque) {
+  #previa(calc, ataque, segundo = null) {
     const loc = k => game.i18n.localize(k);
-    const resumo = resumoDaTecnica(this.actor, this.item, calc, ataque);
+    const resumo = resumoDaTecnica(this.actor, this.item, calc, ataque, segundo);
     const linhas = [];
+    if (segundo) {
+      linhas.push({ nome: loc("PYRO.Tecnica.DuasArmas"), texto: "0,5x", origens: segundo.nome });
+    }
 
     // O multiplicador do total: a Potência não mexe nos dados, o produto
     // final é floor(total rolado x este número x mults de efeito).
@@ -122,7 +128,10 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
     return {
       titulo: loc("PYRO.Previa.Tecnica"),
-      dano: resumo.dano.map(d => ({ rotulo: d.rotulo, texto: d.formula, origens: ataque?.nome ?? "" })),
+      dano: resumo.dano.map(d => ({
+        rotulo: d.rotulo, texto: d.formula,
+        origens: segundo ? `${ataque.nome} + ${segundo.nome}` : (ataque?.nome ?? "")
+      })),
       linhas,
       temAlgo: resumo.dano.length > 0 || linhas.length > 0,
       vazio: loc("PYRO.Previa.VaziaTecnica")
@@ -134,8 +143,8 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
    * aceita várias, com os efeitos, e com a ação da confusão só em ação — a
    * reação continua custando o que custava, como no card.
    */
-  #custoEmAcoes(sys, base, ataque) {
-    const ajustado = custoAjustado(acoesDaExecucao(sys, ataque),
+  #custoEmAcoes(sys, base, ataque, segundo = null) {
+    const ajustado = custoAjustado(acoesDaExecucao(sys, ataque, segundo),
       ajustesDeCusto(this.actor, [this.item, ataque?.item]).acoes);
     return base?.reacao ? ajustado : acoesComConfusao(this.actor, ajustado);
   }
@@ -155,6 +164,13 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
       this.ataqueId = ataques[0]?.id ?? null;
     }
     const ataque = ataques.find(a => a.id === this.ataqueId) ?? null;
+    /*
+     * Outra mão (SRD 5.3): as armas que a técnica aceita e que ainda cabem
+     * nas mãos livres. A escolha some quando a principal muda e ela não cabe mais.
+     */
+    const outras = ataque && podeDuasArmas(sys) ? armasDaOutraMao(this.actor, ataques, ataque) : [];
+    if (!outras.some(a => a.id === this.segundoId)) this.segundoId = "";
+    const segundo = outras.find(a => a.id === this.segundoId) ?? null;
 
     /* --- Munição: a arma que dispara escolhe o que gasta, aqui mesmo ------- */
     const pedeMunicao = !!ataque?.item?.system.usaMunicao;
@@ -171,7 +187,8 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     // A arma entra na conta junto da técnica: efeitos de custo presos a ela
     // valem aqui, e a janela precisa mostrar a mesma estamina que usarTecnica
     // vai cobrar.
-    const calc = calcularEsforco(this.actor, usados, [this.item, ataque?.item]);
+    const calc = calcularEsforco(this.actor, usados, [this.item, ataque?.item],
+      { estaminaAcao: estaminaDaAcaoBase(sys) });
     // Todo traço entra na conta, mesmo o que está em Esforço 0 numa básica:
     // cada linha da janela tem a sua em calc.
     const fichas = calc.linhas.map(l => ({
@@ -207,12 +224,19 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
         ? game.i18n.format("PYRO.Tecnica.ExigePostura",
             { nome: posturaExigida(this.actor, sys)?.name ?? "" })
         : null,
-      previa: this.#previa(calc, ataque),
+      previa: this.#previa(calc, ataque, segundo),
       fichas,
       temTracos: fichas.length > 0,
       pedeAtaque: !!base?.ataca,
       semAtaque,
       ataques: ataques.map(a => ({ id: a.id, nome: a.nome, ativo: a.id === this.ataqueId })),
+      // A mesma arma de novo é a segunda unidade do item, e o nome diz isso.
+      outrasMaos: outras.map(a => ({
+        id: a.id,
+        nome: a.id === ataque.id ? game.i18n.format("PYRO.Executor.MesmaArma", { nome: a.nome }) : a.nome,
+        ativo: a.id === this.segundoId
+      })),
+      temOutraMao: outras.length > 0,
       pedeMunicao,
       semMunicao,
       municoes: municoes.map(m => ({
@@ -249,7 +273,7 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
        */
       acoesTexto: game.i18n.format(
         base?.reacao ? "PYRO.Chat.CustoReacoes" : "PYRO.Chat.CustoAcoes",
-        { acoes: this.#custoEmAcoes(sys, base, ataque) }),
+        { acoes: this.#custoEmAcoes(sys, base, ataque, segundo) }),
       baseTexto: loc(base?.label ?? ""),
       /*
        * A prévia mostra as fórmulas como estão escritas, com o [FOR] dentro.
@@ -271,6 +295,8 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     if (escolhido) this.ataqueId = escolhido;
     const municao = this.element?.querySelector("[name=municao]")?.value;
     if (municao) this.municaoId = municao;
+    const segunda = this.element?.querySelector("[name=segundaArma]");
+    if (segunda) this.segundoId = segunda.value;
   }
 
   #redesenhar() {
@@ -303,7 +329,7 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     if (botao) botao.disabled = !this._podeExecutar;
     // Trocar a arma muda o dano da prévia e a munição que ela pede.
     if (options.parts?.includes("form")) {
-      for (const campo of this.element.querySelectorAll("[name=ataque], [name=municao]")) {
+      for (const campo of this.element.querySelectorAll("[name=ataque], [name=municao], [name=segundaArma]")) {
         campo.addEventListener("change", () => this.#redesenhar());
       }
     }
@@ -323,6 +349,7 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const feito = await usarTecnica(this.actor, this.item, {
       esforcos: this.esforcos,
       ataqueId: this.ataqueId,
+      segundoId: this.segundoId,
       municaoId: this.municaoId,
       respostas: reacaoDaTecnica(this.item.system) ? formData.object : null
     });

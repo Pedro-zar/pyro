@@ -61,40 +61,48 @@ export async function cardDeConjuracaoMental(actor, { condicoes, dt, alvos, resi
 }
 
 /**
- * O teste do alvo contra a DT da magia. Passando, nada acontece; falhando, o
- * card traz o botão que aplica o que o conjurador escolheu — a condição entra
- * na ficha de quem a sofreu, e não pelas mãos de quem lançou.
+ * Os testes do alvo contra a DT da magia, um por condição (SRD 8.6): cada
+ * condição escolhida pelo conjurador é resistida à parte. Passando, aquela
+ * não entra; falhando, o card dela traz o botão que a aplica — a condição
+ * entra na ficha de quem a sofreu, e não pelas mãos de quem lançou.
  *
  * Com o que se resiste é da magia (ver MagiaData.resistencias): "Vontade (SAB)"
  * numa que peça a perícia, o atributo puro numa que não peça. Com mais de uma
  * opção, quem escolhe é quem rola.
  *
- * @returns {Promise<boolean>} false quando o diálogo foi cancelado.
+ * @returns {Promise<boolean>} false quando o primeiro diálogo foi cancelado.
  */
 export async function resistirMente(actor, { dt = 0, condicoes = [], resistencias = [] } = {}) {
-  // O botão é do alvo, na ficha do alvo: é ele quem recebe a condição.
-  const naFalha = `<div class="pyro-mente-aplicar">
-    <p>${loc("PYRO.Mente.Falhou")}</p>
-    <ul>${linhasDasCondicoes(condicoes).map(l => `<li>${l}</li>`).join("")}</ul>
-    <button type="button" class="pyro-aplicar-mente" data-ator-uuid="${actor?.uuid}">
-      <i class="fa-solid fa-brain"></i> ${loc("PYRO.Mente.Aplicar")}
-    </button>
-  </div>`;
+  let alguma = false;
+  for (const condicao of condicoes) {
+    const so = [condicao];
+    // O botão é do alvo, na ficha do alvo: é ele quem recebe a condição.
+    const naFalha = `<div class="pyro-mente-aplicar">
+      <p>${loc("PYRO.Mente.Falhou")}</p>
+      <ul>${linhasDasCondicoes(so).map(l => `<li>${l}</li>`).join("")}</ul>
+      <button type="button" class="pyro-aplicar-mente" data-ator-uuid="${actor?.uuid}">
+        <i class="fa-solid fa-brain"></i> ${loc("PYRO.Mente.Aplicar")}
+      </button>
+    </div>`;
 
-  const passou = await rolarResistencia(actor, {
-    nd: dt,
-    // Sem perícia declarada na magia, resiste-se com o atributo de sempre.
-    opcoes: opcoesDeResistencia(resistencias).length
-      ? resistencias : [{ pericia: "", atributo: ATRIBUTO_RESISTENCIA }],
-    titulo: "PYRO.Mente.TituloResistir",
-    dica: loc("PYRO.Mente.DicaResistir", { condicoes: linhasDasCondicoes(condicoes).join(", ") }),
-    naFalha,
-    noSucesso: `<p class="pyro-nota">${loc("PYRO.Mente.Resistiu")}</p>`,
-    // O card do teste leva a escolha junto: é dele que o botão de aplicar a
-    // lê, e assim ela sobrevive ao card da conjuração ser apagado.
-    flags: { mente: { condicoes, dt, resistencias } }
-  });
-  return passou !== null;
+    const passou = await rolarResistencia(actor, {
+      nd: dt,
+      // Sem perícia declarada na magia, resiste-se com o atributo de sempre.
+      opcoes: opcoesDeResistencia(resistencias).length
+        ? resistencias : [{ pericia: "", atributo: ATRIBUTO_RESISTENCIA }],
+      titulo: "PYRO.Mente.TituloResistir",
+      dica: loc("PYRO.Mente.DicaResistir", { condicoes: linhasDasCondicoes(so).join(", ") }),
+      naFalha,
+      noSucesso: `<p class="pyro-nota">${loc("PYRO.Mente.Resistiu")}</p>`,
+      // O card do teste leva a escolha junto: é dele que o botão de aplicar a
+      // lê, e assim ela sobrevive ao card da conjuração ser apagado.
+      flags: { mente: { condicoes: so, dt, resistencias } }
+    });
+    // Fechar a janela para o teste de uma condição para os que faltam.
+    if (passou === null) return alguma;
+    alguma = true;
+  }
+  return alguma;
 }
 
 /**

@@ -48,23 +48,39 @@ export const reacaoDaTecnica = sys => PYRO.acoesBaseTecnica[sys?.acaoBase]?.reac
  */
 export const esforcoMinimo = sys => (sys?.basica ? 0 : 1);
 
-/** Munições que o ator ainda tem, para a arma que pede uma. */
+/**
+ * Munições que o ator pode disparar agora: as que ainda têm quantidade e
+ * estão equipadas nas Costas ou na Cintura (SRD 7.7). A que está na mochila
+ * existe, mas não chega à mão no meio do combate.
+ */
 export function municoesDoAtor(actor) {
   return actor?.items?.filter(i =>
-    i.type === "consumivel" && i.system.municao && i.system.quantidade > 0) ?? [];
+    i.type === "consumivel" && i.system.municao && i.system.quantidade > 0
+    && i.system.equipado && PYRO.partesMunicao.includes(i.system.parte)) ?? [];
 }
 
+/** Custo próprio da ação base (Mover 1, Saltar e Agarrar 3), ou null quando quem dá o custo é a arma. */
+export const acoesDaAcaoBase = sys => PYRO.acoesBaseTecnica[sys?.acaoBase]?.acoes ?? null;
+
+/** Estamina que a ação base cobra por si (o Salto paga 15), além dos traços. */
+export const estaminaDaAcaoBase = sys => Number(PYRO.acoesBaseTecnica[sys?.acaoBase]?.estamina) || 0;
+
 /**
- * Ações da arma que a técnica usa como base, ou null quando não há uma.
+ * Ações com que a técnica se compara para dar ou cobrar pontos, ou null
+ * quando não há uma.
  *
- * Só a especificidade "arma específica" tem base: nas outras a técnica aceita
- * várias armas, e o custo em ações delas varia — comparar com um número fixo
- * daria ponto ou cobraria ponto pela arma que o jogador escolhesse na hora.
+ * A ação base que tem custo próprio (Mover, Saltar, Agarrar) é a régua. No
+ * Atacar a régua é a arma, e só a especificidade "arma específica" tem uma:
+ * nas outras a técnica aceita várias armas, e o custo em ações delas varia —
+ * comparar com um número fixo daria ponto ou cobraria ponto pela arma que o
+ * jogador escolhesse na hora.
  *
- * O número é o que a arma tinha quando foi escolhida (ver o _preUpdate da
- * técnica): assim a conta continua fechando mesmo que a arma saia da ficha.
+ * O número da arma é o que ela tinha quando foi escolhida (ver o _preUpdate
+ * da técnica): assim a conta continua fechando mesmo que a arma saia da ficha.
  */
 export function acoesBaseDaArma(sys) {
+  const daAcao = acoesDaAcaoBase(sys);
+  if (daAcao !== null) return daAcao;
   if (!temEspecificidade(sys)) return null;
   if (PYRO.especificidades[sys?.especificidade]?.filtro !== "ataque") return null;
   const acoes = Number(sys?.ataque?.acoes) || 0;
@@ -80,12 +96,41 @@ export function acoesBaseDaArma(sys) {
  * aceita várias armas custa o da arma escolhida na hora — é isso que a ficha
  * promete, e sem isso o campo escondido da técnica seria cobrado em silêncio.
  */
-export function acoesDaExecucao(sys, ataque = null) {
+export function acoesDaExecucao(sys, ataque = null, segundo = null) {
   const arma = temEspecificidade(sys) && acoesBaseDaArma(sys) === null && ataque;
-  const acoes = Math.max(1, Number(arma ? ataque.acoes : sys?.acoes) || 1);
+  // Com duas armas o golpe custa o da mais cara (SRD 5.3).
+  const daArma = arma ? Math.max(ataque.acoes, segundo?.acoes ?? 0) : null;
+  const acoes = Math.max(1, Number(arma ? daArma : sys?.acoes) || 1);
   // A técnica que veio de compêndio não passa pelo _preUpdate que corta o
   // número, e cobrar três reações dela prometeria pontos que a tabela não dá.
   return reacaoDaTecnica(sys) ? Math.min(PYRO.REACOES_MAX_TECNICA, acoes) : acoes;
+}
+
+/** A técnica deixa golpear com a arma da outra mão junto (SRD 5.3)? Só o Atacar. */
+export const podeDuasArmas = sys => sys?.acaoBase === "atacar";
+
+/** Mãos que a arma ocupa. Arma antiga sem o campo ocupa uma. */
+const maosDaArma = ataque => Math.max(1, Number(ataque?.item?.system.maos) || 1);
+
+/**
+ * As armas que podem ir na outra mão junto do ataque escolhido (SRD 5.3).
+ * As duas precisam caber nas mãos da criatura: com 2 mãos, um arco de duas
+ * mãos não deixa espaço para nada, e uma terceira mão já aceita uma arma de
+ * uma. A mesma arma entra de novo quando o item tem quantidade 2 ou mais
+ * (duas adagas num item só). Arma que gasta munição fica de fora.
+ *
+ * Cada entrada é uma cópia: a mesma adaga nas duas mãos precisa continuar
+ * sendo dois golpes distintos, e quem compara o golpe com o ataque principal
+ * para somar o bônus da técnica uma vez só compara pela identidade.
+ */
+export function armasDaOutraMao(actor, ataques, ataque) {
+  if (!ataque) return [];
+  const livres = (Number(actor?.system?.maos) || 0) - maosDaArma(ataque);
+  return ataques
+    .filter(a => !a.item?.system.usaMunicao)
+    .filter(a => a.id !== ataque.id || (Number(a.item?.system.quantidade) || 0) >= 2)
+    .filter(a => maosDaArma(a) <= livres)
+    .map(a => ({ ...a }));
 }
 
 /** O custo varia com a arma escolhida na hora de usar? */
@@ -178,7 +223,7 @@ export function limiteSeguro(actor) {
  * @param {object[]} [itens] técnica e arma do golpe, para os efeitos que
  *   mexem no custo de estamina (somam ou multiplicam) valerem aqui também.
  */
-export function calcularEsforco(actor, usados, itens = []) {
+export function calcularEsforco(actor, usados, itens = [], { estaminaAcao = 0 } = {}) {
   const limite = limiteSeguro(actor);
   let estamina = 0;
   let excesso = 0;
@@ -227,18 +272,22 @@ export function calcularEsforco(actor, usados, itens = []) {
    * maior que a metade. `estaminaBase` fica para a janela mostrar de onde
    * saiu o número quando algum efeito mexe nele.
    */
-  const estaminaBase = estamina;
+  const estaminaDosTracos = estamina;
   estamina = custoAjustado(estamina, ajustesDeCusto(actor, itens).estamina);
   // E então o total volta repartido para as linhas: o que a janela mostra em
   // cada traço tem que somar o que vai ser cobrado.
-  if (estamina !== estaminaBase) repartirCusto(linhas, estamina, estaminaBase);
+  if (estamina !== estaminaDosTracos) repartirCusto(linhas, estamina, estaminaDosTracos);
+  // A estamina da própria ação (o Salto paga 15) vem por fora dos traços e
+  // dos ajustes deles: é o preço do movimento, que a técnica não muda.
+  const estaminaBase = estaminaDosTracos + estaminaAcao;
+  estamina += estaminaAcao;
 
   // O traço de alcance, mexido ou não: é dele que sai a distância do golpe.
   const doTraco = linhas.find(l => l.cfg.regra === "mira");
   const doAlcance = doTraco && doTraco.valor !== doTraco.base ? doTraco : null;
 
   return {
-    linhas, limite, estamina, estaminaBase, excesso, somaEsforcos,
+    linhas, limite, estamina, estaminaBase, estaminaAcao, excesso, somaEsforcos,
     // Até onde a técnica golpeia por si; 0 quando quem alcança é a arma.
     alcance: doTraco?.valor ?? 0,
     alcanceMudou: !!doAlcance,
@@ -592,16 +641,19 @@ export function multiplicadorDeReacao(calc, reacao) {
  * Dano de mesmo tipo sai numa linha só: uma arma de "6d8 + 2d10" cortante
  * aparece somada, como aparece na rolagem.
  */
-export function resumoDaTecnica(actor, item, calc, ataque) {
+export function resumoDaTecnica(actor, item, calc, ataque, segundo = null) {
   const mult = multiplicadorDeDano(calc);
   const porTipo = new Map();
   const somar = (tipo, formula) => porTipo.set(tipo, [...(porTipo.get(tipo) ?? []), formula]);
 
   // As fórmulas saem cruas: a Potência multiplica o total rolado, e a prévia
   // a anuncia como linha própria (resumo.mult), não dentro dos dados.
-  for (const dano of ataque?.danos ?? []) somar(dano.tipo, dano.formula);
-  for (const bonus of ataque ? bonusDeDano(actor, [item, ataque.item]) : []) {
-    somar(bonus.tipo || ataque.danos[0]?.tipo || "", bonus.formula);
+  for (const golpe of [ataque, segundo].filter(Boolean)) {
+    for (const dano of golpe.danos) somar(dano.tipo, dano.formula);
+    const fontes = golpe === ataque ? [item, golpe.item] : [golpe.item];
+    for (const bonus of bonusDeDano(actor, fontes)) {
+      somar(bonus.tipo || golpe.danos[0]?.tipo || "", bonus.formula);
+    }
   }
 
   const dano = [...porTipo].map(([tipo, partes]) => ({
@@ -641,8 +693,9 @@ export function condicoesDosTracos(calc) {
   const saida = [];
   for (const linha of calc?.linhas ?? []) {
     const cfg = PYRO.condicoesDeTraco[linha.cfg?.regra];
-    const valor = Math.max(0, Math.round(linha.valor ?? 0));
-    if (!cfg || valor <= 0) continue;
+    if (!cfg || (linha.esforco ?? 1) <= 0) continue;
+    const valor = cfg.valorFixo ?? Math.max(0, Math.round(linha.valor ?? 0));
+    if (valor <= 0) continue;
     saida.push({
       regra: cfg.regra,
       valor,
@@ -666,12 +719,13 @@ export function condicoesDosTracos(calc) {
  * @param {object} escolhas
  * @param {Record<string, number>} escolhas.esforcos Esforço por chave de traço.
  * @param {string} [escolhas.ataqueId] ataque escolhido, quando a base ataca.
+ * @param {string} [escolhas.segundoId] arma da outra mão, no Atacar.
  * @param {string} [escolhas.municaoId] munição, quando a arma escolhida pede uma.
  * @param {object} [escolhas.respostas] campos da reação no Executor (dano
- *   recebido, bônus, vantagens, cobertura, Força de Vontade).
+ *   recebido, bônus, vantagens, Força de Vontade).
  */
 export async function usarTecnica(actor, item, {
-  esforcos = {}, ataqueId = null, municaoId = null, respostas = null
+  esforcos = {}, ataqueId = null, segundoId = null, municaoId = null, respostas = null
 } = {}) {
   // Também aqui, e não só na abertura do executor: a janela pode estar aberta
   // desde antes de a mochila ficar pesada demais, ou de a guarda cair.
@@ -690,6 +744,11 @@ export async function usarTecnica(actor, item, {
   const ataque = base?.ataca && ataqueId
     ? ataquesDaTecnica(actor, sys, item).find(a => a.id === ataqueId) ?? null
     : null;
+  // A arma da outra mão (SRD 5.3): só no Atacar, e só o que cabe nas mãos.
+  const segundo = ataque && podeDuasArmas(sys) && segundoId
+    ? armasDaOutraMao(actor, ataquesDaTecnica(actor, sys, item), ataque)
+      .find(a => a.id === segundoId) ?? null
+    : null;
 
   /*
    * O que precisa estar escolhido é conferido antes de qualquer cobrança: a
@@ -704,7 +763,8 @@ export async function usarTecnica(actor, item, {
   if (reacao && !lerDanoRecebido(respostas, actor.system.defesas?.totais)) {
     return ui.notifications.warn(loc("PYRO.Reacao.SemDano"));
   }
-  const calc = calcularEsforco(actor, usados, [item, ataque?.item]);
+  const calc = calcularEsforco(actor, usados, [item, ataque?.item],
+    { estaminaAcao: estaminaDaAcaoBase(sys) });
 
   /* --- Custos: estamina do Esforço, e os PV do ônus que os pede ----------- */
   const custaPv = (sys.onus ?? []).some(o => PYRO.onusTecnica[o]?.regra === "custaPv");
@@ -712,7 +772,7 @@ export async function usarTecnica(actor, item, {
   // num traço custa 6 de estamina (a tabela do Esforço) e 2 de vida.
   const cobraPv = custaPv && calc.somaEsforcos > 0;
 
-  const acoesBase = custoAjustado(acoesDaExecucao(sys, ataque),
+  const acoesBase = custoAjustado(acoesDaExecucao(sys, ataque, segundo),
     ajustesDeCusto(actor, [item, ataque?.item]).acoes);
   // A confusão cobra a ação extra por último, sobre o custo já ajustado — e só
   // em ação: a regra fala de ações, e técnica de reação continua custando o
@@ -768,7 +828,7 @@ export async function usarTecnica(actor, item, {
       ? loc("PYRO.Tecnica.EstaminaAjustada", { base: calc.estaminaBase })
       : null,
     notaConfusao || null,
-    ataque ? esc(ataque.nome) : null,
+    ataque ? esc(segundo ? `${ataque.nome} + ${segundo.nome}` : ataque.nome) : null,
     /*
      * O alcance da arma do golpe, na mesma condição da prévia do Executor: a
      * arma chega longe, ou um efeito esticou o corpo a corpo. A janela e o
@@ -840,27 +900,37 @@ export async function usarTecnica(actor, item, {
   const mult = multiplicadorDeDano(calc);
 
   if (ataque) {
-    for (const dano of ataque.danos) {
-      // Os dados rolam crus: a Potência multiplica o total, mais abaixo.
-      const formula = dano.formula;
-      const dados = semForNoDano(actor, item.getRollData());
-      const roll = await new Roll(prepararFormula(formula, dados), dados).evaluate();
-      rolls.push(roll);
-      danos.push({ tipo: dano.tipo, total: roll.total, formula });
-      const rotulo = loc(PYRO.tiposDano[dano.tipo]?.label ?? dano.tipo ?? "");
-      partes.push(`<p class="pyro-linha-dano dano-${dano.tipo}">${rotulo}</p>`, await roll.render());
-    }
-    // A arma do golpe entra junto: dano extra preso a ela vale na técnica.
-    for (const bonus of bonusDeDano(actor, [item, ataque.item])) {
-      const dados = semForNoDano(actor, item.getRollData());
-      const roll = await new Roll(prepararFormula(bonus.formula, dados), dados).evaluate();
-      rolls.push(roll);
-      danos.push({
-        tipo: bonus.tipo || ataque.danos[0]?.tipo || "",
-        total: roll.total,
-        formula: bonus.formula
-      });
-      partes.push(`<p class="pyro-linha-dano">${esc(bonus.nome)}</p>`, await roll.render());
+    /*
+     * Cada arma rola o dela, com o dano extra preso a ela. Com duas armas a
+     * linha diz de qual arma veio cada rolagem: "Cortante" duas vezes no
+     * mesmo card não diria qual mão fez o quê.
+     */
+    for (const golpe of [ataque, segundo].filter(Boolean)) {
+      const deQual = segundo ? `${esc(golpe.nome)} · ` : "";
+      for (const dano of golpe.danos) {
+        // Os dados rolam crus: a Potência multiplica o total, mais abaixo.
+        const formula = dano.formula;
+        const dados = semForNoDano(actor, item.getRollData());
+        const roll = await new Roll(prepararFormula(formula, dados), dados).evaluate();
+        rolls.push(roll);
+        danos.push({ tipo: dano.tipo, total: roll.total, formula });
+        const rotulo = loc(PYRO.tiposDano[dano.tipo]?.label ?? dano.tipo ?? "");
+        partes.push(`<p class="pyro-linha-dano dano-${dano.tipo}">${deQual}${rotulo}</p>`, await roll.render());
+      }
+      // A arma do golpe entra junto: dano extra preso a ela vale na técnica.
+      // A técnica entra só uma vez, na primeira arma.
+      const fontes = golpe === ataque ? [item, golpe.item] : [golpe.item];
+      for (const bonus of bonusDeDano(actor, fontes)) {
+        const dados = semForNoDano(actor, item.getRollData());
+        const roll = await new Roll(prepararFormula(bonus.formula, dados), dados).evaluate();
+        rolls.push(roll);
+        danos.push({
+          tipo: bonus.tipo || golpe.danos[0]?.tipo || "",
+          total: roll.total,
+          formula: bonus.formula
+        });
+        partes.push(`<p class="pyro-linha-dano">${deQual}${esc(bonus.nome)}</p>`, await roll.render());
+      }
     }
     // O abatido zera a Força no dano; sem a nota, "2d8 + 0" parece defeito.
     if (danos.length && regraMental(actor, "semForNoDano")) {
@@ -887,7 +957,10 @@ export async function usarTecnica(actor, item, {
      * arredondamento só do produto — multiplicar arredondado sobre
      * arredondado comeria dano à toa.
      */
-    const mults = multiplicadoresDeDano(actor, [item, ataque.item]);
+    const mults = multiplicadoresDeDano(actor, [item, ataque.item, segundo?.item].filter(Boolean));
+    // Duas armas cortam pela metade todo o dano rolado (SRD 5.3), no mesmo
+    // produto da Potência e dos efeitos.
+    if (segundo) mults.push({ tipo: "", fator: 0.5, nome: loc("PYRO.Tecnica.DuasArmas") });
     if (mult !== 1) {
       const nomes = calc.linhas.filter(l => l.cfg.regra === "danoMult" && l.valor)
         .map(l => loc(l.cfg.label ?? l.chave)).join(", ");
@@ -913,8 +986,38 @@ export async function usarTecnica(actor, item, {
       distancia: mira.distancia ?? "",
       limite: mira.limite,
       alcance: calc.alcance || ataque?.alcanceMenor || 0,
-      motivo: motivoDaMira(mira)
+      motivo: motivoDaMira(mira),
+      // As vantagens do Mirar foram gastas junto com as ações deste golpe.
+      mirado: gasto.mira ?? 0
     }));
+  } else if (ataque && gasto.mira > 0) {
+    /*
+     * De perto o golpe acerta sem teste, mas quem mirou pode escolher a parte
+     * do corpo: o teste de mira decide se pega nela (SRD 5.4).
+     */
+    partes.push(htmlBotaoMira({
+      atorUuid: actor.uuid,
+      itemUuid: item.uuid,
+      distancia: mira.distancia ?? "",
+      limite: mira.limite,
+      alcance: ataque.alcanceMenor || 0,
+      motivo: loc("PYRO.Mira.PendenteDePerto"),
+      mirado: gasto.mira,
+      corpo: true
+    }));
+  }
+
+  /*
+   * Onde o golpe pega (SRD 5.4): todo ataque rola 1d10 de localização. Quem
+   * mirou numa parte escolhe no teste de mira, e é aquela que vale.
+   */
+  if (ataque) {
+    const local = await new Roll("1d10").evaluate();
+    rolls.push(local);
+    const parte = PYRO.partesDoGolpe[PYRO.parteDoDado(local.total)];
+    partes.push(`<p class="pyro-nota pyro-local-golpe">${loc("PYRO.Golpe.LocalDado", {
+      parte: loc(parte.label), face: local.total
+    })}</p>`);
   }
 
   /*

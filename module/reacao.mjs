@@ -11,7 +11,8 @@
 import { PYRO } from "./config.mjs";
 import { calcularFormula } from "./dados.mjs";
 import { esc } from "./ui.mjs";
-import { camposDeTeste, campoCheckbox } from "./teste.mjs";
+import { camposDeTeste } from "./teste.mjs";
+import { pilhasDe } from "./condicoes.mjs";
 
 const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
@@ -57,7 +58,8 @@ export function camposDeDanoRecebido() {
 
 /**
  * Todos os campos de uma reação: os dados base, bônus e vantagens, o dano que
- * chega, a cobertura e a Força de Vontade. A janela própria da reação e o
+ * chega e a Força de Vontade. A cobertura não é campo: vem da condição
+ * Coberto (Tomar cobertura), e a janela só avisa que os dados vão dobrar. A janela própria da reação e o
  * Executor da técnica de reação mostram os mesmos, e a rolagem lê os dois do
  * mesmo jeito.
  *
@@ -66,10 +68,14 @@ export function camposDeDanoRecebido() {
  * atributo para dobrar. No lugar do ND vem o dano, por tipo: o ND real é o
  * que sobra depois da defesa de cada tipo.
  */
-export function camposDaReacao(actor, tipo, { cobertura = false } = {}) {
+export function camposDaReacao(actor, tipo) {
+  const coberto = pilhasDe(actor, "coberto") > 0;
   return camposDeTeste(actor, {
-    dica: loc("PYRO.Reacao.Base", { formula: actor.system[`${tipo}Texto`] || "0" }),
-    extras: camposDeDanoRecebido() + campoCheckbox("cobertura", "PYRO.Reacao.Cobertura", cobertura),
+    dica: [
+      loc("PYRO.Reacao.Base", { formula: actor.system[`${tipo}Texto`] || "0" }),
+      coberto ? loc("PYRO.Reacao.ComCobertura") : null
+    ].filter(Boolean).join(" "),
+    extras: camposDeDanoRecebido(),
     comInspiracao: false,
     comND: false
   });

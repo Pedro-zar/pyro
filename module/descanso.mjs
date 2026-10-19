@@ -13,20 +13,22 @@ import { esc } from "./ui.mjs";
 import { flagsDe, flagsDoSistema, SYSTEM_ID } from "./sistema.mjs";
 import { aplicarExaustao, nivelExaustao } from "./efeitos.mjs";
 import { registrarUso } from "./progressao.mjs";
+import { aprendizadosDe, avancarAprendizado } from "./aprendizado.mjs";
 
 const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /**
  * Qualidades do descanso, da pior para a melhor. `acoes` é quanto cabe de
  * ações no descanso (o normal dá 2, e cada degrau soma ou tira 1).
- * `exaustao` é quanto ele tira sozinho: só o normal ou melhor tira 1 nível.
+ * `exaustao` é quanto ele tira sozinho (SRD 6.2). O ruim tira 1 a cada dois
+ * descansos: o meio ponto fica guardado na ficha até completar um.
  */
 export const QUALIDADES = {
   pessimo: { label: "PYRO.Descanso.Qualidade.pessimo", acoes: 0, exaustao: 0 },
-  ruim: { label: "PYRO.Descanso.Qualidade.ruim", acoes: 1, exaustao: 0 },
+  ruim: { label: "PYRO.Descanso.Qualidade.ruim", acoes: 1, exaustao: 0.5 },
   normal: { label: "PYRO.Descanso.Qualidade.normal", acoes: 2, exaustao: 1 },
-  confortavel: { label: "PYRO.Descanso.Qualidade.confortavel", acoes: 3, exaustao: 1 },
-  luxuoso: { label: "PYRO.Descanso.Qualidade.luxuoso", acoes: 4, exaustao: 1 }
+  confortavel: { label: "PYRO.Descanso.Qualidade.confortavel", acoes: 3, exaustao: 2 },
+  luxuoso: { label: "PYRO.Descanso.Qualidade.luxuoso", acoes: 4, exaustao: 3 }
 };
 
 /**
@@ -39,8 +41,8 @@ export const QUALIDADES = {
  */
 export const ACOES = {
   meditar: { custo: 1, escolhe: "recurso", quantas: "porVez" },
-  praticar: { custo: 1, escolhe: "pericia", quantas: "porVez" },
-  aprender: { custo: 1, escolhe: "pericia", quantas: "uma", variavel: true },
+  praticar: { custo: 1, escolhe: "praticavel", quantas: "porVez" },
+  aprender: { custo: 1, escolhe: "aprendizado", quantas: "uma", variavel: true },
   tratar: { custo: 1 },
   repousar: { custo: 2 },
   fabricar: { custo: 1 },
@@ -73,14 +75,38 @@ export function recursosMeditaveis(actor) {
   }));
 }
 
+/**
+ * O que dá para praticar: tudo que sobe de nível pelo uso (perícia, magia,
+ * técnica, feitiço). Habilidade fica de fora enquanto o nível dela for
+ * editado à mão, porque não há contador para o uso cair.
+ */
+export function praticaveis(actor) {
+  const ordem = ["pericia", "tecnica", "magia", "feitico"];
+  return actor.items.filter(i => i.system?.progresso && ordem.includes(i.type))
+    .sort((a, b) => ordem.indexOf(a.type) - ordem.indexOf(b.type) || a.name.localeCompare(b.name))
+    .map(i => ({ id: i.id, nome: `${i.name} (${loc(`TYPES.Item.${i.type}`)})` }));
+}
+
 /** O que cada ação deixa escolher nesta ficha: [{ id, nome }] por tipo. */
 export function opcoesDeEscolha(actor) {
   return {
     recurso: recursosMeditaveis(actor),
+    praticavel: praticaveis(actor),
+    // Aprendizados em andamento, com as ações feitas e as que faltam.
+    aprendizado: aprendizadosDe(actor).map(a => ({
+      id: a.id, nome: `${a.nome} (${a.feitas ?? 0}/${a.conta.acoes})`
+    })),
     pericia: actor.items.filter(i => i.type === "pericia")
       .sort((a, b) => a.name.localeCompare(b.name))
       .map(i => ({ id: i.id, nome: i.name }))
   };
+}
+
+/** O texto da exaustão que a qualidade tira sozinha, ou "" quando não tira. */
+export function textoDaExaustao(qualidade) {
+  const valor = QUALIDADES[qualidade]?.exaustao ?? 0;
+  if (!valor) return "";
+  return valor < 1 ? loc("PYRO.Descanso.TiraExaustaoMeia") : loc("PYRO.Descanso.TiraExaustao", { n: valor });
 }
 
 /** "1 ação", "3 ações". */
@@ -194,7 +220,12 @@ export async function descansar(actor, { qualidade, mensagemId, escolhas = {} })
   }
 
   /* --- Exaustão: a do descanso e 1 por repouso profundo ----------------- */
-  const tiraExaustao = q.exaustao + vezes("repousar");
+  const acumulada = (Number(flagsDe(actor)?.exaustaoParcial) || 0) + q.exaustao;
+  const daQualidade = Math.floor(acumulada);
+  if (acumulada !== daQualidade || flagsDe(actor)?.exaustaoParcial) {
+    await actor.setFlag(SYSTEM_ID, "exaustaoParcial", acumulada - daQualidade);
+  }
+  const tiraExaustao = daQualidade + vezes("repousar");
   if (tiraExaustao > 0) {
     const antes = nivelExaustao(actor);
     const depois = await aplicarExaustao(actor, -tiraExaustao);
@@ -202,21 +233,21 @@ export async function descansar(actor, { qualidade, mensagemId, escolhas = {} })
     if (antes > depois) linhas.push(loc("PYRO.Descanso.Exaustao", { valor: antes - depois }));
   }
 
-  /* --- Praticar: um uso rotineiro em cada perícia escolhida ------------- */
+  /* --- Praticar: um uso rotineiro em cada coisa escolhida ---------------- */
   const praticadas = (escolhas.praticar?.alvos ?? []).slice(0, vezes("praticar"))
     .map(id => actor.items.get(id)).filter(Boolean);
-  for (const pericia of praticadas) {
-    await registrarUso(pericia, "rotineira");
-    linhas.push(loc("PYRO.Descanso.Praticou", { pericia: esc(pericia.name) }));
+  for (const item of praticadas) {
+    await registrarUso(item, "rotineira");
+    linhas.push(loc("PYRO.Descanso.Praticou", { pericia: esc(item.name) }));
+  }
+
+  /* --- Aprender com professor: as ações vão para o aprendizado escolhido - */
+  if (vezes("aprender")) {
+    const linha = await avancarAprendizado(actor, escolhas.aprender?.alvos?.[0], vezes("aprender"));
+    if (linha) linhas.push(linha);
   }
 
   /* --- As que ainda não têm mecânica: só ficam registradas -------------- */
-  if (vezes("aprender")) {
-    const aprendida = actor.items.get(escolhas.aprender?.alvos?.[0]);
-    linhas.push(loc("PYRO.Descanso.Aprendeu", {
-      pericia: esc(aprendida?.name ?? "—"), acoes: textoDeAcoes(vezes("aprender"))
-    }));
-  }
   for (const chave of ["fabricar", "pesquisar", "preparar", "cuidar"]) {
     if (vezes(chave)) {
       linhas.push(loc(`PYRO.Descanso.Acao.${chave}`, { acoes: textoDeAcoes(vezes(chave) * ACOES[chave].custo) }));

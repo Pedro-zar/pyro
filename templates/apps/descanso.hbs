@@ -2,7 +2,7 @@
   <p class="descanso-qualidade">
     <strong>{{qualidade}}</strong>
     <span class="numero">{{totalTexto}}</span>
-    {{#if tiraExaustao}}<span class="pyro-nota">{{localize "PYRO.Descanso.TiraExaustao"}}</span>{{/if}}
+    {{#if exaustaoTexto}}<span class="pyro-nota">{{exaustaoTexto}}</span>{{/if}}
   </p>
   <p class="pyro-nota">{{localize (pyroSe semAcoes "PYRO.Descanso.SemAcoes" "PYRO.Descanso.Dica")}}</p>
 
@@ -33,6 +33,11 @@
           {{/each}}
         </select>
         {{/each}}
+      </div>
+      {{/if}}
+      {{#if a.criaAprendizado}}
+      <div class="descanso-detalhe">
+        <button type="button" data-action="novoAprendizado"><i class="fa-solid fa-plus"></i> {{localize "PYRO.Aprendizado.Novo"}}</button>
       </div>
       {{/if}}
     </li>

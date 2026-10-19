@@ -855,9 +855,9 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       // O objeto do combate não vai para o template.
       combate: null,
       // Com um máximo grande as bolinhas viram uma fila sem leitura: fica o número.
-      pips: eco.max + eco.extra <= 12
-        ? Array.from({ length: eco.max + eco.extra }, (_, i) => i < eco.disponivel) : null,
-      total: eco.max + eco.extra,
+      pips: eco.max <= 12
+        ? Array.from({ length: eco.max }, (_, i) => i < eco.disponivel) : null,
+      total: eco.max,
       resumo: game.i18n.format("PYRO.Economia.Resumo", { acoes: eco.acoesMax, reacoes: eco.reacoesMax })
     };
   }
