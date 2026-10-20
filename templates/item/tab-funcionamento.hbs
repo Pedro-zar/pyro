@@ -33,6 +33,8 @@
         <input type="number" name="system.acoes" value="{{system.acoes}}" min="1" /></label>
       <label class="campo"><span class="rotulo">{{localize "PYRO.Item.Maos"}}</span>
         <input type="number" name="system.maos" value="{{system.maos}}" min="1" max="2" /></label>
+      <label class="campo largo" title="{{localize 'PYRO.Item.ClasseArmaDica'}}"><span class="rotulo">{{localize "PYRO.Item.ClasseArma"}}</span>
+        <select name="system.classe">{{selectOptions classeArmaOpts selected=system.classe}}</select></label>
       {{!-- Tamanho da arma, não de quem empunha. Médio é o padrão e não muda
             nada; os outros ganham o lembrete no bloco de dano. --}}
       <label class="campo largo"><span class="rotulo">{{localize "PYRO.Item.TamanhoArma"}}</span>
@@ -750,6 +752,9 @@
       <label class="check-linha" title="{{localize 'PYRO.Item.DesarmadoDica'}}">
         <input type="checkbox" name="system.desarmado" {{checked system.desarmado}} />
         <span>{{localize "PYRO.Item.Desarmado"}}</span></label>
+      <label class="check-linha" title="{{localize 'PYRO.Item.ArremessoDica'}}">
+        <input type="checkbox" name="system.arremesso" {{checked system.arremesso}} />
+        <span>{{localize "PYRO.Item.Arremesso"}}</span></label>
       {{/if}}
       {{#if isEquipamento}}
       <label class="check-linha"><input type="checkbox" name="system.equipado" {{checked system.equipado}} />

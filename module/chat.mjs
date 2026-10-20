@@ -835,10 +835,10 @@ async function aplicarRegraElemental(actor, dados) {
     }
     case "defesaTerra":
       /*
-       * "Até o fim do próximo turno": dois turnos do próprio, contados pelo
-       * relógio — o que passa agora, quando a vez de quem conjurou termina, e
-       * o seguinte. O prazo vai na flag porque a duração nativa do Foundry só
-       * marca o efeito como vencido, e as mudanças continuariam somando.
+       * "Até o fim do próximo turno da sua equipe" (SRD 8.6): dois turnos da
+       * equipe de quem conjurou, contados pelo relógio. O que acaba agora e o
+       * seguinte dela. O prazo vai na flag porque a duração nativa do Foundry
+       * só marca o efeito como vencido, e as mudanças continuariam somando.
        */
       return efeitoComPrazo(actor, {
         name: game.i18n.format("PYRO.Regra.defesaTerra", { valor }),

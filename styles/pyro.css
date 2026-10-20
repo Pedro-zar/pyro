@@ -990,6 +990,24 @@
   width: 1.5rem; height: 1.5rem; padding: 0; line-height: 1; font-size: 0.65rem; flex: none;
 }
 .pyro .pyro-economia-fora { margin-bottom: var(--pyro-e-2); }
+.pyro .pyro-economia-equipe { margin: 0 0 var(--pyro-e-2); }
+.pyro .pyro-economia-equipe.da-vez { color: var(--pyro-acento-ficha); font-weight: 600; }
+
+/* Turnos de equipe no rastreador: a faixa da vez e a etiqueta de cada combatente. */
+.pyro-rastreador.pyro-equipe-vez {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--pyro-e-1) var(--pyro-e-2);
+  margin: var(--pyro-e-1) var(--pyro-e-2); padding: var(--pyro-e-1) var(--pyro-e-2);
+  border-left: 3px solid var(--pyro-brasa); background: var(--pyro-painel); color: var(--pyro-texto);
+  font-size: var(--pyro-t-xs);
+}
+.pyro-rastreador.pyro-equipe-vez.pyro-equipe-b { border-left-color: var(--pyro-perigo); }
+.pyro-rastreador.pyro-etiqueta-equipe {
+  display: inline-block; width: auto; height: auto; margin-left: var(--pyro-e-1); padding: 0 4px;
+  font-size: 0.65rem; line-height: 1.4; border-radius: 3px;
+  background: var(--pyro-brasa-suave); color: var(--pyro-brasa); border: 1px solid var(--pyro-brasa);
+}
+.pyro-equipe-b .pyro-rastreador.pyro-etiqueta-equipe { color: var(--pyro-perigo); border-color: var(--pyro-perigo); }
+.pyro-rastreador.pyro-equipe-da-vez { box-shadow: inset 3px 0 0 var(--pyro-brasa); }
 .pyro .stat-inline .botao-mover {
   display: inline-flex; align-items: center; gap: 4px; width: auto; height: auto;
   margin-left: var(--pyro-e-2); padding: 1px 8px; font-size: 0.7rem; line-height: 1.4;

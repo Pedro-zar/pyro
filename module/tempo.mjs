@@ -1,11 +1,11 @@
 /**
- * Relógio do combate: cada turno que passa vale 6 segundos para todo mundo em
- * cena (SRD §1), então é o turno — e não a rodada — que faz as condições
- * queimarem e expirarem.
+ * Relógio do combate: cada turno de equipe que passa vale 6 segundos para
+ * todo mundo em cena (SRD 1.7), então é o turno, e não a rodada, que faz as
+ * condições queimarem e expirarem. Os turnos das duas equipes contam.
  *
- * A rodada não serve de unidade porque ela estica: dois lutando fazem rodadas
- * de 12 segundos, dez fazem de 60. Um minuto são sempre dez turnos, e é assim
- * que a Friagem dura o que a regra diz, com dois ou com dez em cena.
+ * A rodada não serve de unidade porque ela estica: dura os turnos que as
+ * equipes levam para gastar as ações. Um minuto são sempre dez turnos, e é
+ * assim que a Friagem dura o que a regra diz em qualquer luta.
  *
  * Tudo que acontece num turno sai num card só. Um aviso por condição encheria
  * o chat de linhas soltas justamente no momento em que a mesa quer ler rápido
@@ -14,7 +14,8 @@
 import { PYRO } from "./config.mjs";
 import { esc } from "./ui.mjs";
 import { SYSTEM_ID, flagsDe, flagsDoSistema, naFila } from "./sistema.mjs";
-import { pilhasDe } from "./condicoes.mjs";
+import { pilhasDe, efeitoDaCondicao } from "./condicoes.mjs";
+import { equipeDoAtor, estadoDosTurnos } from "./equipes.mjs";
 import { lembrarPosturas } from "./tecnica.mjs";
 
 const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
@@ -153,8 +154,8 @@ async function vencerPrazos(actor, relatos, ehSeuTurno, virouRodada) {
       && flags.rodadas !== null && flags.rodadas !== undefined;
     // Sem prazo (Molhado), ou prazo em rodadas num turno que não virou rodada.
     if (!emTurnos && !emRodadas) continue;
-    // Efeito que dura "até o fim do próximo turno" só conta os turnos de quem
-    // o carrega — nos turnos dos outros ele não anda.
+    // Efeito que dura "até o fim do próximo turno da sua equipe" só conta os
+    // turnos da equipe de quem o carrega. Nos da outra ele não anda.
     if (emTurnos && flags.porTurnoProprio && !ehSeuTurno) continue;
 
     const campo = emTurnos ? "turnos" : "rodadas";
@@ -272,21 +273,40 @@ async function vencerTempoCorrido(actor, turnos, relatos) {
 }
 
 /**
- * Um turno passou: 6 segundos correm para todos os que estão em cena.
- * Publica um card só com tudo que aconteceu, e nada quando nada aconteceu.
+ * Um turno de equipe passou: 6 segundos correm para todos os que estão em
+ * cena. Publica um card só com tudo que aconteceu, e nada quando nada
+ * aconteceu.
+ * @param {string|null} equipeDoTurno a equipe do turno que acabou.
  */
-export async function passarTurno(combate, atorDoTurno = null, virouRodada = false) {
+export async function passarTurno(combate, equipeDoTurno = null, virouRodada = false) {
   const relatos = [];
   const rolagens = [];
   for (const actor of atoresDoCombate(combate)) {
     if (!actor.isOwner) continue;
     await passarTurnoDoAtor(
-      actor, relatos, rolagens, actor.uuid === atorDoTurno, virouRodada
+      actor, relatos, rolagens, equipeDoAtor(combate, actor) === equipeDoTurno, virouRodada
     );
   }
+  await marcarAtordoados(combate);
   // Um turno do combate passa para as áreas da cena em que ele acontece.
   await vencerAreas([combate.scene ?? game.scenes?.viewed].filter(Boolean), 1);
   return publicarTurno(relatos, rolagens);
+}
+
+/**
+ * Atordoado nível 1 (SRD 6.3): sem ações no próximo turno da equipe depois do
+ * golpe. Quando a equipe da vez começa um turno, quem dela está atordoado e
+ * ainda não perdeu um turno fica marcado para perder este.
+ */
+async function marcarAtordoados(combate) {
+  const { daVez, numero } = estadoDosTurnos(combate);
+  for (const actor of atoresDoCombate(combate)) {
+    if (!actor.isOwner || equipeDoAtor(combate, actor) !== daVez) continue;
+    const efeito = efeitoDaCondicao(actor, "atordoado");
+    if (!efeito || pilhasDe(actor, "atordoado") !== 1) continue;
+    if (flagsDe(efeito)?.turnoBloqueado) continue;
+    await efeito.setFlag(SYSTEM_ID, "turnoBloqueado", numero);
+  }
 }
 
 /** Card único do que o tempo fez; nada quando nada aconteceu. */
@@ -312,55 +332,41 @@ function publicarTurno(relatos, rolagens) {
 /*
  * Onde cada combate estava antes desta atualização.
  *
- * Vários updates escrevem round e turn sem que tempo nenhum tenha passado:
- * começar o combate, voltar um turno, e rolar iniciativa no meio da luta, que
- * reordena a lista e mexe no índice do turno para manter o mesmo combatente em
- * cena. Sem comparar com o estado anterior, um clique no botão de voltar
- * aplicaria mais um turno de Queimando.
+ * O turno de equipe é contado pelo número guardado nas flags do combate (ver
+ * equipes.mjs), e não pelo índice do rastreador: a mesma equipe pode ter dois
+ * turnos seguidos sem o índice mudar, e trocar alguém de equipe mexe no
+ * índice sem tempo nenhum passar. Voltar um turno diminui o número, e também
+ * não gasta tempo.
  */
 const posicoes = new Map();
 
-const posicaoDe = combate => ({
-  round: Number(combate.round) || 0,
-  turn: Number(combate.turn) || 0,
-  iniciado: !!combate.started,
-  // O combatente identifica o turno melhor que o índice: reordenar a lista
-  // muda o índice sem trocar de quem é a vez.
-  combatenteId: combate.combatant?.id ?? null,
-  atorUuid: combate.combatant?.actor?.uuid ?? null
-});
+const posicaoDe = combate => {
+  const estado = estadoDosTurnos(combate);
+  return {
+    round: Number(combate.round) || 0,
+    iniciado: !!combate.started,
+    numero: estado.numero,
+    daVez: estado.daVez
+  };
+};
 
 /**
- * Este update foi um turno passando? Devolve também de quem era o turno que
- * acabou, que é o que os efeitos "até o fim do próximo turno" precisam saber.
+ * Este update foi um turno passando? Devolve também a equipe do turno que
+ * acabou, que é o que os efeitos "até o fim do próximo turno da sua equipe"
+ * precisam saber.
  */
-export function avancouUmTurno(combate, mudanca, opcoes) {
+export function avancouUmTurno(combate) {
   const agora = posicaoDe(combate);
   const antes = posicoes.get(combate.id);
   posicoes.set(combate.id, agora);
 
-  const parado = { passou: false, atorUuid: null, virouRodada: false };
-  if (mudanca.turn === undefined && mudanca.round === undefined) return parado;
+  const parado = { passou: false, equipe: null, virouRodada: false };
   if (!combate.started) return parado;
   // Sem estado anterior (recarga de página) ou combate que acabou de começar:
   // este update é o retrato inicial, e não um turno gasto.
   if (!antes?.iniciado) return parado;
-
-  const deQuem = {
-    passou: true,
-    atorUuid: antes.atorUuid,
-    virouRodada: agora.round > antes.round
-  };
-  // Os botões de próximo e de voltar turno declaram a direção.
-  if (opcoes?.direction !== undefined) {
-    return opcoes.direction > 0 ? deQuem : parado;
-  }
-  // Sem direção declarada, a vez precisa ter mudado de dono: só reordenar a
-  // iniciativa não gasta tempo, mesmo mexendo no índice do turno.
-  if (agora.combatenteId === antes.combatenteId) return parado;
-  const avancou = agora.round > antes.round
-    || (agora.round === antes.round && agora.turn > antes.turn);
-  return avancou ? deQuem : parado;
+  if (agora.numero <= antes.numero) return parado;
+  return { passou: true, equipe: antes.daVez, virouRodada: agora.round > antes.round };
 }
 
 /**
@@ -392,11 +398,11 @@ export function registrarRelogio() {
     await lembrarPosturas(combate);
   });
 
-  Hooks.on("updateCombat", async (combate, mudanca, opcoes) => {
-    const { passou, atorUuid, virouRodada } = avancouUmTurno(combate, mudanca, opcoes);
+  Hooks.on("updateCombat", async combate => {
+    const { passou, equipe, virouRodada } = avancouUmTurno(combate);
     if (!passou) return;
     if (!(game.users.activeGM?.isSelf ?? game.user.isGM)) return;
-    await passarTurno(combate, atorUuid, virouRodada);
+    await passarTurno(combate, equipe, virouRodada);
   });
 
   /*

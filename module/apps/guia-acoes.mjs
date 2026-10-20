@@ -42,8 +42,11 @@ export class GuiaAcoesApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const eco = this.actor?.economia;
     context.contador = eco?.rastreia
       ? game.i18n.format("PYRO.Economia.Restam", {
-          resta: eco.disponivel, max: eco.max,
-          unidade: game.i18n.localize(eco.modo === "reacoes" ? "PYRO.Economia.Reacoes" : "PYRO.Economia.Acoes")
+          acoes: eco.acoes.disponivel, acoesMax: eco.acoes.max,
+          reacoes: eco.reacoes.disponivel, reacoesMax: eco.reacoes.max,
+          equipe: eco.daVez
+            ? game.i18n.format("PYRO.Economia.DaEquipe", { n: eco.daEquipe.disponivel, max: eco.daEquipe.max })
+            : game.i18n.localize("PYRO.Economia.TurnoInimigo")
         })
       : "";
     return context;

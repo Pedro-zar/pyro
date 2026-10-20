@@ -22,6 +22,12 @@ const recurso = (initial) => new fields.SchemaField({
   bonus: num(0)
 });
 
+/** Um saldo do contador de combate: quanto saiu, e com qual marca. */
+const saldoMarcado = () => new fields.SchemaField({
+  gastas: num(0, { min: 0 }),
+  marca: str("")
+});
+
 /** "+3" ou "-2": o sinal deixa claro de que lado o bônus puxa. */
 const comSinal = n => (n > 0 ? `+${n}` : String(n));
 
@@ -90,13 +96,15 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       acoesMax: num(6, { min: 0 }),
       reacoesMax: num(2, { min: 0 }),
       /*
-       * Quanto do contador já saiu e em qual turno (ver economia.mjs). Um
-       * gasto marcado com outro turno não conta: é assim que o contador
-       * enche quando o turno anda.
+       * Quanto de cada saldo já saiu e com qual marca (ver economia.mjs):
+       * ações da rodada, reações desde a última recarga, e ações gastas no
+       * turno de equipe em andamento. Um gasto com marca velha não conta: é
+       * assim que o contador enche quando o turno anda.
        */
       economia: new fields.SchemaField({
-        gastas: num(0, { min: 0 }),
-        marca: str("")
+        acoes: saldoMarcado(),
+        reacoes: saldoMarcado(),
+        turno: saldoMarcado()
       }),
       // Quantas mãos a criatura tem para gestos e armas. Efeitos somam ou
       // tiram (membro extra, braço imobilizado).

@@ -145,6 +145,15 @@ export class ArmaData extends BaseItemData {
       }), { initial: [{ formula: "2d6", tipo: "impacto" }] }),
       usaMunicao: new fields.BooleanField({ initial: false }),
       /*
+       * Classe da arma (espadas, lanças), da lista que o mestre configura
+       * (PYRO.classesArma). É o que a especificidade Tipo das técnicas exige.
+       * Sem choices: vazio é arma sem classe, e uma classe apagada da lista
+       * não pode invalidar a arma que já a tinha.
+       */
+      classe: str(""),
+      // Arma de arremesso: é uma família da especificidade (SRD 9.3).
+      arremesso: new fields.BooleanField({ initial: false }),
+      /*
        * Ataque desarmado: soco, chute, mordida. É uma arma como as outras na
        * ficha — a marca existe para as técnicas poderem exigir "só desarmado"
        * na especificidade, sem o sistema ter que adivinhar pelo nome.

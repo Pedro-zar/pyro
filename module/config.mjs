@@ -765,14 +765,17 @@ PYRO.recursosDrenaveis = () => ({
 /* -------------------------------------------------------------------------- */
 
 /**
- * Um turno vale 6 segundos (SRD §1). A rodada não tem tamanho fixo: ela é a
- * soma dos turnos de quem está em cena, então duas pessoas fazem rodadas de
- * 12s e dez pessoas fazem de 60s.
+ * Um turno de equipe vale 6 segundos (SRD 1.7). A rodada não tem tamanho
+ * fixo: ela dura os turnos que as duas equipes levam para gastar as ações,
+ * então pode ter dois turnos ou dez.
  *
  * É por isso que toda duração do sistema é contada em turnos, e não em
- * rodadas: um minuto são dez turnos na mesa, tenha ela dois ou dez lutadores.
+ * rodadas: um minuto são dez turnos, seja qual for o tamanho da luta.
  */
 PYRO.SEGUNDOS_POR_TURNO = 6;
+
+/** Ações que uma equipe pode gastar somadas num turno dela (SRD 5.1). */
+PYRO.ACOES_POR_TURNO_DE_EQUIPE = 6;
 
 /** Turnos que cabem num tempo em segundos: 1 minuto vira 10 turnos. */
 PYRO.turnosDeSegundos = segundos =>
@@ -1026,31 +1029,65 @@ PYRO.pontosDeReacoes = alvo => {
 
 
 /**
- * Opções de cada filtro automático. Alcance e família saem de números que a
- * arma já tem (alcance máximo e custo em ações), então o jogador escolhe a
- * condição e o sistema separa as armas sozinho — nada de marcar arma por arma.
- * O filtro "tipo" é montado no i18nInit, porque inclui os tipos de dano.
+ * Opções de cada filtro automático (SRD 9.3). Alcance sai do alcance máximo
+ * da arma, então o jogador escolhe a condição e o sistema separa as armas
+ * sozinho. Família e Tipo são montados na hora (abaixo), porque dependem dos
+ * tipos de dano e das classes de arma que o mestre configura.
  */
 PYRO.filtrosEspecificidade = {
   alcance: {
     corpoACorpo: "PYRO.Tecnica.Filtro.corpoACorpo",
     distante: "PYRO.Tecnica.Filtro.distante"
-  },
-  familia: {
-    leve: "PYRO.Tecnica.Filtro.leve",
-    media: "PYRO.Tecnica.Filtro.media",
-    pesada: "PYRO.Tecnica.Filtro.pesada"
   }
 };
 
-/** Ataque desarmado como opção do filtro de tipo, ao lado dos tipos de dano. */
+/**
+ * Classes de arma (SRD 9.3): é o que a especificidade Tipo exige ("espadas",
+ * "lanças"). A lista padrão é só o começo: o mestre edita nas configurações,
+ * e cada arma escolhe a sua.
+ */
+PYRO.classesArmaPadrao = {
+  espadas: "Espadas",
+  adagas: "Adagas",
+  machados: "Machados",
+  lancas: "Lanças",
+  macas: "Maças e martelos",
+  haste: "Armas de haste",
+  arcos: "Arcos",
+  bestas: "Bestas",
+  chicotes: "Chicotes",
+  escudos: "Escudos"
+};
+PYRO.classesArma = { ...PYRO.classesArmaPadrao };
+
+/** Ataque desarmado como opção do filtro de tipo, ao lado das classes de arma. */
 PYRO.FILTRO_DESARMADO = "desarmado";
 
-/** Opções do filtro de tipo: os tipos de dano da arma, mais o desarmado. */
+/** Família de arremesso: vale para a arma marcada como de arremesso. */
+PYRO.FILTRO_ARREMESSO = "arremesso";
+
+/** Opções do filtro de tipo: as classes de arma, mais o desarmado. */
 PYRO.opcoesFiltroTipo = () => ({
-  ...Object.fromEntries(Object.entries(PYRO.tiposDano).map(([k, v]) => [k, v.label])),
+  ...PYRO.classesArma,
   [PYRO.FILTRO_DESARMADO]: "PYRO.Tecnica.Filtro.desarmado"
 });
+
+/**
+ * Opções do filtro de família: qualquer característica que agrupe armas de
+ * classes diferentes. A velocidade (pelo custo em ações), o arremesso e o tipo
+ * de dano. O prefixo diz de qual característica é cada valor.
+ */
+PYRO.opcoesFiltroFamilia = () => ({
+  "vel:leve": "PYRO.Tecnica.Filtro.leve",
+  "vel:media": "PYRO.Tecnica.Filtro.media",
+  "vel:pesada": "PYRO.Tecnica.Filtro.pesada",
+  [PYRO.FILTRO_ARREMESSO]: "PYRO.Tecnica.Filtro.arremesso",
+  ...Object.fromEntries(Object.entries(PYRO.tiposDano).map(([k, v]) =>
+    [`dano:${k}`, game.i18n.format("PYRO.Tecnica.Filtro.dano", { tipo: game.i18n.localize(v.label) })]))
+});
+
+/** A chave de uma classe de arma a partir do nome: "Maças e martelos" vira "macas-e-martelos". */
+PYRO.chaveDaClasse = nome => PYRO.normalizarTexto(nome).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /**
  * Traços (SRD Técnicas). Cada linha diz o que o traço rende e onde ele cabe:

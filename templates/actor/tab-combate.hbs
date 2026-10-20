@@ -37,23 +37,28 @@
 
     <div class="painel lateral">
       <h3 class="titulo-secao">{{localize "PYRO.Combate"}}</h3>
-      {{!-- O contador do turno: ações no turno do personagem, reações no dos
-            outros. Fora de combate não há turno, e a linha mostra só os
-            máximos que os efeitos deixaram. --}}
+      {{!-- O contador do combate: ações da rodada e reações desde a última
+            recarga, e o que a equipe ainda pode gastar no turno dela. Fora
+            de combate não há turno, e a linha mostra só os máximos que os
+            efeitos deixaram. --}}
       {{#if economia.rastreia}}
-      <div class="pyro-economia modo-{{economia.modo}}" title="{{localize 'PYRO.Economia.Dica'}}">
-        <span class="economia-rotulo">{{economia.rotulo}}</span>
-        {{#if economia.pips}}
-        <span class="economia-pips">{{#each economia.pips as |cheio|}}<i class="pip {{#if cheio}}cheio{{/if}}"></i>{{/each}}</span>
+      {{#each economia.linhas as |l|}}
+      <div class="pyro-economia modo-{{l.saldo}}" title="{{localize 'PYRO.Economia.Dica'}}">
+        <span class="economia-rotulo">{{l.rotulo}}</span>
+        {{#if l.pips}}
+        <span class="economia-pips">{{#each l.pips as |cheio|}}<i class="pip {{#if cheio}}cheio{{/if}}"></i>{{/each}}</span>
         {{/if}}
-        <span class="economia-conta numero">{{economia.disponivel}}/{{economia.total}}</span>
-        <button type="button" class="economia-ajuste" data-action="ajustarEconomia" data-delta="-1"
-                title="{{localize 'PYRO.Economia.Tirar'}}" {{#unless economia.disponivel}}disabled{{/unless}}>
+        <span class="economia-conta numero">{{l.disponivel}}/{{l.max}}</span>
+        <button type="button" class="economia-ajuste" data-action="ajustarEconomia" data-delta="-1" data-saldo="{{l.saldo}}"
+                title="{{localize 'PYRO.Economia.Tirar'}}" {{#unless l.disponivel}}disabled{{/unless}}>
           <i class="fa-solid fa-minus"></i></button>
-        <button type="button" class="economia-ajuste" data-action="ajustarEconomia" data-delta="1"
-                title="{{localize 'PYRO.Economia.Devolver'}}" {{#unless economia.gastas}}disabled{{/unless}}>
+        <button type="button" class="economia-ajuste" data-action="ajustarEconomia" data-delta="1" data-saldo="{{l.saldo}}"
+                title="{{localize 'PYRO.Economia.Devolver'}}" {{#unless l.gastas}}disabled{{/unless}}>
           <i class="fa-solid fa-plus"></i></button>
       </div>
+      {{/each}}
+      <p class="pyro-nota pyro-economia-equipe{{#if economia.daVez}} da-vez{{/if}}">{{economia.equipe}}</p>
+      {{#if economia.atordoado}}<p class="pyro-nota perigo">{{economia.atordoado}}</p>{{/if}}
       {{else}}
       <p class="stat-inline pyro-economia-fora" title="{{localize 'PYRO.Economia.Dica'}}">
         <i class="fa-solid fa-hourglass-half"></i> {{economia.resumo}}</p>

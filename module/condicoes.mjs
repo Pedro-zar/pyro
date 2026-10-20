@@ -242,6 +242,10 @@ export function aplicarSangramento(actor, pilhas, turnos = TURNOS_SANGRAMENTO) {
  * Atordoado (SRD 6.3): quem já está atordoado sobe para o nível 2, e o efeito
  * acaba quando a rodada vira. Não usa a soma de pilhas comum porque o nível
  * para no 2 e o prazo volta a ser "até o fim desta rodada" a cada golpe.
+ *
+ * As reações que restam somem já, e no nível 2 as ações da rodada também.
+ * O turno sem ações do nível 1 é marcado quando a equipe dele começa o
+ * próximo turno (ver tempo.mjs), e o contador lê a marca (economia.mjs).
  */
 export function aplicarAtordoado(actor) {
   if (!actor) return null;
@@ -255,6 +259,7 @@ export function aplicarAtordoado(actor) {
         [`flags.${SYSTEM_ID}.condicao`]: "atordoado",
         [`flags.${SYSTEM_ID}.pilhas`]: nivel
       });
+      await actor.zerarEconomia?.({ reacoes: true, acoes: nivel >= 2 });
       return { pilhas: nivel, novo: false };
     }
     await ActiveEffect.implementation.create(foundry.utils.mergeObject(
@@ -266,6 +271,7 @@ export function aplicarAtordoado(actor) {
         statuses: ["atordoado"]
       }
     ), { parent: actor });
+    await actor.zerarEconomia?.({ reacoes: true });
     return { pilhas: 1, novo: true };
   });
 }

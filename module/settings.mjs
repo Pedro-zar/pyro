@@ -3,7 +3,8 @@ import { ConfigElementosApp } from "./apps/config-magia.mjs";
 import { ConfigCaminhosApp } from "./apps/config-caminhos.mjs";
 import { ConfigProgressaoApp } from "./apps/config-progressao.mjs";
 import { ConfigRegrasApp } from "./apps/config-regras.mjs";
-import { ConfigTracosApp } from "./apps/config-tracos.mjs";
+import { ConfigTracosApp } from "./apps/config-tracos.mjs";
+import { ConfigClassesApp } from "./apps/config-classes.mjs";
 import { SYSTEM_ID } from "./sistema.mjs";
 
 /**
@@ -94,6 +95,15 @@ export function registrarSettings() {
     requiresReload: true
   });
 
+  // Classes de arma da especificidade Tipo (SRD 9.3): { chave: nome }.
+  game.settings.register(SYSTEM_ID, "classesArma", {
+    scope: "world",
+    config: false,
+    type: Object,
+    default: foundry.utils.deepClone(PYRO.classesArmaPadrao),
+    requiresReload: true
+  });
+
   game.settings.register(SYSTEM_ID, "progressoes", {
     scope: "world",
     config: false,
@@ -140,6 +150,15 @@ export function registrarSettings() {
     hint: "PYRO.Tracos.Dica",
     icon: "fa-solid fa-hand-fist",
     type: ConfigTracosApp,
+    restricted: true
+  });
+
+  game.settings.registerMenu(SYSTEM_ID, "configClasses", {
+    name: "PYRO.ClassesArma.Nome",
+    label: "PYRO.ClassesArma.Botao",
+    hint: "PYRO.ClassesArma.Dica",
+    icon: "fa-solid fa-khanda",
+    type: ConfigClassesApp,
     restricted: true
   });
 
@@ -205,6 +224,11 @@ export function aplicarSettings() {
   PYRO.regrasAtivas = { ...(game.settings.get(SYSTEM_ID, "regrasOpcionais") ?? {}) };
   PYRO.tracosTecnica = mesclar(PYRO.tracosTecnicaPadrao, game.settings.get(SYSTEM_ID, "tracosTecnica"));
   PYRO.onusTecnica = mesclar(PYRO.onusTecnicaPadrao, game.settings.get(SYSTEM_ID, "onusTecnica"));
+  // A lista salva substitui a padrão inteira: o mestre que apagou uma classe
+  // não quer vê-la voltar. Lista vazia volta para a padrão.
+  const classes = game.settings.get(SYSTEM_ID, "classesArma") ?? {};
+  PYRO.classesArma = Object.keys(classes).length
+    ? foundry.utils.deepClone(classes) : { ...PYRO.classesArmaPadrao };
   // Cada trilha é substituída inteira: uma tabela é um array, e mesclar
   // linha a linha misturaria uma tabela editada com a padrão.
   const avanco = game.settings.get(SYSTEM_ID, "avancoPorUso") ?? {};

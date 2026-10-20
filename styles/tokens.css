@@ -18,7 +18,8 @@
   font-display: swap;
 }
 
-.pyro, .pyro-chat {
+/* .pyro-rastreador: o que o sistema desenha dentro do rastreador de combate. */
+.pyro, .pyro-chat, .pyro-rastreador {
   /* --- Superfícies (do fundo para o topo da pilha) ---------------------- */
   --pyro-fundo:        #14100f;
   --pyro-painel:       #1c1715;

@@ -20,7 +20,8 @@ import { absorverExaustao } from "./efeitos.mjs";
 import { registrarSettings, aplicarSettings } from "./settings.mjs";
 import { registrarMenuChat } from "./chat.mjs";
 import { registrarRelogio } from "./tempo.mjs";
-import { registrarEconomia } from "./economia.mjs";
+import { registrarEconomia } from "./economia.mjs";
+import { registrarCombate } from "./documents/combat.mjs";
 import { registrarPercepcao } from "./percepcao.mjs";
 import { registrarRegioes } from "./regioes.mjs";
 import { registrarTecnicasBasicas } from "./tecnicas-basicas.mjs";
@@ -91,9 +92,9 @@ Hooks.once("init", () => {
     caminho: CaminhoData
   };
 
-  // Iniciativa: rola a pool de AGI. "@dados.agi" é uma string de fórmula
-  // ("3d6") vinda de getRollData — a Roll inlina strings antes de parsear.
-  CONFIG.Combat.initiative = { formula: "@dados.agi", decimals: 2 };
+  // Turnos de equipe (SRD 5.1): sem iniciativa rolada. A iniciativa do
+  // rastreador só guarda a ordem das equipes (ver documents/combat.mjs).
+  registrarCombate();
 
   registrarMenuChat();
   // Cada turno do combate vale 6 segundos para todos em cena (SRD §1).

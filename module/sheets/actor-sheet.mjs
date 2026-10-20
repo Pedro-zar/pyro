@@ -838,27 +838,41 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #ajustarEconomia(event, target) {
-    await this.actor.ajustarEconomia(Number(target.dataset.delta) || 0);
+    await this.actor.ajustarEconomia(Number(target.dataset.delta) || 0, target.dataset.saldo);
   }
 
   /**
-   * O contador do turno como a ficha desenha: uma bolinha por ponto, cheia
-   * enquanto ainda não foi gasto. Fora de combate só os máximos, que é o que
-   * os efeitos mudam e o que o jogador quer conferir.
+   * O contador como a ficha desenha: uma linha para as ações da rodada e uma
+   * para as reações, com uma bolinha por ponto, cheia enquanto não foi gasto.
+   * No turno da equipe aparece também o que a equipe ainda pode gastar nele.
+   * Fora de combate só os máximos, que é o que os efeitos mudam e o que o
+   * jogador quer conferir.
    */
   #economia() {
     const eco = this.actor.economia;
     const loc = k => game.i18n.localize(k);
+    const resumo = game.i18n.format("PYRO.Economia.Resumo", { acoes: eco.acoesMax, reacoes: eco.reacoesMax });
+    if (!eco.rastreia) return { rastreia: false, resumo };
+    // Com um máximo grande as bolinhas viram uma fila sem leitura: fica o número.
+    const linha = (saldo, chave, rotulo) => ({
+      saldo: chave,
+      rotulo: loc(rotulo),
+      disponivel: saldo.disponivel,
+      max: saldo.max,
+      gastas: saldo.gastas,
+      pips: saldo.max <= 12 ? Array.from({ length: saldo.max }, (_, i) => i < saldo.disponivel) : null
+    });
     return {
-      ...eco,
-      rotulo: loc(eco.modo === "reacoes" ? "PYRO.Economia.Reacoes" : "PYRO.Economia.Acoes"),
-      // O objeto do combate não vai para o template.
-      combate: null,
-      // Com um máximo grande as bolinhas viram uma fila sem leitura: fica o número.
-      pips: eco.max <= 12
-        ? Array.from({ length: eco.max }, (_, i) => i < eco.disponivel) : null,
-      total: eco.max,
-      resumo: game.i18n.format("PYRO.Economia.Resumo", { acoes: eco.acoesMax, reacoes: eco.reacoesMax })
+      rastreia: true,
+      daVez: eco.daVez,
+      linhas: [
+        linha(eco.acoes, "acoes", "PYRO.Economia.Acoes"),
+        linha(eco.reacoes, "reacoes", "PYRO.Economia.Reacoes")
+      ],
+      equipe: eco.daVez ? game.i18n.format("PYRO.Economia.DaEquipe", {
+        n: eco.daEquipe.disponivel, max: eco.daEquipe.max
+      }) : loc("PYRO.Economia.TurnoInimigo"),
+      atordoado: eco.atordoado > 0 ? loc("PYRO.Alerta.Atordoado") : ""
     };
   }
 

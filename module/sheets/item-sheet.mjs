@@ -347,6 +347,13 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
        * faixa (o mestre estreitou depois) continua na lista, senão o select
        * mostraria uma coisa e a ficha teria outra.
        */
+      // Classe de arma: a lista do mestre, com a vazia primeiro. Uma classe
+      // que saiu da lista e ainda está gravada continua aparecendo.
+      classeArmaOpts: {
+        "": game.i18n.localize("PYRO.Item.SemClasse"),
+        ...(sys.classe && !PYRO.classesArma[sys.classe] ? { [sys.classe]: sys.classe } : {}),
+        ...PYRO.classesArma
+      },
       tamanhoOpts: Object.fromEntries(
         Object.entries(PYRO.tamanhos)
           .filter(([k]) => !faixaTamanho || k === sys.tamanho || faixaTamanho.includes(k))

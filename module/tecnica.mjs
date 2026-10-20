@@ -373,9 +373,10 @@ export function familiaDoAtaque(ataque) {
 }
 
 /**
- * O ataque atende a condição imposta pela técnica? Alcance e família saem de
- * números que a arma já tem; tipo casa com o tipo de dano da primeira parcela
- * (ou com o desarmado); específica aponta um ataque nomeado.
+ * O ataque atende a condição imposta pela técnica (SRD 9.3)? Alcance sai do
+ * alcance máximo da arma. Família casa com uma característica (velocidade,
+ * tipo de dano, arremesso). Tipo casa com a classe da arma, ou com o
+ * desarmado. Específica aponta um ataque nomeado.
  */
 export function ataqueAtende(ataque, sys) {
   if (!temEspecificidade(sys)) return true;
@@ -384,12 +385,17 @@ export function ataqueAtende(ataque, sys) {
   switch (filtro) {
     case "alcance":
       return sys.filtro === "distante" ? ataque.alcanceMaximo > 0 : ataque.alcanceMaximo === 0;
-    case "familia":
-      return familiaDoAtaque(ataque) === sys.filtro;
+    case "familia": {
+      // "vel:media", "dano:cortante" ou "arremesso" (ver opcoesFiltroFamilia).
+      const [caracteristica, valor] = String(sys.filtro ?? "").split(":");
+      if (caracteristica === "vel") return familiaDoAtaque(ataque) === valor;
+      if (caracteristica === "dano") return ataque.danos.some(d => d.tipo === valor);
+      return sys.filtro === PYRO.FILTRO_ARREMESSO && !!ataque.item?.system.arremesso;
+    }
     case "tipo":
       return sys.filtro === PYRO.FILTRO_DESARMADO
         ? ataque.desarmado
-        : ataque.danos.some(d => d.tipo === sys.filtro);
+        : ataque.item?.system.classe === sys.filtro;
     case "ataque":
       return ataque.id === sys.ataque?.id;
     default:
@@ -423,13 +429,15 @@ export function ataquesDaTecnica(actor, sys, item = null) {
 
 /**
  * Opções do filtro de uma especificidade, ou null quando ela não filtra.
- * O filtro de tipo é montado na hora porque inclui os tipos de dano, que o
- * mestre configura.
+ * Família e tipo são montados na hora porque incluem os tipos de dano e as
+ * classes de arma, que o mestre configura.
  */
 export function opcoesDoFiltro(especificidade) {
   const filtro = PYRO.especificidades[especificidade]?.filtro ?? "";
   if (!filtro || filtro === "ataque") return null;
-  return filtro === "tipo" ? PYRO.opcoesFiltroTipo() : PYRO.filtrosEspecificidade[filtro] ?? null;
+  if (filtro === "tipo") return PYRO.opcoesFiltroTipo();
+  if (filtro === "familia") return PYRO.opcoesFiltroFamilia();
+  return PYRO.filtrosEspecificidade[filtro] ?? null;
 }
 
 /** A condição imposta pela especificidade, em uma linha ("armas cortantes"). */

@@ -40,7 +40,7 @@ import {
   camposDaReacao, ligarCamposDeDano, lerDanoRecebido, htmlContaDoDano, htmlDanoRestante
 } from "../reacao.mjs";
 import {
-  economiaDoAtor, pontosDoCusto, textoDeAcoes, textoDoPagamento, anunciarAcao
+  economiaDoAtor, planoDoGasto, textoDeAcoes, textoDoPlano, textoDoQueResta, anunciarAcao
 } from "../economia.mjs";
 
 export class PyroActor extends Actor {
@@ -933,30 +933,22 @@ export class PyroActor extends Actor {
     }
     const eco = economiaDoAtor(this);
     if (!eco.rastreia) return true;
-    /*
-     * Atordoado não age nem reage até a rodada virar (SRD 6.3). Com turnos
-     * individuais os dois níveis param no mesmo lugar; a diferença entre eles
-     * é de turno de equipe.
-     */
-    if (pilhasDe(this, "atordoado") > 0 && Number(n) > 0) {
-      if (aviso) ui.notifications.warn(game.i18n.localize("PYRO.Alerta.Atordoado"));
-      return false;
-    }
-    const pontos = pontosDoCusto(n, tipo, eco.modo);
-    if (pontos <= eco.disponivel) return true;
+    if (planoDoGasto(eco, n, tipo).ok) return true;
     if (aviso) {
-      const unidade = eco.modo === "reacoes" ? "reacao" : "acao";
-      ui.notifications.warn(game.i18n.format("PYRO.Economia.Falta", {
-        custo: textoDoPagamento(n, tipo, eco.modo),
-        resta: textoDeAcoes(eco.disponivel, unidade)
-      }));
+      // O Atordoado explica o saldo zerado melhor que a conta (SRD 6.3).
+      ui.notifications.warn(eco.atordoado > 0
+        ? game.i18n.localize("PYRO.Alerta.Atordoado")
+        : game.i18n.format("PYRO.Economia.Falta", {
+          custo: textoDeAcoes(n, tipo), resta: textoDoQueResta(eco)
+        }));
     }
     return false;
   }
 
   /**
-   * Tira um custo do contador do turno. No turno dos outros uma ação sai
-   * como duas reações, e no próprio turno uma reação sai como uma ação.
+   * Tira um custo do contador (ver planoDoGasto). No turno da outra equipe
+   * uma ação sai como duas reações, e no turno da própria a reação que falta
+   * sai como uma ação.
    *
    * Numa fila própria do contador, e não na do ator: quem cobra (a entrada
    * numa forma, por exemplo) muitas vezes já roda na fila do ator, e ali
@@ -985,23 +977,54 @@ export class PyroActor extends Actor {
       if (tipo === "acao") await efeitoDaCondicao(this, "coberto")?.delete();
       const eco = economiaDoAtor(this);
       if (!eco.rastreia) return { ok: true, texto: textoDeAcoes(q, tipo), mira };
+      const plano = planoDoGasto(eco, q, tipo);
       await this.update({
-        "system.economia.gastas": eco.gastas + pontosDoCusto(q, tipo, eco.modo),
-        "system.economia.marca": eco.marca
+        "system.economia.acoes": { gastas: eco.acoes.gastas + plano.acoes, marca: eco.acoes.marca },
+        "system.economia.reacoes": { gastas: eco.reacoes.gastas + plano.reacoes, marca: eco.reacoes.marca },
+        // As ações também contam no que a equipe gastou neste turno.
+        "system.economia.turno": { gastas: eco.turno.gastas + plano.acoes, marca: eco.turno.marca }
       });
-      return { ok: true, texto: textoDoPagamento(q, tipo, eco.modo), mira };
+      return { ok: true, texto: textoDoPlano(plano, q, tipo), mira };
     });
   }
 
   /**
-   * Acerto manual do contador pela ficha: devolve (+1) ou tira (-1) um
-   * ponto, para corrigir o que a mesa resolveu fora do sistema.
+   * Acerto manual do contador pela ficha: devolve (+1) ou tira (-1) uma
+   * ação ou uma reação, para corrigir o que a mesa resolveu fora do sistema.
+   * A ação acertada no turno da equipe acerta junto o saldo da equipe.
+   * @param {number} delta +1 devolve, -1 tira.
+   * @param {"acoes"|"reacoes"} [saldo]
    */
-  async ajustarEconomia(delta) {
+  async ajustarEconomia(delta, saldo = "acoes") {
+    const eco = economiaDoAtor(this);
+    if (!eco.rastreia || !["acoes", "reacoes"].includes(saldo)) return;
+    const atual = eco[saldo];
+    const passo = -Math.sign(Number(delta) || 0);
+    const gastas = Math.clamp(atual.gastas + passo, 0, atual.max);
+    const mudou = gastas - atual.gastas;
+    if (!mudou) return;
+    const update = { [`system.economia.${saldo}`]: { gastas, marca: atual.marca } };
+    if (saldo === "acoes" && eco.daVez) {
+      update["system.economia.turno"] = {
+        gastas: Math.max(0, eco.turno.gastas + mudou), marca: eco.turno.marca
+      };
+    }
+    await this.update(update);
+  }
+
+  /**
+   * Zera saldos do contador, como o Atordoado manda (SRD 6.3): as reações
+   * que restam somem, e no nível 2 as ações da rodada também. Gravado como
+   * gasto, para continuar valendo até a próxima recarga mesmo depois que o
+   * efeito acabar com a rodada.
+   */
+  async zerarEconomia({ acoes = false, reacoes = false } = {}) {
     const eco = economiaDoAtor(this);
     if (!eco.rastreia) return;
-    const gastas = Math.clamp(eco.gastas - Math.sign(Number(delta) || 0), 0, eco.max);
-    await this.update({ "system.economia.gastas": gastas, "system.economia.marca": eco.marca });
+    const update = {};
+    if (reacoes) update["system.economia.reacoes"] = { gastas: eco.reacoes.max, marca: eco.reacoes.marca };
+    if (acoes) update["system.economia.acoes"] = { gastas: eco.acoes.max, marca: eco.acoes.marca };
+    if (Object.keys(update).length) await this.update(update);
   }
 
   /**
