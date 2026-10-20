@@ -79,7 +79,9 @@ async function desvioDoTiro(total, nd) {
  * qualquer perícia sem treino. O tiro também treina a perícia, então o card
  * traz o botão de contar o uso.
  */
-async function janelaDeMira(actor, { limite, distanciaSugerida, alcance, pericia, mirado = 0, corpo = false }) {
+async function janelaDeMira(actor, {
+  limite, distanciaSugerida, alcance, pericia, mirado = 0, corpo = false, divisor = 1
+}) {
   // A medida do momento do tiro manda; sem ela, mede-se agora.
   const medida = Number.isFinite(distanciaSugerida)
     ? distanciaSugerida : distanciaAteAlvo(actor);
@@ -121,16 +123,18 @@ async function janelaDeMira(actor, { limite, distanciaSugerida, alcance, pericia
     loc(ajuste.nota),
     alvoInvisivel ? loc("PYRO.Mira.AlvoInvisivel") : null,
     mirado > 1 ? loc("PYRO.Mira.ParteDica", { n: mirado - 1 }) : null,
+    divisor > 1 ? loc("PYRO.Mira.Preciso", { divisor }) : null,
     mirar.dica,
     dicaMental(actor, chave)
   ].filter(Boolean).join(" ");
 
   const res = await formularioDoAtor(actor, {
     titulo: loc("PYRO.Mira.Titulo"),
-    // O ND da mira é a distância em metros, então ele já vem preenchido.
+    // O ND da mira é a distância em metros, então ele já vem preenchido. O
+    // Preciso da magia divide esse ND (SRD 8.8).
     conteudo: camposDeTeste(actor, {
       dica,
-      nd: distancia,
+      nd: Math.floor(distancia / Math.max(1, divisor)),
       extras: `<div class="form-group"><label>${loc("PYRO.Mira.Distancia")}</label>
         <input type="number" name="distancia" value="${distancia}" min="0"></div>`
         + (partes ? campoSelect("parte", "PYRO.Mira.Parte", partes, Object.keys(partes)[0]) : "")
@@ -226,10 +230,12 @@ async function janelaDeMira(actor, { limite, distanciaSugerida, alcance, pericia
  * @param {boolean} [opcoes.corpo] o golpe já acertou sem teste (dentro da
  *   zona livre) e o teste só decide se pega na parte mirada. Errar não perde
  *   o golpe: vale a localização do 1d10 do card.
+ * @param {number} [opcoes.divisor] o Preciso da magia divide o ND por ele.
  * @returns {Promise<boolean>} false quando o diálogo foi cancelado.
  */
 export async function rolarMira(actor, { item = null, pericia = null, distancia = null,
-                                         limite = null, alcance = null, mirado = 0, corpo = false } = {}) {
+                                         limite = null, alcance = null, mirado = 0, corpo = false,
+                                         divisor = 1 } = {}) {
   // Sem ficha, ou sem ser dono dela, não há teste: a janela pediria Força de
   // Vontade que o servidor recusaria na hora de gravar.
   if (!actor?.isOwner) return false;
@@ -247,7 +253,8 @@ export async function rolarMira(actor, { item = null, pericia = null, distancia 
     alcance: Number.isFinite(alcance) ? alcance : daArma,
     pericia,
     mirado,
-    corpo
+    corpo,
+    divisor
   });
   if (!mira) return false;
 

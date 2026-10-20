@@ -321,16 +321,17 @@ export function htmlBotaoSobrecarga({
  * @param {string} dados.motivo linha que o card mostra acima do botão.
  * @param {number} [dados.mirado] vantagens guardadas pelo Mirar.
  * @param {boolean} [dados.corpo] golpe de perto: o teste só escolhe a parte.
+ * @param {number} [dados.divisor] o Preciso da magia divide o ND por ele.
  */
 export function htmlBotaoMira({
-  atorUuid, itemUuid, distancia = "", limite = 2, alcance = 0, motivo, mirado = 0, corpo = false
+  atorUuid, itemUuid, distancia = "", limite = 2, alcance = 0, motivo, mirado = 0, corpo = false, divisor = 1
 }) {
   return `<div class="pyro-mira pendente">
     <p>${motivo}</p>
     <button type="button" class="pyro-teste-mira"
             data-ator-uuid="${atorUuid}" data-item-uuid="${itemUuid}"
             data-distancia="${distancia}" data-limite="${limite}" data-alcance="${alcance}"
-            data-mirado="${mirado}" data-corpo="${corpo ? 1 : 0}">
+            data-mirado="${mirado}" data-corpo="${corpo ? 1 : 0}" data-divisor="${divisor}">
       <i class="fa-solid fa-crosshairs"></i> ${loc("PYRO.Mira.Botao")}
     </button>
   </div>`;

@@ -8,12 +8,11 @@
   <section class="frase-area">
     <header class="secao-topo">
       <h3 class="titulo-secao">{{localize "PYRO.Conjurador.Frase"}}</h3>
+      <span class="pyro-item-meta{{#if excedeCirculo}} perigo{{/if}}">{{circuloTexto}}</span>
       {{#if temFrase}}
-      {{#unless fixa}}
       <button type="button" class="botao-secao" data-action="limparFrase">
         <i class="fa-solid fa-eraser"></i> {{localize "PYRO.Conjurador.Limpar"}}
       </button>
-      {{/unless}}
       {{/if}}
     </header>
 
@@ -24,31 +23,27 @@
           {{#if f.cor}}style="--cor-item: var(--pyro-el-{{f.cor}})"{{/if}}>
         <div class="runa-topo">
           <span class="ficha-nome">{{f.nome}}</span>
-          {{#if f.removivel}}
-          <button type="button" class="icone perigo" data-action="removerRuna" data-indice="{{f.indice}}"
+          <button type="button" class="icone perigo" data-action="remover" data-lista="{{f.lista}}" data-posicao="{{f.posicao}}"
                   title="{{localize 'PYRO.Conjurador.RemoverRuna'}}"><i class="fa-solid fa-xmark"></i></button>
-          {{/if}}
         </div>
 
-        <div class="ficha-meta">
-          <span>{{f.tipo}}</span>
-        </div>
+        <div class="ficha-meta"><span>{{f.tipo}}</span></div>
 
         <div class="intencao-ctrl">
-          <button type="button" class="icone" data-action="descerIntencao" data-indice="{{f.indice}}"
+          <button type="button" class="icone" data-action="descer" data-lista="{{f.lista}}" data-posicao="{{f.posicao}}"
                   title="{{localize 'PYRO.Conjurador.MenosIntencao'}}"><i class="fa-solid fa-minus"></i></button>
           <span class="intencao-valor numero" title="{{localize 'PYRO.Magia.Intencao'}}">{{f.intencao}}{{#if f.emprestada}}<span class="emprestada" title="{{localize 'PYRO.Conjurador.Emprestada'}}">+{{f.emprestada}}</span>{{/if}}</span>
-          <button type="button" class="icone" data-action="subirIntencao" data-indice="{{f.indice}}"
+          <button type="button" class="icone" data-action="subir" data-lista="{{f.lista}}" data-posicao="{{f.posicao}}"
                   title="{{localize 'PYRO.Conjurador.MaisIntencao'}}"><i class="fa-solid fa-plus"></i></button>
         </div>
 
         {{#if f.previa}}<p class="ficha-previa">{{f.previa}}</p>{{/if}}
 
-        {{!-- Toque empresta Intenção para uma runa da frase (SRD Magia). --}}
+        {{!-- Toque empresta Intenção para uma runa da magia (SRD 8.7). --}}
         {{#if f.ehToque}}
         {{#if f.alvosToque.length}}
         <label class="ficha-toque"><span class="rotulo">{{localize "PYRO.Conjurador.Reforca"}}</span>
-          <select name="alvoToque.{{f.indice}}">
+          <select name="alvoToque" data-redesenha>
             {{#each f.alvosToque as |a|}}
             <option value="{{a.id}}" {{#if a.ativo}}selected{{/if}}>{{a.nome}}</option>
             {{/each}}
@@ -57,8 +52,8 @@
         {{/if}}
         {{/if}}
 
-        <p class="ficha-custo numero">
-          {{!-- Os recursos custam sempre o mesmo número: ele aparece uma vez só. --}}
+        {{!-- N é a Intenção mais o círculo menos 1 (SRD 8.3). --}}
+        <p class="ficha-custo numero" title="{{localize 'PYRO.Conjurador.CustoN'}} {{f.nCusto}}">
           {{f.custo}} {{localize "PYRO.Recursos.mana"}} · {{localize "PYRO.Recursos.estamina"}}{{#if @root.reforco}} · {{@root.reforcoNome}}{{/if}}
           {{#if f.excesso}}
           <span class="perigo" title="{{localize 'PYRO.Conjurador.AcimaDoLimite'}}">
@@ -70,9 +65,54 @@
         </p>
       </li>
       {{/each}}
+
+      {{#each modificadores as |m|}}
+      <li class="ficha-runa ficha-modificador" title="{{m.dica}}">
+        <div class="runa-topo">
+          <span class="ficha-nome">{{m.nome}}</span>
+          <button type="button" class="icone perigo" data-action="remover" data-lista="modificadores" data-posicao="{{m.posicao}}"
+                  title="{{localize 'PYRO.Conjurador.RemoverRuna'}}"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="ficha-meta"><span>{{localize "PYRO.Runas.modificador"}}</span></div>
+        <div class="intencao-ctrl">
+          <button type="button" class="icone" data-action="descer" data-lista="modificadores" data-posicao="{{m.posicao}}"
+                  title="{{localize 'PYRO.Conjurador.MenosUso'}}"><i class="fa-solid fa-minus"></i></button>
+          <span class="intencao-valor numero" title="{{localize 'PYRO.Conjurador.Usos'}}">{{m.usos}}</span>
+          <button type="button" class="icone" data-action="subir" data-lista="modificadores" data-posicao="{{m.posicao}}"
+                  title="{{localize 'PYRO.Conjurador.MaisUso'}}"><i class="fa-solid fa-plus"></i></button>
+        </div>
+        <label class="ficha-toque"><span class="rotulo">{{localize "PYRO.Conjurador.NaForma"}}</span>
+          <select name="modForma.{{m.posicao}}" data-redesenha>
+            {{#each m.formas as |f|}}
+            <option value="{{f.chave}}" {{#if f.ativo}}selected{{/if}}>{{f.nome}}</option>
+            {{/each}}
+          </select>
+        </label>
+        {{#if m.trocaTipo}}
+        <label class="ficha-toque"><span class="rotulo">{{localize "PYRO.Item.TrocaTipo"}}</span>
+          <select name="modTipo.{{m.posicao}}" data-redesenha>
+            <option value="">{{localize "PYRO.Item.SemTrocaTipo"}}</option>
+            {{#each m.tipos as |t|}}
+            <option value="{{t.chave}}" {{#if t.ativo}}selected{{/if}}>{{t.nome}}</option>
+            {{/each}}
+          </select>
+        </label>
+        {{/if}}
+        <p class="ficha-custo numero">{{localize "PYRO.Conjurador.ModificadorCusto"}}</p>
+      </li>
+      {{/each}}
     </ol>
     {{else}}
     <p class="secao-vazia">{{localize "PYRO.Conjurador.FraseVazia"}}</p>
+    {{/if}}
+
+    {{#if ajusteTexto}}
+    <p class="pyro-nota conjurador-ajuste">{{ajusteTexto}}
+      {{#if podeAjustar}}
+      <button type="button" class="botao-secao" data-action="editarAjuste">
+        <i class="fa-solid fa-sliders"></i> {{localize "PYRO.Conjurador.EditarAjuste"}}</button>
+      {{/if}}
+    </p>
     {{/if}}
   </section>
 
@@ -80,9 +120,7 @@
     <div class="medidor">
       <div class="medidor-topo">
         <span class="rotulo">{{localize "PYRO.Conjurador.GastoTotal"}}</span>
-        <span class="medidor-valor numero {{#if faltaMana}}perigo{{/if}}">
-          {{custoTotal}} / {{manaAtual}}
-        </span>
+        <span class="medidor-valor numero {{#if faltaMana}}perigo{{/if}}">{{custoTotal}} / {{manaAtual}}</span>
       </div>
       <div class="barra barra-mana">
         <div class="barra-preenchida" style="width: {{pctUsada}}%"></div>
@@ -90,9 +128,7 @@
       </div>
       <div class="medidor-topo">
         <span class="rotulo">{{localize "PYRO.Conjurador.GastoEstamina"}}</span>
-        <span class="medidor-valor numero {{#if faltaEstamina}}perigo{{/if}}">
-          {{custoEstamina}} / {{estaminaAtual}}
-        </span>
+        <span class="medidor-valor numero {{#if faltaEstamina}}perigo{{/if}}">{{custoEstamina}} / {{estaminaAtual}}</span>
       </div>
       <div class="barra barra-estamina">
         <div class="barra-preenchida" style="width: {{pctEstaminaUsada}}%"></div>
@@ -101,9 +137,7 @@
       {{#if reforco}}
       <div class="medidor-topo">
         <span class="rotulo">{{reforcoGastoRotulo}}</span>
-        <span class="medidor-valor numero {{#if faltaReforco}}perigo{{/if}}">
-          {{custoReforco}} / {{reforcoAtual}}
-        </span>
+        <span class="medidor-valor numero {{#if faltaReforco}}perigo{{/if}}">{{custoReforco}} / {{reforcoAtual}}</span>
       </div>
       <div class="barra barra-reforco">
         <div class="barra-preenchida" style="width: {{pctReforcoUsado}}%"></div>
@@ -112,11 +146,9 @@
       {{/if}}
       <p class="medidor-nota">
         {{#if faltaMana}}
-        <span class="perigo"><i class="fa-solid fa-triangle-exclamation"></i>
-          {{localize "PYRO.Conjurador.ManaInsuficiente"}}</span>
+        <span class="perigo"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "PYRO.Conjurador.ManaInsuficiente"}}</span>
         {{else if faltaReforco}}
-        <span class="perigo"><i class="fa-solid fa-triangle-exclamation"></i>
-          {{faltaReforcoTexto}}</span>
+        <span class="perigo"><i class="fa-solid fa-triangle-exclamation"></i> {{faltaReforcoTexto}}</span>
         {{else}}
         {{restanteTexto}} · <span class="{{#if faltaEstamina}}perigo{{/if}}">{{estaminaTexto}}</span> · {{acoesTexto}}{{#if dtTexto}} · {{dtTexto}}{{/if}}{{#if maosTexto}} · <span class="{{#if excedeMaos}}perigo{{/if}}">{{maosTexto}}</span>{{/if}}
         {{/if}}
@@ -138,23 +170,17 @@
     </div>
   </section>
 
-  {{!-- Nem toda frase impõe resistência: a DT só entra no card quando esta
-        conjuração usa uma. Magia salva responde isso na ficha dela. --}}
-  {{!-- Gastar o recurso de reforço junto da mana multiplica os efeitos da
-        magia. Só aparece para quem tem o recurso. --}}
   {{#if temReforco}}
   <label class="check-linha" title="{{localize 'PYRO.Conjurador.ReforcoDica'}}">
-    <input type="checkbox" name="reforco" {{checked reforco}} />
+    <input type="checkbox" name="reforco" data-redesenha {{checked reforco}} />
     <span>{{reforcoRotulo}}</span>
   </label>
   {{/if}}
 
-  {{#if perguntaDt}}
   <label class="check-linha" title="{{localize 'PYRO.Magia.UsaDtDica'}}">
-    <input type="checkbox" name="usaDt" {{checked usaDt}} />
+    <input type="checkbox" name="usaDt" data-redesenha {{checked usaDt}} />
     <span>{{localize "PYRO.Magia.UsaDt"}}</span>
   </label>
-  {{/if}}
 
   {{!-- Dano mental não tira Vida: quem conjura escolhe de qual recurso do
         alvo ele sai (SRD §6). --}}
@@ -166,79 +192,61 @@
   {{/if}}
 
   {{#if faltaElemento}}
-  <p class="pyro-aviso"><i class="fa-solid fa-triangle-exclamation"></i>
-    {{localize "PYRO.Conjurador.FaltaElemento"}}</p>
+  <p class="pyro-aviso"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "PYRO.Conjurador.FaltaElemento"}}</p>
   {{/if}}
   {{#if faltaForma}}
-  <p class="pyro-aviso"><i class="fa-solid fa-triangle-exclamation"></i>
-    {{localize "PYRO.Conjurador.FaltaForma"}}</p>
+  <p class="pyro-aviso"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "PYRO.Conjurador.FaltaForma"}}</p>
+  {{/if}}
+  {{#if excedeCirculo}}
+  <p class="pyro-aviso"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "PYRO.Conjurador.CirculoExcedido"}}</p>
   {{/if}}
   {{#if excedeMaos}}
-  <p class="pyro-aviso"><i class="fa-solid fa-hand"></i>
-    {{localize "PYRO.Conjurador.MaosExcedidas"}}</p>
+  <p class="pyro-aviso"><i class="fa-solid fa-hand"></i> {{localize "PYRO.Conjurador.MaosExcedidas"}}</p>
   {{/if}}
 
-  {{!-- Runas conhecidas, por grupo. Em magia salva, só os modificadores
-       seguem disponíveis: temperam a conjuração sem alterar a magia. --}}
+  {{!-- O que dá para pôr na magia: os elementos da ficha, as formas até o
+        círculo máximo e os modificadores do sistema. --}}
   <section class="runas-disponiveis">
-    {{#unless fixa}}
-    {{#if elementos.length}}
     <div class="grupo-runas">
       <h4 class="titulo-secao">{{localize "PYRO.Runas.elemento"}}</h4>
       <div class="chips">
         {{#each elementos as |r|}}
-        <button type="button" class="chip{{#if r.cor}} com-cor{{/if}}" data-action="adicionarRuna"
-                data-runa-id="{{r.id}}" {{#if r.cor}}style="--cor-item: var(--pyro-el-{{r.cor}})"{{/if}}
-                title="{{r.limiteTexto}}" {{#if r.usada}}disabled{{/if}}>
-          {{r.nome}}
-        </button>
+        <button type="button" class="chip{{#if r.cor}} com-cor{{/if}}" data-action="adicionarRuna" data-id="{{r.id}}"
+                {{#if r.cor}}style="--cor-item: var(--pyro-el-{{r.cor}})"{{/if}}
+                title="{{localize 'PYRO.Uso.Nivel'}} {{r.nivel}}" {{#if r.usada}}disabled{{/if}}>{{r.nome}}</button>
         {{/each}}
       </div>
     </div>
-    {{/if}}
 
-    {{#if formas.length}}
     <div class="grupo-runas">
       <h4 class="titulo-secao">{{localize "PYRO.Runas.forma"}}</h4>
       <div class="chips">
-        {{#each formas as |r|}}
-        <button type="button" class="chip" data-action="adicionarRuna" data-runa-id="{{r.id}}"
-                title="{{#if r.bloqueada}}{{localize 'PYRO.Conjurador.SemMaosLivres'}}{{else}}{{r.limiteTexto}}{{/if}}"
-                {{#if r.usada}}disabled{{/if}}{{#if r.bloqueada}}disabled{{/if}}>
-          {{r.nome}}
+        {{#each formas as |f|}}
+        <button type="button" class="chip" data-action="adicionarForma" data-chave="{{f.chave}}"
+                title="{{#if f.alta}}{{localize 'PYRO.Conjurador.CirculoAlto'}}{{else if f.semMaos}}{{localize 'PYRO.Conjurador.SemMaosLivres'}}{{else}}{{localize 'PYRO.Conjurador.CirculoBase'}} {{f.circulo}}{{/if}}"
+                {{#if f.usada}}disabled{{/if}}{{#if f.alta}} disabled{{/if}}{{#if f.semMaos}} disabled{{/if}}>
+          {{f.nome}} <span class="numero">{{f.circulo}}</span>
         </button>
         {{/each}}
       </div>
     </div>
-    {{/if}}
-    {{/unless}}
 
-    {{#if modificadores.length}}
     <div class="grupo-runas">
       <h4 class="titulo-secao">{{localize "PYRO.Runas.modificador"}}</h4>
       <div class="chips">
-        {{#each modificadores as |r|}}
-        <button type="button" class="chip" data-action="adicionarRuna" data-runa-id="{{r.id}}"
-                title="{{#if r.bloqueada}}{{localize 'PYRO.Conjurador.SemMaosLivres'}}{{else}}{{r.limiteTexto}}{{/if}}"
-                {{#if r.usada}}disabled{{/if}}{{#if r.bloqueada}}disabled{{/if}}>
-          {{r.nome}}
-        </button>
+        {{#each listaDeModificadores as |m|}}
+        <button type="button" class="chip" data-action="adicionarModificador" data-chave="{{m.chave}}"
+                title="{{#if m.semForma}}{{localize 'PYRO.Conjurador.ModificadorSemForma'}}{{else if m.alto}}{{localize 'PYRO.Conjurador.CirculoAlto'}}{{else}}{{m.dica}}{{/if}}"
+                {{#if m.semForma}}disabled{{/if}}{{#if m.alto}} disabled{{/if}}>{{m.nome}}</button>
         {{/each}}
       </div>
     </div>
-    {{/if}}
   </section>
 
   <footer class="conjurador-rodape">
-    {{#if fixa}}
-    <span class="display ficha-nome">{{nomeMagia}}</span>
-    {{else}}
-    <input type="text" name="nomeMagia" placeholder="{{localize 'PYRO.Conjurador.NomePlaceholder'}}" />
-    <label class="check-linha"><input type="checkbox" name="rolarDano" checked />
+    <input type="text" name="nome" placeholder="{{localize 'PYRO.Conjurador.NomePlaceholder'}}" />
+    <label class="check-linha"><input type="checkbox" name="rolarDano" {{checked rolarDano}} />
       <span>{{localize "PYRO.Conjurador.RolarDano"}}</span></label>
-    <label class="check-linha"><input type="checkbox" name="salvar" />
-      <span>{{localize "PYRO.Conjurador.Salvar"}}</span></label>
-    {{/if}}
     <button type="submit" class="botao-principal" {{#unless podeConjurar}}disabled{{/unless}}>
       <i class="fa-solid fa-wand-sparkles"></i> {{localize "PYRO.Conjurador.Conjurar"}}
     </button>

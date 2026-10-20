@@ -609,117 +609,90 @@ export class FeiticoData extends BaseItemData {
 
 /* ---------------------------- Runa ------------------------------------------ */
 
-export class RunaData extends BaseItemData {
-  static defineSchema() {
-    return {
-      ...super.defineSchema(),
-      tipoRuna: str("elemento", { choices: Object.keys(PYRO.tiposRuna) }),
-      // Subtipo depende do tipoRuna; a ficha filtra as opções (e as afinidades
-      // do mago limitam os elementos disponíveis).
-      subtipo: str("fogo"),
-      // A palavra/gesto em si ("Chamas", "Brasa").
-      palavra: str(""),
-      // Subjulgar: a rolagem compara com a vida do alvo, sem dano direto.
-      // Nasce ligado no elemento Morte; magias de morte utilitárias desligam.
-      subjulgar: new fields.BooleanField({ initial: false }),
-      // Gestos ocupam mãos; a frase inteira não pode passar das mãos livres.
-      maos: num(1, { min: 0 }),
-      // Tipo de dano sobreposto: vazio usa o padrão do elemento (SRD permite
-      // trocar para tipos físicos via gestos).
-      tipoDano: str(""),
-      /*
-       * Gesto modificador que troca o tipo do dano da frase inteira (SRD
-       * 8.6): só dano físico muda, e só para outro físico. Vazio não troca
-       * nada. Ver tipoDanoDaRuna em magia.mjs.
-       */
-      trocaTipoDano: str(""),
-      /*
-       * O que esta runa produz por Intenção:
-       *   valor = floor(base + porIntencao x (Intenção - 1))
-       * faces > 0 rola (valor)d(faces); faces 0 é um número plano (metros,
-       * alvos, rodadas). Nasce preenchido pelas regras do elemento/gesto e
-       * fica editável aqui — as magias montadas leem daqui.
-       */
-      scalings: new fields.ArrayField(new fields.SchemaField({
-        nome: new fields.StringField({ required: true, initial: "" }),
-        base: dec(0),
-        porIntencao: dec(0),
-        faces: num(0, { min: 0 })
-      }), { initial: [] })
-    };
-  }
-
-  /** Elementos são verbais; formas e modificadores são gestos (somáticos). */
-  get somatica() {
-    return this.tipoRuna !== "elemento";
-  }
-}
-
-/* ---------------------------- Magia (grimório) ------------------------------- */
+/**
+ * Escalonamento de runa ou forma:
+ *   valor = floor(base + porIntencao x (Intenção - 1))
+ * faces > 0 rola (valor)d(faces); faces 0 é um número plano (metros, alvos,
+ * rodadas). Fracionado arredonda em meios metros, para a medida que começa
+ * em 0,5 (o Anel) não sumir no arredondamento.
+ */
+export const campoDeScalings = () => new fields.ArrayField(new fields.SchemaField({
+  nome: new fields.StringField({ required: true, initial: "" }),
+  base: dec(0),
+  porIntencao: dec(0),
+  faces: num(0, { min: 0 }),
+  fracionado: new fields.BooleanField({ initial: false })
+}), { initial: [] });
 
 /**
- * Uma frase rúnica salva. As Intenções são escolhidas a cada conjuração; os
- * escalonamentos entram como uma CÓPIA dos da runa no momento de salvar, e
- * ficam editáveis aqui — esta magia pode se comportar diferente da runa solta.
+ * Com o que o alvo resiste à magia. A perícia é guardada pelo NOME, e não por
+ * id: quem rola é o alvo, e a perícia é da ficha dele. Quem não a tem rola
+ * sem treino. Mais de uma entrada é escolha de quem resiste. Lista vazia é
+ * magia que só anuncia a DT.
  */
-export class MagiaData extends BaseItemData {
-  /** Magias sobem de nível pelas conjurações, na tabela de magia e técnica. */
+export const campoDeResistencias = () => new fields.ArrayField(new fields.SchemaField({
+  pericia: str(""),
+  atributo: str("sab", { choices: Object.keys(PYRO.atributos) })
+}));
+
+/**
+ * Runa da ficha: um elemento (a palavra, verbal) ou um gesto de forma.
+ *
+ * O elemento sobe de nível pelo uso (SRD 4.6), e o nível dele abre círculos
+ * acima da DET (SRD 8.4). A forma não precisa ser aprendida: a da ficha só
+ * personaliza os números de uma forma do sistema, ou cria uma nova.
+ *
+ * Os ajustes por gesto ficam aqui, no elemento: o que muda quando ele é
+ * conjurado com o Cone, com o Toque. Assim a combinação não vira um item
+ * novo. A combinação de duas runas é da ficha do ator (ver
+ * CriaturaData.combinacoes), porque pertence às duas.
+ */
+export class RunaData extends BaseItemData {
+  /** O elemento sobe de nível pelas conjurações, na tabela de magia e técnica. */
   static TRILHA_AVANCO = "magiaTecnica";
 
   static defineSchema() {
     return {
       ...super.defineSchema(),
+      tipoRuna: str("elemento", { choices: Object.keys(PYRO.tiposRuna) }),
+      // O elemento da tabela (PYRO.elementos). As afinidades do mago limitam
+      // os que ele pode escrever.
+      subtipo: str("fogo"),
+      // A palavra em si ("Chamas", "Brasa").
+      palavra: str(""),
+      // Subjulgar: a rolagem compara com a vida do alvo, sem dano direto.
+      // Nasce ligado no elemento Morte; magias de morte utilitárias desligam.
+      subjulgar: new fields.BooleanField({ initial: false }),
+      // Gestos ocupam mãos. A magia inteira não pode passar das mãos livres.
+      maos: num(1, { min: 0 }),
+      // Tipo de dano próprio: vazio usa o padrão do elemento.
+      tipoDano: str(""),
+      scalings: campoDeScalings(),
       progresso: nivelPorUso(0),
       /*
-       * A magia impõe um teste de resistência? Escolhido na conjuração que a
-       * salvou e editável aqui depois. Nem toda frase pede resistência, e a
-       * DT no card de uma que não pede só confunde a mesa.
+       * A magia desta runa impõe um teste de resistência? Nem toda magia pede
+       * (um muro de pedra não pede teste de ninguém), e a DT no card de uma
+       * que não pede só confunde a mesa.
        */
       usaDt: new fields.BooleanField({ initial: true }),
+      resistencias: campoDeResistencias(),
       /*
-       * Com o que o alvo resiste. A perícia é guardada pelo NOME, e não por
-       * id: quem rola é o alvo, e a perícia é da ficha dele — "Vontade" na
-       * magia de mente encontra a Vontade de quem foi atingido, e quem não a
-       * tem rola sem treino, com o ND dobrado acima de 10, como em qualquer
-       * perícia. Lista vazia é magia que só anuncia a DT.
-       *
-       * Mais de uma entrada é escolha de quem resiste: o vento que derruba
-       * aceita Atletismo (FOR) de quem se firma e Reflexos (AGI) de quem sai
-       * da frente, e a janela do teste pergunta qual vai ser.
+       * Ajustes por gesto: { chaveDaForma: ajuste }. O ajuste guarda o que
+       * muda nesta runa quando ela sai com aquela forma, e só os campos que
+       * mudam: scalings (os da runa), formaScalings (os da forma), tipoDano,
+       * subjulgar, usaDt, resistencias. Ver ajusteDaFrase em magia.mjs.
        */
-      resistencias: new fields.ArrayField(new fields.SchemaField({
-        pericia: str(""),
-        atributo: str("sab", { choices: Object.keys(PYRO.atributos) })
-      })),
-      runas: new fields.ArrayField(new fields.SchemaField({
-        // Vazio na magia de compêndio: a runa é achada pelo nome (ver runaDaMagia).
-        itemId: new fields.StringField({ required: true, initial: "" }),
-        nome: new fields.StringField({ required: true }),
-        subjulgar: new fields.BooleanField({ initial: false }),
-        tipoDano: new fields.StringField({ required: true, initial: "" }),
-        scalings: new fields.ArrayField(new fields.SchemaField({
-          nome: new fields.StringField({ required: true, initial: "" }),
-          base: dec(0),
-          porIntencao: dec(0),
-          faces: num(0, { min: 0 })
-        }), { initial: [] })
-      })),
-      area: campoDeArea()
+      gestos: new fields.ObjectField({ initial: {} }),
+      // Gesto de forma: a forma do sistema que ele personaliza ("" cria uma
+      // forma nova) e o círculo base da forma nova.
+      forma: str(""),
+      circulo: num(1, { min: 1, max: PYRO.CIRCULO_MAX })
     };
   }
 
-  prepareDerivedData() {
-    /*
-     * O nome na referência é um retrato de quando a magia foi salva. Em
-     * memória ele acompanha a runa atual, para renomear a runa refletir na
-     * lista do grimório na hora; o _onUpdate da runa regrava o retrato.
-     */
-    const actor = this.parent?.actor;
-    if (!actor) return;
-    for (const ref of this.runas ?? []) {
-      const runa = actor.items.get(ref.itemId);
-      if (runa?.name && ref.nome !== runa.name) ref.nome = runa.name;
-    }
+  /** Elementos são verbais; formas são gestos (somáticos). */
+  get somatica() {
+    return this.tipoRuna !== "elemento";
   }
 }
 

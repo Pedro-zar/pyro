@@ -1,0 +1,112 @@
+<div class="ajuste-corpo">
+  <p class="pyro-nota">{{ondeFica}}</p>
+
+  <div class="grade-campos">
+    <label class="campo largo"><span class="rotulo">{{localize "PYRO.Ajuste.Forma"}}</span>
+      <select name="gesto" data-troca>
+        {{#each formas as |f|}}
+        <option value="{{f.chave}}" {{#if f.ativo}}selected{{/if}}>{{f.nome}}</option>
+        {{/each}}
+      </select></label>
+    {{#if escolheOutra}}
+    <label class="campo largo"><span class="rotulo">{{localize "PYRO.Ajuste.ComOutra"}}</span>
+      <select name="outra" data-troca>
+        {{#each outras as |o|}}
+        <option value="{{o.id}}" {{#if o.ativo}}selected{{/if}}>{{o.nome}}</option>
+        {{/each}}
+      </select></label>
+    {{/if}}
+  </div>
+
+  {{#each runas as |r|}}
+  <section class="bloco ajuste-runa">
+    <h4 class="titulo-secao">{{r.nome}}</h4>
+    <div class="scaling-cabecalho">
+      <span class="rotulo">{{localize "PYRO.Item.ScalingNome"}}</span>
+      <span class="rotulo">{{localize "PYRO.Item.Base"}}</span>
+      <span class="rotulo">{{localize "PYRO.Item.PorIntencao"}}</span>
+      <span class="rotulo">{{localize "PYRO.Item.Faces"}}</span>
+      <span></span>
+    </div>
+    {{#each r.scalings as |sc si|}}
+    <div class="scaling-linha">
+      <input type="text" name="r.{{r.id}}.sc.{{si}}.nome" value="{{sc.nome}}" data-previa />
+      <input type="number" step="any" name="r.{{r.id}}.sc.{{si}}.base" value="{{sc.base}}" data-previa />
+      <input type="number" step="any" name="r.{{r.id}}.sc.{{si}}.porIntencao" value="{{sc.porIntencao}}" data-previa />
+      <input type="number" name="r.{{r.id}}.sc.{{si}}.faces" value="{{sc.faces}}" min="0" data-previa />
+      <button type="button" class="icone perigo" data-action="menosLinha" data-alvo="{{r.id}}" data-indice="{{si}}"
+              title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    {{/each}}
+    <button type="button" class="botao-secao" data-action="maisLinha" data-alvo="{{r.id}}">
+      <i class="fa-solid fa-plus"></i> {{localize "PYRO.Ajuste.MaisLinha"}}</button>
+    <div class="grade-campos">
+      {{#if r.rola}}
+      <label class="campo largo"><span class="rotulo">{{localize "PYRO.Item.TipoDano"}}</span>
+        <select name="r.{{r.id}}.tipoDano" data-previa>
+          {{#each r.tipos as |t|}}
+          <option value="{{t.chave}}" {{#if t.ativo}}selected{{/if}}>{{t.nome}}</option>
+          {{/each}}
+        </select></label>
+      {{/if}}
+      {{#if r.podeSubjulgar}}
+      <label class="check-linha"><input type="checkbox" name="r.{{r.id}}.subjulgar" data-previa {{checked r.subjulgar}} />
+        <span>{{localize "PYRO.Item.Subjulgar"}}</span></label>
+      {{/if}}
+    </div>
+  </section>
+  {{/each}}
+
+  <section class="bloco ajuste-forma">
+    <h4 class="titulo-secao">{{formaNome}}</h4>
+    {{#each formaScalings as |sc si|}}
+    <div class="scaling-linha">
+      <input type="text" name="f.sc.{{si}}.nome" value="{{sc.nome}}" data-previa />
+      <input type="number" step="any" name="f.sc.{{si}}.base" value="{{sc.base}}" data-previa />
+      <input type="number" step="any" name="f.sc.{{si}}.porIntencao" value="{{sc.porIntencao}}" data-previa />
+      <input type="number" name="f.sc.{{si}}.faces" value="{{sc.faces}}" min="0" data-previa />
+      <button type="button" class="icone perigo" data-action="menosLinha" data-alvo="forma" data-indice="{{si}}"
+              title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    {{/each}}
+    <button type="button" class="botao-secao" data-action="maisLinha" data-alvo="forma">
+      <i class="fa-solid fa-plus"></i> {{localize "PYRO.Ajuste.MaisLinha"}}</button>
+  </section>
+
+  <section class="bloco ajuste-resistencia">
+    <label class="check-linha" title="{{localize 'PYRO.Magia.UsaDtDica'}}">
+      <input type="checkbox" name="usaDt" {{checked usaDt}} />
+      <span>{{localize "PYRO.Magia.UsaDt"}}</span></label>
+    {{#each resistencias as |res|}}
+    <div class="grade-campos">
+      <label class="campo largo"><span class="rotulo">{{localize "PYRO.Ajuste.Pericia"}}</span>
+        <input type="text" name="res.{{res.i}}.pericia" value="{{res.pericia}}" /></label>
+      <label class="campo"><span class="rotulo">{{localize "PYRO.Pericia.Atributo"}}</span>
+        <select name="res.{{res.i}}.atributo">
+          {{#each res.atributos as |a|}}
+          <option value="{{a.chave}}" {{#if a.ativo}}selected{{/if}}>{{a.nome}}</option>
+          {{/each}}
+        </select></label>
+      <button type="button" class="icone perigo" data-action="menosResistencia" data-indice="{{res.i}}"
+              title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    {{/each}}
+    <button type="button" class="botao-secao" data-action="maisResistencia">
+      <i class="fa-solid fa-plus"></i> {{localize "PYRO.Ajuste.MaisResistencia"}}</button>
+  </section>
+
+  <section class="bloco ajuste-previa">
+    <h4 class="titulo-secao">{{localize "PYRO.Ajuste.Previa"}}</h4>
+    {{#each previa as |p|}}
+    <p><strong>{{localize "PYRO.Magia.Intencao"}} {{p.intencao}}</strong> · <span class="pyro-nota">{{p.custo}}</span><br>
+      {{#each p.linhas as |l|}}<span>{{l.nome}}: {{l.texto}}</span>{{#unless @last}} · {{/unless}}{{/each}}</p>
+    {{/each}}
+  </section>
+
+  <footer class="conjurador-rodape">
+    {{#if existe}}
+    <button type="button" data-action="restaurar"><i class="fa-solid fa-rotate-left"></i> {{localize "PYRO.Ajuste.Restaurar"}}</button>
+    {{/if}}
+    <button type="submit" class="botao-principal"><i class="fa-solid fa-floppy-disk"></i> {{localize "PYRO.Ajuste.Salvar"}}</button>
+  </footer>
+</div>

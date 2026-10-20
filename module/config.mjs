@@ -288,52 +288,102 @@ PYRO.construirAfinidades = () => {
 PYRO.afinidades = {};
 
 /**
- * Gestos nomeados pelo SRD (Tabela de Formas e de Gestos Modificadores). Os
- * números de cada um vivem na runa do compêndio; estas tabelas existem para o
- * sistema reconhecer o gesto pelo nome que a mesa escreveu. Só três mudam o
- * comportamento da conjuração (ver GESTOS_COM_REGRA em magia.mjs): Toque
- * empresta Intenção, Longo sobe passos de alcance e Dividir reparte o dano.
+ * Formas da magia (SRD 8.7). Não precisam ser aprendidas: toda forma cujo
+ * círculo base cabe no círculo máximo de quem conjura está disponível. Um
+ * gesto de forma posto na ficha só personaliza os números da forma de mesma
+ * chave, ou cria uma forma nova (ver formasDisponiveis em magia.mjs).
+ *
+ *   circulo    círculo base. Soma no círculo da magia e nas ações.
+ *   scalings   o que a Intenção da forma rende, no formato das runas.
+ *   area       a forma que o botão de área põe no mapa, com a medida tirada
+ *              do escalonamento de mesmo nome.
+ *   amplo      o que o modificador Amplo faz nela (SRD 8.8): raio em volta do
+ *              alvo, grossura da linha, raio a mais ou abertura do cone.
+ *   dividir    "alvos" soma alvos com dano cheio, "area" reparte a área em
+ *              pedaços menores. Sem a chave a forma não se divide (a Aura).
  */
-PYRO.formas = {
-  projetil: { label: "PYRO.Formas.projetil" },
-  explosao: { label: "PYRO.Formas.explosao" },
-  cone:     { label: "PYRO.Formas.cone" },
-  linha:    { label: "PYRO.Formas.linha" },
-  muro:     { label: "PYRO.Formas.muro" },
-  aura:     { label: "PYRO.Formas.aura" },
-  toque:    { label: "PYRO.Formas.toque" }
+PYRO.formasMagia = {
+  projetil: {
+    label: "PYRO.Formas.projetil", circulo: 1, amplo: "raioAlvo", dividir: "alvos",
+    scalings: [{ nome: "PYRO.Scaling.Alcance", base: 6, porIntencao: 4, faces: 0 }]
+  },
+  toque: {
+    label: "PYRO.Formas.toque", circulo: 1, amplo: "raioAlvo", dividir: "alvos",
+    scalings: [{ nome: "PYRO.Scaling.IntencaoExtra", base: 0, porIntencao: 1, faces: 0 }]
+  },
+  linha: {
+    label: "PYRO.Formas.linha", circulo: 2, amplo: "grossura", dividir: "area",
+    area: { tipo: "linha", medida: "comprimento" },
+    scalings: [{ nome: "PYRO.Scaling.Comprimento", base: 6, porIntencao: 4, faces: 0 }]
+  },
+  anel: {
+    label: "PYRO.Formas.anel", circulo: 2, dividir: "area",
+    area: { tipo: "circulo", medida: "raioInterno", soma: "grossura" },
+    scalings: [
+      { nome: "PYRO.Scaling.RaioInterno", base: 0.5, porIntencao: 1, faces: 0, fracionado: true },
+      { nome: "PYRO.Scaling.Grossura", base: 1, porIntencao: 0, faces: 0 }
+    ]
+  },
+  cone: {
+    label: "PYRO.Formas.cone", circulo: 3, amplo: "abertura", dividir: "area",
+    area: { tipo: "cone", medida: "comprimento" },
+    scalings: [{ nome: "PYRO.Scaling.Comprimento", base: 2, porIntencao: 1, faces: 0 }]
+  },
+  aura: {
+    label: "PYRO.Formas.aura", circulo: 3, amplo: "raio",
+    area: { tipo: "circulo", medida: "raio", presa: true },
+    scalings: [{ nome: "PYRO.Scaling.Raio", base: 1, porIntencao: 1, faces: 0 }]
+  },
+  esfera: {
+    label: "PYRO.Formas.esfera", circulo: 4, amplo: "raio", dividir: "area",
+    area: { tipo: "circulo", medida: "raio" },
+    scalings: [
+      { nome: "PYRO.Scaling.Raio", base: 1, porIntencao: 1, faces: 0 },
+      { nome: "PYRO.Scaling.Alcance", base: 6, porIntencao: 2, faces: 0 }
+    ]
+  },
+  imbuir: {
+    label: "PYRO.Formas.imbuir", circulo: 2,
+    scalings: [{ nome: "PYRO.Scaling.DuracaoSegundos", base: 30, porIntencao: 30, faces: 0 }]
+  },
+  muro: {
+    label: "PYRO.Formas.muro", circulo: 2, dividir: "area",
+    area: { tipo: "linha", medida: "comprimento" },
+    scalings: [
+      { nome: "PYRO.Scaling.Comprimento", base: 3, porIntencao: 2, faces: 0 },
+      { nome: "PYRO.Scaling.Alcance", base: 6, porIntencao: 0, faces: 0 }
+    ]
+  }
 };
-
-PYRO.modificadores = {
-  amplo:       { label: "PYRO.Modificadores.amplo" },
-  longo:       { label: "PYRO.Modificadores.longo" },
-  persistente: { label: "PYRO.Modificadores.persistente" },
-  preciso:     { label: "PYRO.Modificadores.preciso" },
-  dividir:     { label: "PYRO.Modificadores.dividir" }
-};
-
-/** Gestos que o sistema conhece pelo nome, de qualquer um dos dois tipos. */
-PYRO.gestosNomeados = () => ({ ...PYRO.formas, ...PYRO.modificadores });
 
 /**
- * Passos de alcance (SRD Atributos): toque, estendido, curto, médio, longo,
- * distante e os degraus sem nome. É a escada que o gesto Longo percorre.
+ * Gestos modificadores (SRD 8.8). Não têm Intenção nem custo próprio: cada
+ * uso soma 1 ao círculo da magia, e cada um afeta uma forma escolhida. A
+ * regra de cada um mora em calcular (magia.mjs), pela chave.
+ *
+ * A lista é o padrão do sistema. Modificadores próprios do mestre entram
+ * depois, pelas configurações. A regra "trocaTipo" já é entendida pelo
+ * cálculo: um modificador com ela troca o dano físico da magia por outro
+ * físico escolhido na conjuração (SRD 8.6).
  */
-PYRO.passosDeAlcance = [1, 3, 6, 20, 60, 200, 500, 1500, 3000, 5000, 10000];
-
-/**
- * Sobe um alcance em metros pela escada dos passos. O degrau de partida é o
- * maior que ainda cabe no alcance atual, então um projétil de 10m parte do
- * curto (6m) e um passo o leva ao médio (20m).
- */
-PYRO.subirAlcance = (metros, passos) => {
-  const n = Math.round(Number(passos) || 0);
-  if (n <= 0) return metros;
-  const escada = PYRO.passosDeAlcance;
-  let i = 0;
-  while (i + 1 < escada.length && escada[i + 1] <= metros) i++;
-  return escada[Math.min(escada.length - 1, i + n)];
+PYRO.modificadoresMagia = {
+  dividir:     { label: "PYRO.Modificadores.dividir",     dica: "PYRO.Modificadores.Dica.dividir" },
+  amplo:       { label: "PYRO.Modificadores.amplo",       dica: "PYRO.Modificadores.Dica.amplo" },
+  persistente: { label: "PYRO.Modificadores.persistente", dica: "PYRO.Modificadores.Dica.persistente" },
+  potente:     { label: "PYRO.Modificadores.potente",     dica: "PYRO.Modificadores.Dica.potente" },
+  longo:       { label: "PYRO.Modificadores.longo",       dica: "PYRO.Modificadores.Dica.longo" },
+  preciso:     { label: "PYRO.Modificadores.preciso",     dica: "PYRO.Modificadores.Dica.preciso" },
+  aprimorado:  { label: "PYRO.Modificadores.aprimorado",  dica: "PYRO.Modificadores.Dica.aprimorado" }
 };
+
+/** O maior círculo de magia que existe (SRD 8.4). */
+PYRO.CIRCULO_MAX = 9;
+
+/** A cada tantos níveis de uma runa, o círculo máximo dela sobe 1 (SRD 8.4). */
+PYRO.NIVEIS_POR_CIRCULO = 5;
+
+/** Quanto o Aprimorado soma na DT da magia por uso (SRD 8.8). */
+PYRO.ND_POR_APRIMORADO = 5;
 
 /**
  * Intenções que o card entrega em um clique.
@@ -390,7 +440,7 @@ PYRO.condicoesDeTraco = {
 PYRO.iconePorTipo = {
   arma: "arma", equipamento: "equipamento", consumivel: "consumivel",
   habilidade: "habilidade", tecnica: "tecnica", pericia: "pericia",
-  magia: "magia", runa: "runa", caminho: "caminho", feitico: "feitico"
+  runa: "runa", caminho: "caminho", feitico: "feitico"
 };
 
 /**
@@ -400,10 +450,10 @@ PYRO.iconePorTipo = {
  */
 PYRO.icone = nome => caminho(`icons/${nome}.svg`);
 
+/** Runas da ficha: elementos (verbais) e gestos de forma (ver PYRO.formasMagia). */
 PYRO.tiposRuna = {
-  elemento:    "PYRO.Runas.elemento",
-  forma:       "PYRO.Runas.forma",
-  modificador: "PYRO.Runas.modificador"
+  elemento: "PYRO.Runas.elemento",
+  forma:    "PYRO.Runas.forma"
 };
 
 /** Custo de mana de uma Intenção N: soma triangular N(N+1)/2. */
@@ -453,8 +503,7 @@ PYRO.recursosCustom = foundry.utils.deepClone(PYRO.recursosCustomPadrao);
 /*
  * Reforço de magia: quem tem o recurso pode gastá-lo junto da conjuração,
  * na mesma quantidade da mana, e os números da magia saem como se a
- * Intenção fosse multiplicada pelo fator. É o mesmo multiplicador que a
- * língua élfica dá às runas, e os dois se somam multiplicando.
+ * Intenção fosse multiplicada pelo fator.
  */
 PYRO.reforcoDeMagia = { recurso: "energiaNatural", fator: 2 };
 

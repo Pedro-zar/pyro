@@ -4,7 +4,6 @@
  */
 import { PYRO } from "../config.mjs";
 import { ConjuradorApp } from "../apps/conjurador.mjs";
-import { runaDaMagia } from "../magia.mjs";
 import { NovoCaminhoApp } from "../apps/novo-caminho.mjs";
 import { textosDoCustoDaEscala } from "../escala.mjs";
 import { GuiaAcoesApp } from "../apps/guia-acoes.mjs";
@@ -535,54 +534,26 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
     const runas = await this.#linhas(porTipo("runa"), item => {
       const sys = item.system;
-      const subtipo = sys.tipoRuna === "elemento"
-        ? loc(PYRO.elementos[sys.subtipo]?.label ?? "") : "";
-      // "Elemento: raio" quando há elemento; gesto e modificador ficam só com
-      // o nome do tipo.
+      const ehElemento = sys.tipoRuna === "elemento";
+      const subtipo = ehElemento ? loc(PYRO.elementos[sys.subtipo]?.label ?? "") : "";
+      // "Elemento: raio" quando há elemento; o gesto diz o círculo da forma.
       const tipo = loc(PYRO.tiposRuna[sys.tipoRuna] ?? "");
-      const detalheTexto = subtipo ? `${tipo}: ${subtipo.toLocaleLowerCase()}` : tipo;
+      const circulo = PYRO.formasMagia[sys.forma]?.circulo ?? sys.circulo;
+      const detalheTexto = subtipo ? `${tipo}: ${subtipo.toLocaleLowerCase()}`
+        : `${tipo} · ${game.i18n.format("PYRO.Magia.CirculoN", { n: circulo })}`;
       return {
         // Marcador lateral com a cor do elemento: ajuda a varrer a lista.
-        cor: sys.tipoRuna === "elemento" && PYRO.elementos[sys.subtipo] ? sys.subtipo : null,
+        cor: ehElemento && PYRO.elementos[sys.subtipo] ? sys.subtipo : null,
         detalhes: detalheUnico(detalheTexto),
-        cauda: [],
+        // O elemento sobe de nível pelo uso, e o nível abre círculos (SRD 8.4).
+        cauda: ehElemento ? [{
+          texto: `${loc("PYRO.Uso.NivelAbrev")} ${sys.progresso.nivel}`,
+          classe: "col-curto", dica: loc("PYRO.Uso.Nivel")
+        }] : [],
         resumo: [
           { label: loc("PYRO.Item.TipoRuna"), valor: loc(PYRO.tiposRuna[sys.tipoRuna] ?? "") },
           ...(subtipo ? [{ label: loc("PYRO.Item.Subtipo"), valor: subtipo }] : []),
           { label: loc("PYRO.Item.Palavra"), valor: sys.palavra || "—" }
-        ]
-      };
-    });
-
-    const magias = await this.#linhas(porTipo("magia"), item => {
-      const runasTexto = item.system.runas.map(r => r.nome).join(" · ");
-      // Cores dos elementos das runas: uma vira friso, várias viram gradiente.
-      const cores = [];
-      for (const ref of item.system.runas) {
-        const runa = runaDaMagia(actor, ref);
-        const sub = runa?.system.tipoRuna === "elemento" ? runa.system.subtipo : null;
-        if (sub && PYRO.elementos[sub] && !cores.includes(sub)) cores.push(sub);
-      }
-      const escalas = item.system.runas.flatMap(r =>
-        (r.scalings ?? []).map(sc => `${r.nome}: ${sc.nome} ${sc.base}${sc.porIntencao ? `+${sc.porIntencao}/int` : ""}${sc.faces ? `d${sc.faces}` : ""}`)
-      );
-      return {
-        cor: cores.length === 1 ? cores[0] : null,
-        // Vertical para o friso; horizontal para o lavado do hover.
-        grad: cores.length > 1
-          ? `linear-gradient(180deg, ${cores.map(c => `var(--pyro-el-${c})`).join(", ")})`
-          : null,
-        gradH: cores.length > 1
-          ? `linear-gradient(90deg, ${cores.map(c => `var(--pyro-el-${c})`).join(", ")})`
-          : null,
-        detalhes: [{ texto: runasTexto, classe: "" }],
-        cauda: [{
-          texto: `${loc("PYRO.Uso.NivelAbrev")} ${item.system.progresso.nivel}`,
-          classe: "col-curto", dica: loc("PYRO.Uso.Nivel")
-        }],
-        resumo: [
-          { label: loc("PYRO.Item.RunasDaMagia"), valor: runasTexto || "—" },
-          ...(escalas.length ? [{ label: loc("PYRO.Item.ScalingNome"), valor: escalas.join(" · ") }] : [])
         ]
       };
     });
@@ -627,12 +598,12 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
      * Favoritos: reaproveita as linhas já montadas — o mesmo item aparece na
      * lista de origem e na seção Favoritos da aba Combate.
      */
-    const favoritaveis = ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "feitico", "magia", "pericia"];
+    const favoritaveis = ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "feitico", "runa", "pericia"];
     const favIds = new Set(actor.items
       .filter(i => favoritaveis.includes(i.type) && i.getFlag(SYSTEM_ID, "favorito"))
       .map(i => i.id));
     const favoritos = [
-      ...pericias, ...tecnicas, ...habilidades, ...habilidadesCaminho, ...feiticos, ...magias,
+      ...pericias, ...tecnicas, ...habilidades, ...habilidadesCaminho, ...feiticos, ...runas,
       ...armas, ...equipamentos, ...municoes, ...artefatos, ...arcanos,
       ...mochilas, ...consumiveis
     ].filter(l => favIds.has(l.id));
@@ -679,12 +650,6 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         colNome: loc("PYRO.Col.feitico"),
         colunas: [col("formula", "")],
         cauda: [col("acoes", "col-curto")],
-        legIcones: "leg-icones-1"
-      }),
-      magias: secao("magias", magias, {
-        colNome: loc("PYRO.Col.magia"),
-        colunas: [col("runas", "")],
-        cauda: [col("nivel", "col-curto")],
         legIcones: "leg-icones-1"
       }),
       runas: secao("runas", runas, { semLegenda: true }),
@@ -1274,7 +1239,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
    * detalhes (colunas), linha2, resumo (pares label/valor) e flags de equipar.
    */
   async #linhas(itens, montar) {
-    const usaveis = ["arma", "consumivel", "habilidade", "tecnica", "feitico", "magia", "runa", "pericia"];
+    const usaveis = ["arma", "consumivel", "habilidade", "tecnica", "feitico", "runa", "pericia"];
     return Promise.all(itens.map(async item => ({
       id: item.id,
       img: item.img,
@@ -1283,8 +1248,9 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       cauda: [],
       // Ícone de d20 que aparece no hover e dispara o mesmo "usar" do menu.
       usavel: usaveis.includes(item.type),
-      // Favoritável = o que se usa ou equipa em combate (runa e caminho não).
-      favoritavel: ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "feitico", "magia", "pericia"]
+      // Favoritável = o que se usa ou equipa em combate. A runa entra porque
+      // é por ela que a magia começa; o caminho não.
+      favoritavel: ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "feitico", "runa", "pericia"]
         .includes(item.type),
       favorito: !!item.getFlag(SYSTEM_ID, "favorito"),
       descricaoHTML: await enriquecer(item.system.descricao, item),
@@ -1326,7 +1292,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       {
         name: "PYRO.Menu.Usar",
         icon: '<i class="fa-solid fa-dice-d20"></i>',
-        condition: li => ["arma", "consumivel", "habilidade", "feitico", "magia", "runa", "pericia"]
+        condition: li => ["arma", "consumivel", "habilidade", "feitico", "runa", "pericia"]
           .includes(item(li)?.type),
         callback: li => item(li)?.usar()
       },

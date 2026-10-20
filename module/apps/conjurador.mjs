@@ -1,7 +1,17 @@
+/**
+ * Conjurador: a magia é montada aqui, na hora, a partir das runas da ficha
+ * (SRD 8). Elementos e formas entram com a Intenção de cada um, e os
+ * modificadores com quantos usos e em qual forma. Os medidores de círculo,
+ * mana, estamina e sobrecarga respondem a cada mudança: o custo e o risco
+ * aparecem antes de conjurar, não depois.
+ *
+ * O ajuste da combinação (a runa com aquela forma, ou duas runas juntas) é
+ * aplicado sozinho, e o botão de editar abre a janela dele (ver ajuste.mjs).
+ */
 import { PYRO } from "../config.mjs";
 import {
   calcular, conjurar, previaRuna, emprestaIntencao, temDanoMental, resumoDaFrase, fatorPtBR,
-  podeReforcar, rotuloDoReforco
+  podeReforcar, rotuloDoReforco, formasDisponiveis, montarFrase, circuloMaximo, itensDaFrase
 } from "../magia.mjs";
 import { bonusDeDano, operacoesDeAlcance } from "../efeitos.mjs";
 import { juntarDados } from "../dados.mjs";
@@ -9,40 +19,27 @@ import { pintarTema } from "../tema.mjs";
 import { caminho } from "../sistema.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
-/**
- * Montagem de frases rúnicas. A frase é uma sequência de fichas, cada uma com
- * sua Intenção, e os medidores de mana e sobrecarga respondem a cada mudança —
- * a ideia é que o custo e o risco apareçam antes de conjurar, não depois.
- */
 export class ConjuradorApp extends HandlebarsApplicationMixin(ApplicationV2) {
-  constructor({ actor, frase = [], nomeMagia = "", fixa = false, itemMagia = null, ...options } = {}) {
+  /**
+   * @param {object} opcoes
+   * @param {Actor} opcoes.actor
+   * @param {object[]} [opcoes.runas] [{ id, intencao }] já escolhidas.
+   * @param {object[]} [opcoes.formas] [{ chave, intencao }] já escolhidas.
+   */
+  constructor({ actor, runas = [], formas = [], ...options } = {}) {
     super(options);
     this.actor = actor;
-    /** Runas escolhidas, na ordem da frase: [{ id, intencao, scalings? }] */
-    this.frase = frase;
-    this.nomeMagia = nomeMagia;
-    /** Magia salva: a frase é fixa, só as Intenções mudam. */
-    this.fixa = fixa;
-    /** Item de magia de origem, quando veio do grimório (leva os efeitos de uso). */
-    this.itemMagia = itemMagia;
+    this.estado = { runas, formas, modificadores: [], alvoToque: null };
     /** Recurso que o dano mental desta conjuração drena (SRD §6). */
     this.recursoMental = "mana";
-    /*
-     * A magia impõe resistência? Magia salva traz a resposta gravada nela;
-     * frase montada na hora pergunta, e a resposta acompanha a magia se ela
-     * for guardada no grimório.
-     */
-    this.usaDt = itemMagia ? itemMagia.system.usaDt !== false : true;
+    /** A magia pede resistência? null segue o ajuste ou a runa. */
+    this.usaDt = null;
     /** Gastar o recurso de reforço junto da mana (ver PYRO.reforcoDeMagia). */
     this.reforco = false;
-  }
-
-  /** Conjurando uma magia salva, o título é o nome dela. */
-  get title() {
-    return this.fixa && this.nomeMagia
-      ? game.i18n.format("PYRO.Conjurador.TituloMagia", { nome: this.nomeMagia })
-      : super.title;
+    this.rolarDano = true;
+    this.nome = "";
   }
 
   static DEFAULT_OPTIONS = {
@@ -54,10 +51,13 @@ export class ConjuradorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     form: { handler: ConjuradorApp.#aoConjurar, closeOnSubmit: false },
     actions: {
       adicionarRuna: ConjuradorApp.#adicionarRuna,
-      removerRuna: ConjuradorApp.#removerRuna,
-      subirIntencao: ConjuradorApp.#subirIntencao,
-      descerIntencao: ConjuradorApp.#descerIntencao,
-      limparFrase: ConjuradorApp.#limparFrase
+      adicionarForma: ConjuradorApp.#adicionarForma,
+      adicionarModificador: ConjuradorApp.#adicionarModificador,
+      remover: ConjuradorApp.#remover,
+      subir: ConjuradorApp.#subir,
+      descer: ConjuradorApp.#descer,
+      limparFrase: ConjuradorApp.#limparFrase,
+      editarAjuste: ConjuradorApp.#editarAjuste
     }
   };
 
@@ -67,78 +67,43 @@ export class ConjuradorApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /* ---------------------------------------------------------------------- */
 
-
-  #escolhas() {
-    // scalings vem preenchido quando a frase nasce de uma magia salva: são a
-    // cópia editada na magia, que sobrepõe os da runa na conjuração.
-    return this.frase
-      .map(f => ({
-        item: this.actor.items.get(f.id), intencao: f.intencao,
-        scalings: f.scalings, subjulgar: f.subjulgar, tipoDano: f.tipoDano,
-        alvoToque: f.alvoToque
-      }))
-      .filter(e => e.item);
+  #frase() {
+    return montarFrase(this.actor, this.estado);
   }
 
   /**
-   * A coluna da direita: o que a frase vai produzir, com dados de mesmo tipo
-   * numa fórmula só e escalonamentos de mesmo nome numa linha só.
-   *
-   * É o mesmo resumo que o card do chat publica. Duas runas que deviam somar
-   * e aparecem em duas linhas aqui vão aparecer em duas linhas lá também —
-   * ver isso antes de gastar mana é metade do motivo desta coluna existir.
+   * A coluna da direita: o que a magia vai produzir, com dados de mesmo tipo
+   * numa fórmula só e escalonamentos de mesmo nome numa linha só. É o mesmo
+   * resumo que o card do chat publica.
    */
-  #previa(calc) {
-    const loc = k => game.i18n.localize(k);
+  #previa(calc, usaDt) {
     const vazia = {
       titulo: loc("PYRO.Previa.Magia"), dano: [], linhas: [],
       temAlgo: false, vazio: loc("PYRO.Previa.VaziaMagia")
     };
-    // Frase vazia não tem prévia: a DT sozinha não é uma magia.
     if (!calc.porRuna.length) return vazia;
-    // O bônus de dano de um efeito entra na fórmula do card; entra aqui também,
-    // ou a coluna anuncia menos dado do que a rolagem vai ter.
-    const rolando = this.fixa || this.rolarDano !== false;
+    const itens = itensDaFrase(calc);
     const resumo = resumoDaFrase(calc, {
-      bonusDano: rolando ? bonusDeDano(this.actor, this.itemMagia) : [],
-      opsAlcance: operacoesDeAlcance(this.actor, this.itemMagia)
+      bonusDano: this.rolarDano ? bonusDeDano(this.actor, itens) : [],
+      opsAlcance: operacoesDeAlcance(this.actor, itens)
     });
     const linhas = resumo.numeros.map(n => ({
-      nome: n.nome,
-      texto: n.porPassos
-        ? game.i18n.format("PYRO.Previa.AlcancePorPassos", { valor: n.valor, passos: n.porPassos })
-        : String(n.valor),
-      origens: n.origens.join(", ")
+      nome: n.nome, texto: String(n.valor), origens: n.origens.join(", ")
     }));
-
     // Intenção que vira botão de regra no card (Molhado, Friagem, Defesa
     // Física, Condições Mentais): é efeito da magia como qualquer outro.
     for (const regra of resumo.regras) {
       linhas.push({ nome: regra.nome, texto: String(regra.valor), origens: regra.origem });
     }
-
-    if (this.usaDt) {
-      linhas.push({ nome: loc("PYRO.Previa.Dt"), texto: String(calc.dt), origens: "" });
-    }
-    if (calc.bonusMira) {
-      linhas.push({ nome: loc("PYRO.Previa.Mira"), texto: `+${calc.bonusMira}`, origens: "" });
-    }
-    if (calc.alvosDivididos > 1) {
-      linhas.push({
-        nome: loc("PYRO.Previa.Dividido"),
-        texto: String(calc.alvosDivididos),
-        origens: ""
-      });
+    if (usaDt) linhas.push({ nome: loc("PYRO.Previa.Dt"), texto: String(calc.dt), origens: "" });
+    if (calc.bonusMira) linhas.push({ nome: loc("PYRO.Previa.Mira"), texto: `+${calc.bonusMira}`, origens: "" });
+    if (calc.divisorMira > 1) {
+      linhas.push({ nome: loc("PYRO.Previa.MiraDividida"), texto: `÷${calc.divisorMira}`, origens: "" });
     }
 
-    // Subjulgar não soma no dano: a rolagem dele é comparada com a vida do
-    // alvo, então fica numa linha própria, como no card.
     /*
-     * O dano do mesmo tipo sai numa linha só ("Calor 2d6 + 3d4 — Abrasar,
-     * Sopro"), mesmo quando os multiplicadores diferem — aí cada fator vira
-     * a própria linha de "Multiplicador de dano", com a origem dele. Menos
-     * linhas, e fica claro qual runa multiplica quanto; a rolagem em si
-     * continua separada por fator, mas isso é assunto do card.
+     * O dano do mesmo tipo sai numa linha só, mesmo quando os multiplicadores
+     * diferem: aí cada fator vira a própria linha de multiplicador.
      */
     const dano = [];
     const porTipo = new Map();
@@ -155,20 +120,29 @@ export class ConjuradorApp extends HandlebarsApplicationMixin(ApplicationV2) {
         dano.push({ rotulo: loc("PYRO.Previa.MultDano"), texto: `x${fatorPtBR(m.fator)}`, origens: m.origens });
       }
     }
+    // Subjulgar não soma no dano: a rolagem dele é comparada com a vida do alvo.
     for (const sub of resumo.subjulgares) {
       dano.push({ rotulo: loc("PYRO.Previa.Subjulgar"), texto: sub.formula, origens: sub.nomeRuna });
       if ((sub.fator ?? 1) !== 1) {
         dano.push({ rotulo: loc("PYRO.Previa.MultDano"), texto: `x${fatorPtBR(sub.fator)}`, origens: sub.nomeRuna });
       }
     }
-
     return {
-      titulo: loc("PYRO.Previa.Magia"),
-      dano,
-      linhas,
-      temAlgo: dano.length > 0 || linhas.length > 0,
-      vazio: loc("PYRO.Previa.VaziaMagia")
+      titulo: loc("PYRO.Previa.Magia"), dano, linhas,
+      temAlgo: dano.length > 0 || linhas.length > 0, vazio: loc("PYRO.Previa.VaziaMagia")
     };
+  }
+
+  /** O texto do ajuste que está valendo, para o jogador saber de onde vêm os números. */
+  #textoDoAjuste(frase) {
+    const { ajuste } = frase;
+    const nomes = frase.runas.map(r => r.item.system.palavra || r.item.name);
+    const forma = frase.formas.find(f => f.forma.chave === ajuste.gesto)?.forma.label
+      ?? frase.formas[0]?.forma.label ?? "";
+    if (!frase.runas.length || !frase.formas.length) return "";
+    const combinacao = loc("PYRO.Conjurador.AjusteCom", { runas: nomes.join(" + "), forma });
+    return ajuste.origem ? loc("PYRO.Conjurador.AjusteValendo", { combinacao })
+      : loc("PYRO.Conjurador.AjustePadrao", { combinacao });
   }
 
   async _prepareContext(options) {
@@ -176,338 +150,322 @@ export class ConjuradorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const actor = this.actor;
     const mana = actor.system.recursos.mana;
     const estamina = actor.system.recursos.estamina;
-    const loc = k => game.i18n.localize(k);
 
-    const escolhas = this.#escolhas();
-    // Passa a magia salva: efeitos de custo presos a ela contam já na prévia.
+    const frase = this.#frase();
     const temReforco = podeReforcar(actor);
     const reforco = temReforco && this.reforco;
-    const calc = calcular(actor, escolhas, this.itemMagia, { reforco });
+    const calc = calcular(actor, frase, { reforco });
+    const usaDt = this.usaDt ?? frase.usaDt;
+    const disponiveis = formasDisponiveis(actor);
+    const maosDisponiveis = actor.system.maos ?? 2;
 
-    /* --- Fichas da frase montada ----------------------------------------- */
+    /* --- Fichas da magia montada ----------------------------------------- */
     const fichas = calc.porRuna.map((pr, indice) => {
       const sys = pr.item.system;
-      const ehToque = emprestaIntencao(pr.item);
+      const ehToque = emprestaIntencao(pr);
+      const lista = pr.ehForma ? "formas" : "runas";
+      const posicao = pr.ehForma
+        ? this.estado.formas.findIndex(f => f.chave === pr.forma.chave)
+        : this.estado.runas.findIndex(r => r.id === pr.item.id);
       return {
-        indice,
-        // Em magia salva, só o que foi adicionado agora pode ser tirado.
-        removivel: !this.fixa || !this.frase[indice]?.original,
+        indice, lista, posicao,
         nome: sys.palavra || pr.item.name,
-        tipo: loc(PYRO.tiposRuna[sys.tipoRuna] ?? ""),
-        cor: sys.tipoRuna === "elemento" && PYRO.elementos[sys.subtipo] ? sys.subtipo : null,
+        tipo: pr.ehForma
+          ? loc("PYRO.Conjurador.FormaCirculo", { n: pr.forma.circulo })
+          : loc(PYRO.tiposRuna[sys.tipoRuna] ?? ""),
+        cor: !pr.ehForma && PYRO.elementos[sys.subtipo] ? sys.subtipo : null,
         intencao: pr.intencao,
         // O Toque empresta Intenção: a runa reforçada produz como se tivesse mais.
         emprestada: pr.intencaoEfetiva - pr.intencao,
         custo: pr.custo,
-        limite: pr.limite,
+        nCusto: pr.nCusto,
         excesso: pr.excesso,
-        limiteTexto: game.i18n.format("PYRO.Conjurador.LimiteRuna", { n: pr.limite }),
-        // O que esta runa produz na Intenção escolhida (cópia da magia, se houver).
-        previa: previaRuna(pr, calc.passosAlcance),
-        // Toque escolhe quem recebe a Intenção emprestada.
+        limiteTexto: loc("PYRO.Conjurador.LimiteRuna", { n: pr.limite }),
+        previa: previaRuna(pr),
         ehToque,
         alvosToque: !ehToque ? null : calc.porRuna
-          .filter(outra => outra !== pr)
+          .filter(outra => !outra.ehForma)
           .map(outra => ({
             id: outra.item.id,
             nome: outra.item.system.palavra || outra.item.name,
-            ativo: outra.item.id === pr.alvoToque
+            ativo: outra.item.id === this.estado.alvoToque
           }))
       };
     });
 
-    /* --- Runas disponíveis, por grupo ------------------------------------ */
-    const naFrase = new Set(this.frase.map(f => f.id));
-    const maosDisponiveis = actor.system.maos ?? 2;
-    const grupo = tipo => actor.items
-      .filter(i => i.type === "runa" && i.system.tipoRuna === tipo)
+    /* --- Modificadores escolhidos ---------------------------------------- */
+    const formasNaFrase = frase.formas.map(f => ({ chave: f.forma.chave, nome: f.forma.label }));
+    const tiposFisicos = Object.fromEntries(Object.entries(PYRO.tiposDano)
+      .filter(([, v]) => v.categoria === "fisico").map(([k, v]) => [k, loc(v.label)]));
+    const modificadores = this.estado.modificadores.map((m, posicao) => {
+      const cfg = PYRO.modificadoresMagia[m.chave];
+      return {
+        posicao,
+        nome: loc(cfg?.label ?? m.chave),
+        dica: cfg?.dica ? loc(cfg.dica) : "",
+        usos: m.usos,
+        formas: formasNaFrase.map(f => ({ ...f, ativo: f.chave === (m.forma || formasNaFrase[0]?.chave) })),
+        // Base do modificador que troca o tipo do dano (SRD 8.6).
+        trocaTipo: cfg?.regra === "trocaTipo",
+        tipos: Object.entries(tiposFisicos).map(([k, v]) => ({ chave: k, nome: v, ativo: k === m.tipo }))
+      };
+    });
+
+    /* --- O que ainda dá para pôr na magia -------------------------------- */
+    const naFrase = new Set(this.estado.runas.map(r => r.id));
+    const formasUsadas = new Set(this.estado.formas.map(f => f.chave));
+    // O máximo de quem já está na magia, ou o da DET quando ainda não há runa.
+    const max = circuloMaximo(actor, frase.runas.map(r => r.item));
+    const elementos = actor.items
+      .filter(i => i.type === "runa" && i.system.tipoRuna === "elemento")
       .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
       .map(runa => ({
         id: runa.id,
         nome: runa.system.palavra || runa.name,
-        cor: tipo === "elemento" && PYRO.elementos[runa.system.subtipo] ? runa.system.subtipo : null,
-        // Cada runa entra uma vez só na frase.
+        cor: PYRO.elementos[runa.system.subtipo] ? runa.system.subtipo : null,
         usada: naFrase.has(runa.id),
-        // Gesto sem mão livre não entra: o botão explica o porquê.
-        bloqueada: tipo !== "elemento" && !naFrase.has(runa.id)
-          && calc.maos + (runa.system.maos ?? 1) > maosDisponiveis,
-        limite: actor.system.sobrecargaLimite,
-        limiteTexto: game.i18n.format("PYRO.Conjurador.LimiteRuna", { n: actor.system.sobrecargaLimite })
+        nivel: runa.system.progresso?.nivel ?? 0
       }));
+    const formas = Object.values(disponiveis)
+      .sort((a, b) => a.circulo - b.circulo || a.label.localeCompare(b.label))
+      .map(f => ({
+        chave: f.chave,
+        nome: f.label,
+        circulo: f.circulo,
+        usada: formasUsadas.has(f.chave),
+        // Forma que estoura o círculo ou as mãos não entra: o título diz por quê.
+        alta: calc.circulo + f.circulo > max,
+        semMaos: calc.maos + (f.maos ?? 1) > maosDisponiveis
+      }));
+    const listaDeModificadores = Object.entries(PYRO.modificadoresMagia).map(([chave, cfg]) => ({
+      chave,
+      nome: loc(cfg.label),
+      dica: cfg.dica ? loc(cfg.dica) : "",
+      alto: calc.circulo + 1 > max,
+      semForma: !formasNaFrase.length
+    }));
 
     /* --- Medidores -------------------------------------------------------- */
     const faltaMana = calc.custoTotal > mana.value;
     const excedeMaos = calc.maos > maosDisponiveis;
     const recursoReforco = actor.system.recursos[PYRO.reforcoDeMagia.recurso] ?? { value: 0, max: 0 };
     const faltaReforco = calc.custoReforco > recursoReforco.value;
-    const podeConjurar = escolhas.length > 0 && calc.temElemento && calc.temForma
+    const podeConjurar = calc.temElemento && calc.temForma && !calc.excedeCirculo
       && !faltaMana && !excedeMaos && !faltaReforco;
-    // Guardar no grimório não gasta mana nem mãos: só a frase precisa valer.
     this._podeConjurar = podeConjurar;
-    this._podeGuardar = escolhas.length > 0 && calc.temElemento && calc.temForma;
+    const pct = (valor, maximo) => (maximo > 0 ? Math.clamp((valor / maximo) * 100, 0, 100) : 0);
 
     Object.assign(context, {
       actor,
-      previa: this.#previa(calc),
+      previa: this.#previa(calc, usaDt),
       fichas,
-      temFrase: fichas.length > 0,
-      elementos: grupo("elemento"),
-      formas: grupo("forma"),
-      modificadores: grupo("modificador"),
-      semRunas: !actor.items.some(i => i.type === "runa"),
+      modificadores,
+      temFrase: fichas.length > 0 || modificadores.length > 0,
+      elementos,
+      formas,
+      listaDeModificadores,
+      semRunas: !elementos.length,
+
+      circulo: calc.circulo,
+      circuloMax: calc.circuloMax,
+      excedeCirculo: calc.excedeCirculo,
+      circuloTexto: loc("PYRO.Conjurador.Circulo", { n: calc.circulo, max: calc.circuloMax }),
+
+      ajusteTexto: this.#textoDoAjuste(frase),
+      podeAjustar: frase.runas.length > 0 && frase.formas.length > 0,
 
       custoTotal: calc.custoTotal,
       manaAtual: mana.value,
-      manaMax: mana.max,
-      manaRestante: mana.value - calc.custoTotal,
-      // Barra de mana: parte já gasta e parte que esta magia vai consumir.
-      pctUsada: mana.max > 0 ? Math.clamp((mana.value / mana.max) * 100, 0, 100) : 0,
-      pctCusto: mana.max > 0 ? Math.clamp((calc.custoTotal / mana.max) * 100, 0, 100) : 0,
+      pctUsada: pct(mana.value, mana.max),
+      pctCusto: pct(calc.custoTotal, mana.max),
       faltaMana,
-
-      acoes: calc.acoes,
-      acoesTexto: game.i18n.format("PYRO.Conjurador.Acoes", { n: calc.acoes }),
-      restanteTexto: game.i18n.format("PYRO.Conjurador.Restante", { n: mana.value - calc.custoTotal }),
-      /*
-       * A estamina tem a barra dela, como a mana. Faltar estamina não impede
-       * a magia, porque o resto sai da vida, e o aviso diz quanto antes de
-       * conjurar.
-       */
+      acoesTexto: loc("PYRO.Conjurador.Acoes", { n: calc.acoes }),
+      restanteTexto: loc("PYRO.Conjurador.Restante", { n: mana.value - calc.custoTotal }),
+      // Faltar estamina não impede a magia: o resto sai da vida, e o aviso diz quanto.
       custoEstamina: calc.custoEstamina,
       estaminaAtual: estamina.value,
-      pctEstaminaUsada: estamina.max > 0 ? Math.clamp((estamina.value / estamina.max) * 100, 0, 100) : 0,
-      pctEstaminaCusto: estamina.max > 0 ? Math.clamp((calc.custoEstamina / estamina.max) * 100, 0, 100) : 0,
+      pctEstaminaUsada: pct(estamina.value, estamina.max),
+      pctEstaminaCusto: pct(calc.custoEstamina, estamina.max),
       faltaEstamina: calc.custoEstamina > estamina.value,
+      estaminaTexto: calc.custoEstamina > estamina.value
+        ? loc("PYRO.Conjurador.EstaminaEVida",
+          { n: calc.custoEstamina, pv: calc.custoEstamina - Math.max(0, estamina.value) })
+        : loc("PYRO.Conjurador.RestaEstamina", { n: estamina.value - calc.custoEstamina }),
 
-      /*
-       * O reforço só aparece para quem tem o recurso. Marcado, ganha a
-       * barra dele, e faltar recurso trava a conjuração como a mana.
-       */
       temReforco,
       reforco,
-      reforcoRotulo: game.i18n.format("PYRO.Conjurador.Reforco", {
-        recurso: rotuloDoReforco(), fator: PYRO.reforcoDeMagia.fator
-      }),
+      reforcoRotulo: loc("PYRO.Conjurador.Reforco", { recurso: rotuloDoReforco(), fator: PYRO.reforcoDeMagia.fator }),
       reforcoNome: rotuloDoReforco(),
-      reforcoGastoRotulo: game.i18n.format("PYRO.Conjurador.GastoReforco", { recurso: rotuloDoReforco() }),
+      reforcoGastoRotulo: loc("PYRO.Conjurador.GastoReforco", { recurso: rotuloDoReforco() }),
       custoReforco: calc.custoReforco,
       reforcoAtual: recursoReforco.value,
-      pctReforcoUsado: recursoReforco.max > 0
-        ? Math.clamp((recursoReforco.value / recursoReforco.max) * 100, 0, 100) : 0,
-      pctReforcoCusto: recursoReforco.max > 0
-        ? Math.clamp((calc.custoReforco / recursoReforco.max) * 100, 0, 100) : 0,
+      pctReforcoUsado: pct(recursoReforco.value, recursoReforco.max),
+      pctReforcoCusto: pct(calc.custoReforco, recursoReforco.max),
       faltaReforco,
-      faltaReforcoTexto: game.i18n.format("PYRO.Conjurador.ReforcoInsuficiente", { recurso: rotuloDoReforco() }),
-      estaminaTexto: calc.custoEstamina > estamina.value
-        ? game.i18n.format("PYRO.Conjurador.EstaminaEVida",
-          { n: calc.custoEstamina, pv: calc.custoEstamina - Math.max(0, estamina.value) })
-        : game.i18n.format("PYRO.Conjurador.RestaEstamina", { n: estamina.value - calc.custoEstamina }),
+      faltaReforcoTexto: loc("PYRO.Conjurador.ReforcoInsuficiente", { recurso: rotuloDoReforco() }),
+
       sobrecarga: calc.sobrecarga,
       sobrecargaTexto: calc.sobrecarga > 0
-        ? game.i18n.format("PYRO.Conjurador.SobrecargaN", { nivel: calc.sobrecarga, nd: calc.nd })
-        : "",
-      nd: calc.nd,
-      // Sem DT nesta conjuração, o medidor não anuncia uma que não existe.
-      dtTexto: this.usaDt ? game.i18n.format("PYRO.Magia.DT", { valor: calc.dt }) : "",
+        ? loc("PYRO.Conjurador.SobrecargaN", { nivel: calc.sobrecarga, nd: calc.nd }) : "",
+      dtTexto: usaDt ? loc("PYRO.Magia.DT", { valor: calc.dt }) : "",
       limiteBase: actor.system.sobrecargaLimite,
 
-      faltaElemento: escolhas.length > 0 && !calc.temElemento,
-      faltaForma: escolhas.length > 0 && !calc.temForma,
+      faltaElemento: calc.porRuna.length > 0 && !calc.temElemento,
+      faltaForma: calc.porRuna.length > 0 && !calc.temForma,
       excedeMaos,
-      maosTexto: calc.maos > 0
-        ? game.i18n.format("PYRO.Conjurador.Maos", { usadas: calc.maos, total: maosDisponiveis })
-        : "",
+      maosTexto: calc.maos > 0 ? loc("PYRO.Conjurador.Maos", { usadas: calc.maos, total: maosDisponiveis }) : "",
       podeConjurar,
-      /*
-       * Dano mental não tira Vida: escolher de qual recurso ele sai é parte
-       * da conjuração, e não da hora de aplicar no chat. O select só aparece
-       * quando a frase tem de fato um elemento mental.
-       */
+      // Dano mental não tira Vida: quem conjura escolhe de qual recurso ele sai.
       pedeRecursoMental: temDanoMental(calc.porRuna),
-      // Magia salva já respondeu isso na criação: a caixa fica na ficha dela.
-      perguntaDt: !this.fixa,
-      usaDt: this.usaDt,
+      usaDt,
       recursosMentais: Object.fromEntries(Object.entries(PYRO.recursosDrenaveis())
         .map(([k, label]) => [k, loc(label)])),
       recursoMental: this.recursoMental,
-      fixa: this.fixa,
-      nomeMagia: this.nomeMagia
+      rolarDano: this.rolarDano,
+      nome: this.nome
     });
     return context;
   }
 
   /* ---------------------------------------------------------------------- */
-  /*  Montagem da frase                                                     */
+  /*  Montagem da magia                                                     */
   /* ---------------------------------------------------------------------- */
 
-  /** Guarda nome e checkbox de salvar antes de re-renderizar. */
+  /** Guarda o que está nos campos antes de redesenhar. */
   #capturarCampos() {
     const form = this.element;
     if (!form) return;
-    this.nomeMagia = form.querySelector("[name=nomeMagia]")?.value ?? this.nomeMagia;
-    // Quem o Toque reforça é escolha da conjuração, não da runa.
-    for (const select of form.querySelectorAll("[name^='alvoToque.']")) {
-      const indice = Number(select.name.split(".")[1]);
-      if (this.frase[indice]) this.frase[indice].alvoToque = select.value;
+    this.nome = form.querySelector("[name=nome]")?.value ?? this.nome;
+    const toque = form.querySelector("[name=alvoToque]");
+    if (toque) this.estado.alvoToque = toque.value;
+    for (const select of form.querySelectorAll("[name^='modForma.']")) {
+      const m = this.estado.modificadores[Number(select.name.split(".")[1])];
+      if (m) m.forma = select.value;
+    }
+    for (const select of form.querySelectorAll("[name^='modTipo.']")) {
+      const m = this.estado.modificadores[Number(select.name.split(".")[1])];
+      if (m) m.tipo = select.value;
     }
     this.recursoMental = form.querySelector("[name=recursoMental]")?.value ?? this.recursoMental;
-    this.usaDt = form.querySelector("[name=usaDt]")?.checked ?? this.usaDt;
+    const dt = form.querySelector("[name=usaDt]");
+    if (dt) this.usaDt = dt.checked;
     this.reforco = form.querySelector("[name=reforco]")?.checked ?? this.reforco;
-    this.salvar = form.querySelector("[name=salvar]")?.checked ?? this.salvar;
     this.rolarDano = form.querySelector("[name=rolarDano]")?.checked ?? this.rolarDano;
   }
 
   static #adicionarRuna(event, target) {
     this.#capturarCampos();
-    const id = target.dataset.runaId;
-    // Uma runa por frase: repetir a palavra não soma efeito, aumenta a Intenção.
-    if (this.frase.some(f => f.id === id)) {
-      return ui.notifications.warn(game.i18n.localize("PYRO.Conjurador.RunaRepetida"));
-    }
-    // Gesto sem mão livre não entra na frase.
-    const runa = this.actor.items.get(id);
-    if (runa && runa.system.tipoRuna !== "elemento") {
-      const calc = calcular(this.actor, this.#escolhas(), this.itemMagia);
-      if (calc.maos + (runa.system.maos ?? 1) > (this.actor.system.maos ?? 2)) {
-        return ui.notifications.warn(game.i18n.localize("PYRO.Conjurador.SemMaosLivres"));
-      }
-    }
-    this.frase.push({ id, intencao: 1 });
+    const id = target.dataset.id;
+    if (this.estado.runas.some(r => r.id === id)) return;
+    this.estado.runas.push({ id, intencao: 1 });
     this.render();
   }
 
-  static #removerRuna(event, target) {
+  static #adicionarForma(event, target) {
     this.#capturarCampos();
-    this.frase.splice(Number(target.dataset.indice), 1);
+    const chave = target.dataset.chave;
+    if (this.estado.formas.some(f => f.chave === chave)) return;
+    this.estado.formas.push({ chave, intencao: 1 });
     this.render();
   }
 
-  static #subirIntencao(event, target) {
+  /**
+   * Um modificador entra na primeira forma da magia. Clicar de novo soma um
+   * uso, e o select da linha muda a forma em que ele vale.
+   */
+  static #adicionarModificador(event, target) {
     this.#capturarCampos();
-    const f = this.frase[Number(target.dataset.indice)];
-    if (f) f.intencao += 1;
+    const chave = target.dataset.chave;
+    const forma = this.estado.formas[0]?.chave;
+    if (!forma) return;
+    const existente = this.estado.modificadores.find(m => m.chave === chave && (m.forma || forma) === forma);
+    if (existente) existente.usos += 1;
+    else this.estado.modificadores.push({ chave, usos: 1, forma, tipo: "" });
     this.render();
   }
 
-  static #descerIntencao(event, target) {
+  static #remover(event, target) {
     this.#capturarCampos();
-    const f = this.frase[Number(target.dataset.indice)];
-    if (f && f.intencao > 1) f.intencao -= 1;
+    const lista = this.estado[target.dataset.lista];
+    lista?.splice(Number(target.dataset.posicao), 1);
+    // Modificador de uma forma que saiu passa para a primeira que sobrou.
+    const formas = this.estado.formas.map(f => f.chave);
+    for (const m of this.estado.modificadores) if (!formas.includes(m.forma)) m.forma = formas[0] ?? "";
+    if (!formas.length) this.estado.modificadores = [];
+    this.render();
+  }
+
+  /** Intenção da runa ou da forma, ou usos do modificador. */
+  static #subir(event, target) {
+    this.#capturarCampos();
+    const item = this.estado[target.dataset.lista]?.[Number(target.dataset.posicao)];
+    if (!item) return;
+    if (target.dataset.lista === "modificadores") item.usos += 1;
+    else item.intencao += 1;
+    this.render();
+  }
+
+  static #descer(event, target) {
+    this.#capturarCampos();
+    const lista = target.dataset.lista;
+    const item = this.estado[lista]?.[Number(target.dataset.posicao)];
+    if (!item) return;
+    if (lista === "modificadores") {
+      item.usos -= 1;
+      if (item.usos <= 0) this.estado.modificadores.splice(Number(target.dataset.posicao), 1);
+    } else if (item.intencao > 1) item.intencao -= 1;
     this.render();
   }
 
   static #limparFrase() {
     this.#capturarCampos();
-    this.frase = [];
+    this.estado = { runas: [], formas: [], modificadores: [], alvoToque: null };
     this.render();
+  }
+
+  /**
+   * Abre o ajuste da combinação montada: a runa com a primeira forma, ou a
+   * combinação das runas no ator. Fechar a janela de ajuste redesenha esta.
+   */
+  static async #editarAjuste() {
+    this.#capturarCampos();
+    const frase = this.#frase();
+    if (!frase.runas.length || !frase.formas.length) return;
+    const { abrirAjuste } = await import("./ajuste.mjs");
+    const gesto = frase.ajuste.gesto ?? frase.formas[0].forma.chave;
+    return abrirAjuste(this.actor, {
+      runas: frase.runas.map(r => r.item),
+      gesto,
+      aoSalvar: () => this.render()
+    });
   }
 
   _onRender(context, options) {
     super._onRender?.(context, options);
     pintarTema(this.element, this.actor ?? null);
-    // Restaura o que o jogador já tinha digitado antes da re-renderização.
     const form = this.element;
-    const nome = form.querySelector("[name=nomeMagia]");
-    if (nome && this.nomeMagia) nome.value = this.nomeMagia;
-    const salvar = form.querySelector("[name=salvar]");
-    if (salvar && this.salvar !== undefined) salvar.checked = this.salvar;
-    const dano = form.querySelector("[name=rolarDano]");
-    if (dano && this.rolarDano !== undefined) dano.checked = this.rolarDano;
-
-    // "Salvar no grimório" transforma o botão: Guardar, com nome obrigatório.
-    const botao = form.querySelector("button[type=submit]");
-    const atualizarModo = () => {
-      const guardando = !this.fixa && !!form.querySelector("[name=salvar]")?.checked;
-      if (botao) {
-        botao.innerHTML = guardando
-          ? `<i class="fa-solid fa-book"></i> ${game.i18n.localize("PYRO.Conjurador.Guardar")}`
-          : `<i class="fa-solid fa-wand-sparkles"></i> ${game.i18n.localize("PYRO.Conjurador.Conjurar")}`;
-        botao.disabled = guardando ? !this._podeGuardar : !this._podeConjurar;
-      }
-      const campoNome = form.querySelector("[name=nomeMagia]");
-      if (campoNome) {
-        campoNome.placeholder = game.i18n.localize(guardando
-          ? "PYRO.Conjurador.NomeObrigatorioPlaceholder"
-          : "PYRO.Conjurador.NomePlaceholder");
-      }
-    };
-    salvar?.addEventListener("change", atualizarModo);
-    atualizarModo();
-
-    /*
-     * Trocar quem o Toque reforça muda a Intenção efetiva da runa escolhida,
-     * e a prévia dela vive na ficha ao lado. Sem este ouvinte o "+X" só se
-     * mexia no próximo clique de Intenção, mostrando a conta antiga.
-     */
-    for (const select of form.querySelectorAll("[name^='alvoToque.']")) {
-      select.addEventListener("change", () => {
+    if (form.querySelector("[name=nome]") && this.nome) form.querySelector("[name=nome]").value = this.nome;
+    // Selects e caixas que mudam a conta redesenham na hora.
+    for (const campo of form.querySelectorAll("[data-redesenha]")) {
+      campo.addEventListener("change", () => {
         this.#capturarCampos();
         this.render();
       });
     }
-    // O reforço muda custo, barras e a prévia do efeito: redesenha na hora.
-    form.querySelector("[name=reforco]")?.addEventListener("change", () => {
-      this.#capturarCampos();
-      this.render();
-    });
   }
 
-  /* ---------------------------------------------------------------------- */
-
-  static async #aoConjurar(event, form, formData) {
+  static async #aoConjurar() {
     this.#capturarCampos();
-    const escolhas = this.#escolhas();
-    if (!escolhas.length) return;
-
-    const dados = formData.object;
-    // Magia salva: sem re-salvar e o dano rola sempre.
-    if (this.fixa) {
-      const saiu = await conjurar(this.actor, escolhas, {
-        nomeMagia: this.nomeMagia, rolarDano: true, itemMagia: this.itemMagia,
-        recursoMental: this.recursoMental, usaDt: this.usaDt, reforco: this.reforco
-      });
-      // Faltaram ações: a janela fica com as Intenções escolhidas.
-      if (saiu === false) return;
-      return this.close();
-    }
-
-    /*
-     * Guardar no grimório: só registra a frase, sem conjurar nem gastar
-     * mana. O nome é obrigatório — sem ele a janela continua aberta.
-     * As Intenções são escolhidas a cada conjuração; escalonamentos, tipo
-     * de dano e Subjulgar entram como cópia editável na magia.
-     */
-    if (dados.salvar) {
-      const nome = dados.nomeMagia?.trim();
-      if (!nome) {
-        return ui.notifications.warn(game.i18n.localize("PYRO.Conjurador.NomeObrigatorio"));
-      }
-      await Item.implementation.create({
-        name: nome,
-        type: "magia",
-        system: {
-          usaDt: this.usaDt,
-          runas: escolhas.map(e => ({
-            itemId: e.item.id,
-            nome: e.item.name,
-            subjulgar: e.subjulgar ?? e.item.system.subjulgar ?? false,
-            tipoDano: e.tipoDano ?? e.item.system.tipoDano ?? "",
-            scalings: foundry.utils.deepClone(e.scalings ?? e.item.system.scalings ?? [])
-          }))
-        }
-      }, { parent: this.actor });
-      ui.notifications.info(game.i18n.format("PYRO.Conjurador.Salva", { nome }));
-      return this.close();
-    }
-
-    const saiu = await conjurar(this.actor, escolhas, {
-      nomeMagia: dados.nomeMagia?.trim() || null,
-      rolarDano: !!dados.rolarDano,
+    const frase = this.#frase();
+    const saiu = await conjurar(this.actor, frase, {
+      nome: this.nome?.trim() || null,
+      rolarDano: this.rolarDano,
       recursoMental: this.recursoMental,
-      usaDt: this.usaDt,
+      usaDt: this.usaDt ?? frase.usaDt,
       reforco: this.reforco
     });
-    if (saiu === false) return;
+    // Faltou algo: a janela fica com a magia montada.
+    if (saiu === false || !saiu) return;
     return this.close();
   }
 }

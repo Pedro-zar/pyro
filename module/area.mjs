@@ -4,10 +4,9 @@
  *
  * A área é uma lista de formas (círculo, cone, linha), cada uma com as
  * medidas escritas como fórmula e a posição dela em relação a um ponto de
- * origem. As fórmulas leem as variáveis da conjuração ou da execução, e cada
- * forma lê a sua: numa magia de Cone e Linha, "@runas.linha.comprimento" só
- * cresce com a Intenção posta na Linha, e o cone fica como estava. É assim
- * também que o Amplo entra, escrito na medida que ele alarga.
+ * origem. Na técnica as fórmulas leem as variáveis da execução. Na magia a
+ * área sai pronta das formas usadas, já com o que os modificadores fizeram
+ * (ver areaDaFrase em magia.mjs).
  *
  * A área também tem duração: a região posta no mapa some quando o relógio
  * desconta o prazo dela, e 1 turno (o padrão) é a área instantânea.
@@ -540,33 +539,8 @@ async function passoDeRegiao(dadosDaRegiao, decididas, montar, { onMove, onRotat
 export const opcoesDeTipo = () =>
   Object.fromEntries(Object.entries(TIPOS_DE_FORMA).map(([k, v]) => [k, v.label]));
 
-/**
- * As formas que a área sugere a partir das runas da magia: um círculo para
- * cada runa com raio (Explosão, Aura), um cone para o Cone e uma linha para
- * o resto que tem comprimento (Linha, Muro). Cada medida já aponta para a
- * variável da própria runa.
- * @param {Record<string, Record<string, number>>} runas ver variaveisDasRunas.
- */
-export function sugestaoDasRunas(runas) {
-  const formas = [];
-  for (const [chave, valores] of Object.entries(runas ?? {})) {
-    if ("raio" in valores) formas.push({ ...formaNova("circulo"), raio: `@runas.${chave}.raio` });
-    else if ("comprimento" in valores) {
-      const tipo = chave.startsWith("cone") ? "cone" : "linha";
-      formas.push({ ...formaNova(tipo), comprimento: `@runas.${chave}.comprimento` });
-    }
-  }
-  return formas;
-}
-
-/**
- * A variável de alvos que a área sugere: o escalonamento "Alvos" de alguma
- * runa (o Dividir) ou o traço Alvos da técnica. Null quando não há.
- */
-export function alvosSugeridos({ runas = null, tracos = [] } = {}) {
-  for (const [chave, valores] of Object.entries(runas ?? {})) {
-    if ("alvos" in valores) return `@runas.${chave}.alvos`;
-  }
+/** A variável de alvos que a área sugere: o traço Alvos da técnica, ou null. */
+export function alvosSugeridos({ tracos = [] } = {}) {
   return tracos.includes("alvos") ? "@alvos" : null;
 }
 

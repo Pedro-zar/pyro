@@ -29,10 +29,10 @@ const mudancaPadrao = () => ({
 });
 
 /** Itens cujo efeito quase sempre é para o alvo, não para quem carrega. */
-const TIPOS_DE_USO = ["magia", "runa", "feitico", "consumivel"];
+const TIPOS_DE_USO = ["runa", "feitico", "consumivel"];
 
 /** Tipos que podem receber um efeito preso ("só vale com a katana"). */
-const TIPOS_RESTRINGIVEIS = ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "feitico", "magia", "runa"];
+const TIPOS_RESTRINGIVEIS = ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "feitico", "runa"];
 
 /**
  * Categorias que não viram change de Active Effect: o que elas descrevem não
@@ -240,7 +240,7 @@ export class ConstrutorEfeitoApp extends HandlebarsApplicationMixin(ApplicationV
     this.aoAcabar = false;
     /** Ids dos itens a que o efeito fica preso. Vazio = vale sempre. */
     this.alvosItem = [];
-    /** Tipos inteiros presos ("todas as magias"), pelo nome do tipo de item. */
+    /** Tipos inteiros presos ("todas as runas"), pelo nome do tipo de item. */
     this.alvosTipo = [];
     this.mudancas = [mudancaPadrao()];
     this.avancadas = [];
@@ -283,7 +283,7 @@ export class ConstrutorEfeitoApp extends HandlebarsApplicationMixin(ApplicationV
   #variaveis() {
     const item = this.#item;
     if (!item) return [];
-    if (["magia", "runa"].includes(item.type)) return variaveisDoItem(item);
+    if (item.type === "runa") return variaveisDoItem(item);
     return ["danoTotal", "cura"];
   }
 
@@ -389,7 +389,7 @@ export class ConstrutorEfeitoApp extends HandlebarsApplicationMixin(ApplicationV
 
   /**
    * Itens que podem receber a restrição, agrupados por tipo. Cada grupo tem a
-   * própria marcação: marcar "Magia" prende o efeito a todas as magias, sem
+   * própria marcação: marcar "Runa" prende o efeito a todas as runas, sem
    * precisar caçar uma a uma e sem quebrar quando uma nova for criada.
    *
    * Sem ator não há lista: um item solto no mundo não sabe com o que ele

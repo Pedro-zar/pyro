@@ -26,7 +26,7 @@ export class MenteApp extends HandlebarsApplicationMixin(ApplicationV2) {
     /** Quem conjurou: o card da escolha sai em nome dele. */
     this.actor = actor;
     this.alvos = alvos;
-    /** Com o que o alvo resiste, vindo da magia (ver MagiaData.resistencias). */
+    /** Com o que o alvo resiste, vindo da magia (ver RunaData.resistencias). */
     this.resistencias = resistencias;
     /** Pontos que a Intenção das runas de Mente comprou. */
     this.pontos = Math.max(1, pontos);

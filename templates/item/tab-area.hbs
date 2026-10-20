@@ -1,5 +1,5 @@
 {{!--
-  Área da magia ou da técnica: as formas que o card põe no mapa, com as
+  Área da técnica: as formas que o card põe no mapa, com as
   medidas em fórmula, a posição de cada uma em relação à origem e o desenho
   de como ficam. A aba só existe com a área ligada; sem ela a parte continua
   sendo desenhada, vazia, para não mandar campos velhos no próximo salvamento.
@@ -16,7 +16,6 @@
     {{else}}
     <p class="secao-vazia">{{localize "PYRO.Area.SemFormas"}}</p>
     {{/if}}
-    {{#if area.semRunas}}<p class="pyro-nota">{{localize "PYRO.Area.SemRunas"}}</p>{{/if}}
   </div>
 
   {{!-- Quanto a região fica no mapa (1 turno é o instantâneo: some assim que

@@ -32,10 +32,10 @@ export function restricaoDoEfeito(efeito) {
 
 /**
  * Este efeito vale para este item? Sem restrição, vale para qualquer um.
- * Uma entrada pode prender o efeito a um tipo inteiro ("todas as magias") ou a
+ * Uma entrada pode prender o efeito a um tipo inteiro ("todas as runas") ou a
  * um item específico. No item específico o id resolve primeiro e o nome é a
  * rede de segurança; num alvo de tipo o nome é só rótulo, e não entra na
- * comparação, senão um item chamado "Magia" casaria por acidente.
+ * comparação, senão um item chamado "Runa" casaria por acidente.
  */
 export function efeitoValeParaItem(efeito, item) {
   const alvos = restricaoDoEfeito(efeito);

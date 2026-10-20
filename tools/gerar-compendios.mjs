@@ -1,6 +1,6 @@
 /**
  * Gera os documentos de origem dos compêndios de poderes (caminhos,
- * habilidades, técnicas, feitiços, magias e perícias) a partir dos arquivos
+ * habilidades, técnicas, feitiços e perícias) a partir dos arquivos
  * de tools/compendios/. O formato de cada arquivo está no cabeçalho dele.
  *
  * Confere antes de escrever: chave desconhecida numa entrada, id repetido ou
@@ -14,9 +14,6 @@ import path from "node:path";
 import {
   PASTA_FONTE, COMPENDIOS, CAMPOS_DA_ENTRADA, idEstavel, idValido, lerCompendio
 } from "./compendios.mjs";
-import {
-  pastaDaMagia, ordemDaPasta, elementosDoCompendioDeRunas, normalizar, VALORES_DE_ELEMENTO
-} from "./pastas-de-magia.mjs";
 
 /*
  * Os arquivos escrevem "pyro" no lugar do id do sistema, nas imagens e nas
@@ -88,37 +85,6 @@ function gerar(nome) {
     return id;
   }
 
-  /*
-   * Magia sem pasta escrita vai para a do elemento dela (ver
-   * pastas-de-magia.mjs). As pastas são criadas antes dos itens, já na ordem
-   * de elementos e combinações, e não na ordem em que as magias aparecem.
-   */
-  const pastaAutomatica = new Map();
-  if (tipo === "magia") {
-    const doCompendio = elementosDoCompendioDeRunas();
-    entradas.forEach((entrada, indice) => {
-      if (!entrada?.nome || entrada.pasta) return;
-      const elementos = [];
-      for (const ref of entrada.system?.runas ?? []) {
-        const escrito = ref?.elemento;
-        if (escrito !== undefined && !VALORES_DE_ELEMENTO.includes(escrito)) {
-          erros.push(`${nome}.yml, ${entrada.nome}: runa ${ref.nome} com elemento "${escrito}", `
-            + `que não é um destes: ${VALORES_DE_ELEMENTO.join(", ")}`);
-          continue;
-        }
-        const valor = escrito ?? doCompendio.get(normalizar(ref?.nome));
-        if (valor === undefined) {
-          avisos.push(`${nome}.yml, ${entrada.nome}: não sei o elemento da runa ${ref?.nome}. `
-            + "Escreva elemento: <elemento> ou elemento: gesto na referência dela.");
-        } else if (valor !== "gesto") elementos.push(valor);
-      }
-      pastaAutomatica.set(indice, pastaDaMagia(elementos));
-    });
-    [...new Set(pastaAutomatica.values())]
-      .sort((a, b) => ordemDaPasta(a) - ordemDaPasta(b) || a.localeCompare(b))
-      .forEach(pasta => idDaPasta([pasta]));
-  }
-
   /* --- Itens ------------------------------------------------------------- */
   const ids = new Set();
   const nomesDeArquivo = new Set();
@@ -135,10 +101,7 @@ function gerar(nome) {
       return;
     }
 
-    // A pasta automática é uma só, mesmo com "/" no nome ("Água/Fogo/Raio").
-    const partes = pastaAutomatica.has(indice) ? [pastaAutomatica.get(indice)] : partesDaPasta(entrada.pasta);
-    // O id vem da pasta escrita, não da automática: trocar uma runa da magia
-    // muda a pasta dela, e não pode mudar o id.
+    const partes = partesDaPasta(entrada.pasta);
     const id = entrada.id ?? idEstavel(nome, partesDaPasta(entrada.pasta).join("/"), entrada.nome);
     if (!idValido(id)) erros.push(`${onde}: id "${id}" precisa ter 16 letras ou números`);
     if (ids.has(id)) erros.push(`${onde}: id ${id} repetido`);

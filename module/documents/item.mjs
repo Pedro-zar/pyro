@@ -3,7 +3,7 @@
  * nos hooks de criação e edição, e o "usar" de cada tipo (cards do chat).
  */
 import { PYRO } from "../config.mjs";
-import { conjurarMagiaSalva, scalingsPadrao, religarRunas } from "../magia.mjs";
+import { scalingsPadrao, abrirConjurador } from "../magia.mjs";
 import { executarTecnica } from "../tecnica.mjs";
 import { ehBasica, tecnicaBasica } from "../tecnicas-basicas.mjs";
 import { formulaPool, prepararFormula, comUnidade } from "../dados.mjs";
@@ -28,16 +28,17 @@ export function nomeDoCaminho(sys) {
   return game.i18n.format("PYRO.CaminhoNome", { nome: base });
 }
 
-/** Nome automático de uma runa: a palavra/gesto, ou o tipo como reserva. */
+/** Nome automático de uma runa: a palavra/gesto, o elemento ou a forma, ou o tipo como reserva. */
 export function nomeDaRuna(sys) {
   const palavra = (sys.palavra ?? "").trim();
   if (palavra) return palavra;
-  if (sys.tipoRuna === "elemento") {
-    const cfg = PYRO.elementos[sys.subtipo];
-    if (cfg) return game.i18n.localize(cfg.label);
-  }
+  const cfg = sys.tipoRuna === "elemento" ? PYRO.elementos[sys.subtipo] : PYRO.formasMagia[sys.forma];
+  if (cfg) return game.i18n.localize(cfg.label);
   return game.i18n.localize(PYRO.tiposRuna[sys.tipoRuna] ?? "TYPES.Item.runa");
 }
+
+/** A chave da tabela que dá os números padrão da runa: o elemento ou a forma. */
+const chaveDaRuna = sys => (sys.tipoRuna === "forma" ? sys.forma : sys.subtipo);
 
 export class PyroItem extends Item {
   /** Cabeçalho padrão dos cards do chat: ícone, nome e linha de contexto. */
@@ -84,16 +85,15 @@ export class PyroItem extends Item {
       /*
        * Runa criada em branco pela ficha chega com o nome genérico do tipo, e
        * aí vira o nome do elemento ("Raio"). Runa vinda do compêndio ou de
-       * outra ficha mantém o nome que já tem: é por ele que o sistema
-       * reconhece os gestos com regra (Toque, Longo, Dividir).
+       * outra ficha mantém o nome que já tem.
        */
       if (!data.name || data.name === game.i18n.localize("TYPES.Item.runa")) {
         this.updateSource({ name: nomeDaRuna(this.system) });
       }
-      // Já nasce com o que as regras dão para aquele elemento ou gesto.
+      // Já nasce com o que as regras dão para aquele elemento ou forma.
       if (!data.system?.scalings?.length) {
         const sys = this.system;
-        this.updateSource({ "system.scalings": scalingsPadrao(sys.tipoRuna, sys.subtipo) });
+        this.updateSource({ "system.scalings": scalingsPadrao(sys.tipoRuna, chaveDaRuna(sys)) });
       }
       // Elementos de Subjulgar (Morte) nascem com o modo ligado.
       if (data.system?.subjulgar === undefined && this.system.tipoRuna === "elemento"
@@ -115,30 +115,13 @@ export class PyroItem extends Item {
     if (this.type === "runa" && data.system?.palavra) {
       this.updateSource({ name: nomeDaRuna(this.system) });
     }
-    // Magia que chega numa ficha prende as runas dela (ver religarRunas).
-    if (this.type === "magia" && this.actor) {
-      const runas = religarRunas(this.actor, this.system.toObject().runas);
-      if (runas) this.updateSource({ "system.runas": runas });
-    }
   }
 
-  /**
-   * Caminho novo num ator já nasce com a habilidade base dele. Runa nova
-   * prende as magias da ficha que esperavam uma runa com o nome dela: a
-   * magia pode ter chegado antes da runa.
-   */
+  /** Caminho novo num ator já nasce com a habilidade base dele. */
   async _onCreate(data, options, userId) {
     super._onCreate(data, options, userId);
     // Só o cliente que criou mexe nos outros itens, senão duplica.
     if (userId !== game.user.id || !this.actor) return;
-    if (this.type === "runa") {
-      const updates = this.actor.items.filter(i => i.type === "magia").map(magia => {
-        const runas = religarRunas(this.actor, magia.system.toObject().runas);
-        return runas ? { _id: magia.id, "system.runas": runas } : null;
-      }).filter(Boolean);
-      if (updates.length) await this.actor.updateEmbeddedDocuments("Item", updates);
-      return;
-    }
     if (this.type !== "caminho") return;
     await Item.implementation.create({
       name: game.i18n.localize("PYRO.Item.HabilidadeBase"),
@@ -157,8 +140,8 @@ export class PyroItem extends Item {
 
     const sys = changed.system ?? {};
 
-    // Runa: o nome acompanha a palavra/gesto.
-    if (this.type === "runa" && ("palavra" in sys || "tipoRuna" in sys || "subtipo" in sys)) {
+    // Runa: o nome acompanha a palavra, o elemento ou a forma.
+    if (this.type === "runa" && ["palavra", "tipoRuna", "subtipo", "forma"].some(campo => campo in sys)) {
       const projecao = foundry.utils.mergeObject(this.system.toObject(), sys, { inplace: false });
       changed.name = nomeDaRuna(projecao);
       /*
@@ -170,10 +153,10 @@ export class PyroItem extends Item {
        * Runa que ainda não tem Intenção nenhuma ganha as do elemento novo: aí
        * não há o que perder, e é o que faz uma runa em branco ser útil.
        */
-      const mudouNatureza = ("tipoRuna" in sys && sys.tipoRuna !== this.system.tipoRuna)
-        || ("subtipo" in sys && sys.subtipo !== this.system.subtipo);
+      const mudouNatureza = ["tipoRuna", "subtipo", "forma"]
+        .some(campo => campo in sys && sys[campo] !== this.system[campo]);
       if (mudouNatureza && !(this.system.scalings ?? []).length) {
-        sys.scalings = scalingsPadrao(projecao.tipoRuna, projecao.subtipo);
+        sys.scalings = scalingsPadrao(projecao.tipoRuna, chaveDaRuna(projecao));
         changed.system = sys;
       }
     }
@@ -326,28 +309,6 @@ export class PyroItem extends Item {
   }
 
   /**
-   * Renomear uma runa regrava o retrato dela nas magias salvas do mesmo
-   * ator: a referência guarda o nome para a lista do grimório não depender
-   * de resolver o item a cada leitura.
-   */
-  _onUpdate(changed, options, userId) {
-    super._onUpdate(changed, options, userId);
-    if (this.type !== "runa" || changed.name === undefined) return;
-    // Só quem editou dispara a regravação, senão cada cliente repetiria.
-    if (game.user.id !== userId || !this.actor) return;
-    const updates = [];
-    for (const magia of this.actor.items) {
-      if (magia.type !== "magia") continue;
-      const runas = magia.system.toObject().runas ?? [];
-      const minhas = runas.filter(ref => ref.itemId === this.id && ref.nome !== this.name);
-      if (!minhas.length) continue;
-      for (const ref of minhas) ref.nome = this.name;
-      updates.push({ _id: magia.id, "system.runas": runas });
-    }
-    if (updates.length) this.actor.updateEmbeddedDocuments("Item", updates);
-  }
-
-  /**
    * Dados de rolagem deste item. Sobre o que o ator já oferece, entram os
    * aumentos de atributo dos efeitos presos a este item — eles ficam de fora
    * da ficha justamente para valerem só aqui.
@@ -403,7 +364,10 @@ export class PyroItem extends Item {
       case "tecnica": return executarTecnica(this.actor, this);
       case "pericia": return this.actor?.rolarPericia(this);
       case "feitico": return this.#usarFeitico();
-      case "magia": return conjurarMagiaSalva(this.actor, this);
+      // A magia começa pela runa: o Conjurador abre com ela já escolhida.
+      case "runa": return this.system.tipoRuna === "forma"
+        ? abrirConjurador(this.actor, { formaChave: this.system.forma || `item-${this.id}` })
+        : abrirConjurador(this.actor, { runaId: this.id });
       default: return this.#postar();
     }
   }

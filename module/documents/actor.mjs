@@ -465,7 +465,8 @@ export class PyroActor extends Actor {
    * @param {number} [opcoes.bonusAtributo] o que um efeito preso ao item soma
    *   ao ATRIBUTO ("+2 VIG com a katana") — entra na pool, como em toda
    *   rolagem do sistema, e não como um somatório plano no total.
-   * @param {string} [opcoes.itemUuid] magia ou técnica que gerou a sobrecarga.
+   * @param {string} [opcoes.itemUuid] as runas ou a técnica que geraram a sobrecarga (uuids
+   *   separados por vírgula).
    * @returns {Promise<boolean>} false quando o diálogo foi cancelado.
    */
   async rolarSobrecarga({ nd = 0, exaustao = 1, atributo = null, bonusAtributo = 0,
@@ -586,17 +587,20 @@ export class PyroActor extends Actor {
      * técnica (SRD: "considere o teste de sobrecarga") e é um teste da
      * perícia que a fez.
      */
-    const item = itemUuid ? await fromUuid(itemUuid) : null;
+    // A magia manda todos os elementos dela, separados por vírgula.
+    const itens = (await Promise.all(String(itemUuid ?? "").split(",").filter(Boolean)
+      .map(uuid => fromUuid(uuid)))).filter(Boolean);
+    const item = itens[0] ?? null;
     // Perícia que só progride com sucesso não conta o uso numa falha.
     const contaPericia = !pericia?.system?.contaSoSucesso || sucesso;
-    html += htmlClasseDaRolagem(classe, [item, contaPericia ? pericia : null], {
+    html += htmlClasseDaRolagem(classe, [...itens, contaPericia ? pericia : null], {
       /*
-       * A magia ou técnica que passou do limite sobe um degrau (SRD 4.6): o
+       * A runa ou técnica que passou do limite sobe um degrau (SRD 4.6): o
        * teste rotineiro conta como difícil, e o difícil ou muito difícil
        * conta como muito difícil. O teste mede a perícia de quem segurou o
        * excesso; o item que forçou a mão foi mais duro que isso.
        */
-      classeDe: alvo => alvo === item && ["magia", "tecnica"].includes(item?.type)
+      classeDe: alvo => itens.includes(alvo) && ["runa", "tecnica"].includes(alvo?.type)
         ? (!classe ? classe : classe === "rotineira" ? "dificil" : "muitoDificil")
         : classe
     });

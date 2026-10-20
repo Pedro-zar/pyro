@@ -66,7 +66,7 @@ export async function cardDeConjuracaoMental(actor, { condicoes, dt, alvos, resi
  * não entra; falhando, o card dela traz o botão que a aplica — a condição
  * entra na ficha de quem a sofreu, e não pelas mãos de quem lançou.
  *
- * Com o que se resiste é da magia (ver MagiaData.resistencias): "Vontade (SAB)"
+ * Com o que se resiste é da magia (ver RunaData.resistencias): "Vontade (SAB)"
  * numa que peça a perícia, o atributo puro numa que não peça. Com mais de uma
  * opção, quem escolhe é quem rola.
  *

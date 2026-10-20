@@ -7,7 +7,7 @@ import { PYRO } from "./config.mjs";
 import { PersonagemData, NpcData, GrupoData } from "./data/actor-data.mjs";
 import {
   ArmaData, EquipamentoData, ConsumivelData, HabilidadeData, TecnicaData,
-  FeiticoData, RunaData, MagiaData, CaminhoData, PericiaData
+  FeiticoData, RunaData, CaminhoData, PericiaData
 } from "./data/item-data.mjs";
 import { PyroActor } from "./documents/actor.mjs";
 import { PyroItem } from "./documents/item.mjs";
@@ -88,7 +88,6 @@ Hooks.once("init", () => {
     feitico: FeiticoData,
     pericia: PericiaData,
     runa: RunaData,
-    magia: MagiaData,
     caminho: CaminhoData
   };
 

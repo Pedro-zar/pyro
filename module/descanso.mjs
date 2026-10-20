@@ -12,7 +12,7 @@ import { PYRO } from "./config.mjs";
 import { esc } from "./ui.mjs";
 import { flagsDe, flagsDoSistema, SYSTEM_ID } from "./sistema.mjs";
 import { aplicarExaustao, nivelExaustao } from "./efeitos.mjs";
-import { registrarUso } from "./progressao.mjs";
+import { registrarUso, progridePorUso } from "./progressao.mjs";
 import { aprendizadosDe, avancarAprendizado } from "./aprendizado.mjs";
 
 const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
@@ -76,13 +76,13 @@ export function recursosMeditaveis(actor) {
 }
 
 /**
- * O que dá para praticar: tudo que sobe de nível pelo uso (perícia, magia,
+ * O que dá para praticar: tudo que sobe de nível pelo uso (perícia, runa,
  * técnica, feitiço). Habilidade fica de fora enquanto o nível dela for
  * editado à mão, porque não há contador para o uso cair.
  */
 export function praticaveis(actor) {
-  const ordem = ["pericia", "tecnica", "magia", "feitico"];
-  return actor.items.filter(i => i.system?.progresso && ordem.includes(i.type))
+  const ordem = ["pericia", "tecnica", "runa", "feitico"];
+  return actor.items.filter(i => progridePorUso(i) && ordem.includes(i.type))
     .sort((a, b) => ordem.indexOf(a.type) - ordem.indexOf(b.type) || a.name.localeCompare(b.name))
     .map(i => ({ id: i.id, nome: `${i.name} (${loc(`TYPES.Item.${i.type}`)})` }));
 }

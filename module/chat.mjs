@@ -582,7 +582,7 @@ function prepararBotaoMira(message, element) {
       // dois diálogos para o mesmo tiro, cada um cobrando a Vontade dele.
       botao.disabled = true;
       const liberar = () => { botao.disabled = false; };
-      // Pode ser a arma, a técnica ou a magia: o teste é o mesmo, e o item só
+      // Pode ser a arma, a técnica ou a runa: o teste é o mesmo, e o item só
       // dá o nome do card e a ficha de quem atira.
       const item = await fromUuid(botao.dataset.itemUuid);
       const actor = await fromUuid(botao.dataset.atorUuid);
@@ -609,7 +609,8 @@ function prepararBotaoMira(message, element) {
         limite: Number.isFinite(limite) ? limite : null,
         alcance: Number.isFinite(alcance) ? alcance : null,
         mirado: Number(botao.dataset.mirado) || 0,
-        corpo: botao.dataset.corpo === "1"
+        corpo: botao.dataset.corpo === "1",
+        divisor: Number(botao.dataset.divisor) || 1
       }).catch(erro => {
         console.error("PYRO | falha no teste de mira", erro);
         return false;
@@ -789,7 +790,7 @@ async function aplicarEfeitoDeRegra(message, indice) {
     const { MenteApp } = await import("./apps/mente.mjs");
     return new MenteApp({
       actor: conjurador(message), alvos: destinos, pontos: dados.valor, dt: dados.dt,
-      // Com o que se resiste é da magia, e o card já traz (ver MagiaData).
+      // Com o que se resiste é da magia, e o card já traz (ver RunaData.resistencias).
       resistencias: flagsDe(message)?.resistencia?.opcoes ?? []
     }).render(true);
   }

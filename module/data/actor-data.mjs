@@ -109,6 +109,20 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       // Quantas mãos a criatura tem para gestos e armas. Efeitos somam ou
       // tiram (membro extra, braço imobilizado).
       maos: num(2, { min: 0 }),
+      /*
+       * Combinações de runas (Fogo + Vento com Cone): os ajustes de quando
+       * duas runas saem juntas com uma forma. Ficam no ator, e não numa das
+       * runas, porque pertencem às duas e aparecem nas duas fichas.
+       *   ajustes  { porRuna: { idDaRuna: { scalings, tipoDano, subjulgar } },
+       *              formaScalings, usaDt, resistencias }
+       * Ver ajusteDaFrase em magia.mjs.
+       */
+      combinacoes: new fields.ArrayField(new fields.SchemaField({
+        id: str(""),
+        runas: new fields.ArrayField(str("")),
+        gesto: str(""),
+        ajustes: new fields.ObjectField({ initial: {} })
+      })),
 
       /*
        * Deslocamento: a base sai de AGI/2 em prepareDerivedData, que roda
@@ -365,7 +379,7 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
 
     // Abas condicionais, com fallback pra itens já existentes na ficha.
     this.temMagia = magicos.length > 0
-      || this.parent.items.some(i => ["runa", "magia"].includes(i.type));
+      || this.parent.items.some(i => i.type === "runa");
     this.temFeiticos = feiticeiros.length > 0
       || this.parent.items.some(i => i.type === "feitico");
     this.temTecnicas = this.parent.items.some(i =>

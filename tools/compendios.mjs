@@ -20,7 +20,6 @@ export const COMPENDIOS = {
   habilidades: { tipo: "habilidade", rotulo: "Habilidades" },
   tecnicas: { tipo: "tecnica", rotulo: "Técnicas" },
   feiticos: { tipo: "feitico", rotulo: "Feitiços" },
-  magias: { tipo: "magia", rotulo: "Magias" },
   pericias: { tipo: "pericia", rotulo: "Perícias" }
 };
 

@@ -164,6 +164,13 @@ export function tabelaDoItem(item) {
 }
 
 /**
+ * O item sobe de nível pelo uso? O gesto de forma divide o data model com o
+ * elemento, mas não é aprendido nem treinado (SRD 8.2): só o elemento sobe.
+ */
+export const progridePorUso = item => !!item?.system?.progresso && !!tabelaDoItem(item)
+  && !(item.type === "runa" && item.system.tipoRuna !== "elemento");
+
+/**
  * Registra um uso no item e grava o resultado. Avisa no chat quando o nível
  * sobe. Devolve null quando o item não progride por uso.
  */

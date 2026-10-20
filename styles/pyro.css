@@ -807,6 +807,13 @@
 }
 .pyro .conjurador-rodape input[type=text] { flex: 1; min-width: 8rem; }
 .pyro .conjurador-rodape .botao-principal { margin-left: auto; }
+/* Modificador na magia: sem Intenção nem custo, e a borda diz que é outra coisa. */
+.pyro .ficha-runa.ficha-modificador { border-style: dashed; }
+.pyro .conjurador-ajuste { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pyro-e-2); }
+.pyro .conjurador-ajuste .botao-secao { width: auto; }
+/* Janela de ajuste: os blocos de cada runa, da forma, da resistência e a prévia. */
+.pyro.ajuste-magia .ajuste-corpo { display: flex; flex-direction: column; gap: var(--pyro-e-2); padding: var(--pyro-e-3); }
+.pyro.ajuste-magia .ajuste-previa p { margin: 0 0 var(--pyro-e-1); font-size: var(--pyro-t-sm); }
 
 /*
  * Executor de técnica de reação: os campos da esquiva ou do bloqueio em cima,

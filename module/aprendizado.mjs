@@ -10,7 +10,7 @@
 import { PYRO } from "./config.mjs";
 import { esc, formularioDoAtor } from "./ui.mjs";
 import { SYSTEM_ID, flagsDe, flagsDoSistema } from "./sistema.mjs";
-import { registrarUso } from "./progressao.mjs";
+import { registrarUso, progridePorUso } from "./progressao.mjs";
 import { campoSelect, campoCheckbox, garantirPericia } from "./teste.mjs";
 
 const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
@@ -69,7 +69,7 @@ export async function novoAprendizado(aluno) {
     .map(([k, v]) => [k, `${loc(v.label)} (+${v.penalidade})`]));
   const itens = {
     "": loc("PYRO.Aprendizado.SemItem"),
-    ...Object.fromEntries(aluno.items.filter(i => i.system?.progresso)
+    ...Object.fromEntries(aluno.items.filter(progridePorUso)
       .map(i => [i.id, `${i.name} (${loc(`TYPES.Item.${i.type}`)})`]))
   };
   const res = await formularioDoAtor(aluno, {
@@ -151,7 +151,7 @@ export async function resolverAprendizado(aluno, id, sucesso) {
         nd: (Number(dados.desconto?.nd) || 0) + 2
       }
     });
-    if (item?.system?.progresso) await registrarUso(item, "rotineira");
+    if (progridePorUso(item)) await registrarUso(item, "rotineira");
   }
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: aluno }),

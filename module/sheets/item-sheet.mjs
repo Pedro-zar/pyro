@@ -1,14 +1,13 @@
 /*
- * Ficha de item: contexto de cada tipo (runa, magia, caminho, habilidade…) e
+ * Ficha de item: contexto de cada tipo (runa, caminho, habilidade…) e
  * a reconstrução dos arrays do formulário antes do update.
  */
 import { PYRO } from "../config.mjs";
 import { ConstrutorEfeitoApp } from "./../apps/construtor-efeito.mjs";
+import { scalingsPadrao, chaveVariavel, SEM_DANO } from "../magia.mjs";
+import { abrirAjuste, ajustesDaRuna } from "../apps/ajuste.mjs";
 import {
-  scalingsPadrao, chaveVariavel, SEM_DANO, calcular, variaveisDasRunas, duracaoDasRunas, runaDaMagia
-} from "../magia.mjs";
-import {
-  TIPOS_DE_FORMA, formaNova, resolverArea, svgDaArea, opcoesDeTipo, sugestaoDasRunas,
+  TIPOS_DE_FORMA, formaNova, resolverArea, svgDaArea, opcoesDeTipo,
   sugestaoDosTracos, textoDaForma, duracaoDaArea, textoDaDuracao, alvosDaArea, alvosSugeridos
 } from "../area.mjs";
 import { pintarTema } from "../tema.mjs";
@@ -83,8 +82,8 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       adicionarScaling: PyroItemSheet.#adicionarScaling,
       restaurarScalings: PyroItemSheet.#restaurarScalings,
       removerScaling: PyroItemSheet.#removerScaling,
-      adicionarScalingMagia: PyroItemSheet.#adicionarScalingMagia,
-      removerScalingMagia: PyroItemSheet.#removerScalingMagia,
+      novoAjuste: PyroItemSheet.#novoAjuste,
+      editarAjuste: PyroItemSheet.#editarAjuste,
       adicionarAfinidade: PyroItemSheet.#adicionarAfinidade,
       removerAfinidade: PyroItemSheet.#removerAfinidade,
       adicionarTraco: PyroItemSheet.#adicionarTraco,
@@ -130,7 +129,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         { id: "recursos", icon: "fa-solid fa-droplet" },
         // Só nasce em habilidade com a escala ligada; ver _prepareTabs.
         { id: "escala", icon: "fa-solid fa-chart-line" },
-        // Só nasce em magia e técnica com a área ligada.
+        // Só nasce na técnica com a área ligada.
         { id: "area", icon: "fa-solid fa-draw-polygon" }
       ],
       initial: "descricao",
@@ -270,14 +269,11 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     }
   }
 
-  /** Intenção (magia) ou Esforço (técnica) com que a aba Área desenha. */
+  /** Esforço com que a aba Área da técnica desenha. */
   #previaArea = 1;
 
   /** Nome do último campo de medida da aba Área em que o cursor esteve. */
   #ultimaMedida = null;
-
-  /** A runa de duração da magia, achada no último desenho da aba Área. */
-  #duracaoDasRunas = null;
 
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
@@ -383,44 +379,23 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         });
       })(),
       // O modo Subjulgar é coisa do elemento Morte (ou de runa já marcada).
-      // Só o elemento tem tabela para repor; o gesto veio do compêndio com os
-      // números dele, e restaurar apagaria o que o jogador tem.
-      podeRestaurarScalings: ehElemento,
+      // Elemento e forma do sistema têm tabela para repor; a forma nova não.
+      podeRestaurarScalings: ehElemento || (item.type === "runa" && !!PYRO.formasMagia[sys.forma]),
       mostrarSubjulgar: ehElemento
         && !!(PYRO.elementos[sys.subtipo]?.subjulgar || sys.subjulgar),
-      /*
-       * A lista de tipos aparece sempre que a runa rola dados, seja ela
-       * elemento ou não: quem pôs um d6 num gesto precisa dizer de que dano
-       * ele é. Só o elemento tem tipo herdado para oferecer como padrão.
-       */
-      mostrarTipoDano: item.type === "runa" && produzDano(sys),
-      // Gesto modificador pode trocar o dano físico da frase para outro físico.
-      mostrarTrocaTipo: item.type === "runa" && sys.tipoRuna === "modificador",
-      trocaTipoOpts: {
-        "": game.i18n.localize("PYRO.Item.SemTrocaTipo"),
-        ...Object.fromEntries(Object.entries(PYRO.tiposDano)
-          .filter(([, v]) => v.categoria === "fisico")
-          .map(([k, v]) => [k, game.i18n.localize(v.label)]))
-      },
+      // A lista de tipos aparece no elemento que rola dano.
+      mostrarTipoDano: ehElemento && produzDano(sys),
       tipoDanoSelecionado: item.type === "runa" ? tipoDanoEscolhido(sys) : "",
       tipoDanoOpts: opcoesTipoDano(),
-      runasMagia: item.type === "magia"
-        ? (sys.runas ?? []).map(r => {
-            const runa = runaDaMagia(actor, r);
-            const cfg = runa?.system.tipoRuna === "elemento"
-              ? PYRO.elementos[runa.system.subtipo] : null;
-            // A cópia guardada na magia manda: ela pode ter ganhado Intenções
-            // que a runa original não tem, e vice-versa.
-            const rola = !!runa && produzDano(runa.system, r.scalings);
-            return {
-              ...r,
-              mostrarSubjulgar: !!(cfg?.subjulgar || r.subjulgar),
-              mostrarTipoDano: rola,
-              tipoDanoSelecionado: r.tipoDano || cfg?.tipoDano || "impacto",
-              tipoDanoOpts: rola ? opcoesTipoDano() : null
-            };
-          })
-        : null,
+      // O gesto de forma personaliza uma forma do sistema, ou cria uma nova.
+      formaOpts: {
+        "": game.i18n.localize("PYRO.Item.FormaNova"),
+        ...Object.fromEntries(Object.entries(PYRO.formasMagia)
+          .map(([k, v]) => [k, `${game.i18n.localize(v.label)} (${v.circulo})`]))
+      },
+      // Os ajustes por forma e as combinações moram na ficha de um ator.
+      podeAjustar: ehElemento && !!actor,
+      ajustesDaRuna: ehElemento && actor ? ajustesDaRuna(actor, item) : [],
       rotuloPalavra: ehElemento || item.type !== "runa" ? "PYRO.Item.Palavra" : "PYRO.Item.Gesto",
       afinidadeOpts: Object.fromEntries(Object.entries(PYRO.afinidades).map(([k, v]) => [k, v.label])),
       // A segunda afinidade só chega no nível 5 da habilidade base (SRD 3.3).
@@ -492,14 +467,13 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
             chave, label: game.i18n.localize(label), marcado: sys.atributos.includes(chave)
           }))
         : null,
-      // Atributo com que se resiste a esta magia (ver MagiaData.resistencias).
-      atributosResistencia: item.type === "magia" ? PYRO.atributos : null,
+      // Atributo com que se resiste à magia desta runa (ver RunaData.resistencias).
+      atributosResistencia: ehElemento ? PYRO.atributos : null,
       recursosDoCaminho: this.#recursosDoCaminho(),
       escalaAtiva: this.#temEscala(),
       // Só a habilidade ativável é usada, e é nela que a escala faz sentido.
       podeEscalar: item.type === "habilidade" && sys.categoria === "ativavel",
       escala: this.#contextoDaEscala(),
-      podeTerArea: ["magia", "tecnica"].includes(item.type),
       area: this.#contextoDaArea(),
       sentidoTipoOpts: Object.fromEntries(
         Object.entries(PYRO.sentidos).map(([k, cfg]) => [k, cfg.label])),
@@ -519,9 +493,9 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       valoresRapidos: this.#valoresRapidos(),
       temPropriedadesFisicas: ["arma", "equipamento", "consumivel"].includes(item.type),
       // O bloco final junta peso/custo/quantidade com as marcas de cada tipo.
-      // Magia e técnica não têm nem uma coisa nem outra, e o bloco vazio só
+      // Técnica e runa não têm nem uma coisa nem outra, e o bloco vazio só
       // ocuparia espaço no fim da aba.
-      mostrarPropriedades: !["magia", "tecnica"].includes(item.type),
+      mostrarPropriedades: !["tecnica", "runa"].includes(item.type),
       /*
        * Dano mental consome recurso, não Vida (SRD §6). O campo só aparece na
        * arma que de fato tem uma parcela mental — nas outras seria uma escolha
@@ -904,10 +878,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         }
         break;
       }
-      case "magia": {
-        partes.push(...(sys.runas ?? []).map(r => r.nome));
-        break;
-      }
       case "caminho": {
         partes.push(loc(sys.ehRacial ? "PYRO.Item.EhRacial" : "PYRO.Caminhos.profissaoClasse"));
         // No resumo o rótulo é a vocação, não a pergunta do checkbox.
@@ -958,7 +928,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
 
   /**
    * expandObject transforma inputs indexados (system.tiposDano.0,
-   * system.runas.1.scalings.0.base) em objetos com chaves numéricas.
+   * system.scalings.0.base) em objetos com chaves numéricas.
    * Reconstitui os arrays antes do update, senão os ArrayFields quebram.
    */
   _processFormData(event, form, formData) {
@@ -971,7 +941,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       }));
     }
 
-    if (this.item.type === "magia" && sys.resistencias && !Array.isArray(sys.resistencias)) {
+    if (this.item.type === "runa" && sys.resistencias && !Array.isArray(sys.resistencias)) {
       sys.resistencias = Object.values(sys.resistencias).map(r => ({
         pericia: r.pericia ?? "", atributo: r.atributo ?? "sab"
       }));
@@ -1102,7 +1072,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     }
 
     // As formas da área chegam indexadas; a guardada é a base de cada linha.
-    if (["magia", "tecnica"].includes(this.item.type) && sys.area?.formas
+    if (this.item.type === "tecnica" && sys.area?.formas
         && !Array.isArray(sys.area.formas)) {
       const guardadas = this.item.system.toObject().area?.formas ?? [];
       sys.area.formas = Object.entries(sys.area.formas)
@@ -1114,19 +1084,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       const atuais = this.item.system.toObject().scalings;
       sys.scalings = Object.values(sys.scalings)
         .map((sc, i) => ({ ...(atuais[i] ?? {}), ...sc }));
-    }
-
-    if (this.item.type === "magia" && sys.runas && !Array.isArray(sys.runas)) {
-      const atuais = this.item.system.toObject().runas;
-      const runasForm = sys.runas;
-      sys.runas = atuais.map((base, i) => {
-        const r = runasForm[i] ?? {};
-        let scalings = base.scalings ?? [];
-        if (r.scalings && !Array.isArray(r.scalings)) {
-          scalings = Object.values(r.scalings).map((sc, j) => ({ ...(scalings[j] ?? {}), ...sc }));
-        }
-        return { ...base, ...r, scalings };
-      });
     }
 
     return data;
@@ -1150,7 +1107,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /*
-   * Resistência sem linha nenhuma é magia que só anuncia a DT, e isso é um
+   * Resistência sem linha nenhuma é runa que só anuncia a DT, e isso é um
    * estado legítimo: tirar a última linha não repõe uma vazia, ao contrário
    * do dano, que toda arma precisa ter.
    */
@@ -1173,12 +1130,13 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * Repõe o que as regras dão para este elemento ou gesto. Serve quando o
+   * Repõe o que as regras dão para este elemento ou forma. Serve quando o
    * jogador mexeu demais nos números ou quando o mestre editou as tabelas.
    */
   static async #restaurarScalings() {
-    const { tipoRuna, subtipo } = this.item.system;
-    await this.item.update({ "system.scalings": scalingsPadrao(tipoRuna, subtipo) });
+    const { tipoRuna, subtipo, forma } = this.item.system;
+    const chave = tipoRuna === "forma" ? forma : subtipo;
+    await this.item.update({ "system.scalings": scalingsPadrao(tipoRuna, chave) });
   }
 
   static async #removerScaling(event, target) {
@@ -1187,20 +1145,19 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     await this.item.update({ "system.scalings": arr });
   }
 
-  static async #adicionarScalingMagia(event, target) {
-    const runas = this.item.system.toObject().runas;
-    const r = runas[Number(target.dataset.runa)];
-    if (!r) return;
-    r.scalings.push({ nome: "", base: 0, porIntencao: 0, faces: 0 });
-    await this.item.update({ "system.runas": runas });
+  /** Ajuste novo desta runa: a janela abre na primeira forma, sem outra runa. */
+  static #novoAjuste() {
+    return abrirAjuste(this.item.actor, { runas: [this.item], aoSalvar: () => this.render() });
   }
 
-  static async #removerScalingMagia(event, target) {
-    const runas = this.item.system.toObject().runas;
-    const r = runas[Number(target.dataset.runa)];
-    if (!r) return;
-    r.scalings.splice(Number(target.dataset.index), 1);
-    await this.item.update({ "system.runas": runas });
+  /** Abre o ajuste da linha: o da forma, ou a combinação com as outras runas. */
+  static #editarAjuste(event, target) {
+    const actor = this.item.actor;
+    const { tipo, gesto, id } = target.dataset;
+    const combo = tipo === "combinacao" ? actor?.system.combinacoes?.find(c => c.id === id) : null;
+    const outras = (combo?.runas ?? []).filter(r => r !== this.item.id)
+      .map(r => actor.items.get(r)).filter(Boolean);
+    return abrirAjuste(actor, { runas: [this.item, ...outras], gesto, aoSalvar: () => this.render() });
   }
 
   static async #adicionarTraco() {
@@ -1213,46 +1170,23 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     await this.item.update({ "system.tracos": arr });
   }
 
-  /** A magia ou técnica ligou a área? É o que decide a aba. */
+  /**
+   * A técnica ligou a área? É o que decide a aba. A magia não tem aba: a
+   * área dela sai das formas usadas (ver areaDaFrase em magia.mjs).
+   */
   #temArea() {
-    return ["magia", "tecnica"].includes(this.item.type) && this.item.system.area?.ativa === true;
+    return this.item.type === "tecnica" && this.item.system.area?.ativa === true;
   }
 
   /**
-   * As variáveis com que a aba Área desenha: as mesmas que a conjuração ou a
-   * execução publica, numa Intenção (ou Esforço) escolhida na aba. A magia
-   * precisa das runas do dono para fazer a conta; solta no mundo, ela só tem
-   * o que não depende delas.
+   * As variáveis com que a aba Área desenha: as mesmas que a execução
+   * publica, num Esforço escolhido na aba.
    */
   #variaveisDaArea() {
     const item = this.item;
     const actor = item.actor;
     const n = this.#previaArea;
     const vars = { ...item.getRollData() };
-    this.#duracaoDasRunas = null;
-    if (item.type === "magia") {
-      if (!actor) return vars;
-      const escolhas = (item.system.runas ?? []).map(ref => {
-        const runa = runaDaMagia(actor, ref);
-        return runa ? {
-          item: runa, intencao: n, scalings: ref.scalings, subjulgar: ref.subjulgar, tipoDano: ref.tipoDano
-        } : null;
-      }).filter(Boolean);
-      if (!escolhas.length) return vars;
-      const calc = calcular(actor, escolhas, item);
-      const runas = variaveisDasRunas(calc);
-      this.#duracaoDasRunas = duracaoDasRunas(calc);
-      vars.intencao = calc.somaIntencoes;
-      vars.runas = runas;
-      // As soltas do card: o maior de cada escalonamento entre as runas.
-      for (const valores of Object.values(runas)) {
-        for (const [chave, valor] of Object.entries(valores)) {
-          if (chave === "intencao") continue;
-          vars[chave] = Math.max(vars[chave] ?? Number.NEGATIVE_INFINITY, valor);
-        }
-      }
-      return vars;
-    }
     const usados = tracosDaTecnica(item.system).map(t => ({ ...t, esforco: n }));
     const calc = calcularEsforco(actor, usados, [item]);
     vars.esforco = calc.somaEsforcos;
@@ -1273,16 +1207,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const numero = n => Number(n).toLocaleString("pt-BR", { maximumFractionDigits: 2 });
 
     const variaveis = [];
-    if (vars.runas) {
-      for (const [runa, valores] of Object.entries(vars.runas)) {
-        for (const [chave, valor] of Object.entries(valores)) {
-          variaveis.push({ nome: `runas.${runa}.${chave}`, valor: numero(valor) });
-        }
-      }
-    }
-    const soltas = this.item.type === "magia"
-      ? ["intencao"]
-      : ["esforco", ...tracosDaTecnica(this.item.system).map(t => t.chave)];
+    const soltas = ["esforco", ...tracosDaTecnica(this.item.system).map(t => t.chave)];
     for (const chave of [...soltas, "nvl"]) {
       if (typeof vars[chave] === "number") variaveis.push({ nome: chave, valor: numero(vars[chave]) });
     }
@@ -1308,9 +1233,8 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
           ? game.i18n.format("PYRO.Area.Faltando", { nomes: duracao.faltando.map(n => `@${n}`).join(", ") })
           : ""
       },
-      rotuloPrevia: loc(this.item.type === "magia" ? "PYRO.Area.PreviaIntencao" : "PYRO.Area.PreviaEsforco"),
+      rotuloPrevia: loc("PYRO.Area.PreviaEsforco"),
       previa: this.#previaArea,
-      semRunas: this.item.type === "magia" && !vars.runas,
       tipoOpts: opcoesDeTipo(),
       svg: resolvidas.length ? svgDaArea(resolvidas) : "",
       variaveis,
@@ -1348,31 +1272,20 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * Formas prontas a partir do que o item já tem: as runas de área da magia
-   * (Cone, Linha, Explosão, Aura, Muro) ou os traços de área da técnica. Elas
-   * entram depois das que já existem, para não apagar um desenho feito à mão.
-   * Na magia, a runa com Duração também preenche a duração da área.
+   * Formas prontas a partir dos traços de área da técnica. Elas entram depois
+   * das que já existem, para não apagar um desenho feito à mão. O traço
+   * Alvos vira os alvos da área.
    */
   static async #sugerirArea() {
-    const vars = this.#variaveisDaArea();
-    const novas = this.item.type === "magia"
-      ? sugestaoDasRunas(vars.runas)
-      : sugestaoDosTracos(tracosDaTecnica(this.item.system).map(t => t.chave));
-    // A runa de duração (a do Persistente, por exemplo) vira a duração da área,
-    // e a de alvos (o Dividir, o traço Alvos) vira os alvos.
-    const duracao = this.item.type === "magia" ? this.#duracaoDasRunas : null;
-    const alvos = alvosSugeridos({
-      runas: vars.runas, tracos: tracosDaTecnica(this.item.system).map(t => t.chave)
-    });
-    if (!novas.length && !duracao && !alvos) {
+    const chaves = tracosDaTecnica(this.item.system).map(t => t.chave);
+    const novas = sugestaoDosTracos(chaves);
+    const alvos = alvosSugeridos({ tracos: chaves });
+    if (!novas.length && !alvos) {
       return ui.notifications.info(game.i18n.localize("PYRO.Area.SemSugestao"));
     }
     const arr = this.item.system.toObject().area.formas;
     await this.item.update({
       "system.area.formas": [...arr, ...novas],
-      ...(duracao ? {
-        "system.area.duracao": `@${duracao.variavel}`, "system.area.unidade": duracao.unidade
-      } : {}),
       ...(alvos ? { "system.area.alvos": alvos } : {})
     });
   }

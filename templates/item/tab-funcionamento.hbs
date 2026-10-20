@@ -492,12 +492,21 @@
       {{#if ehElemento}}
       <label class="campo largo"><span class="rotulo">{{localize "PYRO.Item.Subtipo"}}</span>
         <select name="system.subtipo">{{selectOptions subtipos selected=system.subtipo localize=true}}</select></label>
+      {{else}}
+      {{!-- O gesto personaliza uma forma do sistema, ou cria uma forma nova
+            com o círculo escrito aqui (SRD 8.7). --}}
+      <label class="campo largo" title="{{localize 'PYRO.Item.FormaDica'}}"><span class="rotulo">{{localize "PYRO.Item.FormaBase"}}</span>
+        <select name="system.forma">{{selectOptions formaOpts selected=system.forma}}</select></label>
+      {{#unless system.forma}}
+      <label class="campo"><span class="rotulo">{{localize "PYRO.Item.CirculoBase"}}</span>
+        <input type="number" name="system.circulo" value="{{system.circulo}}" min="1" max="9" /></label>
+      {{/unless}}
       {{/if}}
       <label class="campo largo"><span class="rotulo">{{localize rotuloPalavra}}</span>
         <input type="text" name="system.palavra" value="{{system.palavra}}"
                placeholder="{{localize 'PYRO.Item.PalavraPlaceholder'}}" /></label>
-      {{!-- Mãos é coisa de gesto; o tipo de dano aparece para qualquer runa
-            que role dados, inclusive um gesto com escalonamento próprio. --}}
+      {{!-- Mãos é coisa de gesto; o tipo de dano aparece para o elemento que
+            rola dados. --}}
       {{#unless ehElemento}}
       <label class="campo"><span class="rotulo">{{localize "PYRO.Item.Maos"}}</span>
         <input type="number" name="system.maos" value="{{system.maos}}" min="0" /></label>
@@ -505,11 +514,6 @@
       {{#if mostrarTipoDano}}
       <label class="campo largo"><span class="rotulo">{{localize "PYRO.Item.TipoDano"}}</span>
         <select name="system.tipoDano">{{selectOptions tipoDanoOpts selected=tipoDanoSelecionado}}</select></label>
-      {{/if}}
-      {{#if mostrarTrocaTipo}}
-      <label class="campo largo" title="{{localize 'PYRO.Item.TrocaTipoDica'}}">
-        <span class="rotulo">{{localize "PYRO.Item.TrocaTipo"}}</span>
-        <select name="system.trocaTipoDano">{{selectOptions trocaTipoOpts selected=system.trocaTipoDano}}</select></label>
       {{/if}}
     </div>
     {{#if mostrarSubjulgar}}
@@ -575,6 +579,63 @@
     <p class="secao-vazia">{{localize "PYRO.Item.SemScalings"}}</p>
     {{/if}}
   </div>
+
+  {{#if ehElemento}}
+  <div class="bloco">
+    <h4 class="titulo-secao">{{localize "PYRO.Bloco.Regras"}}</h4>
+    <label class="check-linha" title="{{localize 'PYRO.Magia.UsaDtDica'}}">
+      <input type="checkbox" name="system.usaDt" {{checked system.usaDt}} />
+      <span>{{localize "PYRO.Magia.UsaDt"}}</span></label>
+
+    {{!-- Com o que o alvo resiste. Só aparece quando há DT: numa magia que
+          não pede teste de ninguém, a pergunta não existe. Mais de uma linha
+          é escolha de quem resiste, e não exigência cumulativa. --}}
+    {{#if system.usaDt}}
+    <h4 class="titulo-secao">{{localize "PYRO.Magia.PericiaResistencia"}}
+      <button type="button" class="icone" data-action="adicionarResistencia"
+              title="{{localize 'PYRO.Magia.AdicionarResistencia'}}"><i class="fa-solid fa-plus"></i></button>
+    </h4>
+    {{#each system.resistencias as |r idx|}}
+    <div class="linha-dano">
+      <input type="text" name="system.resistencias.{{idx}}.pericia"
+             value="{{r.pericia}}" placeholder="{{localize 'PYRO.Magia.PericiaExemplo'}}" />
+      <select name="system.resistencias.{{idx}}.atributo">
+        {{selectOptions @root.atributosResistencia selected=r.atributo localize=true}}
+      </select>
+      <button type="button" class="icone perigo" data-action="removerResistencia" data-index="{{idx}}"
+              title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    {{/each}}
+    {{pyroDica "PYRO.Magia.PericiaResistenciaDica"}}
+    {{/if}}
+  </div>
+
+  {{> "pyro.progresso"}}
+
+  {{!-- O que muda nesta runa com cada forma, e nas combinações com outras
+        runas da ficha. Abre a janela de ajuste (ver apps/ajuste.mjs). --}}
+  <div class="bloco">
+    <h4 class="titulo-secao">{{localize "PYRO.Ajuste.Bloco"}}
+      {{#if podeAjustar}}
+      <button type="button" class="icone" data-action="novoAjuste"
+              title="{{localize 'PYRO.Ajuste.Novo'}}"><i class="fa-solid fa-plus"></i></button>
+      {{/if}}
+    </h4>
+    {{#if podeAjustar}}
+    {{#each ajustesDaRuna as |a|}}
+    <div class="linha-dano">
+      <span class="cresce">{{a.nome}}</span>
+      <button type="button" class="icone" data-action="editarAjuste" data-tipo="{{a.tipo}}" data-gesto="{{a.gesto}}"
+              data-id="{{a.id}}" title="{{localize 'PYRO.Ajuste.Editar'}}"><i class="fa-solid fa-sliders"></i></button>
+    </div>
+    {{else}}
+    <p class="pyro-nota">{{localize "PYRO.Ajuste.Nenhum"}}</p>
+    {{/each}}
+    {{else}}
+    <p class="pyro-nota">{{localize "PYRO.Ajuste.SoNaFicha"}}</p>
+    {{/if}}
+  </div>
+  {{/if}}
 {{/if}}
 
 {{#if isCaminho}}
@@ -640,95 +701,6 @@
     </div>
   </div>
   {{/if}}
-{{/if}}
-
-{{#if isMagia}}
-  <div class="bloco">
-    <h4 class="titulo-secao">{{localize "PYRO.Bloco.Regras"}}</h4>
-    <label class="check-linha" title="{{localize 'PYRO.Magia.UsaDtDica'}}">
-      <input type="checkbox" name="system.usaDt" {{checked system.usaDt}} />
-      <span>{{localize "PYRO.Magia.UsaDt"}}</span></label>
-    {{!-- Área: liga a aba em que se desenha o que a magia cobre no mapa. --}}
-    <label class="check-linha">
-      <input type="checkbox" name="system.area.ativa" {{checked system.area.ativa}} />
-      <span>{{localize "PYRO.Area.Ativa"}}</span></label>
-
-    {{!-- Com o que o alvo resiste. Só aparece quando há DT: numa magia que
-          não pede teste de ninguém, a pergunta não existe. Mais de uma linha
-          é escolha de quem resiste, e não exigência cumulativa. --}}
-    {{#if system.usaDt}}
-    <h4 class="titulo-secao">{{localize "PYRO.Magia.PericiaResistencia"}}
-      <button type="button" class="icone" data-action="adicionarResistencia"
-              title="{{localize 'PYRO.Magia.AdicionarResistencia'}}"><i class="fa-solid fa-plus"></i></button>
-    </h4>
-    {{#each system.resistencias as |r idx|}}
-    <div class="linha-dano">
-      <input type="text" name="system.resistencias.{{idx}}.pericia"
-             value="{{r.pericia}}" placeholder="{{localize 'PYRO.Magia.PericiaExemplo'}}" />
-      <select name="system.resistencias.{{idx}}.atributo">
-        {{selectOptions @root.atributosResistencia selected=r.atributo localize=true}}
-      </select>
-      <button type="button" class="icone perigo" data-action="removerResistencia" data-index="{{idx}}"
-              title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    {{/each}}
-    {{pyroDica "PYRO.Magia.PericiaResistenciaDica"}}
-    {{/if}}
-  </div>
-
-  {{> "pyro.progresso"}}
-  <div class="bloco">
-    <h4 class="titulo-secao">{{localize "PYRO.Item.RunasDaMagia"}}</h4>
-    <p class="pyro-nota">{{localize "PYRO.Item.MagiaScalingsDica"}}</p>
-    <div class="magia-runas">
-      {{#each runasMagia as |r ri|}}
-      <div class="runa-bloco">
-        <div class="runa-cab"><strong>{{r.nome}}</strong>
-          {{#if r.mostrarTipoDano}}
-          <select class="mini-select" name="system.runas.{{ri}}.tipoDano"
-                  title="{{localize 'PYRO.Item.TipoDano'}}">
-            {{selectOptions r.tipoDanoOpts selected=r.tipoDanoSelecionado}}
-          </select>
-          {{/if}}
-          {{#if r.mostrarSubjulgar}}
-          <label class="check-linha"><input type="checkbox" name="system.runas.{{ri}}.subjulgar" {{checked r.subjulgar}} />
-            <span>{{localize "PYRO.Item.SubjulgarCurto"}}</span></label>
-          {{/if}}
-          <button type="button" class="icone" data-action="adicionarScalingMagia" data-runa="{{ri}}"
-                  title="{{localize 'PYRO.Item.AdicionarScaling'}}"><i class="fa-solid fa-plus"></i></button>
-        </div>
-        {{#if r.scalings.length}}
-        <div class="scaling-cabecalho">
-          <span class="rotulo">{{localize "PYRO.Item.ScalingNome"}}</span>
-          <span class="rotulo">{{localize "PYRO.Item.Base"}}</span>
-          <span class="rotulo">{{localize "PYRO.Item.PorIntencao"}}</span>
-          <span class="rotulo">{{localize "PYRO.Item.Faces"}}</span>
-          <span></span>
-        </div>
-        {{#each r.scalings as |sc si|}}
-        <div class="scaling-linha">
-          <input type="text" name="system.runas.{{ri}}.scalings.{{si}}.nome" value="{{sc.nome}}"
-                 placeholder="{{localize 'PYRO.Item.ScalingPlaceholder'}}" />
-          <input type="number" step="any" name="system.runas.{{ri}}.scalings.{{si}}.base" value="{{sc.base}}" />
-          <input type="number" step="any" name="system.runas.{{ri}}.scalings.{{si}}.porIntencao" value="{{sc.porIntencao}}"
-                 title="{{localize (pyroSe (pyroEhDano sc.nome) 'PYRO.Item.MultiplicadorDica' 'PYRO.Item.PorIntencao')}}" />
-          {{#if (pyroEhDano sc.nome)}}
-          <input type="number" name="system.runas.{{ri}}.scalings.{{si}}.faces" value="{{sc.faces}}" min="0" />
-          {{else}}
-          <span></span>
-          {{/if}}
-          <button type="button" class="icone perigo" data-action="removerScalingMagia"
-                  data-runa="{{ri}}" data-index="{{si}}"
-                  title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        {{/each}}
-        {{else}}
-        <p class="pyro-nota">{{localize "PYRO.Item.MagiaSemCopia"}}</p>
-        {{/if}}
-      </div>
-      {{/each}}
-    </div>
-  </div>
 {{/if}}
 
 {{#if mostrarPropriedades}}

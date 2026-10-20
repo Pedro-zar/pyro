@@ -1,12 +1,12 @@
 /**
  * Gera os documentos de origem do compêndio de runas em packs/_source/runas/.
  *
- * As runas do SRD (nove elementos mais o gelo, as sete formas e os cinco
- * gestos modificadores) vivem aqui, não no código: é o compêndio que carrega
- * os números de cada uma. O sistema reconhece três gestos pelo NOME — Toque
- * empresta Intenção, Longo sobe passos de alcance e Dividir reparte o dano;
- * os outros valem só pelos escalonamentos, então um gesto novo é uma runa
- * nova aqui, sem tocar no código.
+ * Os elementos do SRD (nove mais o gelo) e os gestos de forma. As formas do
+ * SRD 8.7 já existem no sistema sem item nenhum (PYRO.formasMagia): o gesto
+ * do compêndio com a chave de uma delas só serve para a mesa arrastar e
+ * personalizar os números. As formas fora do SRD (Apertar, Manifestar,
+ * Barreira) são formas novas, com o círculo escrito aqui. Os modificadores
+ * não são runas: vivem na configuração do sistema (SRD 8.8).
  *
  *   node tools/gerar-runas.mjs && node tools/compilar-packs.mjs
  */
@@ -31,10 +31,12 @@ const icone = nome => `systems/${SISTEMA}/icons/${nome}.svg`;
 
 const ICONES = Object.fromEntries([
   "fogo", "agua", "gelo", "vento", "terra", "raio", "vida", "mente", "morte", "espaco",
-  "projetil", "explosao", "cone", "linha", "muro", "aura", "toque",
-  "amplo", "longo", "persistente", "preciso", "dividir"
+  "projetil", "explosao", "cone", "linha", "muro", "aura", "toque"
 ].map(chave => [chave, icone(chave)]));
 // Gestos sem desenho próprio emprestam o de um gesto parecido.
+ICONES.esfera = icone("explosao");
+ICONES.anel = icone("aura");
+ICONES.imbuir = icone("toque");
 ICONES.apertar = icone("toque");
 ICONES.manifestar = icone("explosao");
 
@@ -67,8 +69,7 @@ const ELEMENTOS = [
     desc: "Portais, teleporte e dimensões de bolso. Sem dano padrão: o efeito é combinado com o mestre." },
   /*
    * Palavras com efeito próprio sobre um elemento da tabela: o elemento dá o
-   * tipo e a cor, e a palavra é o nome com que as magias as procuram (ver
-   * runaDaMagia). Os números são os das magias que as usam.
+   * tipo e a cor, e a palavra é o nome da runa na ficha.
    */
   { chave: "deslocarSe", elemento: "espaco", nome: "Deslocar-se", dano: null, tipoDano: "",
     extras: [escala("Teleportes", 1, 1)],
@@ -78,46 +79,37 @@ const ELEMENTOS = [
     desc: "Chamas que iluminam em vez de ferir: não causa dano. Ilumina normalmente num raio de 3 metros, +2 por Intenção, e em penumbra até o dobro dessa distância." }
 ];
 
-/** Formas: a Intenção define alcance, área e número de alvos. */
+/**
+ * Formas: a Intenção define alcance, área e número de alvos (SRD 8.7). As
+ * com forma: são as do sistema, e os números são os mesmos de
+ * PYRO.formasMagia. As sem forma são formas novas, com o círculo delas.
+ */
 const FORMAS = [
-  { chave: "projetil", nome: "Projétil", scalings: [escala("Alcance", 6, 4)],
-    desc: "1 alvo a 6 metros, +4 metros por Intenção." },
-  { chave: "explosao", nome: "Explosão", scalings: [escala("Raio (metros)", 1, 1), escala("Alcance", 6, 0)],
-    desc: "Raio de 1 metro centrado a até 6 metros, +1 de raio por Intenção." },
-  { chave: "cone", nome: "Cone", scalings: [escala("Comprimento (metros)", 2, 1)],
-    desc: "Cone de 2 metros e 60° à frente, +1 metro por Intenção." },
-  { chave: "linha", nome: "Linha", scalings: [escala("Comprimento (metros)", 6, 4)],
-    desc: "Linha de 6 metros de comprimento, +4 por Intenção." },
-  { chave: "muro", nome: "Muro", scalings: [escala("Comprimento (metros)", 3, 2), escala("PV do muro", 5, 5), escala("Alcance (metros)", 6, 0)],
-    desc: "Muro de 3 metros de extensão com PV igual a 5 × Intenção, +2 de extensão por Intenção." },
-  { chave: "imbuir", nome: "Imbuir", scalings: [escala("Duração (segundos)", 30, 30)],
-    desc: "Imbui o alvo com o efeito da magia por 30 segundos, +30 segundos por Intenção." },
-  { chave: "apertar", nome: "Apertar", scalings: [escala("Tamanho (metros)", 1, 1), escala("Alcance (metros)", 6, 0)],
-    desc: "Condensa o efeito em uma área designada" },
-  { chave: "aura", nome: "Aura", scalings: [escala("Raio (metros)", 1, 1)],
-    desc: "1 metro, +1 metro por Intenção." },
-  { chave: "toque", nome: "Toque", scalings: [escala("Intenção extra", 1, 1)],
-    desc: "Alcance 0. Cada Intenção em Toque dá +1 de Intenção a uma outra runa da frase, escolhida na conjuração." },
-  { chave: "manifestar", nome: "Manifestar", scalings: [escala("Duração (minutos)", 1, 1)],
+  { chave: "projetil", forma: "projetil", nome: "Projétil", scalings: [escala("Alcance (metros)", 6, 4)],
+    desc: "Círculo 1. 1 alvo a 6 metros, +4 metros por Intenção." },
+  { chave: "toque", forma: "toque", nome: "Toque", scalings: [escala("Intenção extra", 0, 1)],
+    desc: "Círculo 1. 1 alvo. Cada Intenção acima da primeira dá +1 de Intenção a uma runa da magia, escolhida na conjuração." },
+  { chave: "linha", forma: "linha", nome: "Linha", scalings: [escala("Comprimento (metros)", 6, 4)],
+    desc: "Círculo 2. Linha reta de 6 metros, +4 metros por Intenção." },
+  { chave: "anel", forma: "anel", nome: "Anel",
+    scalings: [{ ...escala("Raio interno (metros)", 0.5, 1), fracionado: true }, escala("Grossura (metros)", 1, 0)],
+    desc: "Círculo 2. Anel de 0,5 metro com 1 metro de grossura, +1 metro de tamanho por Intenção." },
+  { chave: "cone", forma: "cone", nome: "Cone", scalings: [escala("Comprimento (metros)", 2, 1)],
+    desc: "Círculo 3. Cone de 2 metros e 60°, +1 metro por Intenção." },
+  { chave: "aura", forma: "aura", nome: "Aura", scalings: [escala("Raio (metros)", 1, 1)],
+    desc: "Círculo 3. Raio de 1 metro centrado em quem conjura, +1 metro por Intenção." },
+  { chave: "esfera", forma: "esfera", nome: "Esfera/Cubo", scalings: [escala("Raio (metros)", 1, 1), escala("Alcance (metros)", 6, 2)],
+    desc: "Círculo 4. Raio de 1 metro a até 6 metros, +1 metro de raio e +2 de alcance por Intenção." },
+  { chave: "imbuir", forma: "imbuir", nome: "Imbuir", scalings: [escala("Duração (segundos)", 30, 30)],
+    desc: "Círculo 2. Imbui o alvo com o efeito da magia por 30 segundos, +30 segundos por Intenção." },
+  { chave: "muro", forma: "muro", nome: "Muro", scalings: [escala("Comprimento (metros)", 3, 2), escala("Alcance (metros)", 6, 0)],
+    desc: "Círculo 2. Linha reta de 3 metros a até 6 metros, +2 metros por Intenção." },
+  { chave: "apertar", circulo: 2, nome: "Apertar", scalings: [escala("Tamanho (metros)", 1, 1), escala("Alcance (metros)", 6, 0)],
+    desc: "Condensa o efeito em uma área designada." },
+  { chave: "manifestar", circulo: 2, nome: "Manifestar", scalings: [escala("Duração (minutos)", 1, 1)],
     desc: "Manifesta o efeito junto de quem conjura, como uma esfera de chamas na mão. Dura 1 minuto, +1 por Intenção." },
-  { chave: "barreira", nome: "Barreira", scalings: [escala("Duração (golpes)", 1, 1)],
+  { chave: "barreira", circulo: 2, nome: "Barreira", scalings: [escala("Duração (golpes)", 1, 1)],
     desc: "Envolve quem conjura numa barreira que aguenta 1 golpe, +1 golpe por Intenção." }
-];
-
-/** Modificadores: gestos que escalam a magia de outras formas. */
-const MODIFICADORES = [
-  { chave: "amplo", nome: "Amplo", scalings: [escala("Amplitude", 1, 1)],
-    desc: "+1 na amplitude da Forma por Intenção." },
-  { chave: "longo", nome: "Longo", scalings: [escala("Passos", 1, 1)],
-    desc: "+1 passo de alcance por Intenção. Os passos são 1, 3, 6, 20, 60 e 200 metros, e seguem subindo." },
-  { chave: "persistente", nome: "Persistente", scalings: [escala("Duração (min)", 1, 1)],
-    desc: "Aumenta a duração em 1 minuto, +1 minuto por Intenção." },
-  { chave: "preciso", nome: "Preciso", scalings: [escala("Bônus na Mira", 2, 2)],
-    desc: "+2 no teste de mira por Intenção." },
-  { chave: "aprimorado", nome: "Aprimorado", scalings: [escala("ND", 2, 2)],
-    desc: "+2 na DT da magia por Intenção." },
-  { chave: "dividir", nome: "Dividir", scalings: [escala("Alvos", 2, 1)],
-    desc: "2 alvos, +1 alvo por Intenção. O dano é dividido entre eles." }
 ];
 
 /** Id estável: regerar não troca o id, então a runa já usada não vira outra. */
@@ -128,7 +120,7 @@ function idEstavel(...partes) {
 
 function documento({
   tipoRuna, chave, elemento = chave, palavra = "", nome, scalings, desc,
-  subjulgar = false, tipoDano = "", folder, sort
+  subjulgar = false, tipoDano = "", forma = "", circulo = 1, folder, sort
 }) {
   const id = idEstavel("runa", tipoRuna, chave);
   return {
@@ -142,9 +134,11 @@ function documento({
     system: {
       descricao: `<p>${desc}</p>`,
       tipoRuna,
-      // Só o elemento tem subtipo: é a linha da tabela de dano. O gesto é
-      // reconhecido pelo nome, quando tem regra própria.
+      // Só o elemento tem subtipo: é a linha da tabela de dano. O gesto diz a
+      // forma do sistema que ele personaliza, ou o círculo da forma nova.
       subtipo: tipoRuna === "elemento" ? elemento : "",
+      forma,
+      circulo,
       /*
        * A palavra é da mesa: "Chamas" para Fogo, "Sopro" para Vento. No
        * elemento ela fica vazia, porque o nome vem da tabela de elementos; no
@@ -167,8 +161,7 @@ function documento({
 
 const PASTAS = [
   { chave: "elemento", nome: "Elementos" },
-  { chave: "forma", nome: "Formas" },
-  { chave: "modificador", nome: "Gestos Modificadores" }
+  { chave: "forma", nome: "Formas" }
 ];
 
 function main() {
@@ -216,7 +209,7 @@ function main() {
       ...(el.extras ?? [])
     ];
     // Palavra própria (ver o fim de ELEMENTOS): o nome é a palavra, e é ela
-    // que a ficha mostra e que a magia procura.
+    // que a ficha mostra.
     const palavra = el.elemento ? el.nome : "";
     escrever(`elemento-${el.chave}.json`, documento({
       tipoRuna: "elemento", chave: el.chave, elemento: el.elemento ?? el.chave, palavra,
@@ -226,20 +219,18 @@ function main() {
     }));
   });
 
-  for (const [tipoRuna, lista] of [["forma", FORMAS], ["modificador", MODIFICADORES]]) {
-    lista.forEach((gesto, i) => {
-      escrever(`${tipoRuna}-${gesto.chave}.json`, documento({
-        tipoRuna, chave: gesto.chave, nome: gesto.nome, scalings: gesto.scalings,
-        desc: gesto.desc, folder: idPasta[tipoRuna], sort: (i + 1) * 100000
-      }));
-    });
-  }
+  FORMAS.forEach((gesto, i) => {
+    escrever(`forma-${gesto.chave}.json`, documento({
+      tipoRuna: "forma", chave: gesto.chave, nome: gesto.nome, scalings: gesto.scalings,
+      desc: gesto.desc, forma: gesto.forma ?? "", circulo: gesto.circulo ?? 1,
+      folder: idPasta.forma, sort: (i + 1) * 100000
+    }));
+  });
 
-  const total = ELEMENTOS.length + FORMAS.length + MODIFICADORES.length;
+  const total = ELEMENTOS.length + FORMAS.length;
   console.log(`${total} runas em ${arquivos.length} arquivos:`);
   console.log(`  ${String(ELEMENTOS.length).padStart(3)}  Elementos`);
   console.log(`  ${String(FORMAS.length).padStart(3)}  Formas`);
-  console.log(`  ${String(MODIFICADORES.length).padStart(3)}  Gestos Modificadores`);
 }
 
 main();
