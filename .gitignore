@@ -23,3 +23,6 @@ tools/pyro-export.json
 
 # Exportação das runas (tools/exportar-runas.macro.js), só para comparar.
 tools/pyro-runas.json
+
+# Cópia local de recuperação do catálogo anterior.
+.catalogo-backup/

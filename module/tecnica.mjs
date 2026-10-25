@@ -1,3 +1,4 @@
+import { municaoDisponivel } from './inventario-regras.mjs';
 /**
  * Regras de técnica (SRD Técnicas): pontos de criação, o que cada traço rende
  * no Esforço escolhido, o limite seguro e a execução em si, com o card de chat.
@@ -56,7 +57,7 @@ export const esforcoMinimo = sys => (sys?.basica ? 0 : 1);
 export function municoesDoAtor(actor) {
   return actor?.items?.filter(i =>
     i.type === "consumivel" && i.system.municao && i.system.quantidade > 0
-    && i.system.equipado && PYRO.partesMunicao.includes(i.system.parte)) ?? [];
+    && municaoDisponivel(i, [...actor.items])) ?? [];
 }
 
 /** Custo próprio da ação base (Mover 1, Saltar e Agarrar 3), ou null quando quem dá o custo é a arma. */

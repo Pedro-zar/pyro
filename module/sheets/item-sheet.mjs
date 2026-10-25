@@ -1,3 +1,5 @@
+import { equipado } from '../inventario-regras.mjs';
+import { botaoConfigItem } from '../inventario-ui.mjs';
 /*
  * Ficha de item: contexto de cada tipo (runa, caminho, habilidade…) e
  * a reconstrução dos arrays do formulário antes do update.
@@ -250,6 +252,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   /** A ficha do item veste o tema do ator dono; item solto fica na brasa. */
   _onRender(context, options) {
     super._onRender?.(context, options);
+    botaoConfigItem(this);
     pintarTema(this.element, this.item.actor ?? null);
 
     /*
@@ -798,9 +801,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
           partes.push(loc(PYRO.categoriasEquipamento[sys.categoria] ?? ""));
         }
         partes.push(loc(PYRO.partesCorpo[sys.parte] ?? ""));
-        if (sys.categoria === "mochila" && sys.cargaBonus) {
-          partes.push(`${loc("PYRO.Item.CargaBonus")} +${sys.cargaBonus}`);
-        }
         if (sys.categoria === "arcano" && sys.reducaoMana) {
           partes.push(`${loc("PYRO.Item.ReducaoMana")} -${sys.reducaoMana}`);
         }
@@ -898,12 +898,11 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     if ("quantidade" in sys) add("PYRO.Quantidade", sys.quantidade);
     if ("peso" in sys) {
-      add("PYRO.Peso", sys.municao || sys.pilha
-        ? `${sys.peso} (${loc("PYRO.Item.PesoLote")})` : sys.peso);
+      add("PYRO.Peso", `${sys.peso} kg/un.`);
     }
     if ("custo" in sys) add("PYRO.Item.Custo", sys.custo);
     if ("equipado" in sys) {
-      add("PYRO.Item.Equipado", loc(sys.equipado ? "PYRO.Sim" : "PYRO.Nao"));
+      add("PYRO.Item.Equipado", loc(equipado(this.item, [...(this.item.actor?.items ?? [])]) ? "PYRO.Sim" : "PYRO.Nao"));
     }
     if (this.item.type === "arma") {
       add("PYRO.Item.Maos", sys.maos);

@@ -21,7 +21,6 @@ import {
   RAIZ, PASTA_YAML, COMPENDIOS, compendioDoTipo, EFEITO_PADRAO, MUDANCA_PADRAO, IMG_ITEM_PADRAO,
   lerCompendio
 } from "./compendios.mjs";
-import { elementosDoCompendioDeRunas, normalizar } from "./pastas-de-magia.mjs";
 
 const args = process.argv.slice(2);
 const substituir = args.includes("--substituir");
@@ -244,11 +243,10 @@ function limparSistema(item, limpo) {
  * referência da magia, tirado da exportação: é o que decide a pasta da magia
  * (ver pastas-de-magia.mjs).
  */
-const DO_COMPENDIO = elementosDoCompendioDeRunas();
-const DA_EXPORTACAO = new Map(Object.entries(exportado.runas ?? {}).map(([nome, v]) => [normalizar(nome), v]));
+const DA_EXPORTACAO = new Map(Object.entries(exportado.runas ?? {}).map(([nome, v]) => [nome, v]));
 function comElemento(ref) {
-  const nome = normalizar(ref.nome);
-  if (DO_COMPENDIO.has(nome) || !DA_EXPORTACAO.has(nome)) return ref;
+  const nome = ref.nome;
+  if (!DA_EXPORTACAO.has(nome)) return ref;
   return { ...ref, elemento: DA_EXPORTACAO.get(nome) };
 }
 

@@ -1,0 +1,6100 @@
+[
+  {
+    "_id": "ohx9uvpte92aqsiz",
+    "_key": "!folders!ohx9uvpte92aqsiz",
+    "name": "Equipamentos",
+    "type": "Item",
+    "folder": null,
+    "sorting": "m",
+    "sort": 100000,
+    "color": null
+  },
+  {
+    "_id": "1x0fc347yzd6cu6m",
+    "_key": "!folders!1x0fc347yzd6cu6m",
+    "name": "Bruto",
+    "type": "Item",
+    "folder": "ohx9uvpte92aqsiz",
+    "sorting": "m",
+    "sort": 100000,
+    "color": null
+  },
+  {
+    "_id": "jhkscvn14khefb48",
+    "_key": "!folders!jhkscvn14khefb48",
+    "name": "Comum",
+    "type": "Item",
+    "folder": "ohx9uvpte92aqsiz",
+    "sorting": "m",
+    "sort": 200000,
+    "color": null
+  },
+  {
+    "_id": "dw5ur1ox57ms3mb0",
+    "_key": "!folders!dw5ur1ox57ms3mb0",
+    "name": "Incomum",
+    "type": "Item",
+    "folder": "ohx9uvpte92aqsiz",
+    "sorting": "m",
+    "sort": 300000,
+    "color": null
+  },
+  {
+    "_id": "7mpfstzqen6ymmgi",
+    "_key": "!folders!7mpfstzqen6ymmgi",
+    "name": "Armas",
+    "type": "Item",
+    "folder": null,
+    "sorting": "m",
+    "sort": 200000,
+    "color": null
+  },
+  {
+    "_id": "af0xohc8v77tl9vg",
+    "_key": "!folders!af0xohc8v77tl9vg",
+    "name": "Bruto",
+    "type": "Item",
+    "folder": "7mpfstzqen6ymmgi",
+    "sorting": "m",
+    "sort": 100000,
+    "color": null
+  },
+  {
+    "_id": "oa7dszbyo0byip77",
+    "_key": "!folders!oa7dszbyo0byip77",
+    "name": "Comum",
+    "type": "Item",
+    "folder": "7mpfstzqen6ymmgi",
+    "sorting": "m",
+    "sort": 200000,
+    "color": null
+  },
+  {
+    "_id": "riaockn2i2x8dlbc",
+    "_key": "!folders!riaockn2i2x8dlbc",
+    "name": "Incomum",
+    "type": "Item",
+    "folder": "7mpfstzqen6ymmgi",
+    "sorting": "m",
+    "sort": 300000,
+    "color": null
+  },
+  {
+    "_id": "ef52xmc4ocmozauz",
+    "_key": "!folders!ef52xmc4ocmozauz",
+    "name": "Munições",
+    "type": "Item",
+    "folder": null,
+    "sorting": "m",
+    "sort": 300000,
+    "color": null
+  },
+  {
+    "_id": "llz4vbd7yddskcwa",
+    "_key": "!folders!llz4vbd7yddskcwa",
+    "name": "Bruto",
+    "type": "Item",
+    "folder": "ef52xmc4ocmozauz",
+    "sorting": "m",
+    "sort": 100000,
+    "color": null
+  },
+  {
+    "_id": "77vkl19lqwen0o4l",
+    "_key": "!folders!77vkl19lqwen0o4l",
+    "name": "Comum",
+    "type": "Item",
+    "folder": "ef52xmc4ocmozauz",
+    "sorting": "m",
+    "sort": 200000,
+    "color": null
+  },
+  {
+    "_id": "r1by4e7exyi8s09k",
+    "_key": "!folders!r1by4e7exyi8s09k",
+    "name": "Incomum",
+    "type": "Item",
+    "folder": "ef52xmc4ocmozauz",
+    "sorting": "m",
+    "sort": 300000,
+    "color": null
+  },
+  {
+    "_id": "957hyoul2yjk7eye",
+    "_key": "!folders!957hyoul2yjk7eye",
+    "name": "Raro",
+    "type": "Item",
+    "folder": "ef52xmc4ocmozauz",
+    "sorting": "m",
+    "sort": 400000,
+    "color": null
+  },
+  {
+    "_id": "rbga2dm6wtrimqb7",
+    "_key": "!folders!rbga2dm6wtrimqb7",
+    "name": "Artefatos",
+    "type": "Item",
+    "folder": null,
+    "sorting": "m",
+    "sort": 400000,
+    "color": null
+  },
+  {
+    "_id": "m1lznn4f8j5a1z36",
+    "_key": "!folders!m1lznn4f8j5a1z36",
+    "name": "Itens Arcanos",
+    "type": "Item",
+    "folder": null,
+    "sorting": "m",
+    "sort": 500000,
+    "color": null
+  },
+  {
+    "_id": "em8qoizu156x7y5i",
+    "_key": "!folders!em8qoizu156x7y5i",
+    "name": "Mochilas",
+    "type": "Item",
+    "folder": null,
+    "sorting": "m",
+    "sort": 600000,
+    "color": null
+  },
+  {
+    "_id": "4qnu9az2hfdzqons",
+    "_key": "!folders!4qnu9az2hfdzqons",
+    "name": "Bruto",
+    "type": "Item",
+    "folder": "em8qoizu156x7y5i",
+    "sorting": "m",
+    "sort": 100000,
+    "color": null
+  },
+  {
+    "_id": "qbi4opiosge4b529",
+    "_key": "!folders!qbi4opiosge4b529",
+    "name": "Comum",
+    "type": "Item",
+    "folder": "em8qoizu156x7y5i",
+    "sorting": "m",
+    "sort": 200000,
+    "color": null
+  },
+  {
+    "_id": "ey6sjnw3u4xrrn1h",
+    "_key": "!folders!ey6sjnw3u4xrrn1h",
+    "name": "Incomum",
+    "type": "Item",
+    "folder": "em8qoizu156x7y5i",
+    "sorting": "m",
+    "sort": 300000,
+    "color": null
+  },
+  {
+    "_id": "7c8vcr9du2zn98to",
+    "_key": "!folders!7c8vcr9du2zn98to",
+    "name": "Raro",
+    "type": "Item",
+    "folder": "em8qoizu156x7y5i",
+    "sorting": "m",
+    "sort": 400000,
+    "color": null
+  },
+  {
+    "_id": "lomsmj8q1jjhhzpq",
+    "_key": "!folders!lomsmj8q1jjhhzpq",
+    "name": "Lendário",
+    "type": "Item",
+    "folder": "em8qoizu156x7y5i",
+    "sorting": "m",
+    "sort": 500000,
+    "color": null
+  },
+  {
+    "_id": "jioru031fgyxuuhj",
+    "_key": "!folders!jioru031fgyxuuhj",
+    "name": "Consumíveis",
+    "type": "Item",
+    "folder": null,
+    "sorting": "m",
+    "sort": 700000,
+    "color": null
+  },
+  {
+    "_id": "9itg2hy0rddd68cx",
+    "_key": "!folders!9itg2hy0rddd68cx",
+    "name": "Bruto",
+    "type": "Item",
+    "folder": "jioru031fgyxuuhj",
+    "sorting": "m",
+    "sort": 100000,
+    "color": null
+  },
+  {
+    "_id": "iptdwmnsbuo1j0tk",
+    "_key": "!folders!iptdwmnsbuo1j0tk",
+    "name": "Comum",
+    "type": "Item",
+    "folder": "jioru031fgyxuuhj",
+    "sorting": "m",
+    "sort": 200000,
+    "color": null
+  },
+  {
+    "_id": "czz1dro6mafg6lqp",
+    "_key": "!folders!czz1dro6mafg6lqp",
+    "name": "Incomum",
+    "type": "Item",
+    "folder": "jioru031fgyxuuhj",
+    "sorting": "m",
+    "sort": 300000,
+    "color": null
+  },
+  {
+    "_id": "6g5vpx51kttffqtx",
+    "_key": "!folders!6g5vpx51kttffqtx",
+    "name": "Raro",
+    "type": "Item",
+    "folder": "jioru031fgyxuuhj",
+    "sorting": "m",
+    "sort": 400000,
+    "color": null
+  },
+  {
+    "_id": "qiiggituov6hg04i",
+    "_key": "!folders!qiiggituov6hg04i",
+    "name": "Lendário",
+    "type": "Item",
+    "folder": "jioru031fgyxuuhj",
+    "sorting": "m",
+    "sort": 500000,
+    "color": null
+  },
+  {
+    "_id": "6g6159mg0mj7xxf8",
+    "_key": "!folders!6g6159mg0mj7xxf8",
+    "name": "Mítico",
+    "type": "Item",
+    "folder": "jioru031fgyxuuhj",
+    "sorting": "m",
+    "sort": 600000,
+    "color": null
+  },
+  {
+    "_id": "3mkb19hrc1azjcrt",
+    "name": "Escudo Longo",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+1d4 de Bloqueio</p><p>Requer 1 mão.</p>",
+      "categoria": "equipamento",
+      "parte": "maos",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "1d4",
+      "esquiva": "",
+      "peso": 4,
+      "custo": 15,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 3,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "3mkb19hrc1azjcrt",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": [],
+        "escudo": true
+      },
+      "maos": 1
+    },
+    "_key": "!items!3mkb19hrc1azjcrt",
+    "folder": "1x0fc347yzd6cu6m",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "f5cdo9iulmjw286x",
+    "name": "Escudo Redondo",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+1d12 de Esquiva</p><p>Requer 1 mão.</p>",
+      "categoria": "equipamento",
+      "parte": "maos",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "1d12",
+      "peso": 3,
+      "custo": 15,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "f5cdo9iulmjw286x",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": [],
+        "escudo": true
+      },
+      "maos": 1
+    },
+    "_key": "!items!f5cdo9iulmjw286x",
+    "folder": "1x0fc347yzd6cu6m",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "guiofsvaxtu5sceb",
+    "name": "Touca/Chapéu",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+2 Defesa Física e +2 Defesa Mental</p>",
+      "categoria": "equipamento",
+      "parte": "cabeca",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 2,
+          "energetico": 0,
+          "mental": 2
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.2,
+      "custo": 18,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "guiofsvaxtu5sceb",
+        "pontos": [
+          "cabeca"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!guiofsvaxtu5sceb",
+    "folder": "1x0fc347yzd6cu6m",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "k9xz7q6g7oew4yk2",
+    "name": "Luvas",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+1d4 de Bloqueio</p>",
+      "categoria": "equipamento",
+      "parte": "maos",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "1d4",
+      "esquiva": "",
+      "peso": 0.2,
+      "custo": 20,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "k9xz7q6g7oew4yk2",
+        "pontos": [
+          "maos"
+        ],
+        "vagas": 2,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!k9xz7q6g7oew4yk2",
+    "folder": "1x0fc347yzd6cu6m",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "lozopsh07c4tyjjd",
+    "name": "Roupas",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+2 Defesa Física e +1 Defesa Energética</p>",
+      "categoria": "equipamento",
+      "parte": "peitoral",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 2,
+          "energetico": 1,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 1,
+      "custo": 20,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "lozopsh07c4tyjjd",
+        "pontos": [
+          "peitoral"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!lozopsh07c4tyjjd",
+    "folder": "1x0fc347yzd6cu6m",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "7grmk5lhsjg1lmrv",
+    "name": "Botas",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+1d12 de Esquiva</p>",
+      "categoria": "equipamento",
+      "parte": "pes",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "1d12",
+      "peso": 1.2,
+      "custo": 20,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "7grmk5lhsjg1lmrv",
+        "pontos": [
+          "pes"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!7grmk5lhsjg1lmrv",
+    "folder": "1x0fc347yzd6cu6m",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "bd1d0n3za5pq6xad",
+    "name": "Escudo Castelo",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+4d4 de Bloqueio</p><p>Requer 2 mãos.</p>",
+      "categoria": "equipamento",
+      "parte": "maos",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "4d4",
+      "esquiva": "",
+      "peso": 8,
+      "custo": 80,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 4,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "bd1d0n3za5pq6xad",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": [],
+        "escudo": true
+      },
+      "maos": 2
+    },
+    "_key": "!items!bd1d0n3za5pq6xad",
+    "folder": "jhkscvn14khefb48",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "ao3hm1sow6mormcw",
+    "name": "Escudo de Pipa",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+2d4 de Bloqueio</p><p>Requer 1 mão.</p>",
+      "categoria": "equipamento",
+      "parte": "maos",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "2d4",
+      "esquiva": "",
+      "peso": 4,
+      "custo": 60,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 3,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "ao3hm1sow6mormcw",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": [],
+        "escudo": true
+      },
+      "maos": 1
+    },
+    "_key": "!items!ao3hm1sow6mormcw",
+    "folder": "jhkscvn14khefb48",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "qbpv1nc0weq9g4f8",
+    "name": "Broquel",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+2d12 de Esquiva</p><p>Requer 1 mão.</p>",
+      "categoria": "equipamento",
+      "parte": "maos",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "2d12",
+      "peso": 1,
+      "custo": 60,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "qbpv1nc0weq9g4f8",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": [],
+        "escudo": true
+      },
+      "maos": 1
+    },
+    "_key": "!items!qbpv1nc0weq9g4f8",
+    "folder": "jhkscvn14khefb48",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "2ojqjr1qm8c9m3le",
+    "name": "Elmo",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+3 Defesa Física; +2 Defesa Mental</p>",
+      "categoria": "equipamento",
+      "parte": "cabeca",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 3,
+          "energetico": 0,
+          "mental": 2
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 2,
+      "custo": 56,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "2ojqjr1qm8c9m3le",
+        "pontos": [
+          "cabeca"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!2ojqjr1qm8c9m3le",
+    "folder": "jhkscvn14khefb48",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "g0wvx9mwmqnkf54c",
+    "name": "Armadura de Placas",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+7 Defesa Física; +1 Defesa Energética</p>",
+      "categoria": "equipamento",
+      "parte": "peitoral",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 7,
+          "energetico": 1,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 15,
+      "custo": 76,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 3,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "g0wvx9mwmqnkf54c",
+        "pontos": [
+          "peitoral"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!g0wvx9mwmqnkf54c",
+    "folder": "jhkscvn14khefb48",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "ch9srjgj7ycuxfsc",
+    "name": "Armadura Corporal",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+4 Defesa Física; +2 Defesa Energética</p>",
+      "categoria": "equipamento",
+      "parte": "peitoral",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 4,
+          "energetico": 2,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 6,
+      "custo": 80,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 3,
+        "colunas": 3,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "ch9srjgj7ycuxfsc",
+        "pontos": [
+          "peitoral"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!ch9srjgj7ycuxfsc",
+    "folder": "jhkscvn14khefb48",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "9t9iggw3hscgredz",
+    "name": "Manoplas",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+2d4 de Bloqueio</p>",
+      "categoria": "equipamento",
+      "parte": "maos",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "2d4",
+      "esquiva": "",
+      "peso": 1,
+      "custo": 80,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "9t9iggw3hscgredz",
+        "pontos": [
+          "maos"
+        ],
+        "vagas": 2,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!9t9iggw3hscgredz",
+    "folder": "jhkscvn14khefb48",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "e6y7ho2n64kjfaro",
+    "name": "Grevas",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+2d12 de Esquiva</p>",
+      "categoria": "equipamento",
+      "parte": "pes",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "2d12",
+      "peso": 2.5,
+      "custo": 80,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "e6y7ho2n64kjfaro",
+        "pontos": [
+          "pes"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!e6y7ho2n64kjfaro",
+    "folder": "jhkscvn14khefb48",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "ciyqjybcdj0xfyss",
+    "name": "Pavês",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+5d6 de Bloqueio. Aliados adjacentes podem usar você como obstáculo para Tomar cobertura</p><p>Requer 2 mãos.</p>",
+      "categoria": "equipamento",
+      "parte": "maos",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "5d6",
+      "esquiva": "",
+      "peso": 8,
+      "custo": 280,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 4,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "ciyqjybcdj0xfyss",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": [],
+        "escudo": true
+      },
+      "maos": 2
+    },
+    "_key": "!items!ciyqjybcdj0xfyss",
+    "folder": "dw5ur1ox57ms3mb0",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "6b2urok8b1miac3x",
+    "name": "Escudo de Titânia",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+3d6 de Bloqueio. Ao Bloquear uma magia, +1d6</p><p>Requer 1 mão.</p>",
+      "categoria": "equipamento",
+      "parte": "maos",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "3d6",
+      "esquiva": "",
+      "peso": 4,
+      "custo": 260,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 3,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "6b2urok8b1miac3x",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": [],
+        "escudo": true
+      },
+      "maos": 1
+    },
+    "_key": "!items!6b2urok8b1miac3x",
+    "folder": "dw5ur1ox57ms3mb0",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "edog6hi1acykhxcl",
+    "name": "Elmo de Poder",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+4 Defesa Física; +2 Defesa Energética; +2 Defesa Mental. 1 vantagem em testes de SAB para resistir a condições mentais</p>",
+      "categoria": "equipamento",
+      "parte": "cabeca",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 4,
+          "energetico": 2,
+          "mental": 2
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 2,
+      "custo": 240,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "edog6hi1acykhxcl",
+        "pontos": [
+          "cabeca"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!edog6hi1acykhxcl",
+    "folder": "dw5ur1ox57ms3mb0",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "4c2i4ddn2og7wc4a",
+    "name": "Armadura de Poder",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+9 Defesa Física; +3 Defesa Energética. +1 dado em testes contra empurrão e derrubada</p>",
+      "categoria": "equipamento",
+      "parte": "peitoral",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 9,
+          "energetico": 3,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 18,
+      "custo": 300,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 3,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "4c2i4ddn2og7wc4a",
+        "pontos": [
+          "peitoral"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!4c2i4ddn2og7wc4a",
+    "folder": "dw5ur1ox57ms3mb0",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "menjn8rw34tb4j8v",
+    "name": "Cota Élfica",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+5 Defesa Física; +4 Defesa Energética. Não atrapalha Furtividade nem natação (?)</p>",
+      "categoria": "equipamento",
+      "parte": "peitoral",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 5,
+          "energetico": 4,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 4,
+      "custo": 290,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 3,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "menjn8rw34tb4j8v",
+        "pontos": [
+          "peitoral"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!menjn8rw34tb4j8v",
+    "folder": "dw5ur1ox57ms3mb0",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "d2dpvl0ybeszt89q",
+    "name": "Braçadeiras de Poder",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+2d6 de Bloqueio. Sacar ou guardar arma nunca custa ação</p>",
+      "categoria": "equipamento",
+      "parte": "maos",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "2d6",
+      "esquiva": "",
+      "peso": 1,
+      "custo": 240,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "d2dpvl0ybeszt89q",
+        "pontos": [
+          "maos"
+        ],
+        "vagas": 2,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!d2dpvl0ybeszt89q",
+    "folder": "dw5ur1ox57ms3mb0",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "843p299bjh658bdh",
+    "name": "Botas de Poder",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+3d12 de Esquiva. +1m de movimentação</p>",
+      "categoria": "equipamento",
+      "parte": "pes",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "3d12",
+      "peso": 1.2,
+      "custo": 250,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "843p299bjh658bdh",
+        "pontos": [
+          "pes"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!843p299bjh658bdh",
+    "folder": "dw5ur1ox57ms3mb0",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "m2rj8irngdlw1yrl",
+    "name": "Manto do Viajante",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/equipamento.svg",
+    "system": {
+      "descricao": "<p>+3 Defesa Energética. Queimando e Friagem que você receber são reduzidos em 1 (não automático)</p>",
+      "categoria": "equipamento",
+      "parte": "costas",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 3,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 1,
+      "custo": 220,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "m2rj8irngdlw1yrl",
+        "pontos": [
+          "costas"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!m2rj8irngdlw1yrl",
+    "folder": "dw5ur1ox57ms3mb0",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "r9tkonc0rs9vhrhd",
+    "name": "Lasca",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/arma.svg",
+    "system": {
+      "descricao": "<p>Arma improvisada pequena.</p>",
+      "danos": [
+        {
+          "formula": "2d4",
+          "tipo": "cortante"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 1,
+      "maos": 1,
+      "alcanceMenor": 0,
+      "alcanceMaximo": 0,
+      "peso": 0.15,
+      "custo": 20,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "r9tkonc0rs9vhrhd",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!r9tkonc0rs9vhrhd",
+    "folder": "af0xohc8v77tl9vg",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "3fk5gyl8doyisjsd",
+    "name": "Cacetete",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/arma.svg",
+    "system": {
+      "descricao": "<p>Arma improvisada de uma mão.</p>",
+      "danos": [
+        {
+          "formula": "2d8",
+          "tipo": "impacto"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 2,
+      "maos": 1,
+      "alcanceMenor": 0,
+      "alcanceMaximo": 0,
+      "peso": 0.8,
+      "custo": 20,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "3fk5gyl8doyisjsd",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!3fk5gyl8doyisjsd",
+    "folder": "af0xohc8v77tl9vg",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "afeux0s6hx3s7odz",
+    "name": "Marreta",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/arma.svg",
+    "system": {
+      "descricao": "<p>Arma improvisada pesada.</p>",
+      "danos": [
+        {
+          "formula": "3d12",
+          "tipo": "impacto"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 3,
+      "maos": 2,
+      "alcanceMenor": 0,
+      "alcanceMaximo": 0,
+      "peso": 4,
+      "custo": 17,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 3,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "afeux0s6hx3s7odz",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!afeux0s6hx3s7odz",
+    "folder": "af0xohc8v77tl9vg",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "iiwr3d0hlw1dc3ya",
+    "name": "Funda",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/projetil.svg",
+    "system": {
+      "descricao": "<p>Usa pedras ou outros projéteis pequenos.</p>",
+      "danos": [
+        {
+          "formula": "2d6",
+          "tipo": "impacto"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 2,
+      "maos": 2,
+      "alcanceMenor": 5,
+      "alcanceMaximo": 10,
+      "peso": 0.1,
+      "custo": 19,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "iiwr3d0hlw1dc3ya",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!iiwr3d0hlw1dc3ya",
+    "folder": "af0xohc8v77tl9vg",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "6vycti3ds1qu768t",
+    "name": "Adaga",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/arma.svg",
+    "system": {
+      "descricao": "",
+      "danos": [
+        {
+          "formula": "4d4",
+          "tipo": "cortante"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 1,
+      "maos": 1,
+      "alcanceMenor": 0,
+      "alcanceMaximo": 0,
+      "peso": 0.4,
+      "custo": 80,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "6vycti3ds1qu768t",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!6vycti3ds1qu768t",
+    "folder": "oa7dszbyo0byip77",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "9qh6j0q3huxdasj2",
+    "name": "Bastão",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/arma.svg",
+    "system": {
+      "descricao": "",
+      "danos": [
+        {
+          "formula": "4d8",
+          "tipo": "impacto"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 2,
+      "maos": 1,
+      "alcanceMenor": 1,
+      "alcanceMaximo": 0,
+      "peso": 1.5,
+      "custo": 64,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "9qh6j0q3huxdasj2",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!9qh6j0q3huxdasj2",
+    "folder": "oa7dszbyo0byip77",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "59qkt0i66q6cg6bp",
+    "name": "Katana",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/arma.svg",
+    "system": {
+      "descricao": "",
+      "danos": [
+        {
+          "formula": "6d6",
+          "tipo": "cortante"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 2,
+      "maos": 2,
+      "alcanceMenor": 1,
+      "alcanceMaximo": 0,
+      "peso": 1.3,
+      "custo": 70,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "59qkt0i66q6cg6bp",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!59qkt0i66q6cg6bp",
+    "folder": "oa7dszbyo0byip77",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "8w27dk1tisp6ipng",
+    "name": "Espada Longa",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/arma.svg",
+    "system": {
+      "descricao": "",
+      "danos": [
+        {
+          "formula": "5d6",
+          "tipo": "cortante"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 2,
+      "maos": 1,
+      "alcanceMenor": 1,
+      "alcanceMaximo": 0,
+      "peso": 1.3,
+      "custo": 68,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "8w27dk1tisp6ipng",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!8w27dk1tisp6ipng",
+    "folder": "oa7dszbyo0byip77",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "d0n1jfpifzd0oddg",
+    "name": "Claymore",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/arma.svg",
+    "system": {
+      "descricao": "",
+      "danos": [
+        {
+          "formula": "8d8",
+          "tipo": "cortante"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 3,
+      "maos": 2,
+      "alcanceMenor": 2,
+      "alcanceMaximo": 0,
+      "peso": 2.8,
+      "custo": 60,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "d0n1jfpifzd0oddg",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!d0n1jfpifzd0oddg",
+    "folder": "oa7dszbyo0byip77",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "r59h9vdetc5uk3ha",
+    "name": "Glaive",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/arma.svg",
+    "system": {
+      "descricao": "<p>Arma de haste.</p>",
+      "danos": [
+        {
+          "formula": "5d12",
+          "tipo": "cortante"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 3,
+      "maos": 2,
+      "alcanceMenor": 3,
+      "alcanceMaximo": 0,
+      "peso": 3,
+      "custo": 72,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 5,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "r59h9vdetc5uk3ha",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!r59h9vdetc5uk3ha",
+    "folder": "oa7dszbyo0byip77",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "kq5o0pi6jya3enae",
+    "name": "Arco Curto",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/projetil.svg",
+    "system": {
+      "descricao": "<p>Consome 1 flecha.</p>",
+      "danos": [
+        {
+          "formula": "2d8 + [DES]",
+          "tipo": "perfurante"
+        }
+      ],
+      "usaMunicao": true,
+      "acoes": 2,
+      "maos": 2,
+      "alcanceMenor": 15,
+      "alcanceMaximo": 30,
+      "peso": 0.8,
+      "custo": 74,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 3,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "kq5o0pi6jya3enae",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!kq5o0pi6jya3enae",
+    "folder": "oa7dszbyo0byip77",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "malysax019d9h0rs",
+    "name": "Arco Longo",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/projetil.svg",
+    "system": {
+      "descricao": "<p>Consome 1 flecha.</p>",
+      "danos": [
+        {
+          "formula": "4d10 + [DES]",
+          "tipo": "perfurante"
+        }
+      ],
+      "usaMunicao": true,
+      "acoes": 3,
+      "maos": 2,
+      "alcanceMenor": 20,
+      "alcanceMaximo": 40,
+      "peso": 1.2,
+      "custo": 64,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "malysax019d9h0rs",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!malysax019d9h0rs",
+    "folder": "oa7dszbyo0byip77",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "dazzgnnhfrlv2l1v",
+    "name": "Besta Leve",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/projetil.svg",
+    "system": {
+      "descricao": "<p>Consome 1 virote e exige 1 ação de recarga após cada ataque.</p>",
+      "danos": [
+        {
+          "formula": "6d8",
+          "tipo": "perfurante"
+        }
+      ],
+      "usaMunicao": true,
+      "acoes": 2,
+      "maos": 2,
+      "alcanceMenor": 20,
+      "alcanceMaximo": 40,
+      "peso": 3,
+      "custo": 52,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 3,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "dazzgnnhfrlv2l1v",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!dazzgnnhfrlv2l1v",
+    "folder": "oa7dszbyo0byip77",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "cnsev4l4zb7qma4t",
+    "name": "Rifle de Rajada de Ar",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/projetil.svg",
+    "system": {
+      "descricao": "<p>Após 4 ataques, exige 4 ações de recarga. Considere esse ataque como uma magia de Vento Intenção 2.</p>",
+      "danos": [
+        {
+          "formula": "8d4",
+          "tipo": "impacto"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 2,
+      "maos": 2,
+      "alcanceMenor": 10,
+      "alcanceMaximo": 20,
+      "peso": 5,
+      "custo": 78,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "cnsev4l4zb7qma4t",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!cnsev4l4zb7qma4t",
+    "folder": "oa7dszbyo0byip77",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "awiukvsjnsj07b28",
+    "name": "Rifle de Precisão",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/projetil.svg",
+    "system": {
+      "descricao": "<p>Consome 15 mana. A dificuldade do teste de mira é reduzida pela metade.</p>",
+      "danos": [
+        {
+          "formula": "5d12",
+          "tipo": "impacto"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 3,
+      "maos": 2,
+      "alcanceMenor": 60,
+      "alcanceMaximo": 120,
+      "peso": 4.5,
+      "custo": 64,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "awiukvsjnsj07b28",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!awiukvsjnsj07b28",
+    "folder": "oa7dszbyo0byip77",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "297n311th1is3r2u",
+    "name": "Adaga Serrilhada",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/arma.svg",
+    "system": {
+      "descricao": "<p>Ao acertar, o alvo recebe Sangramento 1 por 1 minuto.</p>",
+      "danos": [
+        {
+          "formula": "5d4",
+          "tipo": "cortante"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 1,
+      "maos": 1,
+      "alcanceMenor": 0,
+      "alcanceMaximo": 0,
+      "peso": 0.4,
+      "custo": 240,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "297n311th1is3r2u",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!297n311th1is3r2u",
+    "folder": "riaockn2i2x8dlbc",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "60aam56mkgxvcr7x",
+    "name": "Lâmina de Raio",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/arma.svg",
+    "system": {
+      "descricao": "<p>O dano de Energia é uma magia de Raio Intenção 1.</p>",
+      "danos": [
+        {
+          "formula": "2d4 + 2d10 de Energia",
+          "tipo": "impacto"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 1,
+      "maos": 1,
+      "alcanceMenor": 0,
+      "alcanceMaximo": 0,
+      "peso": 0.7,
+      "custo": 284,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 3,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "60aam56mkgxvcr7x",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!60aam56mkgxvcr7x",
+    "folder": "riaockn2i2x8dlbc",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "ncf16dbuokuh0g8s",
+    "name": "Bastão Ferrado",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/arma.svg",
+    "system": {
+      "descricao": "<p>+1 dado em testes para Derrubar.</p>",
+      "danos": [
+        {
+          "formula": "5d8",
+          "tipo": "impacto"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 2,
+      "maos": 1,
+      "alcanceMenor": 1,
+      "alcanceMaximo": 0,
+      "peso": 2.5,
+      "custo": 230,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "ncf16dbuokuh0g8s",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!ncf16dbuokuh0g8s",
+    "folder": "riaockn2i2x8dlbc",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "7acqvfa8m5vb9ue3",
+    "name": "Katana Temperada",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/arma.svg",
+    "system": {
+      "descricao": "<p>Quebra-guarda 1.</p>",
+      "danos": [
+        {
+          "formula": "8d6",
+          "tipo": "cortante"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 2,
+      "maos": 2,
+      "alcanceMenor": 1,
+      "alcanceMaximo": 0,
+      "peso": 1.3,
+      "custo": 260,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "7acqvfa8m5vb9ue3",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!7acqvfa8m5vb9ue3",
+    "folder": "riaockn2i2x8dlbc",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "ky5h1d09y6ke1r0r",
+    "name": "Claymore de Titânio",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/arma.svg",
+    "system": {
+      "descricao": "<p>Ao acertar, empurra o alvo 1m.</p>",
+      "danos": [
+        {
+          "formula": "10d8",
+          "tipo": "cortante"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 3,
+      "maos": 2,
+      "alcanceMenor": 2,
+      "alcanceMaximo": 0,
+      "peso": 2.8,
+      "custo": 280,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "ky5h1d09y6ke1r0r",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!ky5h1d09y6ke1r0r",
+    "folder": "riaockn2i2x8dlbc",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "5t3ss202prumg5rr",
+    "name": "Arco do Rastreador",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/projetil.svg",
+    "system": {
+      "descricao": "<p>Usa SAB no teste de mira. Consome 1 flecha.</p>",
+      "danos": [
+        {
+          "formula": "5d8",
+          "tipo": "perfurante"
+        }
+      ],
+      "usaMunicao": true,
+      "acoes": 3,
+      "maos": 2,
+      "alcanceMenor": 20,
+      "alcanceMaximo": 40,
+      "peso": 0.8,
+      "custo": 240,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 3,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "5t3ss202prumg5rr",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!5t3ss202prumg5rr",
+    "folder": "riaockn2i2x8dlbc",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "nppr5ejn54dqu52y",
+    "name": "Arbalesta de Pedra",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/projetil.svg",
+    "system": {
+      "descricao": "<p>Produz a própria munição de Pedra, não consome virotes e não exige recarga. Dano é considerado como magia de terra intenção 1</p>",
+      "danos": [
+        {
+          "formula": "4d12",
+          "tipo": "impacto"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 2,
+      "maos": 2,
+      "alcanceMenor": 20,
+      "alcanceMaximo": 40,
+      "peso": 5,
+      "custo": 280,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "nppr5ejn54dqu52y",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!nppr5ejn54dqu52y",
+    "folder": "riaockn2i2x8dlbc",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "srisobbp047w65oz",
+    "name": "Flecha",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/projetil.svg",
+    "system": {
+      "descricao": "<p>Munição para arcos.</p>",
+      "acoes": 0,
+      "formula": "",
+      "municao": true,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.05,
+      "custo": 1,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 40,
+        "identidade": "srisobbp047w65oz",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!srisobbp047w65oz",
+    "folder": "llz4vbd7yddskcwa",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "99a5b4srx4w01u7c",
+    "name": "Virote",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/projetil.svg",
+    "system": {
+      "descricao": "<p>Munição para bestas.</p>",
+      "acoes": 0,
+      "formula": "",
+      "municao": true,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.05,
+      "custo": 1,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 40,
+        "identidade": "99a5b4srx4w01u7c",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!99a5b4srx4w01u7c",
+    "folder": "llz4vbd7yddskcwa",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "sgiptsyxh833wocb",
+    "name": "Flecha de Raio",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/projetil.svg",
+    "system": {
+      "descricao": "<p>Munição para arcos. Causa <strong>+2d10 de Energia</strong> adicional. Esse dano é considerado uma magia de Raio de Intenção 1.</p>",
+      "acoes": 0,
+      "formula": "2d10",
+      "municao": true,
+      "tipoDano": "energia",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.05,
+      "custo": 18,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 40,
+        "identidade": "sgiptsyxh833wocb",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!sgiptsyxh833wocb",
+    "folder": "77vkl19lqwen0o4l",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "3hu8rootp4kbv099",
+    "name": "Flecha Perfurante",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/projetil.svg",
+    "system": {
+      "descricao": "<p>Munição para arcos e bestas. Ignora 6 de Defesa Física do alvo.</p>",
+      "acoes": 0,
+      "formula": "",
+      "municao": true,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.05,
+      "custo": 40,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 40,
+        "identidade": "3hu8rootp4kbv099",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!3hu8rootp4kbv099",
+    "folder": "r1by4e7exyi8s09k",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "a97q7sa87ss86yga",
+    "name": "Flecha de Tempestade",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/projetil.svg",
+    "system": {
+      "descricao": "<p>Munição para arcos. Ao atingir, explode como uma magia de Vento Intenção 3 com Explosão raio 2 (12d4 de Impacto, empurra 3m).</p>",
+      "acoes": 0,
+      "formula": "12d4",
+      "municao": true,
+      "tipoDano": "impacto",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.05,
+      "custo": 120,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 40,
+        "identidade": "a97q7sa87ss86yga",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!a97q7sa87ss86yga",
+    "folder": "957hyoul2yjk7eye",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "fvbdwrvmbbcsms4u",
+    "name": "Saco",
+    "type": "equipamento",
+    "img": "icons/svg/item-bag.svg",
+    "system": {
+      "descricao": "<p>Grade interna 3×3.</p>",
+      "categoria": "mochila",
+      "parte": "costas",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.5,
+      "custo": 8,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "fvbdwrvmbbcsms4u",
+        "pontos": [
+          "cintura",
+          "costas"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": true,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 3,
+        "internasColunas": 3,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!fvbdwrvmbbcsms4u",
+    "folder": "4qnu9az2hfdzqons",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "ta0u2leh7y1fd4g3",
+    "name": "Mochila",
+    "type": "equipamento",
+    "img": "icons/svg/item-bag.svg",
+    "system": {
+      "descricao": "<p>Grade interna 4×5.</p>",
+      "categoria": "mochila",
+      "parte": "costas",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 1.5,
+      "custo": 52,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 3,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "ta0u2leh7y1fd4g3",
+        "pontos": [
+          "costas"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": true,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 4,
+        "internasColunas": 5,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!ta0u2leh7y1fd4g3",
+    "folder": "qbi4opiosge4b529",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "lyyxd1fwav01li50",
+    "name": "Mochila Reforçada",
+    "type": "equipamento",
+    "img": "icons/svg/item-bag.svg",
+    "system": {
+      "descricao": "<p>Grade interna 4×8.</p>",
+      "categoria": "mochila",
+      "parte": "costas",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 2.5,
+      "custo": 240,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "lyyxd1fwav01li50",
+        "pontos": [
+          "costas"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": true,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 4,
+        "internasColunas": 8,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!lyyxd1fwav01li50",
+    "folder": "ey6sjnw3u4xrrn1h",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "em0j8z5jvdw9nfzq",
+    "name": "Bolsa de Leveza",
+    "type": "equipamento",
+    "img": "icons/svg/item-bag.svg",
+    "system": {
+      "descricao": "<p>Grade interna 4×5. O conteúdo pesa 10% do peso normal; o peso da bolsa permanece.</p>",
+      "categoria": "mochila",
+      "parte": "costas",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 1,
+      "custo": 864,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 3,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "em0j8z5jvdw9nfzq",
+        "pontos": [
+          "costas"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": true,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 4,
+        "internasColunas": 5,
+        "multiplicadorPeso": 0.1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!em0j8z5jvdw9nfzq",
+    "folder": "7c8vcr9du2zn98to",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "fs5odinimkya0qpj",
+    "name": "Bolsa Dimensional",
+    "type": "equipamento",
+    "img": "icons/svg/item-bag.svg",
+    "system": {
+      "descricao": "<p>Grade interna 8×8 (magia de Espaço). O conteúdo mantém seu peso normal. Sacar um item dela custa 1 ação.</p>",
+      "categoria": "mochila",
+      "parte": "costas",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.5,
+      "custo": 2400,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "fs5odinimkya0qpj",
+        "pontos": [
+          "cintura",
+          "costas"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": true,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 8,
+        "internasColunas": 8,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "_key": "!items!fs5odinimkya0qpj",
+    "folder": "lomsmj8q1jjhhzpq",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "gw4ax33tybp97w9i",
+    "name": "Remédio Improvisado",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>A criatura afetada recupera <strong>2d8 PV</strong>.</p>",
+      "acoes": 2,
+      "formula": "2d8",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.25,
+      "custo": 16,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 5,
+        "identidade": "gw4ax33tybp97w9i",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!gw4ax33tybp97w9i",
+    "folder": "9itg2hy0rddd68cx",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "ab39ikklxwe3boib",
+    "name": "Estimulante Improvisado",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>A criatura afetada recupera <strong>4d6 + VIG de Estamina</strong>.</p>",
+      "acoes": 2,
+      "formula": "4d6 + [VIG]",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.25,
+      "custo": 18,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 5,
+        "identidade": "ab39ikklxwe3boib",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!ab39ikklxwe3boib",
+    "folder": "9itg2hy0rddd68cx",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "16r2ba0j6mhz7k9g",
+    "name": "Remédio Básico",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>A criatura afetada recupera <strong>4d8 PV</strong>.</p>",
+      "acoes": 2,
+      "formula": "4d8",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.25,
+      "custo": 64,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 5,
+        "identidade": "16r2ba0j6mhz7k9g",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!16r2ba0j6mhz7k9g",
+    "folder": "iptdwmnsbuo1j0tk",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "9aqs9x97bv3g41nq",
+    "name": "Estimulante Básico",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>A criatura afetada recupera <strong>6d6 + VIG de Estamina</strong>.</p>",
+      "acoes": 2,
+      "formula": "6d6 + [VIG]",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.25,
+      "custo": 72,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 5,
+        "identidade": "9aqs9x97bv3g41nq",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!9aqs9x97bv3g41nq",
+    "folder": "iptdwmnsbuo1j0tk",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "jcl1d9k2cp1ktmyf",
+    "name": "Panaceia Básica",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>A criatura afetada recupera <strong>8d4 PV</strong> e remove Queimando e Molhado.</p>",
+      "acoes": 2,
+      "formula": "8d4",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.25,
+      "custo": 80,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 5,
+        "identidade": "jcl1d9k2cp1ktmyf",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!jcl1d9k2cp1ktmyf",
+    "folder": "iptdwmnsbuo1j0tk",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "4sjjbnwh8hd0v4bo",
+    "name": "Dardo Necrótico",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>Pode ser arremessado. Ao atingir uma criatura, ela não pode recuperar recursos durante 1 minuto.</p>",
+      "acoes": 2,
+      "formula": "",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.1,
+      "custo": 70,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 10,
+        "identidade": "4sjjbnwh8hd0v4bo",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!4sjjbnwh8hd0v4bo",
+    "folder": "iptdwmnsbuo1j0tk",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "2ycun7j3rh0ps9ex",
+    "name": "Kit de Emergência",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>A criatura tratada recupera <strong>8d8 PV</strong>. Não pode ser usado durante combate.</p>",
+      "acoes": 0,
+      "formula": "8d8",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 1.5,
+      "custo": 60,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "2ycun7j3rh0ps9ex",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!2ycun7j3rh0ps9ex",
+    "folder": "iptdwmnsbuo1j0tk",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "o40yay1dyw6sonwi",
+    "name": "Remédio de Azougue",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>A criatura afetada recupera <strong>8d8 PV</strong>.</p>",
+      "acoes": 1,
+      "formula": "8d8",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.25,
+      "custo": 272,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 5,
+        "identidade": "o40yay1dyw6sonwi",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!o40yay1dyw6sonwi",
+    "folder": "czz1dro6mafg6lqp",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "m417v5zxgv2hutvb",
+    "name": "Panaceia de Azougue",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>A criatura afetada recupera <strong>12d4 PV</strong> e remove uma condição (Queimando, Molhado, Friagem ou uma condição mental).</p>",
+      "acoes": 1,
+      "formula": "12d4",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.25,
+      "custo": 280,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 5,
+        "identidade": "m417v5zxgv2hutvb",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!m417v5zxgv2hutvb",
+    "folder": "czz1dro6mafg6lqp",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "4fb49mkzjwah9hqz",
+    "name": "Tônico de Azougue",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>A criatura afetada recupera <strong>10d6 + VIG de Estamina</strong>.</p>",
+      "acoes": 1,
+      "formula": "10d6 + [VIG]",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.25,
+      "custo": 260,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 5,
+        "identidade": "4fb49mkzjwah9hqz",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!4fb49mkzjwah9hqz",
+    "folder": "czz1dro6mafg6lqp",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "9km3wzybsn29d2pg",
+    "name": "Pele Cinética",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>O usuário recebe <strong>+10 de Defesa Física</strong> durante 1 minuto.</p>",
+      "acoes": 3,
+      "formula": "",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.25,
+      "custo": 220,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 5,
+        "identidade": "9km3wzybsn29d2pg",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!9km3wzybsn29d2pg",
+    "folder": "czz1dro6mafg6lqp",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "8yv4ofe1hjysyiew",
+    "name": "Explosivo de Impacto",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>Pode ser arremessado. Todas as criaturas em um raio de 5 metros sofrem <strong>2d8 de Impacto + 3d20 de Energia</strong>.</p>",
+      "acoes": 3,
+      "formula": "",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.5,
+      "custo": 252,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 3,
+        "identidade": "8yv4ofe1hjysyiew",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!8yv4ofe1hjysyiew",
+    "folder": "czz1dro6mafg6lqp",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "bczbwv69esfxajou",
+    "name": "Bolsa de Ervas",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>A criatura afetada recupera <strong>14d8 PV</strong>.</p>",
+      "acoes": 3,
+      "formula": "14d8",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.5,
+      "custo": 872,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "bczbwv69esfxajou",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!bczbwv69esfxajou",
+    "folder": "6g5vpx51kttffqtx",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "s34i64abt6o3weqs",
+    "name": "Elixir do Fôlego",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>A criatura afetada recupera <strong>100 de Estamina</strong> e remove 1 ponto de Exaustão.</p>",
+      "acoes": 1,
+      "formula": "100",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.25,
+      "custo": 840,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 5,
+        "identidade": "s34i64abt6o3weqs",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!s34i64abt6o3weqs",
+    "folder": "6g5vpx51kttffqtx",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "injsa3iu1k8da7re",
+    "name": "Frasco do Vento Gélido",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>Pode ser arremessado. Cria uma tempestade de 5 metros de raio no ponto de impacto por 1 minuto. As criaturas na área recebem Friagem 3 e têm a movimentação reduzida pela metade. No início de cada turno, uma criatura afetada pode realizar um teste oposto de SAB contra o usuário; em caso de sucesso, o efeito termina para ela.</p>",
+      "acoes": 2,
+      "formula": "",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.5,
+      "custo": 880,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 3,
+        "identidade": "injsa3iu1k8da7re",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!injsa3iu1k8da7re",
+    "folder": "6g5vpx51kttffqtx",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "3l934c72o4vtp46m",
+    "name": "Panaceia Suprema",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>A criatura afetada recupera <strong>20d8 PV</strong> e remove todas as condições.</p>",
+      "acoes": 1,
+      "formula": "20d8",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.25,
+      "custo": 2240,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 5,
+        "identidade": "3l934c72o4vtp46m",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!3l934c72o4vtp46m",
+    "folder": "qiiggituov6hg04i",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "1vt1pme619zk8jo4",
+    "name": "Lágrima dos Markoth",
+    "type": "consumivel",
+    "img": "systems/pyro-dev/icons/consumivel.svg",
+    "system": {
+      "descricao": "<p>A criatura afetada recupera todos os PV, Estamina e Mana e remove toda a Exaustão. Uma criatura só pode se beneficiar disto uma vez na vida.</p>",
+      "acoes": 1,
+      "formula": "",
+      "municao": false,
+      "tipoDano": "perfurante",
+      "equipado": false,
+      "parte": "cintura",
+      "peso": 0.1,
+      "custo": 0,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 5,
+        "identidade": "1vt1pme619zk8jo4",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "_key": "!items!1vt1pme619zk8jo4",
+    "folder": "6g6159mg0mj7xxf8",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "odka45rc1vt2drxn",
+    "name": "Bolsa de cintura",
+    "type": "equipamento",
+    "img": "icons/containers/bags/pack-leather-brown.webp",
+    "system": {
+      "categoria": "mochila",
+      "quantidade": 1,
+      "peso": 0.3,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "",
+        "pontos": [
+          "cintura"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": true,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 2,
+        "internasColunas": 3,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": [],
+        "forneceMunicao": false
+      },
+      "maos": 1,
+      "cargaBonus": 0
+    },
+    "_key": "!items!odka45rc1vt2drxn",
+    "folder": "4qnu9az2hfdzqons",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "29cbcpq0h6zpe9n6",
+    "name": "Saco de viagem",
+    "type": "equipamento",
+    "img": "icons/containers/bags/pack-leather-brown.webp",
+    "system": {
+      "categoria": "mochila",
+      "quantidade": 1,
+      "peso": 0.5,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "",
+        "pontos": [
+          "cintura",
+          "costas"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": true,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 3,
+        "internasColunas": 3,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": [],
+        "forneceMunicao": false
+      },
+      "maos": 1,
+      "cargaBonus": 0
+    },
+    "_key": "!items!29cbcpq0h6zpe9n6",
+    "folder": "4qnu9az2hfdzqons",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "9ev8lx9upaxlxk6k",
+    "name": "Mochila comum",
+    "type": "equipamento",
+    "img": "icons/containers/bags/pack-leather-brown.webp",
+    "system": {
+      "categoria": "mochila",
+      "quantidade": 1,
+      "peso": 1.5,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 3,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "",
+        "pontos": [
+          "costas"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": true,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 4,
+        "internasColunas": 5,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": [],
+        "forneceMunicao": false
+      },
+      "maos": 1,
+      "cargaBonus": 0
+    },
+    "_key": "!items!9ev8lx9upaxlxk6k",
+    "folder": "4qnu9az2hfdzqons",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "ajhwhx04snqah193",
+    "name": "Mochila de carga",
+    "type": "equipamento",
+    "img": "icons/containers/bags/pack-leather-brown.webp",
+    "system": {
+      "categoria": "mochila",
+      "quantidade": 1,
+      "peso": 2.5,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "",
+        "pontos": [
+          "costas"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": true,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 4,
+        "internasColunas": 8,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": [],
+        "forneceMunicao": false
+      },
+      "maos": 1,
+      "cargaBonus": 0
+    },
+    "_key": "!items!ajhwhx04snqah193",
+    "folder": "4qnu9az2hfdzqons",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "soi0wi4ssw072ob6",
+    "name": "Aljava",
+    "type": "equipamento",
+    "img": "icons/containers/bags/pack-leather-brown.webp",
+    "system": {
+      "categoria": "mochila",
+      "quantidade": 1,
+      "peso": 0.5,
+      "inventario": {
+        "versao": 1,
+        "linhas": 3,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "",
+        "pontos": [
+          "cintura",
+          "costas"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": true,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 4,
+        "internasColunas": 2,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": [],
+        "forneceMunicao": true
+      },
+      "maos": 1,
+      "cargaBonus": 0
+    },
+    "_key": "!items!soi0wi4ssw072ob6",
+    "folder": "4qnu9az2hfdzqons",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "b522y9o57sxbwcc7",
+    "name": "Bainha",
+    "type": "equipamento",
+    "img": "icons/containers/bags/pack-leather-brown.webp",
+    "system": {
+      "categoria": "mochila",
+      "quantidade": 1,
+      "peso": 0.3,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 3,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "",
+        "pontos": [
+          "cintura",
+          "costas"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": true,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": [],
+        "forneceMunicao": false,
+        "limiteArmas": 1
+      },
+      "maos": 1,
+      "cargaBonus": 0
+    },
+    "_key": "!items!b522y9o57sxbwcc7",
+    "folder": "4qnu9az2hfdzqons",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    }
+  },
+  {
+    "_id": "e6b34e0rhy6uuvwx",
+    "name": "Amuleto Arcano",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Parte do Conjunto Arcano Incomum. Caso as 2 peças do conjunto estejam equipadas, magias conjuradas custam 2 de mana a menos (mínimo de 1) e o usuário recupera +4 de mana no início de cada cena</p>",
+      "categoria": "arcano",
+      "parte": "pescoco",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.1,
+      "custo": 240,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "e6b34e0rhy6uuvwx",
+        "pontos": [
+          "pescoco"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "dhp8emc89u1p7us6",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!e6b34e0rhy6uuvwx"
+  },
+  {
+    "_id": "mg3epmiwf2bfcd24",
+    "name": "Anel do Gesto",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Escolha um gesto de Forma ao criar o item. Enquanto usado, o portador conhece esse gesto. Ocupa um slot de Anel</p>",
+      "categoria": "arcano",
+      "parte": "aneis",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.02,
+      "custo": 260,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "mg3epmiwf2bfcd24",
+        "pontos": [
+          "aneis"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "dhp8emc89u1p7us6",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!mg3epmiwf2bfcd24"
+  },
+  {
+    "_id": "9cbf1nriioc0713n",
+    "name": "Anéis Arcanos",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Parte do Conjunto Arcano.</p>",
+      "categoria": "arcano",
+      "parte": "aneis",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.04,
+      "custo": 80,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "9cbf1nriioc0713n",
+        "pontos": [
+          "aneis"
+        ],
+        "vagas": 2,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "8sy877928sa5o0ae",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!9cbf1nriioc0713n"
+  },
+  {
+    "_id": "oqlob8n98ldiusmt",
+    "name": "Anéis Arcanos Adornados",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Parte do Conjunto Arcano Incomum.</p>",
+      "categoria": "arcano",
+      "parte": "aneis",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.04,
+      "custo": 240,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "oqlob8n98ldiusmt",
+        "pontos": [
+          "aneis"
+        ],
+        "vagas": 2,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "dhp8emc89u1p7us6",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!oqlob8n98ldiusmt"
+  },
+  {
+    "_id": "3ukr307jvjfgnha0",
+    "name": "Anéis Arcanos Quebrados",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Parte do Conjunto Arcano Bruto.</p>",
+      "categoria": "arcano",
+      "parte": "aneis",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.04,
+      "custo": 20,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "3ukr307jvjfgnha0",
+        "pontos": [
+          "aneis"
+        ],
+        "vagas": 2,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "c1ak4quh9uotrm87",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!3ukr307jvjfgnha0"
+  },
+  {
+    "_id": "ov5lqoqk7wchxzlf",
+    "name": "Anéis Rúnicos",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Parte do Conjunto Rúnico.</p>",
+      "categoria": "arcano",
+      "parte": "aneis",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.04,
+      "custo": 800,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "ov5lqoqk7wchxzlf",
+        "pontos": [
+          "aneis"
+        ],
+        "vagas": 2,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "pq33tcukjf8268sb",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!ov5lqoqk7wchxzlf"
+  },
+  {
+    "_id": "c1ak4quh9uotrm87",
+    "name": "Bruto",
+    "type": "Item",
+    "folder": "m1lznn4f8j5a1z36",
+    "sorting": "m",
+    "sort": 100000,
+    "color": null,
+    "_key": "!folders!c1ak4quh9uotrm87"
+  },
+  {
+    "_id": "h4n5jdg7ly507239",
+    "name": "Claymore de Titânia",
+    "type": "arma",
+    "img": "systems/pyro-dev/icons/arma.svg",
+    "system": {
+      "descricao": "<p>Ao acertar, empurra o alvo 1m.</p>",
+      "danos": [
+        {
+          "formula": "10d8",
+          "tipo": "cortante"
+        }
+      ],
+      "usaMunicao": false,
+      "acoes": 3,
+      "maos": 2,
+      "alcanceMenor": 2,
+      "alcanceMaximo": 0,
+      "peso": 2.8,
+      "custo": 280,
+      "quantidade": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 4,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "h4n5jdg7ly507239",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      }
+    },
+    "folder": "riaockn2i2x8dlbc",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!h4n5jdg7ly507239"
+  },
+  {
+    "_id": "c2gj2ztqrasmvhq7",
+    "name": "Colar Arcano",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Parte do Conjunto Arcano. Caso as 3 peças do conjunto estejam equipadas, magias conjuradas custam 2 de mana a menos (mínimo de 1)</p>",
+      "categoria": "arcano",
+      "parte": "pescoco",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.1,
+      "custo": 80,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "c2gj2ztqrasmvhq7",
+        "pontos": [
+          "pescoco"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "8sy877928sa5o0ae",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!c2gj2ztqrasmvhq7"
+  },
+  {
+    "_id": "fm4awq3dnzecq5in",
+    "name": "Colar de Símbolo Arcano",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Parte do Conjunto Arcano Bruto. Caso as 3 peças do conjunto estejam equipadas, magias conjuradas custam 1 de mana a menos (mínimo de 1)</p>",
+      "categoria": "arcano",
+      "parte": "pescoco",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.1,
+      "custo": 20,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "fm4awq3dnzecq5in",
+        "pontos": [
+          "pescoco"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "c1ak4quh9uotrm87",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!fm4awq3dnzecq5in"
+  },
+  {
+    "_id": "db308c4497gn9552",
+    "name": "Colar Rúnico",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Parte do Conjunto Rúnico. Caso as 3 peças do conjunto estejam equipadas, magias conjuradas custam 4 de mana a menos (mínimo de 1) e o usuário recupera +8 de mana no início de cada cena</p>",
+      "categoria": "arcano",
+      "parte": "pescoco",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.1,
+      "custo": 800,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "db308c4497gn9552",
+        "pontos": [
+          "pescoco"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "pq33tcukjf8268sb",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!db308c4497gn9552"
+  },
+  {
+    "_id": "8sy877928sa5o0ae",
+    "name": "Comum",
+    "type": "Item",
+    "folder": "m1lznn4f8j5a1z36",
+    "sorting": "m",
+    "sort": 200000,
+    "color": null,
+    "_key": "!folders!8sy877928sa5o0ae"
+  },
+  {
+    "_id": "hwpreqs4id9k4rm1",
+    "name": "Foco de Precisão",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>+2 na DT das suas magias e +2 no teste de mira de magias. Ocupa um slot de Anel</p>",
+      "categoria": "arcano",
+      "parte": "aneis",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.02,
+      "custo": 840,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "hwpreqs4id9k4rm1",
+        "pontos": [
+          "aneis"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "pq33tcukjf8268sb",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!hwpreqs4id9k4rm1"
+  },
+  {
+    "_id": "ssg122406iqtasgl",
+    "name": "Grimório Vivo",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Enquanto segurado na mão, magias que o usuário conjurar custam 7 de mana a menos (mínimo de 1) e a ação Tomar ar também recupera INT/4 de mana</p>",
+      "categoria": "arcano",
+      "parte": "maos",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 1.5,
+      "custo": 860,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 7,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "ssg122406iqtasgl",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "pq33tcukjf8268sb",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!ssg122406iqtasgl"
+  },
+  {
+    "_id": "dhp8emc89u1p7us6",
+    "name": "Incomum",
+    "type": "Item",
+    "folder": "m1lznn4f8j5a1z36",
+    "sorting": "m",
+    "sort": 300000,
+    "color": null,
+    "_key": "!folders!dhp8emc89u1p7us6"
+  },
+  {
+    "_id": "pftzumuo1940v2vr",
+    "name": "Livro de Runas",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Enquanto segurado na mão, magias que o usuário conjurar custam 2 de mana a menos (mínimo de 1)</p>",
+      "categoria": "arcano",
+      "parte": "maos",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 1.5,
+      "custo": 60,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 2,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "pftzumuo1940v2vr",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "8sy877928sa5o0ae",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!pftzumuo1940v2vr"
+  },
+  {
+    "_id": "pq33tcukjf8268sb",
+    "name": "Raro",
+    "type": "Item",
+    "folder": "m1lznn4f8j5a1z36",
+    "sorting": "m",
+    "sort": 400000,
+    "color": null,
+    "_key": "!folders!pq33tcukjf8268sb"
+  },
+  {
+    "_id": "smj4h98ch30ernaa",
+    "name": "Símbolo Rúnico Simples",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Enquanto segurado na mão, magias que o usuário conjurar custam 1 de mana a menos (mínimo de 1)</p>",
+      "categoria": "arcano",
+      "parte": "maos",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.2,
+      "custo": 10,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 1,
+      "inventario": {
+        "versao": 1,
+        "linhas": 1,
+        "colunas": 1,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "smj4h98ch30ernaa",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "c1ak4quh9uotrm87",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!smj4h98ch30ernaa"
+  },
+  {
+    "_id": "q8vigk6gs9rszgvu",
+    "name": "Tabuleta de Runas",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Enquanto segurada na mão, magias que o usuário conjurar custam 3 de mana a menos (mínimo de 1)</p>",
+      "categoria": "arcano",
+      "parte": "maos",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 2,
+      "custo": 240,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 3,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "q8vigk6gs9rszgvu",
+        "pontos": [],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "dhp8emc89u1p7us6",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!q8vigk6gs9rszgvu"
+  },
+  {
+    "_id": "hhoomyx10342j3ef",
+    "name": "Tecido de Conjuração",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Parte do Conjunto Arcano.</p>",
+      "categoria": "arcano",
+      "parte": "costas",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.5,
+      "custo": 80,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "hhoomyx10342j3ef",
+        "pontos": [
+          "costas"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "8sy877928sa5o0ae",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!hhoomyx10342j3ef"
+  },
+  {
+    "_id": "70ga19snp40e8pan",
+    "name": "Tecido de Conjuração Rasgado",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Parte do Conjunto Arcano Bruto.</p>",
+      "categoria": "arcano",
+      "parte": "costas",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.5,
+      "custo": 20,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "70ga19snp40e8pan",
+        "pontos": [
+          "costas"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "c1ak4quh9uotrm87",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!70ga19snp40e8pan"
+  },
+  {
+    "_id": "c4jg3lqwb2uxfoju",
+    "name": "Tecido Rúnico",
+    "type": "equipamento",
+    "img": "systems/pyro-dev/icons/magia.svg",
+    "system": {
+      "descricao": "<p>Parte do Conjunto Rúnico.</p>",
+      "categoria": "arcano",
+      "parte": "costas",
+      "equipado": false,
+      "defesas": {
+        "categorias": {
+          "fisico": 0,
+          "energetico": 0,
+          "mental": 0
+        },
+        "tipos": {}
+      },
+      "bloqueio": "",
+      "esquiva": "",
+      "peso": 0.5,
+      "custo": 800,
+      "quantidade": 1,
+      "cargaBonus": 0,
+      "reducaoMana": 0,
+      "inventario": {
+        "versao": 1,
+        "linhas": 2,
+        "colunas": 2,
+        "rotacionavel": true,
+        "limitePilha": 1,
+        "identidade": "c4jg3lqwb2uxfoju",
+        "pontos": [
+          "costas"
+        ],
+        "vagas": 1,
+        "mao": "qualquer",
+        "recipiente": false,
+        "suporte": false,
+        "arma": "",
+        "internasLinhas": 0,
+        "internasColunas": 0,
+        "multiplicadorPeso": 1,
+        "local": {
+          "tipo": "organizar",
+          "recipiente": "",
+          "linha": 0,
+          "coluna": 0,
+          "girado": false,
+          "ponto": "",
+          "maos": []
+        },
+        "empunhada": []
+      },
+      "maos": 1
+    },
+    "folder": "pq33tcukjf8268sb",
+    "effects": [],
+    "flags": {},
+    "ownership": {
+      "default": 0
+    },
+    "_stats": {
+      "coreVersion": "14.367",
+      "systemId": null,
+      "systemVersion": null,
+      "createdTime": null,
+      "modifiedTime": null,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0,
+    "_key": "!items!c4jg3lqwb2uxfoju"
+  }
+]

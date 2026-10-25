@@ -1,3 +1,4 @@
+import { presetItem, PRESETS, escudo } from '../module/inventario-regras.mjs';
 /**
  * Gera os documentos de origem do compêndio de itens a partir de tools/itens.md.
  *
@@ -438,9 +439,26 @@ function main() {
   const blocos = lerBlocos(fs.readFileSync(ENTRADA, "utf8"));
   const itens = blocos.flatMap(converter).filter(i => i.doc.name);
 
+  // Campos de armazenamento já revisados sobrevivem à regeneração.
+  const inventariosAnteriores = new Map();
+  const documentosAnteriores = new Map();
+  const preservados = path.join(RAIZ, 'tools', 'itens-preservados.json');
+  if (fs.existsSync(preservados)) for (const doc of JSON.parse(fs.readFileSync(preservados, 'utf8'))) documentosAnteriores.set('preservado-' + doc._id + '.json', doc);
+  if (fs.existsSync(SAIDA)) for (const nome of fs.readdirSync(SAIDA).filter(n => n.endsWith('.json'))) {
+    const antigo = JSON.parse(fs.readFileSync(path.join(SAIDA, nome), 'utf8'));
+    documentosAnteriores.set(nome, antigo);
+    if (antigo.system?.inventario) inventariosAnteriores.set(antigo._id, antigo.system.inventario);
+  }
+  for (const [chave, p] of Object.entries(PRESETS)) {
+    if (itens.some(i => i.doc.name.toLocaleLowerCase() === p.nome.toLocaleLowerCase())) continue;
+    itens.push({ doc: { _id: idEstavel('inventario', chave), name: p.nome, type: 'equipamento', img: 'icons/containers/bags/pack-leather-brown.webp', system: { categoria: 'mochila', quantidade: 1, peso: 0, inventario: { ...presetItem({ name: p.nome, type: 'equipamento', system: {} }), recipiente: !p.suporte, suporte: !!p.suporte, forneceMunicao: !!p.forneceMunicao, internasLinhas: p.linhas, internasColunas: p.colunas, pontos: p.pontos } } }, efeitos: [], raridade: 'bruto' });
+  }
+  if (path.resolve(SAIDA) !== path.join(RAIZ, 'packs', '_source', 'itens')) throw new Error('Destino de geração inválido');
   fs.rmSync(SAIDA, { recursive: true, force: true });
   fs.mkdirSync(SAIDA, { recursive: true });
 
+  const ajustesPath = path.join(RAIZ, 'tools', 'inventario-itens.json');
+  const ajustes = fs.existsSync(ajustesPath) ? JSON.parse(fs.readFileSync(ajustesPath, 'utf8')) : {};
   const arquivos = [];
   const escrever = (nomeArquivo, doc) => {
     arquivos.push(nomeArquivo);
@@ -487,9 +505,34 @@ function main() {
       flags: {},
       ownership: { default: 0 }
     };
+    doc.system.inventario = { ...presetItem(doc), identidade: doc._id, ...doc.system.inventario, ...inventariosAnteriores.get(doc._id), ...((ajustes[doc._id] ?? ajustes[doc.name])?.inventario ?? ajustes[doc._id] ?? ajustes[doc.name] ?? {}) };
+    const ajuste = ajustes[doc._id] ?? ajustes[doc.name];
+    if (ajuste?.inventario) {
+      doc.system.peso = ajuste.peso;
+      if (doc.type === 'equipamento') doc.system.maos = ajuste.maos ?? 1;
+      if (doc.system.categoria === 'mochila') doc.system.cargaBonus = 0;
+    }
+    if (escudo(doc)) Object.assign(doc.system.inventario, { escudo: true, pontos: [] });
     const slug = semAcento(item.doc.name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     escrever(`${cat}-${slug}.json`, doc);
   }
+
+  // Mantém documentos de catálogo que não estão mais nas tabelas, inclusive pastas.
+  const escritos = new Set(arquivos);
+  const idsEscritos = new Set(itens.map(i => i.doc._id));
+  for (const [arquivo, antigo] of documentosAnteriores) {
+    if (escritos.has(arquivo) || idsEscritos.has(antigo._id)) continue;
+    idsEscritos.add(antigo._id);
+    const ajuste = ajustes[antigo._id] ?? ajustes[antigo.name];
+    if (antigo.system && ajuste?.inventario) {
+      antigo.system.inventario = { ...presetItem(antigo), identidade: antigo._id, ...antigo.system.inventario, ...ajuste.inventario };
+      antigo.system.peso = ajuste.peso;
+      if (antigo.type === 'equipamento') antigo.system.maos = ajuste.maos ?? 1;
+    }
+    escrever(arquivo, antigo);
+  }
+  const catalogo = arquivos.map(n => JSON.parse(fs.readFileSync(path.join(SAIDA, n), 'utf8')));
+  fs.writeFileSync(path.join(RAIZ, 'tools', 'catalogo-inventario.json'), JSON.stringify(catalogo, null, 2) + '\n');
 
   /* --- Relatório ---------------------------------------------------------- */
   const porCategoria = {};

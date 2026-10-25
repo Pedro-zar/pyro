@@ -157,7 +157,7 @@ export class ConjuradorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const calc = calcular(actor, frase, { reforco });
     const usaDt = this.usaDt ?? frase.usaDt;
     const disponiveis = formasDisponiveis(actor);
-    const maosDisponiveis = actor.system.maos ?? 2;
+    const maosDisponiveis = actor.system.maosDisponiveis ?? actor.system.maos ?? 2;
 
     /* --- Fichas da magia montada ----------------------------------------- */
     const fichas = calc.porRuna.map((pr, indice) => {

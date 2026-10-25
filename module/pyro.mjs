@@ -1,3 +1,7 @@
+import { RecipienteData } from './data/inventario-data.mjs';
+import { RecipienteSheet } from './sheets/recipiente-sheet.mjs';
+import { registrarInventarioSettings, migrarInventario } from './inventario.mjs';
+import { registrarTransferencias, recuperarInventariosPendentes } from './inventario-transferencia.mjs';
 /**
  * Ponto de entrada do sistema: registra documentos, data models, fichas,
  * settings, helpers e os hooks globais.
@@ -32,6 +36,7 @@ Hooks.once("init", () => {
 
   // Tabelas de regras editáveis pelo mestre (Configurações > Sistema).
   registrarSettings();
+  registrarInventarioSettings();
   aplicarSettings();
 
   // Efeitos de itens aplicam direto no ator, sem cópia no documento do ator.
@@ -77,7 +82,8 @@ Hooks.once("init", () => {
   CONFIG.Actor.dataModels = {
     personagem: PersonagemData,
     npc: NpcData,
-    grupo: GrupoData
+    grupo: GrupoData,
+    recipiente: RecipienteData
   };
   CONFIG.Item.dataModels = {
     arma: ArmaData,
@@ -124,6 +130,7 @@ Hooks.once("init", () => {
 
   const { Actors, Items } = foundry.documents.collections;
   Actors.unregisterSheet("core", foundry.appv1.sheets.ActorSheet);
+  Actors.registerSheet(SYSTEM_ID, RecipienteSheet, { types: ["recipiente"], makeDefault: true, label: "Recipiente" });
   Actors.registerSheet(SYSTEM_ID, PyroActorSheet, {
     types: ["personagem", "npc"], makeDefault: true, label: "PYRO.FichaAtor"
   });
@@ -203,4 +210,20 @@ Hooks.once("ready", () => {
     + "> Definições do Jogo > Idioma para Português (Brasil) e recarregue.";
   console.warn(aviso);
   if (game.user.isGM) ui.notifications.warn(aviso, { permanent: true });
+});
+
+Hooks.once('ready', async () => {
+  registrarTransferencias();
+  recuperarInventariosPendentes();
+  if (game.users.activeGM?.id !== game.user.id) return;
+  const atores = [...game.actors, ...[...game.scenes].flatMap(s => [...s.tokens].filter(t => !t.actorLink).map(t => t.actor).filter(Boolean))];
+  for (const actor of atores) {
+    try { await migrarInventario(actor); }
+    catch (e) { console.error('PYRO | Migração de inventário', actor.name, e); ui.notifications.error('Inventário de ' + actor.name + ': ' + e.message); }
+  }
+});
+
+Hooks.once('ready', async () => {
+  try { const { atualizarCatalogoInventario } = await import('./catalogo-inventario.mjs'); await atualizarCatalogoInventario(); }
+  catch (erro) { console.error('PYRO | Catálogo de inventário', erro); if (game.user.isGM) ui.notifications.error('Não foi possível atualizar o catálogo de inventário: ' + erro.message); }
 });

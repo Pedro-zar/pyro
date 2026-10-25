@@ -1,27 +1,3 @@
 <section class="tab {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
-  <div class="barra-acoes com-info">
-    <span class="info-inline {{#if system.sobrepeso}}perigo{{/if}}"
-          title="{{#if system.carga.bonus}}{{localize 'PYRO.CargaComMochila'}}{{/if}}">
-      <i class="fa-solid fa-weight-hanging"></i> {{localize "PYRO.Carga"}}
-      <span class="valor numero">{{system.carga.atual}} / {{system.carga.max}}</span>
-    </span>
-    <span class="info-inline">
-      <i class="fa-solid fa-coins"></i> {{localize "PYRO.Dinheiro"}}
-      <input class="numero rodape-dinheiro" type="number" name="system.dinheiro"
-             value="{{system.dinheiro}}" />
-    </span>
-    <button type="button" class="botao-secao so-icone" data-action="criarItem"
-            data-tipos="equipamento,arma,municao,artefato,arcano,mochila,consumivel"
-            title="{{localize 'PYRO.Criar'}}">
-      <i class="fa-solid fa-plus"></i>
-    </button>
-  </div>
-
-  {{> "pyro.secao" secao=secoes.equipamentos}}
-  {{> "pyro.secao" secao=secoes.armas}}
-  {{> "pyro.secao" secao=secoes.municoes}}
-  {{> "pyro.secao" secao=secoes.artefatos}}
-  {{> "pyro.secao" secao=secoes.arcanos}}
-  {{> "pyro.secao" secao=secoes.mochilas}}
-  {{> "pyro.secao" secao=secoes.consumiveis}}
+  {{{inventarioHTML}}}
 </section>

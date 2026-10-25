@@ -1,3 +1,4 @@
+import { prepararItemNovo, validarEdicaoInventario, validarExclusaoInventario, migrarInventario } from '../inventario.mjs';
 /**
  * Documento de item: nomes derivados, consistência de caminho/habilidade/runa
  * nos hooks de criação e edição, e o "usar" de cada tipo (cards do chat).
@@ -55,6 +56,7 @@ export class PyroItem extends Item {
   /** Runas criadas num ator nascem num elemento que ele tem afinidade. */
   async _preCreate(data, options, user) {
     const permitido = await super._preCreate(data, options, user);
+    prepararItemNovo(this, data, options);
     if (permitido === false) return false;
 
     // Cada básica é uma por ficha: a segunda cópia (duplicar, arrastar de
@@ -122,6 +124,7 @@ export class PyroItem extends Item {
     super._onCreate(data, options, userId);
     // Só o cliente que criou mexe nos outros itens, senão duplica.
     if (userId !== game.user.id || !this.actor) return;
+    if (!options.inventarioOperacao && this.system.inventario && !this.system.inventario.versao) await migrarInventario(this.actor);
     if (this.type !== "caminho") return;
     await Item.implementation.create({
       name: game.i18n.localize("PYRO.Item.HabilidadeBase"),
@@ -136,6 +139,7 @@ export class PyroItem extends Item {
    */
   async _preUpdate(changed, options, user) {
     const permitido = await super._preUpdate(changed, options, user);
+    validarEdicaoInventario(this, changed, options);
     if (permitido === false) return false;
 
     const sys = changed.system ?? {};
@@ -333,6 +337,7 @@ export class PyroItem extends Item {
   /** Técnica básica não sai da ficha: sem ela não há como atacar nem reagir. */
   async _preDelete(options, user) {
     const permitido = await super._preDelete(options, user);
+    validarExclusaoInventario(this, options);
     if (permitido === false) return false;
     if (ehBasica(this) && this.actor) {
       ui.notifications.warn(game.i18n.format("PYRO.Tecnica.BasicaNaoExclui", { nome: this.name }));

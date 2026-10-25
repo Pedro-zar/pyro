@@ -1030,7 +1030,7 @@ export async function conjurar(actor, frase, {
     }));
     return false;
   }
-  const maosDisponiveis = actor.system.maos ?? 2;
+  const maosDisponiveis = actor.system.maosDisponiveis ?? actor.system.maos ?? 2;
   if (calc.maos > maosDisponiveis) {
     ui.notifications.warn(loc("PYRO.Avisos.SemMaos", { usadas: calc.maos, maos: maosDisponiveis }));
     return false;

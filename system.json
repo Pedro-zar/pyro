@@ -17,7 +17,8 @@
   ],
   "styles": [
     "styles/tokens.css",
-    "styles/pyro.css"
+    "styles/pyro.css",
+    "styles/inventario.css"
   ],
   "languages": [
     {
@@ -35,7 +36,8 @@
     "Actor": {
       "personagem": {},
       "npc": {},
-      "grupo": {}
+      "grupo": {},
+      "recipiente": {}
     },
     "Item": {
       "arma": {},
@@ -152,7 +154,7 @@
   },
   "primaryTokenAttribute": "recursos.pv",
   "secondaryTokenAttribute": "recursos.mana",
-  "socket": false,
+  "socket": true,
   "url": "",
   "manifest": "",
   "download": ""

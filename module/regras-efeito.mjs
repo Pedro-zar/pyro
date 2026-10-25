@@ -1,3 +1,4 @@
+import { fisico, equipado } from './inventario-regras.mjs';
 /**
  * O que decide se um efeito vale agora e com que números: por que ele está
  * parado, as @variáveis que os valores dele enxergam e o arredondamento dos
@@ -32,7 +33,7 @@ export function motivoDaPausa(efeito) {
     if (dono.system?.ehTransformacao && !formasAtivas(dono.actor).includes(dono.id)) return "forma";
     // Armadura no chão não protege e tocha na mochila não ilumina. Só
     // pergunta a quem tem o campo: habilidade e magia não se equipam.
-    if (dono.system?.equipado === false) return "guardado";
+    if (fisico(dono) ? !equipado(dono, [...(dono.actor?.items ?? [])]) : dono.system?.equipado === false) return "guardado";
     // Efeito que mora num item vale enquanto o item vale: ninguém conta o
     // prazo dele (o relógio de tempo.mjs só desconta os efeitos do ator).
     return null;

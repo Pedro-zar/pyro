@@ -1,3 +1,5 @@
+import { equipado } from '../inventario-regras.mjs';
+import { htmlInventario, ativarInventario, moverPeloDialogo } from '../inventario-ui.mjs';
 /*
  * Ficha de ator (personagem e NPC): monta as listas de cada aba a partir dos
  * itens, aplica o tema escolhido e cuida da reordenação por arraste.
@@ -195,6 +197,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
+    context.inventarioHTML = htmlInventario(this.actor, this.inventarioOrganizar);
     const actor = this.actor;
     // Ordem manual: o campo sort é mantido pelo arraste na lista.
     const ordenado = lista => lista.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
@@ -235,7 +238,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
           { label: loc("PYRO.Item.Alcance"), valor: alcance },
           { label: loc("PYRO.Item.UsaMunicao"), valor: loc(sys.usaMunicao ? "PYRO.Sim" : "PYRO.Nao") },
           { label: loc("PYRO.Peso"),
-            valor: sys.pilha ? `${sys.peso} (${loc("PYRO.Item.PesoLote")})` : sys.peso },
+            valor: sys.pilha ? `${sys.peso} kg/un.` : sys.peso },
           { label: loc("PYRO.Item.Custo"), valor: sys.custo },
           { label: loc("PYRO.Quantidade"), valor: sys.quantidade }
         ]
@@ -254,9 +257,6 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       // Mochila e item arcano carregam um número que só eles têm: ele vai
       // junto na linha, senão a lista deles não diria nada de útil.
       const extra = [];
-      if (sys.categoria === "mochila" && sys.cargaBonus) {
-        extra.push({ chave: "PYRO.Item.CargaBonus", texto: `+${sys.cargaBonus}` });
-      }
       if (sys.categoria === "arcano" && sys.reducaoMana) {
         extra.push({ chave: "PYRO.Item.ReducaoMana", texto: `-${sys.reducaoMana}` });
       }
@@ -264,11 +264,11 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       const detalheTexto = [
         loc(PYRO.partesCorpo[sys.parte] ?? "") || null,
         ...extra.map(e => `${loc(e.chave).toLocaleLowerCase()} ${e.texto}`),
-        `${loc("PYRO.PesoAbrev")} ${sys.peso}${sys.pilha ? ` (${loc("PYRO.Item.PesoLote")})` : ""}`
+        `${loc("PYRO.PesoAbrev")} ${sys.peso} kg/un.`
       ].filter(Boolean).join(", ");
       return {
         equipavel: true,
-        equipado: sys.equipado,
+        equipado: equipado(item, [...this.actor.items]),
         detalhes: detalheUnico(detalheTexto),
         cauda: [],
         resumo: [
@@ -302,15 +302,14 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         sys.quantidade
           ? `${sys.quantidade} ${umOuVarios(sys.quantidade, "PYRO.Item.Unidade", "PYRO.Item.UnidadePlural")}`
           : null,
-        `${loc("PYRO.PesoAbrev")} ${sys.peso}${
-          sys.municao || sys.pilha ? ` (${loc("PYRO.Item.PesoLote")})` : ""}`
+        `${loc("PYRO.PesoAbrev")} ${sys.peso} kg/un.`
       ].filter(Boolean).join(", ");
       return {
         equipavel: sys.municao,
         // Sem botão de equipar, reserva o espaço dele: as linhas com e sem
         // munição alinham igual.
         espacoEquipar: !sys.municao,
-        equipado: sys.equipado,
+        equipado: equipado(item, [...this.actor.items]),
         detalhes: detalheUnico(detalheTexto),
         cauda: [],
         resumo: [
@@ -318,9 +317,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
           ...(sys.municao ? [{ label: loc("PYRO.Item.TipoDano"), valor: tipoDano }] : []),
           { label: loc("PYRO.Quantidade"), valor: sys.quantidade },
           { label: loc("PYRO.Peso"),
-            valor: sys.municao || sys.pilha
-              ? `${sys.peso} (${loc("PYRO.Item.PesoLote")})`
-              : sys.peso },
+            valor: `${sys.peso} kg/un.` },
           { label: loc("PYRO.Item.Custo"), valor: sys.custo }
         ]
       };
@@ -948,7 +945,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static async #alternarEquipado(event, target) {
     const item = this.#getItem(target);
-    if (item) await item.update({ "system.equipado": !item.system.equipado });
+    if (item) await moverPeloDialogo(this.actor, item);
   }
 
   /** Favorito: o item passa a aparecer também na seção Favoritos, em Combate. */
@@ -1280,6 +1277,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
    */
   _onRender(context, options) {
     super._onRender?.(context, options);
+    ativarInventario(this);
     pintarTema(this.element, this.actor, { selo: context.seloPrincipal ?? null, marca: true });
   }
 

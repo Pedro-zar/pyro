@@ -1,3 +1,4 @@
+import { equipado } from './inventario-regras.mjs';
 /**
  * Efeitos de uso: o que um item entrega ao alvo, e não a quem carrega.
  *
@@ -315,7 +316,7 @@ export function ajustesDeCusto(actor, item) {
    */
   for (const equip of actor?.items ?? []) {
     const sys = equip.system;
-    if (equip.type !== "equipamento" || !sys.equipado || sys.categoria !== "arcano") continue;
+    if (equip.type !== "equipamento" || !equipado(equip, [...actor.items]) || sys.categoria !== "arcano") continue;
     if (sys.reducaoMana) doAjuste("mana").soma -= sys.reducaoMana;
   }
   return ajustes;

@@ -1,3 +1,4 @@
+import { campoInventario, camposPontos } from './inventario-data.mjs';
 /**
  * Data models dos itens (arma, equipamento, consumível, habilidade, técnica,
  * feitiço, runa, magia, caminho) e a contabilidade de XP das habilidades por
@@ -179,7 +180,8 @@ export class ArmaData extends BaseItemData {
       // o teste de mira recebe desvantagem (SRD §5). 0 = corpo a corpo.
       alcanceMenor: num(0, { min: 0 }),
       alcanceMaximo: num(0, { min: 0 }),
-      peso: num(0, { min: 0 }),
+      inventario: campoInventario(),
+      peso: dec(0, { min: 0 }),
       custo: num(0, { min: 0 }),
       quantidade: num(1, { min: 0 })
     };
@@ -201,7 +203,8 @@ export class EquipamentoData extends BaseItemData {
       categoria: str("equipamento", { choices: Object.keys(PYRO.categoriasEquipamento) }),
       parte: str("peitoral", { choices: Object.keys(PYRO.partesCorpo) }),
       equipado: new fields.BooleanField({ initial: false }),
-      // Mochila: soma na capacidade de carga enquanto equipada.
+      maos: num(1, { min: 1, max: 2 }),
+      // Campo legado: não concede capacidade no inventário por grades.
       cargaBonus: num(0, { min: 0 }),
       // Item arcano: abate mana de tudo que gasta mana, enquanto equipado.
       reducaoMana: num(0, { min: 0 }),
@@ -222,7 +225,8 @@ export class EquipamentoData extends BaseItemData {
        * um volume só.
        */
       pilha: new fields.BooleanField({ initial: false }),
-      peso: num(0, { min: 0 }),
+      inventario: campoInventario(),
+      peso: dec(0, { min: 0 }),
       custo: num(0, { min: 0 }),
       quantidade: num(1, { min: 0 })
     };
@@ -249,7 +253,8 @@ export class ConsumivelData extends BaseItemData {
        * um volume só.
        */
       pilha: new fields.BooleanField({ initial: false }),
-      peso: num(0, { min: 0 }),
+      inventario: campoInventario(),
+      peso: dec(0, { min: 0 }),
       custo: num(0, { min: 0 }),
       quantidade: num(1, { min: 0 })
     };
@@ -712,6 +717,7 @@ export class CaminhoData extends BaseItemData {
   static defineSchema() {
     return {
       ...super.defineSchema(),
+      pontosInventario: camposPontos(),
       // Caminho racial (raça) ou de profissão/classe.
       ehRacial: new fields.BooleanField({ initial: false }),
       // Nome livre da profissão/classe; vira "Caminho do <nome>".

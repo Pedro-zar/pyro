@@ -53,12 +53,6 @@
     <div class="grade-campos">
       <label class="campo largo"><span class="rotulo">{{localize "PYRO.Item.Categoria"}}</span>
         <select name="system.categoria">{{selectOptions config.categoriasEquipamento selected=system.categoria localize=true}}</select></label>
-      <label class="campo largo"><span class="rotulo">{{localize "PYRO.Item.Parte"}}</span>
-        <select name="system.parte">{{selectOptions config.partesCorpo selected=system.parte localize=true}}</select></label>
-      {{#if ehMochila}}
-      <label class="campo"><span class="rotulo">{{localize "PYRO.Item.CargaBonus"}}</span>
-        <input type="number" name="system.cargaBonus" value="{{system.cargaBonus}}" min="0" /></label>
-      {{/if}}
       {{#if ehArcano}}
       <label class="campo"><span class="rotulo">{{localize "PYRO.Item.ReducaoMana"}}</span>
         <input type="number" name="system.reducaoMana" value="{{system.reducaoMana}}" min="0" /></label>
@@ -68,7 +62,6 @@
       <label class="campo"><span class="rotulo">{{localize "PYRO.Esquivar"}} +</span>
         <input type="text" name="system.esquiva" value="{{system.esquiva}}" placeholder="1d12" /></label>
     </div>
-    {{#if ehMochila}}<p class="pyro-nota">{{localize "PYRO.Item.CargaBonusDica"}}</p>{{/if}}
     {{#if ehArcano}}<p class="pyro-nota">{{localize "PYRO.Item.ReducaoManaDica"}}</p>{{/if}}
   </div>
 
@@ -109,8 +102,6 @@
       {{#if system.municao}}
       <label class="campo largo"><span class="rotulo">{{localize "PYRO.Item.TipoDano"}}</span>
         <select name="system.tipoDano">{{selectOptions tiposDano selected=system.tipoDano localize=true}}</select></label>
-      <label class="campo largo"><span class="rotulo">{{localize "PYRO.Item.Parte"}}</span>
-        <select name="system.parte">{{selectOptions parteMunicaoOpts selected=system.parte localize=true}}</select></label>
       {{/if}}
     </div>
   </div>
@@ -708,8 +699,8 @@
     <h4 class="titulo-secao">{{localize "PYRO.Bloco.Propriedades"}}</h4>
     <div class="grade-campos">
       {{#if temPropriedadesFisicas}}
-      <label class="campo"><span class="rotulo">{{localize "PYRO.Peso"}}</span>
-        <input type="number" name="system.peso" value="{{system.peso}}" min="0" /></label>
+      <label class="campo"><span class="rotulo">Peso unitário (kg)</span>
+        <input type="number" name="system.peso" value="{{system.peso}}" min="0" step="0.01" /></label>
       <label class="campo"><span class="rotulo">{{localize "PYRO.Item.Custo"}}</span>
         <input type="number" name="system.custo" value="{{system.custo}}" min="0" /></label>
       <label class="campo"><span class="rotulo">{{localize "PYRO.Quantidade"}}</span>
@@ -729,21 +720,14 @@
         <span>{{localize "PYRO.Item.Arremesso"}}</span></label>
       {{/if}}
       {{#if isEquipamento}}
-      <label class="check-linha"><input type="checkbox" name="system.equipado" {{checked system.equipado}} />
-        <span>{{localize "PYRO.Item.Equipado"}}</span></label>
+      <p class="pyro-nota">Equipe e mova este item pela aba Inventário do personagem.</p>
       {{/if}}
-      {{!-- Pilha: o peso conta uma vez só, seja qual for a quantidade. Na
-            munição a regra já vale sozinha, e a caixa some. --}}
-      {{#if mostrarPilha}}
-      <label class="check-linha"><input type="checkbox" name="system.pilha" {{checked system.pilha}} />
-        <span>{{localize "PYRO.Item.Pilha"}}</span></label>
-      {{/if}}
+      
       {{#if isConsumivel}}
       <label class="check-linha"><input type="checkbox" name="system.municao" {{checked system.municao}} />
         <span>{{localize "PYRO.Item.Municao"}}</span></label>
       {{#if system.municao}}
-      <label class="check-linha"><input type="checkbox" name="system.equipado" {{checked system.equipado}} />
-        <span>{{localize "PYRO.Item.Equipado"}}</span></label>
+      <p class="pyro-nota">Equipe e mova este item pela aba Inventário do personagem.</p>
       {{/if}}
       {{/if}}
       {{#if isHabilidade}}

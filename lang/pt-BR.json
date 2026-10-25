@@ -1609,5 +1609,6 @@
   "PYRO.Densidade.MultAlcance": "× alcance",
   "PYRO.Densidade.AvisoEntrada": "{recurso} nesta área: {densidade}.",
   "PYRO.Sentidos.LinhaFicha": "sente {tipo} a {alcance} m",
-  "PYRO.Sentidos.NestaFicha": "Nesta ficha:"
+  "PYRO.Sentidos.NestaFicha": "Nesta ficha:",
+  "TYPES.Actor.recipiente": "Recipiente"
 }

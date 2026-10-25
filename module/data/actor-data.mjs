@@ -1,3 +1,5 @@
+import { campoInventarioAtor } from './inventario-data.mjs';
+import { pesoTotal, capacidadeCarga, equipado, maosDisponiveis } from '../inventario-regras.mjs';
 /**
  * Data models dos atores (criatura, personagem, NPC): schema e valores
  * derivados — atributos em jogo, recursos, tamanho, carga, defesas e reações.
@@ -69,6 +71,7 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
        * nessa ponta — PV e Estamina somam 0 por VIG, a Força de Vontade
        * máxima vira 0 e a Intenção e o Esforço seguros também.
        */
+      inventario: campoInventarioAtor(),
       det: num(1, { min: 0 }),
       tamanho: new fields.StringField({
         required: true, initial: "medio", choices: Object.keys(PYRO.tamanhos)
@@ -76,6 +79,7 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       // Passos de tamanho na tabela de categorias: +1 sobe uma categoria,
       // -1 desce. É por aqui que efeitos de aumentar/reduzir devem agir.
       tamanhoMod: num(0),
+      tamanhoExato: num(0, { min: 0 }),
       /*
        * Metros somados ao alcance que o tamanho dá. É o alcance do corpo —
        * o braço comprido, a cauda, o tentáculo —, e vale antes da arma em
@@ -301,7 +305,7 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
      */
     this.tamanhoExato = (this.tamanho === racial?.system.tamanho)
       ? PYRO.tamanhoExatoNaFaixa(this.tamanho, racial?.system.tamanhoExato)
-      : 0;
+      : racial ? 0 : PYRO.tamanhoExatoNaFaixa(this.tamanho, this.tamanhoExato);
     this.escalaTamanho = PYRO.escalaTamanho(this.tamanho, this.tamanhoExato);
     // O alcance do corpo: o do tamanho mais o que um efeito acrescentar. A
     // zona de mira livre acompanha, porque ela é quatro vezes este número.
@@ -456,9 +460,8 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     this.velocidade = Math.max(0, Math.floor(
       (this.velocidadeBase + (this.velocidadeBonus ?? 0)) * (this.velocidadeMult ?? 1)
     ));
-    const multCarga = PYRO.tamanhos[this.tamanho]?.multCarga ?? 2;
-    // Minúsculo carrega meia FOR, e meio quilo de capacidade não existe.
-    this.carga = { max: Math.floor(atributos.for.total * multCarga), atual: 0 };
+    this.carga = { max: capacidadeCarga(atributos.for.total, this.tamanho, this.escalaTamanho), atual: pesoTotal([...this.parent.items]) };
+    this.maosDisponiveis = maosDisponiveis(this.parent);
 
     /* --- Soma de itens carregados/equipados ------------------------------- */
     const equipBonus = { fisico: 0, energetico: 0, mental: 0 };
@@ -469,28 +472,9 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     let bloqueioExtra = [];
     let esquivaExtra = [];
 
-    let cargaExtra = 0;
-
     for (const item of this.parent.items) {
       const sys = item.system;
-      if (["arma", "equipamento", "consumivel"].includes(item.type)) {
-        /*
-         * Lote: o peso escrito no item conta uma vez só, seja qual for a
-         * quantidade — uma aljava é uma aljava, e trinta frascos num cinto
-         * pesam o cinto. Munição é sempre lote, pela regra do sistema; nos
-         * outros itens quem decide é a marca de pilha.
-         */
-        const emLote = sys.municao || sys.pilha;
-        const unidades = emLote
-          ? ((sys.quantidade ?? 1) > 0 ? 1 : 0)
-          : (sys.quantidade ?? 1);
-        this.carga.atual += (sys.peso ?? 0) * unidades;
-      }
-      // Mochila equipada aumenta o quanto o personagem aguenta carregar.
-      if (item.type === "equipamento" && sys.equipado && sys.categoria === "mochila") {
-        cargaExtra += sys.cargaBonus ?? 0;
-      }
-      if (item.type === "equipamento" && sys.equipado) {
+      if (item.type === "equipamento" && equipado(item, [...this.parent.items])) {
         for (const cat of Object.keys(equipBonus)) {
           equipBonus[cat] += sys.defesas?.categorias?.[cat] ?? 0;
         }
@@ -502,10 +486,8 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       }
     }
 
-    // As mochilas entram depois do laço porque só ali se sabe quais estão
-    // equipadas; o limite é sempre o da criatura mais o que ela veste.
-    this.carga.bonus = cargaExtra;
-    this.carga.max += cargaExtra;
+    this.carga.bonus = 0;
+    // Mochilas oferecem espaço; não aumentam a capacidade física.
     this.sobrepeso = this.carga.atual > this.carga.max;
     /*
      * O dobro do limite é outro patamar. Passar do limite já custa 1 de

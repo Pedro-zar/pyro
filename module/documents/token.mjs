@@ -8,9 +8,11 @@ import { idDoSentido, idDoVazio } from "../percepcao.mjs";
 import { multAlcanceDoToken, comDensidade } from "../regioes.mjs";
 
 export class PyroTokenDocument extends TokenDocument {
+  // O Foundry chama prepareBaseData no construtor base, antes de instalar marcas privadas.
+  // Métodos usados nessa fase precisam estar no protótipo, sem #private.
   prepareBaseData() {
     super.prepareBaseData();
-    this.#acenderLuz();
+    this._pyroAcenderLuz();
   }
 
   /**
@@ -25,7 +27,7 @@ export class PyroTokenDocument extends TokenDocument {
    * cima se for maior. Apagar seria decidir, por um efeito de +3 de penumbra,
    * que a lanterna do cenário não existe.
    */
-  #acenderLuz() {
+  _pyroAcenderLuz() {
     // Token configurado como fonte de escuridão: ali o raio é de sombra, e
     // somar a tocha nele deixaria o escuro maior em vez de acender.
     if (this.light?.negative) return;
@@ -54,7 +56,7 @@ export class PyroTokenDocument extends TokenDocument {
    * onde a mana do ar é abundante o sentido vai mais longe, e onde não há
    * mana nenhuma ele some — o cego fica de fato cego ali.
    */
-  #sentidosNaRegiao() {
+  _pyroSentidosNaRegiao() {
     const ajustados = {};
     for (const [tipo, sentido] of Object.entries(this.actor?.system?.sentidos ?? {})) {
       const alcance = comDensidade(sentido.alcance, multAlcanceDoToken(this, tipo));
@@ -70,7 +72,7 @@ export class PyroTokenDocument extends TokenDocument {
    * raio 0 sozinho não é cegueira. Antes do super, detectionModes ainda é só
    * o que foi configurado no token.
    */
-  #semPercepcaoDeLuz() {
+  _pyroSemPercepcaoDeLuz() {
     const modos = this.detectionModes ?? {};
     const luz = Array.isArray(modos)
       ? modos.find(m => m?.id === "lightPerception") : modos.lightPerception;
@@ -80,7 +82,7 @@ export class PyroTokenDocument extends TokenDocument {
 
   /** @override */
   _prepareDetectionModes() {
-    const sentidos = this.#sentidosNaRegiao();
+    const sentidos = this._pyroSentidosNaRegiao();
     // Sem visão ligada não há fonte de percepção nenhuma neste token, e o
     // sentido não tem por onde entrar.
     const aplicar = this.sight.enabled && !foundry.utils.isEmpty(sentidos);
@@ -104,7 +106,7 @@ export class PyroTokenDocument extends TokenDocument {
      * cego É o sentido. E cego é literal: percepção de luz zerada no token E
      * sem raio de visão no escuro (null é visão sem limite, não cegueira).
      */
-    const cego = this.#semPercepcaoDeLuz()
+    const cego = this._pyroSemPercepcaoDeLuz()
       && this.sight.range !== null && !(Number(this.sight.range) > 0);
     if (aparencia && cego) {
       this.sight.visionMode = aparencia.id;

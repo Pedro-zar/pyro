@@ -1,0 +1,1087 @@
+{
+  "Adaga": {
+    "peso": 0.4,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Adaga Serrilhada": {
+    "peso": 0.4,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Lasca": {
+    "peso": 0.15,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Espada Longa": {
+    "peso": 1.3,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Katana": {
+    "peso": 1.3,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Katana Temperada": {
+    "peso": 1.3,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Claymore": {
+    "peso": 2.8,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Claymore de Titânia": {
+    "peso": 2.8,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Glaive": {
+    "peso": 3,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 5,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Bastão": {
+    "peso": 1.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Bastão Ferrado": {
+    "peso": 2.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Cacetete": {
+    "peso": 0.8,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Marreta": {
+    "peso": 4,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Lâmina de Raio": {
+    "peso": 0.7,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Arco Curto": {
+    "peso": 0.8,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Arco do Rastreador": {
+    "peso": 0.8,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Arco Longo": {
+    "peso": 1.2,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Besta Leve": {
+    "peso": 3,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Arbalesta de Pedra": {
+    "peso": 5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Funda": {
+    "peso": 0.1,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Rifle de Precisão": {
+    "peso": 4.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Rifle de Rajada de Ar": {
+    "peso": 5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Touca/Chapéu": {
+    "peso": 0.2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cabeca"
+      ],
+      "vagas": 1
+    }
+  },
+  "Elmo": {
+    "peso": 2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cabeca"
+      ],
+      "vagas": 1
+    }
+  },
+  "Elmo de Poder": {
+    "peso": 2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cabeca"
+      ],
+      "vagas": 1
+    }
+  },
+  "Roupas": {
+    "peso": 1,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Armadura Corporal": {
+    "peso": 6,
+    "inventario": {
+      "linhas": 3,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Armadura de Placas": {
+    "peso": 15,
+    "inventario": {
+      "linhas": 3,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Armadura de Poder": {
+    "peso": 18,
+    "inventario": {
+      "linhas": 3,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Cota Élfica": {
+    "peso": 4,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Botas": {
+    "peso": 1.2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "pes"
+      ],
+      "vagas": 1
+    }
+  },
+  "Botas de Poder": {
+    "peso": 1.2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "pes"
+      ],
+      "vagas": 1
+    }
+  },
+  "Grevas": {
+    "peso": 2.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "pes"
+      ],
+      "vagas": 1
+    }
+  },
+  "Luvas": {
+    "peso": 0.2,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 2
+    }
+  },
+  "Manoplas": {
+    "peso": 1,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 2
+    }
+  },
+  "Braçadeiras de Poder": {
+    "peso": 1,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 2
+    }
+  },
+  "Manto do Viajante": {
+    "peso": 1,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "costas"
+      ],
+      "vagas": 1
+    }
+  },
+  "Broquel": {
+    "peso": 1,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1,
+      "escudo": true
+    }
+  },
+  "Escudo Redondo": {
+    "peso": 3,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1,
+      "escudo": true
+    }
+  },
+  "Escudo Longo": {
+    "peso": 4,
+    "inventario": {
+      "linhas": 3,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1,
+      "escudo": true
+    }
+  },
+  "Escudo de Pipa": {
+    "peso": 4,
+    "inventario": {
+      "linhas": 3,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1,
+      "escudo": true
+    }
+  },
+  "Escudo de Titânia": {
+    "peso": 4,
+    "inventario": {
+      "linhas": 3,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1,
+      "escudo": true
+    }
+  },
+  "Escudo Castelo": {
+    "peso": 8,
+    "inventario": {
+      "linhas": 4,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1,
+      "escudo": true
+    },
+    "maos": 2
+  },
+  "Pavês": {
+    "peso": 8,
+    "inventario": {
+      "linhas": 4,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1,
+      "escudo": true
+    },
+    "maos": 2
+  },
+  "Amuleto Arcano": {
+    "peso": 0.1,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [
+        "pescoco"
+      ],
+      "vagas": 1
+    }
+  },
+  "Colar Arcano": {
+    "peso": 0.1,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [
+        "pescoco"
+      ],
+      "vagas": 1
+    }
+  },
+  "Colar de Símbolo Arcano": {
+    "peso": 0.1,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [
+        "pescoco"
+      ],
+      "vagas": 1
+    }
+  },
+  "Colar Rúnico": {
+    "peso": 0.1,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [
+        "pescoco"
+      ],
+      "vagas": 1
+    }
+  },
+  "Anel do Gesto": {
+    "peso": 0.02,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [
+        "aneis"
+      ],
+      "vagas": 1
+    }
+  },
+  "Foco de Precisão": {
+    "peso": 0.02,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [
+        "aneis"
+      ],
+      "vagas": 1
+    }
+  },
+  "Anéis Arcanos Adornados": {
+    "peso": 0.04,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [
+        "aneis"
+      ],
+      "vagas": 2
+    }
+  },
+  "Anéis Arcanos Quebrados": {
+    "peso": 0.04,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [
+        "aneis"
+      ],
+      "vagas": 2
+    }
+  },
+  "Anéis Arcanos": {
+    "peso": 0.04,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [
+        "aneis"
+      ],
+      "vagas": 2
+    }
+  },
+  "Anéis Rúnicos": {
+    "peso": 0.04,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [
+        "aneis"
+      ],
+      "vagas": 2
+    }
+  },
+  "Tecido de Conjuração Rasgado": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "costas"
+      ],
+      "vagas": 1
+    }
+  },
+  "Tecido de Conjuração": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "costas"
+      ],
+      "vagas": 1
+    }
+  },
+  "Tecido Rúnico": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "costas"
+      ],
+      "vagas": 1
+    }
+  },
+  "Grimório Vivo": {
+    "peso": 1.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Livro de Runas": {
+    "peso": 1.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Tabuleta de Runas": {
+    "peso": 2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Símbolo Rúnico Simples": {
+    "peso": 0.2,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Flecha": {
+    "peso": 0.05,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 1,
+      "limitePilha": 40,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Flecha de Raio": {
+    "peso": 0.05,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 1,
+      "limitePilha": 40,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Flecha de Tempestade": {
+    "peso": 0.05,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 1,
+      "limitePilha": 40,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Flecha Perfurante": {
+    "peso": 0.05,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 1,
+      "limitePilha": 40,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Virote": {
+    "peso": 0.05,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 1,
+      "limitePilha": 40,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Elixir do Fôlego": {
+    "peso": 0.25,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 5,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Estimulante Básico": {
+    "peso": 0.25,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 5,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Estimulante Improvisado": {
+    "peso": 0.25,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 5,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Panaceia Básica": {
+    "peso": 0.25,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 5,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Panaceia de Azougue": {
+    "peso": 0.25,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 5,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Panaceia Suprema": {
+    "peso": 0.25,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 5,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Remédio Básico": {
+    "peso": 0.25,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 5,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Remédio de Azougue": {
+    "peso": 0.25,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 5,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Remédio Improvisado": {
+    "peso": 0.25,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 5,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Tônico de Azougue": {
+    "peso": 0.25,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 5,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Pele Cinética": {
+    "peso": 0.25,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 5,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Lágrima dos Markoth": {
+    "peso": 0.1,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 5,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Explosivo de Impacto": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 3,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Frasco do Vento Gélido": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 3,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Dardo Necrótico": {
+    "peso": 0.1,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 10,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Bolsa de Ervas": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Kit de Emergência": {
+    "peso": 1.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Bolsa de cintura": {
+    "peso": 0.3,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cintura"
+      ],
+      "vagas": 1,
+      "recipiente": true,
+      "internasLinhas": 2,
+      "internasColunas": 3,
+      "multiplicadorPeso": 1
+    }
+  },
+  "Saco": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cintura",
+        "costas"
+      ],
+      "vagas": 1,
+      "recipiente": true,
+      "internasLinhas": 3,
+      "internasColunas": 3,
+      "multiplicadorPeso": 1
+    }
+  },
+  "Saco de viagem": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cintura",
+        "costas"
+      ],
+      "vagas": 1,
+      "recipiente": true,
+      "internasLinhas": 3,
+      "internasColunas": 3,
+      "multiplicadorPeso": 1
+    }
+  },
+  "Mochila": {
+    "peso": 1.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [
+        "costas"
+      ],
+      "vagas": 1,
+      "recipiente": true,
+      "internasLinhas": 4,
+      "internasColunas": 5,
+      "multiplicadorPeso": 1
+    }
+  },
+  "Mochila comum": {
+    "peso": 1.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [
+        "costas"
+      ],
+      "vagas": 1,
+      "recipiente": true,
+      "internasLinhas": 4,
+      "internasColunas": 5,
+      "multiplicadorPeso": 1
+    }
+  },
+  "Mochila Reforçada": {
+    "peso": 2.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [
+        "costas"
+      ],
+      "vagas": 1,
+      "recipiente": true,
+      "internasLinhas": 4,
+      "internasColunas": 8,
+      "multiplicadorPeso": 1
+    }
+  },
+  "Mochila de carga": {
+    "peso": 2.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [
+        "costas"
+      ],
+      "vagas": 1,
+      "recipiente": true,
+      "internasLinhas": 4,
+      "internasColunas": 8,
+      "multiplicadorPeso": 1
+    }
+  },
+  "Bolsa de Leveza": {
+    "peso": 1,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [
+        "costas"
+      ],
+      "vagas": 1,
+      "recipiente": true,
+      "internasLinhas": 4,
+      "internasColunas": 5,
+      "multiplicadorPeso": 0.1
+    }
+  },
+  "Bolsa Dimensional": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cintura",
+        "costas"
+      ],
+      "vagas": 1,
+      "recipiente": true,
+      "internasLinhas": 8,
+      "internasColunas": 8,
+      "multiplicadorPeso": 1
+    }
+  },
+  "Aljava": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 3,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [
+        "cintura",
+        "costas"
+      ],
+      "vagas": 1,
+      "recipiente": true,
+      "internasLinhas": 4,
+      "internasColunas": 2,
+      "multiplicadorPeso": 1,
+      "forneceMunicao": true
+    }
+  },
+  "Bainha": {
+    "peso": 0.3,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [
+        "cintura",
+        "costas"
+      ],
+      "vagas": 1,
+      "suporte": true,
+      "limiteArmas": 1
+    }
+  },
+  "Claymore de Titânio": {
+    "peso": 2.8,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  }
+}

@@ -82,13 +82,15 @@ PYRO.reacoes = {
  * Pequeno e Médio têm os mesmos números de propósito: a diferença entre eles
  * é de descrição, não de regra.
  */
+// TODO: Alcance e Dados da Arma devem escalar pelo lado exato, incluindo Grande 3×3.
+// A carga já usa 2 × lado; manter alcance e dados atuais nesta entrega.
 PYRO.tamanhos = {
-  minusculo: { label: "PYRO.Tamanhos.minusculo", token: 0.25, dadosArma: 0.25, alcance: 0,  vidaPorVig: 3,  multCarga: 0.5 },
-  pequenino: { label: "PYRO.Tamanhos.pequenino", token: 0.5,  dadosArma: 0.5,  alcance: 1,  vidaPorVig: 4,  multCarga: 1 },
-  pequeno:   { label: "PYRO.Tamanhos.pequeno",   token: 1,    dadosArma: 1,    alcance: 1,  vidaPorVig: 6,  multCarga: 2 },
+  minusculo: { label: "PYRO.Tamanhos.minusculo", token: 0.25, dadosArma: 0.25, alcance: 0,  vidaPorVig: 3,  multCarga: 0.25 },
+  pequenino: { label: "PYRO.Tamanhos.pequenino", token: 0.5,  dadosArma: 0.5,  alcance: 1,  vidaPorVig: 4,  multCarga: 0.5 },
+  pequeno:   { label: "PYRO.Tamanhos.pequeno",   token: 1,    dadosArma: 1,    alcance: 1,  vidaPorVig: 6,  multCarga: 1 },
   medio:     { label: "PYRO.Tamanhos.medio",     token: 1,    dadosArma: 1,    alcance: 1,  vidaPorVig: 6,  multCarga: 2 },
-  grande:    { label: "PYRO.Tamanhos.grande",    token: 2,    dadosArma: 2,    alcance: 2,  vidaPorVig: 9,  multCarga: 4 },
-  gigante:   { label: "PYRO.Tamanhos.gigante",   token: 4,    dadosArma: 4,    alcance: 4,  vidaPorVig: 13, multCarga: 8 },
+  grande:    { label: "PYRO.Tamanhos.grande",    token: 2,    dadosArma: 2,    alcance: 2,  vidaPorVig: 9,  multCarga: 4, exato: [2, 3] },
+  gigante:   { label: "PYRO.Tamanhos.gigante",   token: 4,    dadosArma: 4,    alcance: 4,  vidaPorVig: 13, multCarga: 8, exato: [4, 7] },
   massivo:   { label: "PYRO.Tamanhos.massivo",   token: 8,    dadosArma: 8,    alcance: 8,  vidaPorVig: 19, multCarga: 16, exato: [8, 15] },
   colossal:  { label: "PYRO.Tamanhos.colossal",  token: 16,   dadosArma: 16,   alcance: 16, vidaPorVig: 27, multCarga: 32, exato: [16, null] }
 };
@@ -123,7 +125,8 @@ PYRO.escalaTamanho = (tamanho, exato = 0) => {
 PYRO.alcanceTamanho = (tamanho, exato = 0) => {
   const cfg = PYRO.tamanhos[tamanho];
   if (!cfg) return 1;
-  return cfg.exato && exato ? PYRO.tamanhoExatoNaFaixa(tamanho, exato) : cfg.alcance;
+  // TODO: estender o alcance exato a Grande/Enorme; por ora preservar a regra anterior.
+  return ["massivo", "colossal"].includes(tamanho) && exato ? PYRO.tamanhoExatoNaFaixa(tamanho, exato) : cfg.alcance;
 };
 
 /**
@@ -309,7 +312,7 @@ PYRO.formasMagia = {
   },
   toque: {
     label: "PYRO.Formas.toque", circulo: 1, amplo: "raioAlvo", dividir: "alvos",
-    scalings: [{ nome: "PYRO.Scaling.IntencaoExtra", base: 0, porIntencao: 1, faces: 0 }]
+    scalings: [{ nome: "PYRO.Scaling.IntencaoExtra", base: 1, porIntencao: 1, faces: 0 }]
   },
   linha: {
     label: "PYRO.Formas.linha", circulo: 2, amplo: "grossura", dividir: "area",
@@ -1471,6 +1474,17 @@ PYRO.alvosEfeito = {
       "system.reacoesMax": "PYRO.Efeitos.Alvo.reacoesMax"
     }
   },
+  inventario: {
+    label: "Inventário",
+    alvos: {
+      ...Object.fromEntries(Object.entries(PYRO.partesCorpo).map(([k, v]) => [`system.inventario.pontos.${k}`, v])),
+      "system.inventario.linhas": "Inventário pessoal — linhas",
+      "system.inventario.colunas": "Inventário pessoal — colunas",
+      "system.inventario.maosDireitas": "Mãos direitas — ajuste de quantidade",
+      "system.inventario.maosEsquerdas": "Mãos esquerdas — ajuste de quantidade",
+      "system.maos": "Mãos — quantidade total"
+    }
+  },
   outros: {
     label: "PYRO.Efeitos.Cat.outros",
     alvos: {
@@ -1478,7 +1492,6 @@ PYRO.alvosEfeito = {
       "system.dinheiro": "PYRO.Dinheiro",
       "system.tamanhoMod": "PYRO.Efeitos.Alvos.tamanhoMod",
       "system.tamanho": "PYRO.Efeitos.Alvos.tamanho",
-      "system.maos": "PYRO.Efeitos.Alvos.maos",
       // Alcance do corpo, o que a criatura toca sem arma nenhuma. Entra em
       // todo ataque de arma (ver alcanceDaArma) e, multiplicado por quatro,
       // na zona em que se acerta sem teste de mira.

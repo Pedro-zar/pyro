@@ -61,7 +61,7 @@ export class PyroActor extends Actor {
       this.updateSource({ items: [...(this._source.items ?? []), ...faltam.map(dadosDaBasica)] });
     }
 
-    if (data.prototypeToken?.actorLink !== undefined) return;
+    if (!["personagem", "npc"].includes(this.type) || data.prototypeToken?.actorLink !== undefined) return;
 
     const personagem = this.type === "personagem";
     const escala = PYRO.escalaTamanho(this.system.tamanho, this.system.tamanhoExato);
@@ -93,6 +93,7 @@ export class PyroActor extends Actor {
    * exaustão que o desmaio precisa enxergar.
    */
   async #acertarDerivados(userId) {
+    if (!["personagem", "npc"].includes(this.type)) return;
     if (game.user.id !== userId) return;
     /*
      * Uma sincronização por vez, em fila. Os hooks que chamam esta função são
@@ -188,6 +189,7 @@ export class PyroActor extends Actor {
    * viu a marca adota o estado atual sem mexer em nada.
    */
   async aplicarMudancaDeTamanho() {
+    if (!["personagem", "npc"].includes(this.type)) return;
     const marca = PyroActor.#marcaDeTamanho(this.system);
     const anterior = this.prototypeToken.getFlag(SYSTEM_ID, "tamanho");
     if (anterior === marca) return;
