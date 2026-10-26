@@ -3,7 +3,8 @@ import { ConfigElementosApp } from "./apps/config-magia.mjs";
 import { ConfigCaminhosApp } from "./apps/config-caminhos.mjs";
 import { ConfigProgressaoApp } from "./apps/config-progressao.mjs";
 import { ConfigRegrasApp } from "./apps/config-regras.mjs";
-import { ConfigTracosApp } from "./apps/config-tracos.mjs";
+import { ConfigTracosApp } from "./apps/config-tracos.mjs";
+
 import { ConfigClassesApp } from "./apps/config-classes.mjs";
 import { SYSTEM_ID } from "./sistema.mjs";
 

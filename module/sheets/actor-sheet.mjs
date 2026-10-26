@@ -742,6 +742,9 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       tamanhoLabel: loc(PYRO.tamanhos[actor.system.tamanho]?.label ?? ""),
       // Com um caminho racial, o tamanho vem dele — inclusive em NPCs.
       podeEditarTamanho: !actor.system.primeiroRacialId,
+      pedeTamanhoExato: PYRO.pedeTamanhoExato(actor.system.tamanho),
+      tamanhoExatoMin: PYRO.tamanhos[actor.system.tamanho]?.exato?.[0],
+      tamanhoExatoMax: PYRO.tamanhos[actor.system.tamanho]?.exato?.[1],
       // Defesas em modo leitura: categoria no topo, tipos dela abaixo.
       defesaColunas: [
         { categoria: "fisico", tipos: ["impacto", "cortante", "perfurante"] },

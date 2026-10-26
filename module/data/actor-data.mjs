@@ -18,8 +18,8 @@ const fields = foundry.data.fields;
  * existe no schema só pra aparecer na lista de atributos rastreáveis.
  */
 const recurso = (initial) => new fields.SchemaField({
-  value: num(initial, { min: 0 }),
-  max: num(initial, { min: 0 }),
+  value: dec(initial, { min: 0 }),
+  max: dec(initial, { min: 0 }),
   // Ajuste manual do máximo (itens mágicos, bênçãos, etc).
   bonus: num(0)
 });
@@ -181,9 +181,13 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
 
       atributos: new fields.SchemaField(atributos),
 
+      // Cada ponto soma a VIG total ao máximo de PV, após os efeitos de atributo.
+      pvPorVigBonus: dec(0),
+      estaminaPorVigBonus: dec(0),
+
       recursos: new fields.SchemaField({
         pv: recurso(56),        // VIG 8 x (6 + DET 1)
-        estamina: recurso(80),  // VIG 8 x (9 + DET 1)
+        estamina: recurso(32),  // VIG 8 x (3 + DET 1)
         mana: recurso(8),       // SAB 8 x (nível 0 + DET 1)
         energia: recurso(40),   // PRE 8 x (4 + DET 1)
         // Todo personagem começa a jornada com 0 pontos (SRD Atributos): o
@@ -316,10 +320,10 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     /* --- Recursos --------------------------------------------------------- */
     const recursos = this.recursos;
     // A DET soma por ponto de VIG (SRD 2.6): PV = VIG x (vida do tamanho +
-    // DET) e Estamina = VIG x (9 + DET).
-    const vidaPorVig = PYRO.tamanhos[this.tamanho]?.vidaPorVig ?? 6;
-    recursos.pv.max = atributos.vig.total * (vidaPorVig + det) + recursos.pv.bonus;
-    recursos.estamina.max = atributos.vig.total * (9 + det) + recursos.estamina.bonus;
+    // DET) e Estamina = VIG x (3 + DET), além dos bônus de efeitos.
+    const vidaPorVig = PYRO.vidaPorVigTamanho(this.tamanho, this.tamanhoExato);
+    recursos.pv.max = atributos.vig.total * (vidaPorVig + det + this.pvPorVigBonus) + recursos.pv.bonus;
+    recursos.estamina.max = atributos.vig.total * (3 + det + this.estaminaPorVigBonus) + recursos.estamina.bonus;
     /*
      * Mana e energia saem de fórmula, como um recurso de raça: o Caminho de
      * magia (ou feitiçaria) pode reescrever a do mundo na aba de recursos e

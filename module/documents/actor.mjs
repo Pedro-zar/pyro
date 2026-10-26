@@ -207,10 +207,10 @@ export class PyroActor extends Actor {
           mudancas[`prototypeToken.${k}`] = v;
         }
       }
-      const razao = PYRO.razaoVida(PyroActor.#tamanhoDaMarca(anterior), this.system.tamanho, this.system.det);
+      const razao = PYRO.razaoVida(PyroActor.#tamanhoDaMarca(anterior), this.system.tamanho, this.system.det, Number(String(anterior).split(":")[1]) || 0, this.system.tamanhoExato);
       if (razao !== 1) {
         const pv = this.system.recursos.pv;
-        mudancas["system.recursos.pv.value"] = Math.max(0, Math.round(pv.value * razao));
+        mudancas["system.recursos.pv.value"] = Math.max(0, Math.round(pv.value * razao * 100) / 100);
       }
     }
 
@@ -238,7 +238,9 @@ export class PyroActor extends Actor {
    * o bloco, que já é o padrão, e em grid quadrado a forma é ignorada.
    */
   static formaDoToken(escala) {
-    const dados = { width: escala, height: escala };
+    // Representação visual mínima: Minúsculos usam tokens de 0,25×0,25.
+    const lado = Math.max(0.25, escala);
+    const dados = { width: lado, height: lado };
     const formas = CONST.TOKEN_HEXAGONAL_SHAPES;
     if (!formas) return dados;
     return { ...dados, hexagonalShape: [2, 3, 4].includes(escala) ? formas.ELLIPSE_2 : formas.ELLIPSE_1 };

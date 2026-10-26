@@ -39,6 +39,10 @@
             nada; os outros ganham o lembrete no bloco de dano. --}}
       <label class="campo largo"><span class="rotulo">{{localize "PYRO.Item.TamanhoArma"}}</span>
         <select name="system.tamanho">{{selectOptions tamanhoOpts selected=system.tamanho localize=true}}</select></label>
+      {{#if pedeTamanhoExato}}
+      <label class="campo"><span class="rotulo">Lado exato da arma</span>
+        <input type="number" name="system.tamanhoExato" value="{{system.tamanhoExato}}" min="{{tamanhoExatoMin}}" {{#if tamanhoExatoMax}}max="{{tamanhoExatoMax}}"{{/if}} step="1" /></label>
+      {{/if}}
       <label class="campo"><span class="rotulo">{{localize "PYRO.Item.AlcanceMenor"}}</span>
         <input type="number" name="system.alcanceMenor" value="{{system.alcanceMenor}}" min="0" /></label>
       <label class="campo"><span class="rotulo">{{localize "PYRO.Item.AlcanceMaximo"}}</span>

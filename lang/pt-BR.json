@@ -671,6 +671,8 @@
   "PYRO.Condicoes.desmaiado": "Desmaiado",
   "PYRO.Condicoes.exausto": "Exausto",
   "PYRO.Efeitos.Alvo.pvBonus": "PV máximo",
+  "PYRO.Efeitos.Alvo.pvPorVigBonus": "PV por VIG",
+  "PYRO.Efeitos.Alvo.estaminaPorVigBonus": "Estamina por VIG",
   "PYRO.Efeitos.Alvo.estaminaBonus": "Estamina máxima",
   "PYRO.Efeitos.Alvo.manaBonus": "Mana máxima",
   "PYRO.Efeitos.Alvo.energiaBonus": "Energia máxima",

@@ -58,6 +58,7 @@
       <select class="mini-select" name="system.tamanho">
         {{selectOptions tamanhoOpts selected=system.tamanho localize=true}}
       </select>
+      {{#if pedeTamanhoExato}}<label>Lado <input type="number" name="system.tamanhoExato" value="{{system.tamanhoExato}}" min="{{tamanhoExatoMin}}" {{#if tamanhoExatoMax}}max="{{tamanhoExatoMax}}"{{/if}} step="1" style="width:4em" /></label>{{/if}}
       {{/if}}
     </p>
 

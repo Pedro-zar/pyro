@@ -376,9 +376,10 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       dadosArmaDica: (() => {
         if (item.type !== "arma") return null;
         const cfg = PYRO.tamanhos[sys.tamanho];
-        if (!cfg || cfg.dadosArma === 1) return null;
+        const mult = PYRO.dadosArmaTamanho(sys.tamanho, sys.tamanhoExato);
+        if (!cfg || mult === 1) return null;
         return game.i18n.format("PYRO.Item.DadosArmaDica", {
-          tamanho: game.i18n.localize(cfg.label), mult: cfg.dadosArma
+          tamanho: game.i18n.localize(cfg.label), mult
         });
       })(),
       // O modo Subjulgar é coisa do elemento Morte (ou de runa já marcada).

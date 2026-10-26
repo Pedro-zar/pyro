@@ -76,29 +76,26 @@ PYRO.reacoes = {
  *   vidaPorVig  PV por ponto de VIG antes da DET: PV = VIG x (vidaPorVig + DET).
  *   multCarga   capacidade de carga = FOR x mult.
  *   exato       [mínimo, máximo] de espaços quando o tamanho não é fechado.
- *               Massivo e colossal pedem esse número na raça; máximo null é
- *               ponta aberta. Nos outros tamanhos o campo não existe.
+ *               Grande e maiores pedem esse número na ficha; máximo null é
+ *               ponta aberta. Nos tamanhos menores o campo não existe.
  *
- * Pequeno e Médio têm os mesmos números de propósito: a diferença entre eles
- * é de descrição, não de regra.
+ * Pequeno e Médio ocupam o mesmo grid, mas têm vida e carga diferentes.
  */
-// TODO: Alcance e Dados da Arma devem escalar pelo lado exato, incluindo Grande 3×3.
-// A carga já usa 2 × lado; manter alcance e dados atuais nesta entrega.
 PYRO.tamanhos = {
-  minusculo: { label: "PYRO.Tamanhos.minusculo", token: 0.25, dadosArma: 0.25, alcance: 0,  vidaPorVig: 3,  multCarga: 0.25 },
-  pequenino: { label: "PYRO.Tamanhos.pequenino", token: 0.5,  dadosArma: 0.5,  alcance: 1,  vidaPorVig: 4,  multCarga: 0.5 },
-  pequeno:   { label: "PYRO.Tamanhos.pequeno",   token: 1,    dadosArma: 1,    alcance: 1,  vidaPorVig: 6,  multCarga: 1 },
-  medio:     { label: "PYRO.Tamanhos.medio",     token: 1,    dadosArma: 1,    alcance: 1,  vidaPorVig: 6,  multCarga: 2 },
-  grande:    { label: "PYRO.Tamanhos.grande",    token: 2,    dadosArma: 2,    alcance: 2,  vidaPorVig: 9,  multCarga: 4, exato: [2, 3] },
-  gigante:   { label: "PYRO.Tamanhos.gigante",   token: 4,    dadosArma: 4,    alcance: 4,  vidaPorVig: 13, multCarga: 8, exato: [4, 7] },
-  massivo:   { label: "PYRO.Tamanhos.massivo",   token: 8,    dadosArma: 8,    alcance: 8,  vidaPorVig: 19, multCarga: 16, exato: [8, 15] },
-  colossal:  { label: "PYRO.Tamanhos.colossal",  token: 16,   dadosArma: 16,   alcance: 16, vidaPorVig: 27, multCarga: 32, exato: [16, null] }
+  minusculo: { label: "PYRO.Tamanhos.minusculo", token: 0.25, dadosArma: 0.25, alcance: 0,  vidaPorVig: 0.25,  multCarga: 0.25 },
+  pequenino: { label: "PYRO.Tamanhos.pequenino", token: 0.5,  dadosArma: 0.5,  alcance: 1,  vidaPorVig: 0.5,  multCarga: 0.5 },
+  pequeno:   { label: "PYRO.Tamanhos.pequeno",   token: 1,    dadosArma: 1,    alcance: 1,  vidaPorVig: 1,  multCarga: 1 },
+  medio:     { label: "PYRO.Tamanhos.medio",     token: 1,    dadosArma: 1,    alcance: 1,  vidaPorVig: 2,  multCarga: 2 },
+  grande:    { label: "PYRO.Tamanhos.grande",    token: 2,    dadosArma: 2,    alcance: 2,  vidaPorVig: 4,  multCarga: 4, exato: [2, 3] },
+  gigante:   { label: "PYRO.Tamanhos.gigante",   token: 4,    dadosArma: 4,    alcance: 4,  vidaPorVig: 8, multCarga: 8, exato: [4, 7] },
+  massivo:   { label: "PYRO.Tamanhos.massivo",   token: 8,    dadosArma: 8,    alcance: 8,  vidaPorVig: 16, multCarga: 16, exato: [8, 15] },
+  colossal:  { label: "PYRO.Tamanhos.colossal",  token: 16,   dadosArma: 16,   alcance: 16, vidaPorVig: 32, multCarga: 32, exato: [16, null] }
 };
 
-/** O tamanho pede um número exato de espaços? Massivo e colossal pedem. */
+/** Grande e maiores pedem um lado exato dentro da faixa. */
 PYRO.pedeTamanhoExato = tamanho => !!PYRO.tamanhos[tamanho]?.exato;
 
-/** Encaixa o número exato nos limites do tamanho (massivo 8–15, colossal 16+). */
+/** Encaixa o lado exato nos limites de Grande, Enorme, Massivo ou Colossal. */
 PYRO.tamanhoExatoNaFaixa = (tamanho, valor) => {
   const faixa = PYRO.tamanhos[tamanho]?.exato;
   if (!faixa) return 0;
@@ -108,7 +105,7 @@ PYRO.tamanhoExatoNaFaixa = (tamanho, valor) => {
 };
 
 /**
- * Espaços que a criatura ocupa no grid. Massivo e colossal usam o número
+ * Espaços que a criatura ocupa no grid. Grande e maiores usam o número
  * exato da raça quando ela tem um; sem número, vale o mínimo do degrau.
  */
 PYRO.escalaTamanho = (tamanho, exato = 0) => {
@@ -125,8 +122,7 @@ PYRO.escalaTamanho = (tamanho, exato = 0) => {
 PYRO.alcanceTamanho = (tamanho, exato = 0) => {
   const cfg = PYRO.tamanhos[tamanho];
   if (!cfg) return 1;
-  // TODO: estender o alcance exato a Grande/Enorme; por ora preservar a regra anterior.
-  return ["massivo", "colossal"].includes(tamanho) && exato ? PYRO.tamanhoExatoNaFaixa(tamanho, exato) : cfg.alcance;
+  return cfg.exato ? PYRO.tamanhoExatoNaFaixa(tamanho, exato) : cfg.alcance;
 };
 
 /**
@@ -163,15 +159,25 @@ PYRO.ORDEM_BASE = 2;
 /**
  * Quanto o PV precisa acompanhar quando o tamanho muda. Vida por VIG é o
  * único número da tabela que mexe num recurso, então trocar de médio para
- * enorme multiplica o PV atual na mesma razão do máximo: na DET 1, de 7 para
- * 14 por VIG, quem estava com 3 de 7 fica com 6 de 14, e não com 3 de 14.
+ * enorme multiplica o PV atual na mesma razão do máximo: na DET 1, de 3 para
+ * 9 por VIG, quem estava com 1 de 3 fica com 3 de 9.
  */
-PYRO.razaoVida = (de, para, det = 1) => {
-  const antes = PYRO.tamanhos[de]?.vidaPorVig;
-  const depois = PYRO.tamanhos[para]?.vidaPorVig;
+PYRO.razaoVida = (de, para, det = 1, exatoDe = 0, exatoPara = 0) => {
+  const antes = PYRO.vidaPorVigTamanho(de, exatoDe);
+  const depois = PYRO.vidaPorVigTamanho(para, exatoPara);
   if (!antes || !depois) return 1;
   const d = Number(det) || 0;
   return (depois + d) / (antes + d);
+};
+
+/** Escalas mecânicas usam o lado da ficha, nunca a largura visual do token. */
+PYRO.vidaPorVigTamanho = (tamanho, exato = 0) => {
+  const cfg = PYRO.tamanhos[tamanho];
+  return cfg?.exato ? 2 * PYRO.tamanhoExatoNaFaixa(tamanho, exato) : (cfg?.vidaPorVig ?? 2);
+};
+PYRO.dadosArmaTamanho = (tamanho, exato = 0) => {
+  const cfg = PYRO.tamanhos[tamanho];
+  return cfg?.exato ? PYRO.tamanhoExatoNaFaixa(tamanho, exato) : (cfg?.dadosArma ?? 1);
 };
 
 PYRO.partesCorpo = {
@@ -1163,9 +1169,9 @@ const OFENSIVAS = ["atacar", "agarrar"];
 
 PYRO.tracosTecnicaPadrao = {
   // Ofensivos (ação base Atacar ou Agarrar).
-  // Um décimo de multiplicador por vez, aplicado ao TOTAL rolado do golpe:
+  // Um quarto de multiplicador por vez, aplicado ao TOTAL rolado do golpe:
   // floor(base x mult), junto com os multiplicadores de efeito.
-  potencia:     traco("ofensivo", 0.1, 0.1, "PYRO.Tecnica.Un.multDano", { bases: OFENSIVAS, regra: "danoMult" }),
+  potencia:     traco("ofensivo", 0.25, 0.25, "PYRO.Tecnica.Un.multDano", { bases: OFENSIVAS, regra: "danoMult" }),
   area:         traco("ofensivo", 1, 1, "PYRO.Tecnica.Un.raio", { bases: OFENSIVAS }),
   cone:         traco("ofensivo", 2, 1, "PYRO.Tecnica.Un.cone", { bases: OFENSIVAS }),
   linha:        traco("ofensivo", 3, 2, "PYRO.Tecnica.Un.linha", { bases: OFENSIVAS }),
@@ -1197,8 +1203,8 @@ PYRO.tracosTecnicaPadrao = {
   // décimo de multiplicador por vez sobre o TOTAL rolado, junto com o
   // multiplicador de resultado da própria ficha. A regra é a chave da reação
   // em PYRO.reacoes, que é como a execução acha o traço da reação que abriu.
-  guarda:       traco("defesa", 0.1, 0.1, "PYRO.Tecnica.Un.dadosBloqueio", { bases: ["bloquear"], regra: "bloqueio" }),
-  evasao:       traco("defesa", 0.1, 0.1, "PYRO.Tecnica.Un.dadosEsquiva", { bases: ["esquivar"], regra: "esquiva" }),
+  guarda:       traco("defesa", 0.25, 0.25, "PYRO.Tecnica.Un.dadosBloqueio", { bases: ["bloquear"], regra: "bloqueio" }),
+  evasao:       traco("defesa", 0.25, 0.25, "PYRO.Tecnica.Un.dadosEsquiva", { bases: ["esquivar"], regra: "esquiva" }),
   firmeza:      traco("defesa", 1, 1, "PYRO.Tecnica.Un.dadosFirmeza", { bases: ["bloquear", "esquivar"] })
 };
 
@@ -1343,7 +1349,9 @@ PYRO.alvosEfeito = {
     label: "PYRO.Efeitos.Cat.recursos",
     alvos: {
       "system.recursos.pv.bonus": "PYRO.Efeitos.Alvo.pvBonus",
+      "system.pvPorVigBonus": "PYRO.Efeitos.Alvo.pvPorVigBonus",
       "system.recursos.estamina.bonus": "PYRO.Efeitos.Alvo.estaminaBonus",
+      "system.estaminaPorVigBonus": "PYRO.Efeitos.Alvo.estaminaPorVigBonus",
       "system.recursos.mana.bonus": "PYRO.Efeitos.Alvo.manaBonus",
       "system.recursos.energia.bonus": "PYRO.Efeitos.Alvo.energiaBonus",
       "system.recursos.vontade.bonus": "PYRO.Efeitos.Alvo.vontadeBonus",

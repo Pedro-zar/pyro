@@ -174,6 +174,7 @@ export class ArmaData extends BaseItemData {
        * característica a mais, não regra nova para todo mundo.
        */
       tamanho: str("medio", { choices: Object.keys(PYRO.tamanhos) }),
+      tamanhoExato: num(0, { min: 0 }),
       acoes: num(2, { min: 1 }),
       maos: num(1, { min: 1, max: 2 }),
       // Alcance menor: até aqui o tiro é normal. Além dele, e até o máximo,
