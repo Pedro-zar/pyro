@@ -69,16 +69,6 @@
       "vagas": 1
     }
   },
-  "Claymore de Titânia": {
-    "peso": 2.8,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 4,
-      "limitePilha": 1,
-      "pontos": [],
-      "vagas": 1
-    }
-  },
   "Glaive": {
     "peso": 3,
     "inventario": {

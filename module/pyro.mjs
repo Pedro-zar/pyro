@@ -223,8 +223,4 @@ Hooks.once('ready', async () => {
   }
 });
 
-Hooks.once('ready', async () => {
-  try { const { atualizarCatalogoInventario } = await import('./catalogo-inventario.mjs'); await atualizarCatalogoInventario(); }
-  catch (erro) { console.error('PYRO | Catálogo de inventário', erro); if (game.user.isGM) ui.notifications.error('Não foi possível atualizar o catálogo de inventário: ' + erro.message); }
-});
 

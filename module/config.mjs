@@ -54,11 +54,11 @@ PYRO.tiposDano = {
 /**
  * Dados base das reações (SRD §5). As faces são do sistema, não da ficha:
  * bloquear é sempre d4 e esquivar sempre d12, e o que muda de personagem para
- * personagem é a quantidade — o que equipamento e efeito somam.
+ * personagem é a quantidade: base + DET, além de equipamento e efeitos.
  */
 PYRO.reacoes = {
-  bloqueio: { dados: 2, faces: 4 },
-  esquiva:  { dados: 2, faces: 12 }
+  bloqueio: { dados: 1, faces: 4 },
+  esquiva:  { dados: 1, faces: 12 }
 };
 
 /* -------------------------------------------------------------------------- */

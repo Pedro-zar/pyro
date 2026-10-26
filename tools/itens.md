@@ -44,34 +44,34 @@
 ### Brutas
 | Arma                  | Dano                          | Ações | Mãos | Alcance | Tipo               | Peso | Custo | Notas                                    |
 |-----------------------|------------------------------:|------:|-----:|--------:|--------------------|-----:|------:|------------------------------------------|
-| Lasca                 | 2d4                           |     1 |    1 |      0m | Cortante           | 0.15 |    20 | Arma improvisada pequena.                |
-| Cacetete              | 2d8                           |     2 |    1 |      0m | Impacto            | 0.8 |    20 | Arma improvisada de uma mão.             |
-| Marreta               | 3d12                          |     3 |    2 |      0m | Impacto            | 4 |    17 | Arma improvisada pesada.                 |
-| Funda                 | 2d6                           |     2 |    2 |   5/10m | Impacto            | 0.1 |    19 | Usa pedras ou outros projéteis pequenos. |
+| Lasca                 | 1d4 |     1 |    1 |      0m | Cortante           | 0.15 |    20 | Arma improvisada pequena.                |
+| Cacetete              | 1d8 |     2 |    1 |      0m | Impacto            | 0.8 |    20 | Arma improvisada de uma mão.             |
+| Marreta               | 2d8 |     3 |    2 |      0m | Impacto            | 4 |    17 | Arma improvisada pesada.                 |
+| Funda                 | 1d6 |     2 |    2 |   5/10m | Impacto            | 0.1 |    19 | Usa pedras ou outros projéteis pequenos. |
 ### Comuns
 | Arma                  | Dano                          | Ações | Mãos | Alcance | Tipo               | Peso | Custo | Notas                                    |
 |-----------------------|------------------------------:|------:|-----:|--------:|--------------------|-----:|------:|------------------------------------------|
-| Adaga                 | 4d4                           |     1 |    1 |      0m | Cortante           | 0.4 |    80 |                                          |
-| Bastão                | 4d8                           |     2 |    1 |      1m | Impacto            | 1.5 |    64 |                                          |
-| Katana                | 6d6                           |     2 |    2 |      1m | Cortante           | 1.3 |    70 |                                          |
-| Espada Longa          | 5d6                           |     2 |    1 |      1m | Cortante           | 1.3 |    68 |                                          |
-| Claymore              | 8d8                           |     3 |    2 |      2m | Cortante           | 2.8 |    60 |                                          |
-| Glaive                | 5d12                          |     3 |    2 |      3m | Cortante           | 3 |    72 | Arma de haste.                           |
-| Arco Curto            | 2d8 + DES                     |     2 |    2 |  15/30m | Perfurante         | 0.8 |    74 | Consome 1 flecha.                        |
-| Arco Longo            | 4d10 + DES                    |     3 |    2 |  20/40m | Perfurante         | 1.2 |    64 | Consome 1 flecha.                        |
-| Besta Leve            | 6d8                           |     2 |    2 |  20/40m | Perfurante         | 3 |    52 | Consome 1 virote e exige 1 ação de recarga após cada ataque. |
-| Rifle de Rajada de Ar | 8d4                           |     2 |    2 |  10/20m | Impacto            | 5 |    78 | Após 4 ataques, exige 4 ações de recarga. Considere esse ataque como uma magia de Vento Intenção 2. |
-| Rifle de Precisão     | 5d12                          |     3 |    2 | 60/120m | Impacto            | 4.5 |    64 | Consome 15 mana. A dificuldade do teste de mira é reduzida pela metade. |
+| Adaga                 | 2d4 |     1 |    1 |      0m | Cortante           | 0.4 |    80 |                                          |
+| Bastão                | 2d8 |     2 |    1 |      1m | Impacto            | 1.5 |    64 |                                          |
+| Katana                | 3d6 |     2 |    2 |      1m | Cortante           | 1.3 |    70 |                                          |
+| Espada Longa          | 2d8 |     2 |    1 |      1m | Cortante           | 1.3 |    68 |                                          |
+| Claymore              | 4d8 |     3 |    2 |      2m | Cortante           | 2.8 |    60 |                                          |
+| Glaive                | 3d10 |     3 |    2 |      3m | Cortante           | 3 |    72 | Arma de haste.                           |
+| Arco Curto            | 2d8 |     2 |    2 |  15/30m | Perfurante         | 0.8 |    74 | Consome 1 flecha.                        |
+| Arco Longo            | 3d10 |     3 |    2 |  20/40m | Perfurante         | 1.2 |    64 | Consome 1 flecha.                        |
+| Besta Leve            | 3d8 |     2 |    2 |  20/40m | Perfurante         | 3 |    52 | Consome 1 virote e exige 1 ação de recarga após cada ataque. |
+| Rifle de Rajada de Ar | 8d4 |     2 |    2 |  10/20m | Impacto            | 5 |    78 | Após 4 ataques, exige 4 ações de recarga. Considere esse ataque como uma magia de Vento Intenção 2. |
+| Rifle de Precisão     | 3d10 |     3 |    2 | 60/120m | Impacto            | 4.5 |    64 | Consome 15 mana. A dificuldade do teste de mira é reduzida pela metade. |
 ### Incomuns
 | Arma                  | Dano                          | Ações | Mãos | Alcance | Tipo               | Peso | Custo | Notas                                    |
 |-----------------------|------------------------------:|------:|-----:|--------:|--------------------|-----:|------:|------------------------------------------|
-| Adaga Serrilhada      | 5d4                   |     1 |    1 |      0m | Cortante           | 0.4 |   240 | Ao acertar, o alvo recebe Sangramento 1 por 1 minuto. |
-| Lâmina de Raio        | 2d4 + 2d10 de Energia |     1 |    1 |      0m | Cortante + Energia | 0.7 |   284 | O dano de Energia é uma magia de Raio Intenção 1. |
-| Bastão Ferrado        | 5d8                   |     2 |    1 |      1m | Impacto            | 2.5 |   230 | +1 dado em testes para Derrubar.         |
-| Katana Temperada      | 8d6                   |     2 |    2 |      1m | Cortante           | 1.3 |   260 | Quebra-guarda 1.                         |
-| Claymore de Titânio   | 10d8                  |     3 |    2 |      2m | Cortante           |   12 |   280 | Ao acertar, empurra o alvo 1m.           |
-| Arco do Rastreador    | 5d8                   |     3 |    2 |  20/40m | Perfurante         | 0.8 |   240 | Usa SAB no teste de mira. Consome 1 flecha. |
-| Arbalesta de Pedra    | 4d12                  |     2 |    2 |  20/40m | Impacto            | 5 |   280 | Produz a própria munição de Pedra, não consome virotes e não exige recarga. Dano é considerado como magia de terra intenção 1 |
+| Adaga Serrilhada      | 2d6 |     1 |    1 |      0m | Cortante           | 0.4 |   240 | Ao acertar, o alvo recebe Sangramento 1 por 1 minuto. |
+| Lâmina de Raio        | 1d4 + 2d10 de Energia |     1 |    1 |      0m | Cortante + Energia | 0.7 |   284 | O dano de Energia é uma magia de Raio Intenção 1. |
+| Bastão Ferrado        | 2d10 |     2 |    1 |      1m | Impacto            | 2.5 |   230 | +1 dado em testes para Derrubar.         |
+| Katana Temperada      | 4d6 |     2 |    2 |      1m | Cortante           | 1.3 |   260 | Quebra-guarda 1.                         |
+| Claymore de Titânio   | 5d8 |     3 |    2 |      2m | Cortante           |   12 |   280 | Ao acertar, empurra o alvo 1m.           |
+| Arco do Rastreador    | 2d10 |     3 |    2 |  20/40m | Perfurante         | 0.8 |   240 | Usa SAB no teste de mira. Consome 1 flecha. |
+| Arbalesta de Pedra    | 4d12 |     2 |    2 |  20/40m | Impacto            | 5 |   280 | Produz a própria munição de Pedra, não consome virotes e não exige recarga. Dano é considerado como magia de terra intenção 1 |
 ### Raros
 ### Lendários
 ### Míticos
@@ -118,20 +118,20 @@
 ## Consumíveis
 | Item                    | Raridade | Ações para uso | Peso | Custo | Efeito                                                                                                       |
 |-------------------------|----------|---------------:|-----:|------:|--------------------------------------------------------------------------------------------------------------|
-| Remédio Improvisado     | Bruto    | 2              | 0.25 |   16  | A criatura afetada recupera **2d8 PV**.                                                                      |
-| Estimulante Improvisado | Bruto    | 2              | 0.25 |   18  | A criatura afetada recupera **4d6 + VIG de Estamina**.                                                       |
-| Remédio Básico          | Comum    | 2              | 0.25 |   64  | A criatura afetada recupera **4d8 PV**.                                                                      |
-| Estimulante Básico      | Comum    | 2              | 0.25 |   72  | A criatura afetada recupera **6d6 + VIG de Estamina**.                                                       |
-| Panaceia Básica         | Comum    | 2              | 0.25 |   80  | A criatura afetada recupera **8d4 PV** e remove Queimando e Molhado.                                         |
+| Remédio Improvisado     | Bruto    | 2              | 0.25 |   16  | A criatura afetada recupera **1d8 PV**.                                                                      |
+| Estimulante Improvisado | Bruto    | 2              | 0.25 |   18  | A criatura afetada recupera **2d6 + VIG de Estamina**.                                                       |
+| Remédio Básico          | Comum    | 2              | 0.25 |   64  | A criatura afetada recupera **2d8 PV**.                                                                      |
+| Estimulante Básico      | Comum    | 2              | 0.25 |   72  | A criatura afetada recupera **3d6 + VIG de Estamina**.                                                       |
+| Panaceia Básica         | Comum    | 2              | 0.25 |   80  | A criatura afetada recupera **4d4 PV** e remove Queimando e Molhado.                                         |
 | Dardo Necrótico         | Comum    | 2              | 0.1 |   70  | Pode ser arremessado. Ao atingir uma criatura, ela não pode recuperar recursos durante 1 minuto.             |
-| Kit de Emergência       | Comum    | 1 hora         | 1.5 |   60  | A criatura tratada recupera **8d8 PV**. Não pode ser usado durante combate.                                  |
-| Remédio de Azougue      | Incomum  | 1              | 0.25 |  272  | A criatura afetada recupera **8d8 PV**.                                                                      |
-| Panaceia de Azougue     | Incomum  | 1              | 0.25 |  280  | A criatura afetada recupera **12d4 PV** e remove uma condição (Queimando, Molhado, Friagem ou uma condição mental). |
-| Tônico de Azougue       | Incomum  | 1              | 0.25 |  260  | A criatura afetada recupera **10d6 + VIG de Estamina**.                                                      |
+| Kit de Emergência       | Comum    | 1 hora         | 1.5 |   60  | A criatura tratada recupera **4d8 PV**. Não pode ser usado durante combate.                                  |
+| Remédio de Azougue      | Incomum  | 1              | 0.25 |  272  | A criatura afetada recupera **4d8 PV**.                                                                      |
+| Panaceia de Azougue     | Incomum  | 1              | 0.25 |  280  | A criatura afetada recupera **6d4 PV** e remove uma condição (Queimando, Molhado, Friagem ou uma condição mental). |
+| Tônico de Azougue       | Incomum  | 1              | 0.25 |  260  | A criatura afetada recupera **5d6 + VIG de Estamina**.                                                      |
 | Pele Cinética           | Incomum  | 3              | 0.25 |  220  | O usuário recebe **+10 de Defesa Física** durante 1 minuto.                                                  |
-| Explosivo de Impacto    | Incomum  | 3              | 0.5 |  252  | Pode ser arremessado. Todas as criaturas em um raio de 5 metros sofrem **2d8 de Impacto + 3d20 de Energia**. |
-| Bolsa de Ervas          | Raro     | 3              | 0.5 |  872  | A criatura afetada recupera **14d8 PV**.                                                                     |
-| Elixir do Fôlego        | Raro     | 1              | 0.25 |  840  | A criatura afetada recupera **100 de Estamina** e remove 1 ponto de Exaustão.                                |
+| Explosivo de Impacto    | Incomum  | 3              | 0.5 |  252  | Pode ser arremessado. Todas as criaturas em um raio de 5 metros sofrem **1d8 de Impacto + 3d10 de Energia**. |
+| Bolsa de Ervas          | Raro     | 3              | 0.5 |  872  | A criatura afetada recupera **7d8 PV**.                                                                     |
+| Elixir do Fôlego        | Raro     | 1              | 0.25 |  840  | A criatura afetada recupera **50 de Estamina** e remove 1 ponto de Exaustão.                                |
 | Frasco do Vento Gélido  | Raro     | 2              | 0.5 |  880  | Pode ser arremessado. Cria uma tempestade de 5 metros de raio no ponto de impacto por 1 minuto. As criaturas na área recebem Friagem 3 e têm a movimentação reduzida pela metade. No início de cada turno, uma criatura afetada pode realizar um teste oposto de SAB contra o usuário; em caso de sucesso, o efeito termina para ela. |
-| Panaceia Suprema        | Lendário | 1              | 0.25 | 2240  | A criatura afetada recupera **20d8 PV** e remove todas as condições.                                         |
+| Panaceia Suprema        | Lendário | 1              | 0.25 | 2240  | A criatura afetada recupera **10d8 PV** e remove todas as condições.                                         |
 | Lágrima dos Markoth     | Mítico   | 1              | 0.1 |   —   | A criatura afetada recupera todos os PV, Estamina e Mana e remove toda a Exaustão. Uma criatura só pode se beneficiar disto uma vez na vida. |

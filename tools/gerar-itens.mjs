@@ -316,10 +316,24 @@ function converterArma(cab, linha, raridade) {
   const dano = String(linha[coluna(cab, "Dano")] ?? "")
     .replace(/\b(FOR|VIG|DES|AGI|INT|SAB|PRE)\b/g, "[$1]");
   const alcance = String(linha[coluna(cab, "Alcance")] ?? "0m").match(/\d+/g)?.map(Number) ?? [0];
+  const tipos = semAcento(linha[coluna(cab, "Tipo")]).split("+").map(t => t.trim());
+  const tipoBase = TIPOS_DANO[tipos[0]] ?? "impacto";
+  // Componentes com tipo explícito são danos separados, não texto na fórmula.
+  // Ex.: 1d4 + 1d10 de Energia → cortante 1d4 e energia 1d10.
+  const danos = [];
+  for (const termo of dano.split(/\s*\+\s*/)) {
+    const marcado = termo.match(/^(.*?)\s+de\s+(\p{L}+)$/u);
+    const tipo = marcado ? TIPOS_DANO[semAcento(marcado[2])] : tipoBase;
+    if (marcado && !tipo) throw new Error(`Tipo de dano desconhecido em ${nome}: ${marcado[2]}`);
+    const formula = marcado ? marcado[1].trim() : termo.trim();
+    const componente = danos.find(d => d.tipo === tipo);
+    if (componente) componente.formula += ` + ${formula}`;
+    else danos.push({ formula, tipo });
+  }
 
   const system = {
     descricao: paragrafos(notas),
-    danos: [{ formula: dano, tipo: TIPOS_DANO[semAcento(linha[coluna(cab, "Tipo")])] ?? "impacto" }],
+    danos,
     // Só as armas que gastam projétil do inventário; a que fabrica a própria
     // munição fica de fora de propósito.
     usaMunicao: /consome\s+\d+\s+(flecha|virote)/i.test(notas),
@@ -439,16 +453,6 @@ function main() {
   const blocos = lerBlocos(fs.readFileSync(ENTRADA, "utf8"));
   const itens = blocos.flatMap(converter).filter(i => i.doc.name);
 
-  // Campos de armazenamento já revisados sobrevivem à regeneração.
-  const inventariosAnteriores = new Map();
-  const documentosAnteriores = new Map();
-  const preservados = path.join(RAIZ, 'tools', 'itens-preservados.json');
-  if (fs.existsSync(preservados)) for (const doc of JSON.parse(fs.readFileSync(preservados, 'utf8'))) documentosAnteriores.set('preservado-' + doc._id + '.json', doc);
-  if (fs.existsSync(SAIDA)) for (const nome of fs.readdirSync(SAIDA).filter(n => n.endsWith('.json'))) {
-    const antigo = JSON.parse(fs.readFileSync(path.join(SAIDA, nome), 'utf8'));
-    documentosAnteriores.set(nome, antigo);
-    if (antigo.system?.inventario) inventariosAnteriores.set(antigo._id, antigo.system.inventario);
-  }
   for (const [chave, p] of Object.entries(PRESETS)) {
     if (itens.some(i => i.doc.name.toLocaleLowerCase() === p.nome.toLocaleLowerCase())) continue;
     itens.push({ doc: { _id: idEstavel('inventario', chave), name: p.nome, type: 'equipamento', img: 'icons/containers/bags/pack-leather-brown.webp', system: { categoria: 'mochila', quantidade: 1, peso: 0, inventario: { ...presetItem({ name: p.nome, type: 'equipamento', system: {} }), recipiente: !p.suporte, suporte: !!p.suporte, forneceMunicao: !!p.forneceMunicao, internasLinhas: p.linhas, internasColunas: p.colunas, pontos: p.pontos } } }, efeitos: [], raridade: 'bruto' });
@@ -505,7 +509,7 @@ function main() {
       flags: {},
       ownership: { default: 0 }
     };
-    doc.system.inventario = { ...presetItem(doc), identidade: doc._id, ...doc.system.inventario, ...inventariosAnteriores.get(doc._id), ...((ajustes[doc._id] ?? ajustes[doc.name])?.inventario ?? ajustes[doc._id] ?? ajustes[doc.name] ?? {}) };
+    doc.system.inventario = { ...presetItem(doc), identidade: doc._id, ...doc.system.inventario, ...((ajustes[doc._id] ?? ajustes[doc.name])?.inventario ?? ajustes[doc._id] ?? ajustes[doc.name] ?? {}) };
     const ajuste = ajustes[doc._id] ?? ajustes[doc.name];
     if (ajuste?.inventario) {
       doc.system.peso = ajuste.peso;
@@ -516,23 +520,6 @@ function main() {
     const slug = semAcento(item.doc.name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     escrever(`${cat}-${slug}.json`, doc);
   }
-
-  // Mantém documentos de catálogo que não estão mais nas tabelas, inclusive pastas.
-  const escritos = new Set(arquivos);
-  const idsEscritos = new Set(itens.map(i => i.doc._id));
-  for (const [arquivo, antigo] of documentosAnteriores) {
-    if (escritos.has(arquivo) || idsEscritos.has(antigo._id)) continue;
-    idsEscritos.add(antigo._id);
-    const ajuste = ajustes[antigo._id] ?? ajustes[antigo.name];
-    if (antigo.system && ajuste?.inventario) {
-      antigo.system.inventario = { ...presetItem(antigo), identidade: antigo._id, ...antigo.system.inventario, ...ajuste.inventario };
-      antigo.system.peso = ajuste.peso;
-      if (antigo.type === 'equipamento') antigo.system.maos = ajuste.maos ?? 1;
-    }
-    escrever(arquivo, antigo);
-  }
-  const catalogo = arquivos.map(n => JSON.parse(fs.readFileSync(path.join(SAIDA, n), 'utf8')));
-  fs.writeFileSync(path.join(RAIZ, 'tools', 'catalogo-inventario.json'), JSON.stringify(catalogo, null, 2) + '\n');
 
   /* --- Relatório ---------------------------------------------------------- */
   const porCategoria = {};

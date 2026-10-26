@@ -549,12 +549,12 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
 
     /* --- Fórmulas de reação ------------------------------------------------ */
     /*
-     * Base do sistema mais o que o efeito somar, e o equipamento entra por
+     * Base do sistema + DET mais o que o efeito somar, e o equipamento entra por
      * fora com a fórmula que estiver escrita nele. Bônus negativo tira dados
      * mas para em zero: rolar dado nenhum já é o pior caso.
      */
     const reacao = (cfg, bonus, mult, extras) => multiplicarDados(juntarDados([
-      `${Math.max(0, cfg.dados + (bonus ?? 0))}d${cfg.faces}`,
+      `${Math.max(0, cfg.dados + det + (bonus ?? 0))}d${cfg.faces}`,
       ...extras
     ]), mult);
     this.bloqueio = reacao(PYRO.reacoes.bloqueio, this.bloqueioBonus, this.bloqueioMult, bloqueioExtra);
