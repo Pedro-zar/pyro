@@ -13,15 +13,15 @@ test('retângulos cabem somente por orientação e limites', () => {
   espada.system.inventario.colunas = 4;
   for (const girado of [false, true]) assert.match(cabe([], espada, grade('pessoal', 0, 0, girado), { linhas: 3, colunas: 3 }), /ultrapassa/);
 });
-test('sobreposição e rotação não permitida', () => {
+test('sobreposição é rejeitada e rotação é sempre permitida', () => {
   const a = item('a', { local: grade() }), b = item('b');
   assert.match(cabe([a], b, grade(), { linhas: 3, colunas: 3 }), /ocupado/);
   assert.equal(cabe([a], b, grade('outro'), { linhas: 3, colunas: 3 }), null);
   b.system.inventario.rotacionavel = false;
-  assert.match(cabe([], b, grade('pessoal', 0, 0, true), { linhas: 3, colunas: 3 }), /rotação/);
+  assert.equal(cabe([], b, grade('pessoal', 0, 0, true), { linhas: 3, colunas: 3 }), null);
 });
-test('formatos pendentes e coordenadas fracionárias não entram em grades', () => {
-  assert.match(cabe([], item('a', { linhas: 0 }), grade(), { linhas: 2, colunas: 2 }), /Configure/);
+test('formato zero usa mínimo 1×1; coordenadas fracionárias não entram em grades', () => {
+  assert.equal(cabe([], item('a', { linhas: 0, colunas: 0 }), grade(), { linhas: 1, colunas: 1 }), null);
   assert.match(cabe([], item('a'), grade('pessoal', .5), { linhas: 3, colunas: 3 }), /ultrapassa/);
 });
 test('recipiente cheio não entra em outro; vazio não abre espaço interno guardado', () => {
@@ -39,7 +39,7 @@ test('ciclos são rejeitados', () => {
 });
 test('vagas de cintura respeitam capacidade e compatibilidade', () => {
   const a = bolsa('a'), b = bolsa('b'), c = bolsa('c');
-  assert.match(validarDestino([a,b,c], c, { tipo:'equipado', ponto:'cintura' }), /vagas/);
+  assert.match(validarDestino([a,b,c], c, { tipo:'equipado', ponto:'cintura' }), /espaços/);
   assert.match(validarDestino([c], c, { tipo:'equipado', ponto:'cabeca' }), /não pode/);
 });
 test('luvas direita, esquerda e pares ocupam mãos distintas das empunhadas', () => {
@@ -73,7 +73,7 @@ test('peso unitário, duas casas e multiplicadores só no conteúdo', () => {
 test('separar recipiente exclui todo conteúdo e benefícios', () => {
   const b=bolsa('b',{local:{tipo:'separado'}}),f=item('f',{local:grade('b')},{municao:true});
   assert.equal(carregado(f,[b,f]),false);assert.equal(pesoTotal([b,f]),0);assert.equal(equipado(f,[b,f]),false);
-  b.system.inventario.local={tipo:'equipado',ponto:'costas'};assert.equal(equipado(f,[b,f]),true);
+  b.system.inventario.local={tipo:'equipado',ponto:'costas'};assert.equal(carregado(f,[b,f]),true);assert.equal(equipado(f,[b,f]),false);
 });
 test('carga usa tamanho exato e preserva frações', () => {
   for(const [t,l,m] of [['minusculo',.25,.25],['pequenino',.5,.5],['pequeno',1,1],['medio',1,2],['grande',3,6],['gigante',7,14],['massivo',9,18],['massivo',12,24],['colossal',32,64]]) assert.equal(capacidadeCarga(11,t,l),11*m);

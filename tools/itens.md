@@ -2,25 +2,32 @@
 
 ## Equipamentos 
 ### Brutos
-| Equipamento                     | Parte do Corpo | Peso | Custo | Efeito                                                                 | Notas          |
-|---------------------------------|---------------:|-----:|------:|-----------------------------------------------------------------------:|----------------|
+| Equipamento | Parte do Corpo | Peso | Custo | Efeito | Notas |
+|---|---|---:|---:|---|---|
 | Escudo Longo                    | Escudo         | 4 |    15 | +1d4 de Bloqueio                                                       | Requer 1 mão.  | 
 | Escudo Redondo                  | Escudo         | 3 |    15 | +1d12 de Esquiva                                                       | Requer 1 mão.  | 
-| Touca/Chapéu                    | Cabeça         | 0.2 |    18 | +2 Defesa Física e +2 Defesa Mental                                    |                |             
-| Luvas                           | Mãos           | 0.2 |    20 | +1d4 de Bloqueio                                                       |                |             
-| Roupas                          | Peitoral       | 1 |    20 | +2 Defesa Física e +1 Defesa Energética                                |                |             
-| Botas                           | Pés            | 1.2 |    20 | +1d12 de Esquiva                                                       |                |             
+| Roupas | Peitoral | 1 | 20 | +1 Defesa Física | — |
+| Botas | Pés | 1.2 | 20 | Terreno áspero, cascalho e chão quente ou frio comum não causam ferimentos superficiais nos pés. Não protege de armadilhas ou perigos extremos. | — |
+| Luvas | Mãos | 0.2 | 20 | Manusear superfícies ásperas, cortantes ou moderadamente quentes não causa ferimentos superficiais nas mãos. Não protege de ataques ou perigos extremos. | — |
+| Touca/Chapéu | Cabeça | 0.2 | 18 | +1 Defesa Mental | — |
 ### Comuns
-| Equipamento                     | Parte do Corpo | Peso | Custo | Efeito                                                                 | Notas          |
-|---------------------------------|----------------|-----:|------:|------------------------------------------------------------------------|----------------|
+| Equipamento | Parte do Corpo | Peso | Custo | Efeito | Notas |
+|---|---|---:|---:|---|---|
 | Escudo Castelo                  | Escudo         | 8 |    80 | +4d4 de Bloqueio                                                       | Requer 2 mãos. |
 | Escudo de Pipa                  | Escudo         | 4 |    60 | +2d4 de Bloqueio                                                       | Requer 1 mão.  |
 | Broquel                         | Escudo         | 1 |    60 | +2d12 de Esquiva                                                       | Requer 1 mão.  |
-| Elmo                            | Cabeça         | 2 |    56 | +3 Defesa Física; +2 Defesa Mental                                     | —              |
-| Armadura de Placas              | Peitoral       | 15 |    76 | +7 Defesa Física; +1 Defesa Energética                                 | —              |
-| Armadura Corporal               | Peitoral       | 6 |    80 | +4 Defesa Física; +2 Defesa Energética                                 | —              |
-| Manoplas                        | Mãos           | 1 |    80 | +2d4 de Bloqueio                                                       | —              |
-| Grevas                          | Pés            | 2.5 |    80 | +2d12 de Esquiva                                                       | —              |
+| Roupa acolchoada leve | Peitoral | 2 | 50 | +1 Defesa Física e +1 Defesa Energética | — |
+| Armadura corporal média | Peitoral | 6 | 80 | +2 Defesa Física e +1 Defesa Energética | Esquivar custa +1 Estamina por execução da reação |
+| Armadura de placas pesada | Peitoral | 15 | 100 | +3 Defesa Física e +1 Defesa Energética | Esquivar custa +2 Estamina por execução da reação |
+| Botas leves de viagem | Pés | 0.8 | 50 | 1 rerrolagem por Esquiva. Mantém o resultado mais recente. | — |
+| Botas médias de marcha | Pés | 1.5 | 65 | 2 rerrolagens por Esquiva. Pode repetir o mesmo dado e decidir após cada resultado. Mantém o resultado mais recente. | 1 desvantagem em Furtividade |
+| Botas pesadas de apoio | Pés | 2.5 | 80 | 3 rerrolagens por Esquiva. Pode repetir o mesmo dado e decidir após cada resultado. Mantém o resultado mais recente. | 2 desvantagens em Furtividade |
+| Luvas comuns leves | Mãos | 0.2 | 50 | 1 vantagem em jogadas de DES que envolvam precisão manual, como mecanismos, ferramentas e trabalho delicado. Não se aplica a ataques. | — |
+| Luvas médias de manejo | Mãos | 0.5 | 65 | 1 vantagem para resistir a desarme | 1 desvantagem em jogadas de DES que envolvam precisão |
+| Manoplas pesadas | Mãos | 1 | 80 | 2 vantagens para resistir a desarme | 2 desvantagens em jogadas de DES que envolvam precisão |
+| Proteção leve de cabeça | Cabeça | 0.5 | 40 | +1 Defesa Mental e 1 vantagem contra atordoamento | — |
+| Capacete médio | Cabeça | 1.2 | 60 | +2 Defesa Mental e 2 vantagens contra atordoamento | 1 desvantagem em Percepção |
+| Elmo fechado pesado | Cabeça | 2 | 80 | +3 Defesa Mental e 3 vantagens contra atordoamento | 2 desvantagens em Percepção |
 ### Incomuns
 | Equipamento                     | Parte do Corpo | Peso | Custo | Efeito                                                                                                                  | Notas          |
 |---------------------------------|----------------|-----:|------:|-------------------------------------------------------------------------------------------------------------------------|----------------|
@@ -77,13 +84,13 @@
 ### Míticos
 
 ## Munições
-| Item                 | Raridade | Peso | Custo | Efeito                                                                                                             |
-|----------------------|----------|-----:|------:|--------------------------------------------------------------------------------------------------------------------|
-| Flecha               | Bruto    | 0.05 |     1 | Munição para arcos.                                                                                                |
-| Virote               | Bruto    | 0.05 |     1 | Munição para bestas.                                                                                               |
-| Flecha de Raio       | Comum    | 0.05 |    18 | Munição para arcos. Causa **+2d10 de Energia** adicional. Esse dano é considerado uma magia de Raio de Intenção 1. |
-| Flecha Perfurante    | Incomum  | 0.05 |    40 | Munição para arcos e bestas. Ignora 6 de Defesa Física do alvo.                                                    |
-| Flecha de Tempestade | Raro     | 0.05 |   120 | Munição para arcos. Ao atingir, explode como uma magia de Vento Intenção 3 com Explosão raio 2 (12d4 de Impacto, empurra 3m). |
+| Item | Raridade | Peso | Custo | Efeito | Quantidade |
+| ---------------------- | ---------- | -----: | ------: | -------------------------------------------------------------------------------------------------------------------- | ---: |
+| Flecha | Bruto | 0.05 | 5 | Munição para arcos. | 20 |
+| Virote | Bruto | 0.05 | 1 | Munição para bestas. | 1 |
+| Flecha de Raio | Comum | 0.05 | 18 | Munição para arcos. Causa **+2d10 de Energia** adicional. Esse dano é considerado uma magia de Raio de Intenção 1. | 1 |
+| Flecha Perfurante | Incomum | 0.05 | 40 | Munição para arcos e bestas. Ignora 6 de Defesa Física do alvo. | 1 |
+| Flecha de Tempestade | Raro | 0.05 | 120 | Munição para arcos. Ao atingir, explode como uma magia de Vento Intenção 3 com Explosão raio 2 (12d4 de Impacto, empurra 3m). | 1 |
 ### Regras de munições
 - Qualquer quantidade forma uma única pilha de Peso 1.
 - Deve estar equipada nas Costas ou Cintura para ser usada em combate.
@@ -108,9 +115,9 @@
 ## Mochilas
 | Equipamento             | Raridade | Parte do Corpo | Peso | Custo | Efeito                                                                                                    |
 |-------------------------|----------|----------------|-----:|------:|-----------------------------------------------------------------------------------------------------------|
-| Saco                    | Bruto    | Costas         | 0.5 |   8   | Grade interna 3×3.                                         |
-| Mochila                 | Comum    | Costas         | 1.5 |  52   | Grade interna 4×5.                                        |
-| Mochila Reforçada       | Incomum  | Costas         | 2.5 | 240   | Grade interna 4×8.                                        |
+| Saco | Bruto | Costas | 0.5 | 8 | Grade interna: 3 linhas × 2 colunas. |
+| Mochila | Comum | Costas | 1.5 | 52 | Grade interna: 5 linhas × 4 colunas. |
+| Mochila Reforçada | Incomum | Costas | 2.5 | 240 | Grade interna: 5 linhas × 4 colunas. |
 | Bolsa de Leveza         | Raro     | Costas         | 1 | 864   | Grade interna 4×5. O conteúdo pesa 10% do peso normal; o peso da bolsa permanece. |
 | Bolsa Dimensional       | Lendário | Costas         | 0.5 | 2400  | Grade interna 8×8 (magia de Espaço). O conteúdo mantém seu peso normal. Sacar um item dela custa 1 ação. |
 

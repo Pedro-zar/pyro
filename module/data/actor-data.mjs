@@ -202,7 +202,7 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       // Valores base do personagem; equipamentos equipados somam por cima.
       defesas: new fields.SchemaField({
         categorias: new fields.SchemaField({
-          fisico: num(1), energetico: num(1), mental: num(1)
+          fisico: num(0), energetico: num(0), mental: num(0)
         }),
         tipos: new fields.SchemaField(
           Object.keys(PYRO.tiposDano).reduce((acc, t) => {
@@ -240,6 +240,12 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
   }
 
   /* ---------------------------------------------------------------------- */
+
+  prepareBaseData() {
+    super.prepareBaseData();
+    // A defesa natural parte de zero em todas as fichas, antes dos efeitos.
+    for (const categoria of Object.keys(this.defesas.categorias)) this.defesas.categorias[categoria] = 0;
+  }
 
   prepareDerivedData() {
     const det = this.det;

@@ -221,18 +221,6 @@
       "vagas": 1
     }
   },
-  "Elmo": {
-    "peso": 2,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "cabeca"
-      ],
-      "vagas": 1
-    }
-  },
   "Elmo de Poder": {
     "peso": 2,
     "inventario": {
@@ -250,30 +238,6 @@
     "inventario": {
       "linhas": 2,
       "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "peitoral"
-      ],
-      "vagas": 1
-    }
-  },
-  "Armadura Corporal": {
-    "peso": 6,
-    "inventario": {
-      "linhas": 3,
-      "colunas": 3,
-      "limitePilha": 1,
-      "pontos": [
-        "peitoral"
-      ],
-      "vagas": 1
-    }
-  },
-  "Armadura de Placas": {
-    "peso": 15,
-    "inventario": {
-      "linhas": 3,
-      "colunas": 4,
       "limitePilha": 1,
       "pontos": [
         "peitoral"
@@ -329,32 +293,8 @@
       "vagas": 1
     }
   },
-  "Grevas": {
-    "peso": 2.5,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "pes"
-      ],
-      "vagas": 1
-    }
-  },
   "Luvas": {
     "peso": 0.2,
-    "inventario": {
-      "linhas": 1,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "maos"
-      ],
-      "vagas": 2
-    }
-  },
-  "Manoplas": {
-    "peso": 1,
     "inventario": {
       "linhas": 1,
       "colunas": 2,
@@ -884,22 +824,6 @@
       "vagas": 1
     }
   },
-  "Bolsa de cintura": {
-    "peso": 0.3,
-    "inventario": {
-      "linhas": 1,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "cintura"
-      ],
-      "vagas": 1,
-      "recipiente": true,
-      "internasLinhas": 2,
-      "internasColunas": 3,
-      "multiplicadorPeso": 1
-    }
-  },
   "Saco": {
     "peso": 0.5,
     "inventario": {
@@ -913,26 +837,10 @@
       "vagas": 1,
       "recipiente": true,
       "internasLinhas": 3,
-      "internasColunas": 3,
+      "internasColunas": 2,
       "multiplicadorPeso": 1
-    }
-  },
-  "Saco de viagem": {
-    "peso": 0.5,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "cintura",
-        "costas"
-      ],
-      "vagas": 1,
-      "recipiente": true,
-      "internasLinhas": 3,
-      "internasColunas": 3,
-      "multiplicadorPeso": 1
-    }
+    },
+    "img": "icons/containers/bags/pack-leather-brown.webp"
   },
   "Mochila": {
     "peso": 1.5,
@@ -945,26 +853,11 @@
       ],
       "vagas": 1,
       "recipiente": true,
-      "internasLinhas": 4,
-      "internasColunas": 5,
+      "internasLinhas": 5,
+      "internasColunas": 4,
       "multiplicadorPeso": 1
-    }
-  },
-  "Mochila comum": {
-    "peso": 1.5,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 3,
-      "limitePilha": 1,
-      "pontos": [
-        "costas"
-      ],
-      "vagas": 1,
-      "recipiente": true,
-      "internasLinhas": 4,
-      "internasColunas": 5,
-      "multiplicadorPeso": 1
-    }
+    },
+    "img": "icons/containers/bags/pack-leather-brown.webp"
   },
   "Mochila Reforçada": {
     "peso": 2.5,
@@ -977,26 +870,11 @@
       ],
       "vagas": 1,
       "recipiente": true,
-      "internasLinhas": 4,
-      "internasColunas": 8,
+      "internasLinhas": 5,
+      "internasColunas": 4,
       "multiplicadorPeso": 1
-    }
-  },
-  "Mochila de carga": {
-    "peso": 2.5,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 4,
-      "limitePilha": 1,
-      "pontos": [
-        "costas"
-      ],
-      "vagas": 1,
-      "recipiente": true,
-      "internasLinhas": 4,
-      "internasColunas": 8,
-      "multiplicadorPeso": 1
-    }
+    },
+    "img": "icons/containers/bags/pack-leather-brown.webp"
   },
   "Bolsa de Leveza": {
     "peso": 1,
@@ -1012,7 +890,8 @@
       "internasLinhas": 4,
       "internasColunas": 5,
       "multiplicadorPeso": 0.1
-    }
+    },
+    "img": "icons/containers/bags/pack-leather-brown.webp"
   },
   "Bolsa Dimensional": {
     "peso": 0.5,
@@ -1029,25 +908,8 @@
       "internasLinhas": 8,
       "internasColunas": 8,
       "multiplicadorPeso": 1
-    }
-  },
-  "Aljava": {
-    "peso": 0.5,
-    "inventario": {
-      "linhas": 3,
-      "colunas": 1,
-      "limitePilha": 1,
-      "pontos": [
-        "cintura",
-        "costas"
-      ],
-      "vagas": 1,
-      "recipiente": true,
-      "internasLinhas": 4,
-      "internasColunas": 2,
-      "multiplicadorPeso": 1,
-      "forneceMunicao": true
-    }
+    },
+    "img": "icons/containers/bags/pack-leather-brown.webp"
   },
   "Bainha": {
     "peso": 0.3,
@@ -1071,6 +933,150 @@
       "colunas": 4,
       "limitePilha": 1,
       "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Roupa acolchoada leve": {
+    "peso": 2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Armadura corporal média": {
+    "peso": 6,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Armadura de placas pesada": {
+    "peso": 15,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Botas leves de viagem": {
+    "peso": 0.8,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "pes"
+      ],
+      "vagas": 1
+    }
+  },
+  "Botas médias de marcha": {
+    "peso": 1.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "pes"
+      ],
+      "vagas": 1
+    }
+  },
+  "Botas pesadas de apoio": {
+    "peso": 2.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "pes"
+      ],
+      "vagas": 1
+    }
+  },
+  "Luvas comuns leves": {
+    "peso": 0.2,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 2
+    }
+  },
+  "Luvas médias de manejo": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 2
+    }
+  },
+  "Manoplas pesadas": {
+    "peso": 1,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 2
+    }
+  },
+  "Proteção leve de cabeça": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cabeca"
+      ],
+      "vagas": 1
+    }
+  },
+  "Capacete médio": {
+    "peso": 1.2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cabeca"
+      ],
+      "vagas": 1
+    }
+  },
+  "Elmo fechado pesado": {
+    "peso": 2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cabeca"
+      ],
       "vagas": 1
     }
   }

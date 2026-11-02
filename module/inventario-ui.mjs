@@ -1,5 +1,5 @@
 import { SYSTEM_ID } from './sistema.mjs';
-import { PONTOS, ROTULOS, PRESETS, fisico, invDe, localDe, formato, quantidade, filhos, pesoTotal, validarDestino, limitePilha, presetItem, grupoDe, maosDoAtor, armasDaBainha, carregado, escudo, aceitaBainha } from './inventario-regras.mjs';
+import { PONTOS, ROTULOS, fisico, invDe, localDe, formato, quantidade, filhos, pesoTotal, validarDestino, limitePilha, planoJuntar, grupoDe, maosDoAtor, armasDaBainha, carregado, escudo, aceitaBainha } from './inventario-regras.mjs';
 import { pontosDoAtor, contextoRegras, moverItem, empunharItem, dividirPilha, juntarPilhas, reconciliarPilha } from './inventario.mjs';
 import { pedirTransferencia, reconciliarTransferencias } from './inventario-transferencia.mjs';
 
@@ -43,10 +43,25 @@ function seletorMaos(actor, item, roupa) {
   return `<fieldset><legend>${roupa ? 'Mãos de vestuário' : 'Empunhar'} — escolha ${n}</legend>${disponiveis.map((m,k)=>`<label><input type="${n===1?'radio':'checkbox'}" name="maos" value="${m.id}" ${k<n?'checked':''}>${m.nome}</label>`).join('') || '<p>Nenhuma mão compatível livre.</p>'}</fieldset>`;
 }
 let fecharMenuInventario = null;
+function destinosEquipar(actor, item) {
+  if (escudo(item) || localDe(item).tipo === 'equipado') return [];
+  const itens = [...actor.items], cfg = invDe(item);
+  return (cfg.pontos ?? []).flatMap(ponto => {
+    let maos = [];
+    if (ponto === 'maos') {
+      const ocupadas = itens.filter(i => i.id !== item.id && localDe(i).tipo === 'equipado' && localDe(i).ponto === 'maos').flatMap(i => localDe(i).maos ?? []);
+      const livres = maosDoAtor(actor).filter(m => !ocupadas.includes(m.id));
+      maos = cfg.vagas === 2 ? ['direita','esquerda'].map(lado => livres.find(m => m.lado === lado)?.id).filter(id => id !== undefined)
+        : livres.filter(m => !cfg.mao || cfg.mao === 'qualquer' || cfg.mao === m.lado).slice(0,cfg.vagas ?? 1).map(m => m.id);
+    }
+    const local = { tipo: 'equipado', ponto, maos };
+    return validarDestino(itens, item, local, contextoRegras(actor)) ? [] : [local];
+  });
+}
 function carregarEstilosInventario() {
   // A folha do manifesto pode estar em cache numa sessão já aberta.
   // Versionar a revisão visual também cobre recargas sem reiniciar o mundo.
-  const href = new URL('../styles/inventario.css?v=20261024-painel3', import.meta.url).href;
+  const href = new URL('../styles/inventario.css?v=20261102-barra', import.meta.url).href;
   const existente = document.getElementById('pyro-inventario-estilos');
   if (existente) { if (existente.href !== href) existente.href = href; return; }
   const link = document.createElement('link');
@@ -60,7 +75,12 @@ function abrirMenuItem(sheet, item, evento) {
   const menu = document.createElement('div'); menu.className = 'inv-context'; menu.setAttribute('role','menu');
   // Nunca participar do layout flex do body do Foundry (que contém o chat).
   Object.assign(menu.style, { position: 'fixed', zIndex: '100000', margin: '0', width: '230px', maxHeight: '80vh', overflowY: 'auto' });
-  const acoes = sheet.actor.isOwner ? [['usar','Usar / Atacar'],['editar','Abrir ficha'],['mover','Mover / Equipar'],['empunhar',invDe(item).empunhada?.length?'Liberar mãos':'Empunhar'],['girar','Girar 90°'],['config','Configurar armazenamento'],['favorito','Alternar favorito'],['dividir','Dividir pilha'],['juntar','Juntar pilhas'],['esvaziar','Mover conteúdo para Organizar'],['separar','Separar da carga'],['recolher','Recolher'],['transferir','Transferir'],['cena','Colocar na cena']] : [['recolher','Recolher']];
+  const destinos = destinosEquipar(sheet.actor, item);
+  const acoes = sheet.actor.isOwner ? [['usar','Usar / Atacar'],['editar','Abrir ficha'],
+    ...destinos.map(l => [`equipar:${l.ponto}`, destinos.length === 1 ? 'Equipar' : `Equipar (${ROTULOS[l.ponto]})`]),
+    ['empunhar',invDe(item).empunhada?.length?'Liberar mãos':'Empunhar'],['favorito',item.getFlag(SYSTEM_ID,'favorito')?'Desfavoritar':'Favoritar'],
+    ...(quantidade(item) > 1 && limitePilha(item) > 1 ? [['dividir','Dividir pilha']] : []),
+    ['separar','Separar da carga'],['transferir','Transferir'],['cena','Colocar na cena']] : [];
   if (sheet.actor.isOwner) acoes.push(['apagar', 'Apagar']);
   menu.innerHTML = acoes.map(([k,n])=>`<button type="button" role="menuitem" data-menu-action="${k}">${n}</button>`).join('');
   document.body.append(menu);
@@ -86,8 +106,8 @@ export async function configurarItem(item) {
   const f = await formulario(`Armazenamento — ${item.name}`, `
     <div class="inv-kind">${check('recipiente', 'Recipiente', cfg.recipiente)}${check('suporte', 'Bainha', cfg.suporte)}</div>
     <nav class="inv-config-tabs"><button type="button" data-storage-tab="geral">Geral</button><button type="button" data-storage-tab="recipiente">Recipiente</button><button type="button" data-storage-tab="bainha">Bainha</button></nav>
-    <section data-storage-panel="geral"><p>Dimensões em linhas × colunas. Zero indica formato pendente.</p>
-    ${campo('linhas', 'Linhas externas', cfg.linhas)}${campo('colunas', 'Colunas externas', cfg.colunas)}
+    <section data-storage-panel="geral"><p>Dimensões em linhas × colunas. Formato mínimo: 1×1.</p>
+    ${campo('linhas', 'Linhas externas', formato(item, false).linhas, { min: 1 })}${campo('colunas', 'Colunas externas', formato(item, false).colunas, { min: 1 })}
 
     ${campo('peso', 'Peso de uma unidade (kg)', item.system.peso, { step: .01 })}${campo('limitePilha', 'Limite por pilha', cfg.limitePilha ?? 1, { min: 1 })}
     ${escudo(item) ? '<p>Escudo: usa uma mão livre por empunhadura; não ocupa espaço de vestuário.</p><input type="checkbox" name="ponto_maos" hidden disabled>' : `<fieldset><legend>Locais compatíveis</legend>${Object.keys(PONTOS).map(k => check(`ponto_${k}`, ROTULOS[k], cfg.pontos?.includes(k))).join('')}</fieldset>`}
@@ -113,21 +133,20 @@ export async function configurarItem(item) {
   await item.update({ 'system.inventario': novo, 'system.peso': Number(f.get('peso')) });
 }
 export function botaoConfigItem(sheet) {
-  if (!fisico(sheet.item) && sheet.item.type !== 'caminho') return;
+  if (!fisico(sheet.item)) return;
   if (sheet.element.querySelector('[data-inv-config]')) return;
-  const host = sheet.element.querySelector('[data-tab="funcionamento"]');
+  const host = sheet.element.querySelector('section[data-tab="funcionamento"]');
   if (!host) return;
   const b = document.createElement('button'); b.type = 'button'; b.dataset.invConfig = 'true';
-  b.textContent = sheet.item.type === 'caminho' ? 'Configurar espaços de inventário' : 'Configurar armazenamento e equipamento';
+  b.textContent = 'Configurar armazenamento';
   b.addEventListener('click', () => configurarItem(sheet.item).catch(e => ui.notifications.warn(e.message)));
-  host.prepend(b);
+  host.append(b);
 }
 
 function tile(i, estilo = '') {
-  const cfg = invDe(i), f = formato(i);
-  const pendente = !cfg.linhas || !cfg.colunas;
-  return `<button type="button" class="inv-item ${pendente ? 'inv-pendente' : ''}" draggable="true" data-inv-item="${i.id}" data-inv-action="item" data-inv-id="${i.id}" style="${estilo}" title="${esc(`${i.name} — ${f.linhas}×${f.colunas} — ${numero((i.system.peso ?? 0) * quantidade(i))} kg`)}">
-    <img src="${esc(i.img)}" alt=""><span>${esc(i.name)}</span>${limitePilha(i) > 1 ? `<small>${quantidade(i)}/${limitePilha(i)}</small>` : ''}${pendente ? '<small>configurar</small>' : ''}</button>`;
+  const f = formato(i);
+  return `<button type="button" class="inv-item" draggable="true" data-inv-item="${i.id}" data-inv-action="item" data-inv-id="${i.id}" style="${estilo}" title="${esc(`${i.name} — ${f.linhas}×${f.colunas} — ${numero((i.system.peso ?? 0) * quantidade(i))} kg`)}">
+    <img src="${esc(i.img)}" alt=""><span>${esc(i.name)}</span>${limitePilha(i) > 1 ? `<small>${quantidade(i)}/${limitePilha(i)}</small>` : ''}</button>`;
 }
 function gradeHTML(actor, id, nome, linhas, colunas) {
   if (!linhas || !colunas) return `<p>${esc(nome)}: configure as dimensões internas.</p>`;
@@ -159,9 +178,8 @@ export function htmlInventario(actor, organizar = false) {
   const suportes = lista.filter(i => localDe(i).tipo === 'equipado' && invDe(i).suporte);
   const pendentes = Object.values(actor.getFlag(SYSTEM_ID, 'inventarioTransferencias') ?? {}).filter(op => op.estado !== 'concluida');
   return `<div class="inv-root" data-inventario>
-    <div class="inv-toolbar"><strong>Carga ${numero(pesoTotal(lista))}${actor.system.carga ? ` / ${numero(actor.system.carga.max)}` : ''} kg</strong>
-      <label class="inv-toggle" title="${livres.length ? 'Retire todos os itens de Organizar para poder fechar esta área.' : 'Mostrar área de organização'}">Organizar <input type="checkbox" role="switch" data-inv-organize-toggle ${organizar ? 'checked' : ''} ${livres.length ? 'disabled' : ''}><span class="inv-toggle-track"></span></label><button type="button" class="inv-add" data-inv-action="adicionar" title="Adicionar item ou recipiente" aria-label="Adicionar item ou recipiente">+</button></div>
-    ${actor.type !== 'recipiente' ? `<label>Dinheiro <input type="number" name="system.dinheiro" min="0" value="${Number(actor.system.dinheiro ?? 0)}"></label>` : ''}
+    <div class="inv-toolbar">${actor.type !== 'recipiente' ? `<label class="inv-money">Dinheiro <input type="number" name="system.dinheiro" min="0" value="${Number(actor.system.dinheiro ?? 0)}"></label>` : ''}
+      <label class="inv-toggle" title="${livres.length ? 'Retire todos os itens de Organizar para poder fechar esta área.' : 'Mostrar área de organização'}">Organizar <input type="checkbox" role="switch" data-inv-organize-toggle ${organizar ? 'checked' : ''} ${livres.length ? 'disabled' : ''}><span class="inv-toggle-track"></span></label><button type="button" class="inv-add" data-inv-action="adicionar" title="Adicionar item ou recipiente" aria-label="Adicionar item ou recipiente">+</button><strong class="inv-load">Carga ${numero(pesoTotal(lista))}${actor.system.carga ? ` / ${numero(actor.system.carga.max)}` : ''} kg</strong></div>
     ${semMao.length ? `<p class="inv-excesso">Empunhadura sem mão disponível: ${semMao.map(i => esc(i.name)).join(', ')}. Use o botão direito para liberar ou escolher outras mãos.</p>` : ''}
     ${pendentes.length ? `<details class="inv-excesso"><summary>${pendentes.length} transferência(s) pendente(s)</summary><p>A recuperação automática faz até duas tentativas. Os itens permanecem protegidos enquanto houver divergências.</p>${pendentes.map(op => `<p>${esc(op.erro ?? 'Aguardando recuperação.')}</p>`).join('')}</details>` : ''}
     ${actor.type === 'recipiente' ? `<section><h3>Conjuntos neste recipiente</h3><div class="inv-list">${lista.filter(i => localDe(i).tipo === 'equipado').map(i => tile(i)).join('')}</div></section>` : `<div class="inv-hands">${maosHTML}</div><div class="inv-paperdoll"><div class="inv-avatar" aria-hidden="true"><svg class="inv-silhouette" width="160" height="360" style="fill:var(--pyro-texto,#e5dccb)" viewBox="0 0 160 360" aria-hidden="true"><circle cx="80" cy="34" r="23"/><path d="M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z"/></svg></div>${pontosHTML}</div>`}
@@ -170,8 +188,8 @@ export function htmlInventario(actor, organizar = false) {
     ${suportes.map(i => `<section class="inv-container" data-inv-suporte="${i.id}"><h3>${esc(i.name)}</h3><div class="inv-list">${filhos(lista, i.id).map(x => tile(x)).join('')}${Array.from({length:Math.max(0,(invDe(i).limiteArmas??1)-filhos(lista,i.id).length)},()=>'<span class="inv-sheath-empty" title="Arraste uma arma ou escudo compatível para este espaço" aria-label="Espaço de arma ou escudo livre"></span>').join('')}</div></section>`).join('')}
     ${actor.type === 'recipiente' ? '' : gradeHTML(actor, 'pessoal', 'Inventário pessoal', pessoal.linhas, pessoal.colunas)}
     ${recipientes.map(i => gradeHTML(actor, i.id, i.name, invDe(i).internasLinhas, invDe(i).internasColunas)).join('')}
-    </div>${separados.length ? `<section class="inv-container"><h3>Fora da carga</h3><div class="inv-list">${separados.map(i => tile(i)).join('')}</div><p>Conteúdo preservado. Use Recolher ou Mover no menu do item.</p></section>` : ''}
-    <p class="inv-help">Botão direito no item para mover, equipar, dividir ou configurar. Durante o arraste: R ou roda do mouse gira o item.</p>
+    </div>${separados.length ? `<section class="inv-container"><h3>Fora da carga</h3><div class="inv-list">${separados.map(i => tile(i)).join('')}</div><p>Conteúdo preservado. Use Mover no menu do item.</p></section>` : ''}
+    <p class="inv-help">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>
   </div>`;
 }
 
@@ -185,14 +203,18 @@ export async function moverPeloDialogo(actor, item) {
   }
   const f = await formulario(`Mover ${item.name}`, `<label>Destino<select name="destino">${opcoes(dest, 'organizar')}</select></label>
     ${campo('linha', 'Linha (grades, começa em 1)', 1, { min: 1 })}${campo('coluna', 'Coluna (grades, começa em 1)', 1, { min: 1 })}
-    ${check('girado', 'Girar 90°', localDe(item).girado)}
     ${seletorMaos(actor, item, true)}`);
   if (!f) return;
   const [tipo, id] = f.get('destino').split(':');
-  return moverItem(actor, item.id, { tipo, recipiente: ['grade', 'suporte'].includes(tipo) ? id : '', ponto: tipo === 'equipado' ? id : '', linha: Number(f.get('linha')) - 1, coluna: Number(f.get('coluna')) - 1, girado: f.has('girado'), maos: tipo === 'equipado' && id === 'maos' ? f.getAll('maos').map(Number) : [] });
+  return moverItem(actor, item.id, { tipo, recipiente: ['grade', 'suporte'].includes(tipo) ? id : '', ponto: tipo === 'equipado' ? id : '', linha: Number(f.get('linha')) - 1, coluna: Number(f.get('coluna')) - 1, girado: !!localDe(item).girado, maos: tipo === 'equipado' && id === 'maos' ? f.getAll('maos').map(Number) : [] });
 }
 async function menuItem(actor, item, acao) {
   if (!item) return;
+  if (acao?.startsWith('equipar:')) {
+    const local = destinosEquipar(actor, item).find(l => l.ponto === acao.slice(8));
+    if (!local) throw Error('Não há espaço livre compatível para equipar este item.');
+    return moverItem(actor, item.id, local);
+  }
   switch (acao) {
     case 'apagar': {
       if (filhos([...actor.items], item.id).length) throw Error('Mova o conteúdo para Organizar antes de apagar o recipiente.');
@@ -214,7 +236,14 @@ async function menuItem(actor, item, acao) {
     case 'recolher': return moverItem(actor, item.id, { tipo: 'organizar' });
     case 'empunhar': {
       if (invDe(item).empunhada?.length) return empunharItem(actor, item.id, []);
-      const m = await formulario('Empunhar', `<p>Não altera a localização do item.</p>${seletorMaos(actor, item, false)}`);
+      const m = await formulario('Empunhar', `<p>Não altera a localização do item.</p>${seletorMaos(actor, item, false)}`, [], root => {
+        const atualizar = () => {
+          const confirmar = root.querySelector('[data-action="salvar"]');
+          if (confirmar) confirmar.disabled = root.querySelectorAll('[name="maos"]:checked').length !== (item.system.maos ?? 1);
+        };
+        root.addEventListener('change', atualizar);
+        atualizar();
+      });
       if (m) return empunharItem(actor, item.id, m.getAll('maos').map(Number));
       return;
     }
@@ -252,20 +281,17 @@ async function acaoGeral(sheet, acao, id) {
   }
   if (!actor.isOwner) throw Error('Você não pode editar este inventário.');
   if (acao === 'adicionar') {
-    const f = await formulario('Adicionar', `<label>Adicionar<select name="tipo">${opcoes([['novo','Item'],['preset','Recipiente ou bainha']], 'novo')}</select></label>`);
-    if (f) return acaoGeral(sheet, f.get('tipo')); return;
+    return acaoGeral(sheet, 'novo');
   }
   if (acao === 'novo') {
-    const f = await formulario('Novo item', `<label>Nome<input name="nome" required></label><label>Tipo<select name="tipo">${opcoes([['equipamento', 'Equipamento'], ['arma', 'Arma'], ['consumivel', 'Consumível']], '')}</select></label>`);
-    if (f) { const [i] = await actor.createEmbeddedDocuments('Item', [{ name: f.get('nome') || 'Novo item', type: f.get('tipo') }]); await configurarItem(i); }
-  }
-  if (acao === 'preset') {
-    const f = await formulario('Novo recipiente', `<label>Modelo<select name="preset">${opcoes(Object.entries(PRESETS).map(([k, v]) => [k, v.nome]), 'mochila')}</select></label>`);
+    const f = await formulario('Novo item', `<label>Nome<input name="nome" required></label><label>Tipo<select name="tipo">${opcoes([['equipamento', 'Equipamento'], ['arma', 'Arma'], ['consumivel', 'Consumível'], ['artefato', 'Artefato'], ['recipiente', 'Recipiente']], '')}</select></label>`);
     if (f) {
-      const p = PRESETS[f.get('preset')];
-      const cfg = { ...presetItem({ name: p.nome, type: 'equipamento', system: {} }), recipiente: !p.suporte, suporte: !!p.suporte, forneceMunicao: !!p.forneceMunicao, internasLinhas: p.linhas, internasColunas: p.colunas, pontos: p.pontos };
-      const [i] = await actor.createEmbeddedDocuments('Item', [{ name: p.nome, type: 'equipamento', system: { categoria: 'mochila', inventario: cfg } }]);
-      await configurarItem(i);
+      const tipo = f.get('tipo'), recipiente = tipo === 'recipiente';
+      await actor.createEmbeddedDocuments('Item', [{ name: f.get('nome') || 'Novo item',
+        type: recipiente || tipo === 'artefato' ? 'equipamento' : tipo,
+        system: { ...(recipiente ? { categoria: 'mochila' } : tipo === 'artefato' ? { categoria: 'artefato' } : {}),
+          inventario: { versao: 1, linhas: 1, colunas: 1, recipiente, internasLinhas: recipiente ? 2 : 0, internasColunas: recipiente ? 2 : 0,
+            pontos: recipiente ? ['costas','cintura'] : [], local: { tipo: 'organizar' } } } }]);
     }
   }
   if (acao === 'reconciliar') { await reconciliarPilha(actor); await reconciliarTransferencias(); ui.notifications.info('Inventário reconciliado.'); }
@@ -280,6 +306,16 @@ export function ativarInventario(sheet) {
   if ([...sheet.actor.items].some(i => fisico(i) && localDe(i).tipo === 'organizar')) sheet.inventarioOrganizar = true;
   const root = sheet.element.querySelector('[data-inventario]'); if (!root || root.dataset.ativo) return;
   root.dataset.ativo = 'true';
+  sheet._inventarioResize?.disconnect();
+  sheet._inventarioResize = new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      const img = target.querySelector('img');
+      if (!img) continue;
+      img.hidden = false;
+      if (target.scrollHeight > target.clientHeight || target.scrollWidth > target.clientWidth) img.hidden = true;
+    }
+  });
+  root.querySelectorAll('.inv-item').forEach(el => sheet._inventarioResize.observe(el));
   let suprimirClique = false;
   root.addEventListener('change', e => { if(e.target.matches('[data-inv-organize-toggle]')) { sheet.inventarioOrganizar = [...sheet.actor.items].some(i => fisico(i) && localDe(i).tipo === 'organizar') || e.target.checked; sheet.render(); } });
   root.addEventListener('contextmenu', e => { const tile=e.target.closest('[data-inv-item]'); if(!tile)return; e.preventDefault(); e.stopImmediatePropagation(); abrirMenuItem(sheet,sheet.actor.items.get(tile.dataset.invItem),e); }, { capture: true });
@@ -288,15 +324,15 @@ export function ativarInventario(sheet) {
     if (suprimirClique) { suprimirClique = false; e.preventDefault(); e.stopPropagation(); return; }
     const b = e.target.closest('[data-inv-action]'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    if (b.dataset.invAction === 'item') return;
+    if (b.dataset.invAction === 'item') return sheet.actor.items.get(b.dataset.invId)?.sheet.render(true);
     acaoGeral(sheet, b.dataset.invAction, b.dataset.invId).catch(err => ui.notifications.warn(err.message));
   });
   const limpar = () => root.querySelectorAll('.inv-preview').forEach(p => { p.hidden = true; });
   const alvo = e => {
     const grid = e.target.closest('[data-inv-grid]');
     if (grid) {
-      const r = grid.getBoundingClientRect(), celula = r.width / Number(grid.dataset.cols);
-      return { tipo: 'grade', recipiente: grid.dataset.invGrid, linha: Math.floor((e.clientY - r.top) / celula), coluna: Math.floor((e.clientX - r.left) / celula), girado: arraste?.girado ?? false };
+      const r = grid.getBoundingClientRect(), celula = grid.clientWidth / Number(grid.dataset.cols);
+      return { tipo: 'grade', recipiente: grid.dataset.invGrid, linha: Math.floor((e.clientY - r.top - grid.clientTop) / celula), coluna: Math.floor((e.clientX - r.left - grid.clientLeft) / celula), girado: arraste?.girado ?? false };
     }
     const slot = e.target.closest('[data-inv-slot]');
     if (slot) {
@@ -315,7 +351,12 @@ export function ativarInventario(sheet) {
     const p = grid.querySelector('.inv-preview'), f = formato(arraste.item, arraste.girado);
     p.hidden = false; p.style.gridRow = `${dest.linha + 1}/span ${Math.max(1, f.linhas)}`; p.style.gridColumn = `${dest.coluna + 1}/span ${Math.max(1, f.colunas)}`;
     const erro = validarDestino([...sheet.actor.items, ...(arraste.item.actor?.uuid === sheet.actor.uuid ? [] : arraste.item.actor ? grupoDe([...arraste.item.actor.items], arraste.item.id) : [arraste.item])], arraste.item, dest, contextoRegras(sheet.actor));
-    p.classList.toggle('invalida', !!erro);
+    const sobre = e.target.closest('[data-inv-item]');
+    let junta = false;
+    if (sobre && arraste.item.actor?.uuid === sheet.actor.uuid) {
+      try { planoJuntar(arraste.item, sheet.actor.items.get(sobre.dataset.invItem)); junta = true; } catch {}
+    }
+    p.classList.toggle('invalida', !!erro && !junta);
   };
   root.addEventListener('dragover', e => { e.preventDefault(); previa(e); });
   superficies.set(root, { sheet, alvo, previa, limpar });
@@ -328,6 +369,7 @@ export function ativarInventario(sheet) {
     const item = sheet.actor.items.get(tile.dataset.invItem);
     if (!item) return;
     let ativo = false, destino = null, eventoAlvo = null;
+    const inicioClique = performance.now();
     const ac = new AbortController(), sinal = { signal: ac.signal };
     const atualizar = event => {
       if (!ativo && Math.hypot(event.clientX - inicio.clientX, event.clientY - inicio.clientY) < 5) return;
@@ -351,12 +393,20 @@ export function ativarInventario(sheet) {
     };
     const terminar = event => {
       ac.abort(); tile.classList.remove('inv-arrastando'); destino?.limpar();
-      if (!ativo) return;
+      if (!ativo) {
+        if (event.type !== 'pointerup' || performance.now() - inicioClique >= 350) {
+          suprimirClique = true; setTimeout(() => { suprimirClique = false; }, 0);
+        }
+        return;
+      }
       suprimirClique = true; setTimeout(() => { suprimirClique = false; }, 0);
       if (event.type === 'pointerup' && destino && eventoAlvo) {
         const local = destino.alvo(eventoAlvo);
+        const sobreId = eventoAlvo.target.closest('[data-inv-item]')?.dataset.invItem;
         const p = destino.sheet.actor.uuid === sheet.actor.uuid
-          ? moverItem(sheet.actor, item.id, local)
+          ? sobreId && sobreId !== item.id && limitePilha(item) > 1
+            ? juntarPilhas(sheet.actor, item.id, sobreId)
+            : moverItem(sheet.actor, item.id, local)
           : pedirTransferencia(sheet.actor, item.id, { destino: destino.sheet.actor, local });
         p.catch(err => ui.notifications.warn(err.message));
       }

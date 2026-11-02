@@ -69,7 +69,9 @@ export function maosDisponiveis(ator) {
   return maos.filter(m => !ocupadas.has(m.id)).length;
 }
 export function formato(i, girado = localDe(i).girado) {
-  const { linhas = 0, colunas = 0 } = invDe(i);
+  const cfg = invDe(i);
+  const linhas = Math.max(1, Number(cfg.linhas) || 1);
+  const colunas = Math.max(1, Number(cfg.colunas) || 1);
   return girado ? { linhas: colunas, colunas: linhas } : { linhas, colunas };
 }
 export function cabe(itens, item, local, grade) {

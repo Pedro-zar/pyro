@@ -1,5 +1,5 @@
 import { SYSTEM_ID, naFila } from './sistema.mjs';
-import { PONTOS, ROTULOS, fisico, invDe, localDe, quantidade, filhos, grupoDe, carregado, capacidades, validarDestino, limitePilha, planoJuntar, presetItem, maosDoAtor, escudo } from './inventario-regras.mjs';
+import { PONTOS, ROTULOS, fisico, invDe, localDe, formato, quantidade, filhos, grupoDe, carregado, capacidades, validarDestino, limitePilha, planoJuntar, presetItem, maosDoAtor, escudo } from './inventario-regras.mjs';
 
 export const itensDe = actor => [...actor.items];
 export const pontosDoAtor = actor => capacidades(actor, Object.fromEntries(Object.keys(PONTOS).map(k => [k, game.settings.get(SYSTEM_ID, `inventarioPonto_${k}`)])));
@@ -16,6 +16,15 @@ export async function moverItem(actor, id, local) {
   dono(actor);
   return naFila(actor, async () => {
     const item = itemDe(actor, id); disponivel(item);
+    if (local.tipo === 'grade') {
+      const destino = itensDe(actor).find(i => {
+        const l = localDe(i), f = formato(i);
+        return i.id !== id && quantidade(i) > 0 && l.tipo === 'grade' && l.recipiente === local.recipiente
+          && local.linha >= l.linha && local.linha < l.linha + f.linhas
+          && local.coluna >= l.coluna && local.coluna < l.coluna + f.colunas;
+      });
+      if (destino && limitePilha(item) > 1) return juntarNaFila(actor, item, destino);
+    }
     const erro = validarDestino(itensDe(actor), item, local, contextoRegras(actor));
     if (erro) throw Error(erro);
     const updates = [{ _id: id, 'system.inventario.local': localLimpo(local), 'system.equipado': local.tipo === 'equipado' }];
@@ -59,27 +68,32 @@ export async function dividirPilha(actor, id, n) {
 }
 export async function juntarPilhas(actor, origemId, destinoId) {
   dono(actor);
-  return naFila(actor, async () => {
-    const origem = itemDe(actor, origemId), destino = itemDe(actor, destinoId);
+  return naFila(actor, () => juntarNaFila(actor, itemDe(actor, origemId), itemDe(actor, destinoId)));
+}
+async function juntarNaFila(actor, origem, destino) {
+    const origemId = origem.id, destinoId = destino.id;
     disponivel(origem); disponivel(destino);
     const plano = planoJuntar(origem, destino);
     await actor.setFlag(SYSTEM_ID, 'inventarioPilhaPendente', { tipo: 'juntar', origem: origemId, destino: destinoId, plano });
-    await actor.updateEmbeddedDocuments('Item', [
-      { _id: origemId, 'system.quantidade': plano.origem, ...(plano.origem === 0 ? { 'system.inventario.local': localLimpo({}), 'system.inventario.empunhada': [], 'system.equipado': false } : {}) },
-      { _id: destinoId, 'system.quantidade': plano.destino }
-    ], { inventarioOperacao: true });
-    await actor.unsetFlag(SYSTEM_ID, 'inventarioPilhaPendente');
-  });
+    await reconciliarPilha(actor);
 }
 export async function reconciliarPilha(actor) {
   const op = actor.getFlag(SYSTEM_ID, 'inventarioPilhaPendente');
   if (!op) return;
   if (op.tipo === 'dividir') {
     if (actor.items.has(op.novo)) await actor.items.get(op.origem)?.update({ 'system.quantidade': op.antes - op.n }, { inventarioOperacao: true });
-  } else await actor.updateEmbeddedDocuments('Item', [
-    { _id: op.origem, 'system.quantidade': op.plano.origem, ...(op.plano.origem === 0 ? { 'system.inventario.local': localLimpo({}), 'system.inventario.empunhada': [], 'system.equipado': false } : {}) },
-    { _id: op.destino, 'system.quantidade': op.plano.destino }
-  ], { inventarioOperacao: true });
+  } else {
+    itemDe(actor, op.destino);
+    if (op.plano.origem > 0) itemDe(actor, op.origem);
+    const origemExiste = actor.items.has(op.origem);
+    await actor.updateEmbeddedDocuments('Item', [
+      ...(origemExiste ? [{ _id: op.origem, 'system.quantidade': op.plano.origem }] : []),
+      { _id: op.destino, 'system.quantidade': op.plano.destino }
+    ], { inventarioOperacao: true });
+    // Só apaga após confirmar as quantidades; a recuperação também suporta
+    // uma interrupção entre a exclusão e a remoção do registro pendente.
+    if (op.plano.origem === 0 && origemExiste) await actor.deleteEmbeddedDocuments('Item', [op.origem], { inventarioOperacao: true });
+  }
   await actor.unsetFlag(SYSTEM_ID, 'inventarioPilhaPendente');
 }
 

@@ -378,7 +378,7 @@ function converterMunicao(cab, linha) {
     parte: "cintura",
     peso: numero(linha[coluna(cab, "Peso")]),
     custo: numero(linha[coluna(cab, "Custo")]),
-    quantidade: 1
+    quantidade: numero(linha[coluna(cab, "Quantidade")]) || 1
   };
 
   return {
@@ -454,6 +454,7 @@ function main() {
   const itens = blocos.flatMap(converter).filter(i => i.doc.name);
 
   for (const [chave, p] of Object.entries(PRESETS)) {
+    if (!p.suporte) continue;
     if (itens.some(i => i.doc.name.toLocaleLowerCase() === p.nome.toLocaleLowerCase())) continue;
     itens.push({ doc: { _id: idEstavel('inventario', chave), name: p.nome, type: 'equipamento', img: 'icons/containers/bags/pack-leather-brown.webp', system: { categoria: 'mochila', quantidade: 1, peso: 0, inventario: { ...presetItem({ name: p.nome, type: 'equipamento', system: {} }), recipiente: !p.suporte, suporte: !!p.suporte, forneceMunicao: !!p.forneceMunicao, internasLinhas: p.linhas, internasColunas: p.colunas, pontos: p.pontos } } }, efeitos: [], raridade: 'bruto' });
   }
@@ -512,6 +513,7 @@ function main() {
     doc.system.inventario = { ...presetItem(doc), identidade: doc._id, ...doc.system.inventario, ...((ajustes[doc._id] ?? ajustes[doc.name])?.inventario ?? ajustes[doc._id] ?? ajustes[doc.name] ?? {}) };
     const ajuste = ajustes[doc._id] ?? ajustes[doc.name];
     if (ajuste?.inventario) {
+      if (ajuste.img) doc.img = ajuste.img;
       doc.system.peso = ajuste.peso;
       if (doc.type === 'equipamento') doc.system.maos = ajuste.maos ?? 1;
       if (doc.system.categoria === 'mochila') doc.system.cargaBonus = 0;

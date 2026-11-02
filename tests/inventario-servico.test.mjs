@@ -26,8 +26,37 @@ class ActorMock {
   async unsetFlag(scope,k){delete this.flags[scope][k];}
   async createEmbeddedDocuments(_type,ds){const result=[];for(const d of ds){if(this.items.has(d._id))throw Error('ID duplicado');const i=new ItemMock(d,this);this.items.set(i.id,i);result.push(i);}return result;}
   async updateEmbeddedDocuments(_type,ds){for(const {_id,...u}of ds)await this.items.get(_id).update(u);}
+  async deleteEmbeddedDocuments(_type,ids){if(this.falharDelete){this.falharDelete=false;throw Error('falha delete');}for(const id of ids)this.items.delete(id);}
 }
 const antigo=(id,nome,quantidade)=>({_id:id,name:nome,type:nome==='Flechas'?'consumivel':'arma',system:{quantidade,peso:1,equipado:true},effects:[{name:'efeito preservado'}],flags:{custom:{valor:42}}});
+
+test('mover sobre pilha compatível respeita limite e preserva sobra na origem', async () => {
+ const d=antigo('a','Flechas',15);d.system.inventario={...presetItem(d),identidade:'flechas',linhas:1,colunas:1};
+ const e=clone(d);e._id='b';e.system.quantidade=30;
+ e.system.inventario.local={tipo:'grade',recipiente:'pessoal',linha:0,coluna:0};
+ const actor=new ActorMock([d,e]);
+ await moverItem(actor,'a',{tipo:'grade',recipiente:'pessoal',linha:0,coluna:0});
+ assert.equal(actor.items.get('a').system.quantidade,5);
+ assert.equal(actor.items.get('b').system.quantidade,40);
+ assert.equal(actor.items.get('a').system.inventario.local.tipo,'organizar');
+ await assert.rejects(moverItem(actor,'a',{tipo:'grade',recipiente:'pessoal',linha:0,coluna:0}),/cheia/);
+ assert.equal(actor.items.get('a').system.quantidade,5);
+});
+test('união completa apaga origem e retoma falha na exclusão sem duplicar quantidade',async()=>{
+ const d=antigo('a','Flechas',10);d.system.inventario={...presetItem(d),identidade:'flechas',linhas:1,colunas:1};
+ const e=clone(d);e._id='b';e.system.quantidade=20;
+ e.system.inventario.local={tipo:'grade',recipiente:'pessoal',linha:0,coluna:0};
+ const a=new ActorMock([d,e]);a.falharDelete=true;
+ await assert.rejects(moverItem(a,'a',{tipo:'grade',recipiente:'pessoal',linha:0,coluna:0}),/falha delete/);
+ assert.equal(a.items.get('b').system.quantidade,30);
+ const op=clone(a.getFlag(SYSTEM_ID,'inventarioPilhaPendente'));
+ await reconciliarPilha(a);
+ assert.equal(a.items.has('a'),false);assert.equal(a.items.get('b').system.quantidade,30);
+ await a.setFlag(SYSTEM_ID,'inventarioPilhaPendente',op);
+ await reconciliarPilha(a);
+ assert.equal(a.items.size,1);assert.equal(a.items.get('b').system.quantidade,30);
+});
+
 test('migração preserva 41 flechas em duas pilhas e 3 armas individuais',async()=>{
  const a=new ActorMock([antigo('f','Flechas',41),antigo('e','Espada curta',3)]);
  await migrarInventario(a);
