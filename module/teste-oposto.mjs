@@ -17,7 +17,7 @@ import { formulaTeste, poolDoAtributo } from "./dados.mjs";
 import { classificarRolagem, poolDoTeste, htmlClasseDaRolagem, bonusPorNivel } from "./progressao.mjs";
 import {
   aplicarExaustaoNoTeste, aplicarVontadeNoTeste, valorComInspiracao, htmlVontadeGasta,
-  ehPericiaDeRegra, camposDeTeste, campoSelect
+  ehPericiaDeRegra, camposDeTeste, campoSelect, efeitosDaPericia, aplicarEfeitosDePericia
 } from "./teste.mjs";
 import { pilhasDe, dicaMentais } from "./condicoes.mjs";
 import { htmlFalhaAutomatica } from "./chat.mjs";
@@ -88,6 +88,12 @@ export function prepararLado(actor, escolha = {}) {
     if (pilhasDe(actor, "invisivel") > 0 && ehPericiaDeRegra(pericia, PYRO.NOME_PERICIA_FURTIVIDADE)) {
       opts.vantagem += 1;
     }
+    /*
+     * Os efeitos da perícia entram como o nível: antes da pool guardada, que
+     * é a que mede a classe. O bônus deles também conta no desempate, porque
+     * o desempate compara o bônus fixo final.
+     */
+    aplicarEfeitosDePericia(opts, efeitosDaPericia(actor, pericia));
   }
   const valor = Number(actor?.system?.atributos?.[atributo]?.total) || 0;
   return {

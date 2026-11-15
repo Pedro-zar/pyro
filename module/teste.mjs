@@ -6,7 +6,7 @@
  * campos: teste é teste, venha da ficha ou de uma arma.
  */
 import { PYRO } from "./config.mjs";
-import { penalidadeExaustao, dicaExaustao } from "./efeitos.mjs";
+import { penalidadeExaustao, dicaExaustao, ajustesDePericia } from "./efeitos.mjs";
 import { desvantagemMental } from "./condicoes.mjs";
 import { bonusPorNivel } from "./progressao.mjs";
 import { naFila } from "./sistema.mjs";
@@ -268,6 +268,39 @@ export function ajudaDaPericia(pericia) {
         { nivel, bonus: porNivel.bonus, vantagens: porNivel.vantagens })
     : loc("PYRO.Pericia.DicaSemTreino");
   return { pericia, aprendida, dica, ...porNivel };
+}
+
+/**
+ * Os ajustes de efeito desta perícia, com a linha que o diálogo mostra —
+ * calculados antes de a janela abrir, para o jogador ver de onde vem o
+ * número antes de rolar. Somar no teste é o passo de depois
+ * (ver aplicarEfeitosDePericia), porque os campos só existem com a janela
+ * respondida.
+ */
+export function efeitosDaPericia(actor, pericia) {
+  const ajustes = ajustesDePericia(actor, pericia);
+  if (!ajustes.bonus && !ajustes.vantagem) return { ...ajustes, dica: "" };
+  const partes = [];
+  if (ajustes.bonus) partes.push(ajustes.bonus > 0 ? `+${ajustes.bonus}` : `${ajustes.bonus}`);
+  if (ajustes.vantagem > 0) partes.push(game.i18n.format("PYRO.Efeitos.PericiaVantagens", { n: ajustes.vantagem }));
+  if (ajustes.vantagem < 0) partes.push(game.i18n.format("PYRO.Efeitos.PericiaDesvantagens", { n: -ajustes.vantagem }));
+  return {
+    ...ajustes,
+    dica: game.i18n.format("PYRO.Efeitos.PericiaDica", {
+      lista: partes.join(", "), nomes: ajustes.nomes.join(", ")
+    })
+  };
+}
+
+/**
+ * Soma os ajustes no teste, cada sinal no campo dele: a pool conta vantagem
+ * e desvantagem em campos separados, e -1 de vantagem é uma desvantagem.
+ */
+export function aplicarEfeitosDePericia(opts, ajustes) {
+  if (!ajustes) return;
+  opts.bonus = (Number(opts.bonus) || 0) + ajustes.bonus;
+  if (ajustes.vantagem > 0) opts.vantagem = (Number(opts.vantagem) || 0) + ajustes.vantagem;
+  if (ajustes.vantagem < 0) opts.desvantagem = (Number(opts.desvantagem) || 0) - ajustes.vantagem;
 }
 
 /**

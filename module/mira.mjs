@@ -16,7 +16,8 @@ import { alcanceDaArma } from "./efeitos.mjs";
 import {
   campoCheckbox, campoSelect, camposDeTeste, aplicarExaustaoNoTeste, aplicarVontadeNoTeste,
   valorComInspiracao, htmlVontadeGasta, periciaDeMira, ajudaDaPericia, textoDoND,
-  distanciaAteAlvo, garantirPericia, nomeDaPericiaDeRegra
+  distanciaAteAlvo, garantirPericia, nomeDaPericiaDeRegra,
+  efeitosDaPericia, aplicarEfeitosDePericia
 } from "./teste.mjs";
 import { htmlFalhaAutomatica } from "./chat.mjs";
 
@@ -94,6 +95,8 @@ async function janelaDeMira(actor, {
 
   // A perícia clicada manda; do card ela é procurada pelo nome.
   const mirar = ajudaDaPericia(pericia ?? periciaDeMira(actor));
+  // Ainda sem a perícia na ficha, os efeitos valem pelo nome dela.
+  const dosEfeitos = efeitosDaPericia(actor, mirar.pericia ?? PYRO.NOME_PERICIA_MIRA);
   /*
    * A mira é um teste de DES por regra, e é esse o atributo que a perícia
    * nasce declarando. A mesa que trocar o atributo dela na ficha troca o
@@ -125,6 +128,7 @@ async function janelaDeMira(actor, {
     mirado > 1 ? loc("PYRO.Mira.ParteDica", { n: mirado - 1 }) : null,
     divisor > 1 ? loc("PYRO.Mira.Preciso", { divisor }) : null,
     mirar.dica,
+    dosEfeitos.dica,
     dicaMental(actor, chave)
   ].filter(Boolean).join(" ");
 
@@ -159,6 +163,7 @@ async function janelaDeMira(actor, {
   opts.desvantagem += doAlcance.desvantagem;
   opts.bonus += mirar.bonus;
   opts.vantagem += mirar.vantagens;
+  aplicarEfeitosDePericia(opts, dosEfeitos);
   if (alvoInvisivel) opts.desvantagem += 2;
   const parte = PYRO.partesDoGolpe[res.parte] ? res.parte : null;
   if (parte) {

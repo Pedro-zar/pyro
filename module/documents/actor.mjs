@@ -22,7 +22,7 @@ import {
   campoCheckbox, campoNumero, campoSelect, camposDeTeste, aplicarExaustaoNoTeste,
   aplicarVontadeNoTeste, valorComInspiracao, htmlVontadeGasta, sufixoND,
   periciaDeSobrecarga, ajudaDaPericia, textoDoND, ehPericiaDeRegra, garantirPericia,
-  nomeDaPericiaDeRegra
+  nomeDaPericiaDeRegra, efeitosDaPericia, aplicarEfeitosDePericia
 } from "../teste.mjs";
 import { htmlFalhaAutomatica, htmlResultadoND, htmlBotaoSorte } from "../chat.mjs";
 import { SYSTEM_ID, flagsDe, flagsDoSistema, formasAtivas, naFila } from "../sistema.mjs";
@@ -362,6 +362,9 @@ export class PyroActor extends Actor {
       ? game.i18n.format("PYRO.Pericia.DicaNivel", { nivel, bonus: porNivel.bonus, vantagens: porNivel.vantagens })
       : loc("PYRO.Pericia.DicaSemTreino");
     const extras = sys.exigeFerramentas ? campoCheckbox("semFerramentas", "PYRO.Pericia.SemFerramentas") : "";
+    // O que os efeitos dão a esta perícia, com a dica calculada antes da
+    // janela: o jogador vê de onde vem o número antes de rolar.
+    const dosEfeitos = efeitosDaPericia(this, pericia);
 
     const res = await formularioDoAtor(this, {
       titulo: game.i18n.format(ajudar ? "PYRO.Pericia.TituloAjuda" : "PYRO.Pericia.Titulo", { nome: pericia.name }),
@@ -374,7 +377,7 @@ export class PyroActor extends Actor {
        */
       conteudo: campoSelect("atributo", "PYRO.Pericia.Atributo", atributoOpts, aceitos[0])
         + camposDeTeste(this, {
-          dica: [dicaNivel, dicaMentais(this)].filter(Boolean).join(" "),
+          dica: [dicaNivel, dosEfeitos.dica, dicaMentais(this)].filter(Boolean).join(" "),
           extras, comVontade: !ajudar,
           ...(ndPedido !== null ? { nd: ndPedido, ndFixo: true } : {})
         }),
@@ -390,6 +393,8 @@ export class PyroActor extends Actor {
     aplicarExaustaoNoTeste(this, opts, chave);
     opts.bonus += porNivel.bonus;
     opts.vantagem += porNivel.vantagens;
+    // Os efeitos entram antes da medida de classe, como o nível da perícia.
+    aplicarEfeitosDePericia(opts, dosEfeitos);
     // Invisível se esconde melhor (SRD 6.3): +1 vantagem em Furtividade.
     const invisivel = pilhasDe(this, "invisivel") > 0
       && ehPericiaDeRegra(pericia, PYRO.NOME_PERICIA_FURTIVIDADE);
@@ -480,6 +485,8 @@ export class PyroActor extends Actor {
     // é procurada pelo nome.
     const { pericia: achada, aprendida, dica, bonus, vantagens } =
       ajudaDaPericia(dePericia ?? periciaDeSobrecarga(this));
+    // Ainda sem a perícia na ficha, os efeitos valem pelo nome dela.
+    const dosEfeitos = efeitosDaPericia(this, achada ?? PYRO.NOME_PERICIA_SOBRECARGA);
     /*
      * A regra que chamou manda no atributo (SAB na magia, VIG na técnica).
      * Aberta pela ficha não há regra, então a escolha passa a ser de quem
@@ -501,6 +508,7 @@ export class PyroActor extends Actor {
 
     const dicas = [
       dica || loc("PYRO.Sobrecarga.SemPericia"),
+      dosEfeitos.dica || null,
       // O ajuste de atributo só chega pela regra, junto do atributo fixo.
       delta ? game.i18n.format("PYRO.Sobrecarga.AtributoAjustado", {
         atributo: loc(PYRO.atributos[padrao]),
@@ -548,6 +556,7 @@ export class PyroActor extends Actor {
     aplicarExaustaoNoTeste(this, opts, chave);
     opts.bonus += bonus;
     opts.vantagem += vantagens;
+    aplicarEfeitosDePericia(opts, dosEfeitos);
 
     const ndOriginal = Number(res.nd) || 0;
     const semFerramentas = !!pericia?.system?.exigeFerramentas && !!res.semFerramentas;

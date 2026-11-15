@@ -97,6 +97,13 @@
       <input type="text" name="mudanca.{{m.index}}.valor" value="{{m.valor}}"
              placeholder="{{pyroSe m.ehAlcanceMult '2' '1'}}"
              title="{{localize (pyroSe m.ehAlcanceMult 'PYRO.Efeitos.AlcanceMultDica' 'PYRO.Efeitos.AlcanceDica')}}" />
+      {{else if m.ehPericia}}
+      {{!-- Perícia só soma: número com sinal, sem coluna de modo. Na linha
+            de vantagem o negativo vira desvantagem. --}}
+      <span class="pyro-nota">{{localize (pyroSe m.ehPericiaVantagem "PYRO.Efeitos.PericiaVantModo" "PYRO.Efeitos.PericiaBonusModo")}}</span>
+      <input type="text" name="mudanca.{{m.index}}.valor" value="{{m.valor}}"
+             placeholder="{{pyroSe m.ehPericiaVantagem '1' '2'}}"
+             title="{{localize (pyroSe m.ehPericiaVantagem 'PYRO.Efeitos.PericiaVantDica' 'PYRO.Efeitos.PericiaBonusDica')}}" />
       {{else if m.ehCusto}}
       {{!-- Somar é um número com sinal (-2 barateia, +1 encarece);
             multiplicar é um fator (0,5 corta pela metade, 2 dobra). --}}
@@ -112,9 +119,9 @@
       </select>
       <input type="text" name="mudanca.{{m.index}}.valor" value="{{m.valor}}" placeholder="2" />
       {{/if}}
-      {{!-- Ordem de aplicação da linha. A condição não tem nenhuma: ela marca
-            o token, não entra em conta nenhuma. --}}
-      {{#if m.ehCondicao}}
+      {{!-- Ordem de aplicação da linha. A condição e a perícia não têm
+            nenhuma: uma marca o token, a outra só soma. --}}
+      {{#if m.semOrdem}}
       <span></span>
       {{else}}
       <input type="number" name="mudanca.{{m.index}}.ordem" value="{{m.ordem}}" step="1"

@@ -1337,6 +1337,22 @@ PYRO.parteDoDado = face =>
  * então mexer em derivados (PV máximo, velocidade, pool) não gruda — o jeito
  * é alterar o atributo ou o bônus correspondente.
  */
+/**
+ * As perícias que uma linha de efeito pode mirar: as da ficha de quem está
+ * criando o efeito, ou as do diretório quando o efeito nasce num item solto.
+ * A chave é o nome normalizado, porque é assim que o sistema acha perícias
+ * (ver periciaPorNome) — o efeito copiado para outra ficha segue valendo.
+ */
+const alvosDePericia = ator => {
+  const daFicha = ator?.items?.filter?.(i => i.type === "pericia") ?? [];
+  const fonte = daFicha.length ? daFicha : (game.items?.filter(i => i.type === "pericia") ?? []);
+  const saida = {};
+  for (const p of [...fonte].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"))) {
+    saida[PYRO.normalizarTexto(p.name)] ??= p.name;
+  }
+  return saida;
+};
+
 PYRO.alvosEfeito = {
   atributos: {
     label: "PYRO.Efeitos.Cat.atributos",
@@ -1382,6 +1398,20 @@ PYRO.alvosEfeito = {
       "system.bloqueioMultResultado": "PYRO.Efeitos.Alvo.bloqueioResultado",
       "system.esquivaMultResultado": "PYRO.Efeitos.Alvo.esquivaResultado"
     }
+  },
+  /*
+   * Perícias: um bônus fixo ou vantagens nos testes daquela perícia. Perícia
+   * é item, não campo do ator, então a linha vai para as flags e cada teste
+   * a lê na hora de rolar (ver ajustesDePericia). Valor negativo pesa
+   * contra: -2 tira do total, e vantagem negativa vira desvantagem.
+   */
+  periciaBonus: {
+    label: "PYRO.Efeitos.Cat.periciaBonus",
+    alvos: alvosDePericia
+  },
+  periciaVantagem: {
+    label: "PYRO.Efeitos.Cat.periciaVantagem",
+    alvos: alvosDePericia
   },
   condicao: {
     label: "PYRO.Efeitos.Cat.condicao",

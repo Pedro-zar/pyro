@@ -9,10 +9,13 @@ import { degrau } from "../dados.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
-/** Os alvos de uma categoria; a lista de Custo é função (ver config.mjs). */
-const alvosDaCategoria = categoria => {
+/**
+ * Os alvos de uma categoria; Custo e Perícias são função (ver config.mjs).
+ * O ator entra porque a lista de perícias é a da ficha de quem recebe.
+ */
+const alvosDaCategoria = (categoria, ator = null) => {
   const alvos = PYRO.alvosEfeito[categoria]?.alvos;
-  return (typeof alvos === "function" ? alvos() : alvos) ?? {};
+  return (typeof alvos === "function" ? alvos(ator) : alvos) ?? {};
 };
 
 /**
@@ -39,7 +42,7 @@ const TIPOS_RESTRINGIVEIS = ["arma", "equipamento", "consumivel", "habilidade", 
  * é um campo do ator, e sim uma rolagem, um custo ou metros de alcance que o
  * sistema lê das flags na hora de usar o item (ver efeitos.mjs).
  */
-const CATEGORIAS_EM_FLAG = ["condicao", "dano", "multDano", "custo", "alcance"];
+const CATEGORIAS_EM_FLAG = ["condicao", "dano", "multDano", "custo", "alcance", "periciaBonus", "periciaVantagem"];
 
 /**
  * Prioridade que o sistema sempre deu às mudanças de campo. A ordem escrita
@@ -57,10 +60,16 @@ const PRIORIDADE_BASE = 20;
 const ordemDaLinha = (escrita, guardada) =>
   Math.round(Number(escrita === undefined ? guardada : escrita)) || 0;
 
+/** A linha é de perícia (bônus ou vantagem)? As duas guardam a mesma flag. */
+const ehCategoriaDePericia = categoria =>
+  categoria === "periciaBonus" || categoria === "periciaVantagem";
+
 /** Modos que uma categoria aceita na coluna de modo. */
 const modosDaCategoria = categoria => {
   if (categoria === "custo") return PYRO.modosDeCusto;
   if (categoria === "alcance") return PYRO.modosDeAlcance;
+  // Perícia só soma: a linha nem mostra a coluna, e o modo fica "add".
+  if (ehCategoriaDePericia(categoria)) return { add: PYRO.modosEfeito.add };
   return PYRO.modosEfeito;
 };
 
@@ -128,6 +137,12 @@ export function estadoDeEfeito(efeito) {
       categoria: "custo", alvo: c.chave,
       modo: c.modo === "multiply" ? "multiply" : "add", valor: String(c.valor ?? ""),
       ordem: Math.round(Number(c.ordem)) || 0
+    });
+  }
+  for (const p of flags.pericias ?? []) {
+    mudancas.push({
+      categoria: p.tipo === "vantagem" ? "periciaVantagem" : "periciaBonus",
+      alvo: p.nome ?? "", modo: "add", valor: String(p.valor ?? ""), ordem: 0
     });
   }
   for (const ch of efeito.system?.changes ?? []) {
@@ -473,7 +488,11 @@ export class ConstrutorEfeitoApp extends HandlebarsApplicationMixin(ApplicationV
       // mudanças de campo.
       ehCusto: m.categoria === "custo",
       ehCustoMult: m.categoria === "custo" && m.modo === "multiply",
-      alvos: alvosDaCategoria(m.categoria)
+      // Perícia não tem modo nem ordem: um número com sinal, e acabou.
+      ehPericia: ehCategoriaDePericia(m.categoria),
+      ehPericiaVantagem: m.categoria === "periciaVantagem",
+      semOrdem: m.categoria === "condicao" || ehCategoriaDePericia(m.categoria),
+      alvos: this.#alvosDaLinha(m)
     }));
     return context;
   }
@@ -492,7 +511,7 @@ export class ConstrutorEfeitoApp extends HandlebarsApplicationMixin(ApplicationV
         const i = Number(alvo.closest("[data-index]").dataset.index);
         this.#capturar();
         this.mudancas[i].categoria = alvo.value;
-        this.mudancas[i].alvo = Object.keys(alvosDaCategoria(alvo.value))[0] ?? "";
+        this.mudancas[i].alvo = Object.keys(alvosDaCategoria(alvo.value, this.#ator))[0] ?? "";
         /*
          * Custo e Alcance só aceitam somar e multiplicar. Uma linha que vinha
          * de "substituir" ficaria com um modo que a lista nova não tem, e a
@@ -545,6 +564,17 @@ export class ConstrutorEfeitoApp extends HandlebarsApplicationMixin(ApplicationV
       this.#capturar();
       this.#atualizarPrevia(Number(linha.dataset.index));
     });
+  }
+
+  /**
+   * Os alvos da linha, com o que ela já guarda preservado: uma perícia que
+   * saiu da ficha some do select, e sem esta rede o próximo salvar trocaria
+   * o alvo da linha em silêncio pelo primeiro da lista.
+   */
+  #alvosDaLinha(m) {
+    const alvos = alvosDaCategoria(m.categoria, this.#ator);
+    if (m.alvo && !(m.alvo in alvos)) return { [m.alvo]: m.alvo, ...alvos };
+    return alvos;
   }
 
   /** Reescreve a coluna de prévia de uma linha com o que está no formulário. */
@@ -711,6 +741,18 @@ export class ConstrutorEfeitoApp extends HandlebarsApplicationMixin(ApplicationV
         modo: m.modo === "multiply" ? "multiply" : "add",
         ordem: Math.round(Number(m.ordem)) || 0
       }));
+    /*
+     * Perícia também é flag, não change: perícia é item, e quem soma o bônus
+     * e as vantagens é cada teste, na hora de rolar (ver ajustesDePericia).
+     * O alvo guarda o nome normalizado, que sobrevive à cópia entre fichas.
+     */
+    const pericias = this.mudancas
+      .filter(m => ehCategoriaDePericia(m.categoria) && m.alvo && ehMedida(m.valor))
+      .map(m => ({
+        nome: m.alvo,
+        tipo: m.categoria === "periciaVantagem" ? "vantagem" : "bonus",
+        valor: String(m.valor).trim()
+      }));
     const mudancas = this.mudancas
       .filter(m => !CATEGORIAS_EM_FLAG.includes(m.categoria) && m.alvo);
     // Níveis de exaustão: o campo numérico da linha Exausto vira a flag que a
@@ -764,6 +806,7 @@ export class ConstrutorEfeitoApp extends HandlebarsApplicationMixin(ApplicationV
         multsDano,
         custos,
         alcances,
+        pericias,
         alvosItem,
         ...(exaustao !== null ? { exaustao } : {})
       }),

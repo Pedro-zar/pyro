@@ -375,6 +375,45 @@ export function ajustesDeAtributo(actor, item) {
   return ajustes;
 }
 
+/**
+ * O que os efeitos dão aos testes de UMA perícia: bônus fixo e vantagens.
+ *
+ * A perícia é achada pelo nome normalizado, como em todo canto do sistema
+ * (ver periciaPorNome): o efeito segue valendo quando viaja para outra
+ * ficha, e vale também na sobrecarga e na mira, que são perícias. Vantagem
+ * negativa significa desvantagem — quem aplica soma cada sinal no campo
+ * certo do teste (ver aplicarEfeitosDePericia).
+ *
+ * @param {Actor} actor quem rola.
+ * @param {Item|string} pericia a perícia do teste, ou só o nome dela quando
+ *   ela ainda nem existe na ficha (a primeira sobrecarga, a primeira mira).
+ */
+export function ajustesDePericia(actor, pericia) {
+  const ehItem = !!pericia && typeof pericia === "object";
+  const nome = PYRO.normalizarTexto(ehItem ? pericia.name : pericia);
+  const saida = { bonus: 0, vantagem: 0, nomes: [] };
+  if (!nome) return saida;
+  // A restrição por item casa com a própria perícia: efeito preso a uma
+  // arma não entra num teste de Atletismo.
+  const itens = ehItem ? [pericia] : [];
+  for (const efeito of efeitosAtivos(actor)) {
+    if (!valeParaAlgum(efeito, itens)) continue;
+    for (const p of flagsDe(efeito)?.pericias ?? []) {
+      if (p?.nome !== nome) continue;
+      const valor = Number(resolverValorEfeito(p.valor, varsDoEfeito(efeito)));
+      if (!Number.isFinite(valor) || valor === 0) continue;
+      if (p.tipo === "vantagem") saida.vantagem += valor;
+      else saida.bonus += valor;
+      saida.nomes.push(efeito.name);
+    }
+  }
+  // Conta quebrada arredonda para baixo, como o resto do SRD.
+  saida.bonus = Math.floor(saida.bonus);
+  saida.vantagem = Math.floor(saida.vantagem);
+  saida.nomes = [...new Set(saida.nomes)];
+  return saida;
+}
+
 /** Efeitos de uso ativos de um ou mais itens, sem repetir o mesmo efeito. */
 export function efeitosDeUso(...itens) {
   const vistos = new Set();
@@ -639,7 +678,8 @@ export async function absorverExaustao(efeito) {
     || (flags.danos ?? []).length > 0
     || (flags.multsDano ?? []).length > 0
     || (flags.custos ?? []).length > 0
-    || (flags.alcances ?? []).length > 0;
+    || (flags.alcances ?? []).length > 0
+    || (flags.pericias ?? []).length > 0;
   if (fazMaisAlgumaCoisa) await efeito.update({ statuses, ...apagarExaustao(efeito) });
   else await efeito.delete();
 

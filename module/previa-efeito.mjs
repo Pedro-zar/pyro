@@ -14,7 +14,7 @@ import { degrau } from "./dados.mjs";
 const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /** Categorias que o sistema lê das flags em vez de virar campo da ficha. */
-const EM_FLAG = ["condicao", "dano", "multDano", "custo", "alcance"];
+const EM_FLAG = ["condicao", "dano", "multDano", "custo", "alcance", "periciaBonus", "periciaVantagem"];
 
 const TEM_DADO = /\d*d\d/i;
 
