@@ -47,6 +47,35 @@ export function dadosDaBasica(chave) {
 }
 
 /**
+ * O ataque de mãos vazias que toda ficha nova traz: 1d8 de impacto, 2 ações
+ * e alcance 0 (o alcance do corpo entra sozinho, ver alcanceDaArma). É uma
+ * arma comum com a marca de desarmado, então o jogador edita os números e
+ * cria outros golpes (chute, mordida) pela área de desarmados do inventário.
+ */
+export function dadosDoDesarmado() {
+  return {
+    name: game.i18n.localize("PYRO.Item.Desarmado"),
+    type: "arma",
+    img: "icons/svg/combat.svg",
+    system: {
+      desarmado: true,
+      danos: [{ formula: "1d8", tipo: "impacto" }],
+      acoes: 2,
+      maos: 1,
+      alcanceMenor: 0,
+      alcanceMaximo: 0,
+      peso: 0,
+      custo: 0,
+      quantidade: 1
+    }
+  };
+}
+
+/** A lista de itens (em dados ou documentos) já tem um ataque desarmado? */
+export const temDesarmado = (itens = []) =>
+  itens.some(i => i?.type === "arma" && !!i.system?.desarmado);
+
+/**
  * Básicas que faltam numa lista de itens em forma de dados (a fonte do ator
  * antes de ele existir, ou os itens de um ator que já existe).
  */

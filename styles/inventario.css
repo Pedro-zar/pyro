@@ -64,7 +64,8 @@
 .inv-body-pes { grid-column:1; grid-row:6; }
 .inv-hands { display:flex; flex-wrap:wrap; gap:8px; }
 .inv-hand-state { padding:6px 10px; background:#a8926c18; border:1px solid #a8926c44; border-radius:5px; }
-.inv-toolbar .inv-add { width:30px; height:30px; padding:0; font-size:23px; line-height:1; }
+.inv-toolbar .inv-add, .inv-desarmados .inv-add { width:30px; height:30px; padding:0; font-size:23px; line-height:1; }
+.inv-desarmados .inv-add { align-self:center; }
 .inv-toggle { display:flex; gap:8px; align-items:center; cursor:pointer; position:relative; }
 .inv-toggle input { position:absolute; opacity:0; width:36px; height:20px; right:0; }
 .inv-toggle-track { width:36px; height:20px; border-radius:12px; background:#7775; border:1px solid #aaa5; pointer-events:none; }

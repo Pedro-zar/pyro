@@ -2,6 +2,7 @@ import { SYSTEM_ID } from './sistema.mjs';
 import { PONTOS, ROTULOS, fisico, invDe, localDe, formato, quantidade, filhos, pesoTotal, validarDestino, limitePilha, planoJuntar, grupoDe, maosDoAtor, armasDaBainha, carregado, escudo, aceitaBainha } from './inventario-regras.mjs';
 import { pontosDoAtor, contextoRegras, moverItem, empunharItem, dividirPilha, juntarPilhas, reconciliarPilha } from './inventario.mjs';
 import { pedirTransferencia, reconciliarTransferencias } from './inventario-transferencia.mjs';
+import { dadosDoDesarmado } from './tecnicas-basicas.mjs';
 
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const numero = n => Number(n ?? 0).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
@@ -75,12 +76,16 @@ function abrirMenuItem(sheet, item, evento) {
   const menu = document.createElement('div'); menu.className = 'inv-context'; menu.setAttribute('role','menu');
   // Nunca participar do layout flex do body do Foundry (que contém o chat).
   Object.assign(menu.style, { position: 'fixed', zIndex: '100000', margin: '0', width: '230px', maxHeight: '80vh', overflowY: 'auto' });
-  const destinos = destinosEquipar(sheet.actor, item);
-  const acoes = sheet.actor.isOwner ? [['usar','Usar / Atacar'],['editar','Abrir ficha'],
+  // Desarmado é parte do corpo: não se guarda, não se equipa, não se
+  // transfere. O menu dele fica só com o que faz sentido.
+  const desarmado = item.type === 'arma' && item.system?.desarmado;
+  const destinos = desarmado ? [] : destinosEquipar(sheet.actor, item);
+  const acoes = sheet.actor.isOwner ? (desarmado ? [['usar','Usar / Atacar'],['editar','Abrir ficha'],
+    ['favorito',item.getFlag(SYSTEM_ID,'favorito')?'Desfavoritar':'Favoritar']] : [['usar','Usar / Atacar'],['editar','Abrir ficha'],
     ...destinos.map(l => [`equipar:${l.ponto}`, destinos.length === 1 ? 'Equipar' : `Equipar (${ROTULOS[l.ponto]})`]),
     ['empunhar',invDe(item).empunhada?.length?'Liberar mãos':'Empunhar'],['favorito',item.getFlag(SYSTEM_ID,'favorito')?'Desfavoritar':'Favoritar'],
     ...(quantidade(item) > 1 && limitePilha(item) > 1 ? [['dividir','Dividir pilha']] : []),
-    ['separar','Separar da carga'],['transferir','Transferir'],['cena','Colocar na cena']] : [];
+    ['separar','Separar da carga'],['transferir','Transferir'],['cena','Colocar na cena']]) : [];
   if (sheet.actor.isOwner) acoes.push(['apagar', 'Apagar']);
   menu.innerHTML = acoes.map(([k,n])=>`<button type="button" role="menuitem" data-menu-action="${k}">${n}</button>`).join('');
   document.body.append(menu);
@@ -148,6 +153,12 @@ function tile(i, estilo = '') {
   return `<button type="button" class="inv-item" draggable="true" data-inv-item="${i.id}" data-inv-action="item" data-inv-id="${i.id}" style="${estilo}" title="${esc(`${i.name} — ${f.linhas}×${f.colunas} — ${numero((i.system.peso ?? 0) * quantidade(i))} kg`)}">
     <img src="${esc(i.img)}" alt=""><span>${esc(i.name)}</span>${limitePilha(i) > 1 ? `<small>${quantidade(i)}/${limitePilha(i)}</small>` : ''}</button>`;
 }
+function tileDesarmado(i) {
+  const danos = (i.system.danos ?? []).filter(d => d.formula?.trim()).map(d => d.formula).join(' + ');
+  const detalhe = [danos || null, `${i.system.acoes ?? 2} ações`, `alcance ${i.system.alcanceMenor ?? 0}m`].filter(Boolean).join(' — ');
+  return `<button type="button" class="inv-item inv-desarmado" data-inv-item="${i.id}" data-inv-action="item" data-inv-id="${i.id}" title="${esc(`${i.name} — ${detalhe}`)}">
+    <img src="${esc(i.img)}" alt=""><span>${esc(i.name)}</span><small>${esc(detalhe)}</small></button>`;
+}
 function gradeHTML(actor, id, nome, linhas, colunas) {
   if (!linhas || !colunas) return `<p>${esc(nome)}: configure as dimensões internas.</p>`;
   const lista = [...actor.items].filter(i => fisico(i) && localDe(i).tipo === 'grade' && localDe(i).recipiente === id && quantidade(i));
@@ -189,6 +200,7 @@ export function htmlInventario(actor, organizar = false) {
     ${actor.type === 'recipiente' ? '' : gradeHTML(actor, 'pessoal', 'Inventário pessoal', pessoal.linhas, pessoal.colunas)}
     ${recipientes.map(i => gradeHTML(actor, i.id, i.name, invDe(i).internasLinhas, invDe(i).internasColunas)).join('')}
     </div>${separados.length ? `<section class="inv-container"><h3>Fora da carga</h3><div class="inv-list">${separados.map(i => tile(i)).join('')}</div><p>Conteúdo preservado. Use Mover no menu do item.</p></section>` : ''}
+    ${actor.type === 'recipiente' ? '' : `<section class="inv-container inv-desarmados"><h3>Ataques desarmados</h3><div class="inv-list">${[...actor.items].filter(i => i.type === 'arma' && i.system?.desarmado).sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)).map(tileDesarmado).join('')}<button type="button" class="inv-add" data-inv-action="novoDesarmado" title="Criar ataque desarmado" aria-label="Criar ataque desarmado">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>`}
     <p class="inv-help">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>
   </div>`;
 }
@@ -282,6 +294,13 @@ async function acaoGeral(sheet, acao, id) {
   if (!actor.isOwner) throw Error('Você não pode editar este inventário.');
   if (acao === 'adicionar') {
     return acaoGeral(sheet, 'novo');
+  }
+  if (acao === 'novoDesarmado') {
+    // Nasce com o padrão (1d8 de impacto, 2 ações, alcance 0) e já abre
+    // para o jogador renomear: um segundo golpe quase sempre é outra coisa.
+    const [novo] = await actor.createEmbeddedDocuments('Item', [dadosDoDesarmado()]);
+    novo?.sheet.render(true);
+    return;
   }
   if (acao === 'novo') {
     const f = await formulario('Novo item', `<label>Nome<input name="nome" required></label><label>Tipo<select name="tipo">${opcoes([['equipamento', 'Equipamento'], ['arma', 'Arma'], ['consumivel', 'Consumível'], ['artefato', 'Artefato'], ['recipiente', 'Recipiente']], '')}</select></label>`);

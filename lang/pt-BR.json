@@ -1139,7 +1139,7 @@
   "PYRO.Mira.Desvio": "O tiro foi para {hora} graus, a {metros}m do alvo.",
   "PYRO.Mira.DesvioDica": "Conte em sentido horário a partir de além do alvo: 1 é atrás dele, 7 à frente. O que estiver no ponto vira o novo alvo.",
   "PYRO.Item.Desarmado": "Ataque desarmado",
-  "PYRO.Item.DesarmadoDica": "Soco, chute, mordida. As técnicas usam esta marca para exigir \"só desarmado\" na especificidade.",
+  "PYRO.Item.DesarmadoDica": "",
   "PYRO.Item.ClasseArma": "Classe da arma",
   "PYRO.Item.ClasseArmaDica": "Espadas, lanças, arcos. É o que a especificidade Tipo das técnicas exige. A lista fica nas configurações do sistema.",
   "PYRO.Item.SemClasse": "Sem classe",

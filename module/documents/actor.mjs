@@ -34,7 +34,7 @@ import {
   dadosDePrazo, UNIDADE_PADRAO, contaEmTurnos, daUnidade, turnosDe
 } from "../duracao.mjs";
 import { donosDe, temDonoJogador, executarTecnica } from "../tecnica.mjs";
-import { basicasQueFaltam, dadosDaBasica, tecnicaBasica } from "../tecnicas-basicas.mjs";
+import { basicasQueFaltam, dadosDaBasica, tecnicaBasica, dadosDoDesarmado, temDesarmado, TIPOS_COM_BASICAS } from "../tecnicas-basicas.mjs";
 import { multRecuperacaoDoAtor, comDensidade } from "../regioes.mjs";
 import {
   camposDaReacao, ligarCamposDeDano, lerDanoRecebido, htmlContaDoDano, htmlDanoRestante
@@ -59,6 +59,16 @@ export class PyroActor extends Actor {
     const faltam = basicasQueFaltam(this.type, this._source.items ?? []);
     if (faltam.length) {
       this.updateSource({ items: [...(this._source.items ?? []), ...faltam.map(dadosDaBasica)] });
+    }
+
+    /*
+     * Todo lutador nasce com um golpe de mãos vazias, pelo mesmo caminho das
+     * básicas. Só na criação: ficha copiada ou vinda de compêndio que já tem
+     * um desarmado não ganha outro, e quem apagou o seu de propósito não o
+     * vê voltar — as fichas antigas criam o delas pela área de desarmados.
+     */
+    if (TIPOS_COM_BASICAS.includes(this.type) && !temDesarmado(this._source.items ?? [])) {
+      this.updateSource({ items: [...(this._source.items ?? []), dadosDoDesarmado()] });
     }
 
     if (!["personagem", "npc"].includes(this.type) || data.prototypeToken?.actorLink !== undefined) return;
