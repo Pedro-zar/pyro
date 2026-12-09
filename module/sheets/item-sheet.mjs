@@ -127,7 +127,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         { id: "descricao", icon: "fa-solid fa-align-left" },
         { id: "funcionamento", icon: "fa-solid fa-sliders" },
         { id: "efeitos", icon: "fa-solid fa-bolt" },
-        // Só nasce em Caminho que concede recurso; ver #recursosDoCaminho.
+        // Só nasce em Caminho ou habilidade que concede recurso; ver #recursosDoItem.
         { id: "recursos", icon: "fa-solid fa-droplet" },
         // Só nasce em habilidade com a escala ligada; ver _prepareTabs.
         { id: "escala", icon: "fa-solid fa-chart-line" },
@@ -140,26 +140,43 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   };
 
   /**
-   * Recursos que este Caminho concede, com a fórmula e a habilidade de nível
-   * de cada um. Vazio em qualquer outro item — é o que decide se a aba existe.
+   * Recursos que este Caminho ou esta habilidade concede, com a fórmula e a
+   * habilidade de nível de cada um. Vazio em qualquer outro item — é o que
+   * decide se a aba existe.
    */
-  #recursosDoCaminho() {
+  #recursosDoItem() {
     const item = this.item;
-    if (item.type !== "caminho") return [];
+    if (!["caminho", "habilidade"].includes(item.type)) return [];
     const actor = item.actor;
-    const daFicha = actor?.items.filter(i =>
-      i.type === "habilidade" && i.system.caminho === item.id) ?? [];
+    const ehHabilidade = item.type === "habilidade";
+    // No Caminho, as habilidades dele. Na habilidade, qualquer uma da ficha:
+    // ela não tem Caminho próprio que diga quais servem.
+    const daFicha = actor?.items.filter(i => i.type === "habilidade"
+      && (ehHabilidade || i.system.caminho === item.id)) ?? [];
 
     /*
      * Mana e energia entram junto dos recursos de raça: o Caminho que usa
      * magia configura a fórmula do máximo de mana (e o de feitiçaria, a de
-     * energia) do mesmo jeito que o do elfo configura a Energia Natural.
+     * energia) do mesmo jeito que o do elfo configura a Energia Natural. Na
+     * habilidade, são os recursos marcados em "Concede recurso".
      */
-    const chaves = [
-      ...(item.system.usaMagia ? ["mana"] : []),
-      ...(item.system.usaFeiticaria ? ["energia"] : []),
-      ...(item.system.recursos ?? []).filter(chave => PYRO.recursosCustom?.[chave])
-    ];
+    const chaves = ehHabilidade
+      ? (item.system.recursos ?? []).filter(chave =>
+        ["mana", "energia"].includes(chave) || PYRO.recursosCustom?.[chave])
+      : [
+        ...(item.system.usaMagia ? ["mana"] : []),
+        ...(item.system.usaFeiticaria ? ["energia"] : []),
+        ...(item.system.recursos ?? []).filter(chave => PYRO.recursosCustom?.[chave])
+      ];
+    /*
+     * Um Caminho da ficha que concede a mesma barra manda nela (ver
+     * actor-data), e a aba da habilidade avisa: a fórmula escrita aqui não
+     * vale enquanto ele existir.
+     */
+    const caminhoManda = chave => ehHabilidade && !!actor?.items.some(c => c.type === "caminho" && (
+      chave === "mana" ? c.system.usaMagia
+        : chave === "energia" ? c.system.usaFeiticaria
+          : (c.system.recursos ?? []).includes(chave)));
     return chaves
       .map(chave => {
         const cfg = PYRO.recursosCustom?.[chave];
@@ -173,8 +190,13 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
           chave,
           nome: game.i18n.localize(cfg?.label ?? `PYRO.Recursos.${chave}`),
           formula: conf.propria ? conf.formula : "",
-          padrao: cfg?.formula ?? PYRO.formulasRecursoBase?.[chave] ?? "",
+          padrao: cfg?.formula ?? PYRO.recursosBase?.[chave]?.formula ?? "",
           habilidadeId: conf.habilidadeId,
+          // Sem escolha, o Caminho usa a habilidade base dele, e a habilidade
+          // usa o próprio nível (ver nivelDoRecurso).
+          semHabilidade: game.i18n.localize(ehHabilidade
+            ? "PYRO.Recurso.EstaHabilidade" : "PYRO.Recurso.SemHabilidade"),
+          caminhoManda: caminhoManda(chave),
           // Fora de uma ficha não há habilidade nenhuma para apontar, e o
           // select nem aparece (ver o template).
           temHabilidades: !!actor,
@@ -191,7 +213,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * A aba de recursos só existe no Caminho que concede algum.
+   * A aba de recursos só existe no Caminho ou na habilidade que concede algum.
    *
    * A parte continua sendo renderizada mesmo sem recurso nenhum: tirá-la da
    * lista de partes não a apaga do DOM, e a seção velha continuaria mandando
@@ -222,7 +244,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       }
     }
 
-    const recursos = this.#recursosDoCaminho();
+    const recursos = this.#recursosDoItem();
     if (!recursos.length) {
       delete tabs.recursos;
       // Aba ativa que deixou de existir (o recurso saiu da raça) deixaria a
@@ -318,6 +340,9 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       const dono = actor.items.get(sys.caminho);
       const temRecurso = (dono?.system.recursos ?? []).some(r => PYRO.recursosCustom?.[r]);
       if (temRecurso) rotuloAbaCaminho = rotuloCurtoDoCaminho(dono);
+      // O recurso que veio de uma habilidade não tem Caminho dono: a aba é a
+      // do personagem, e qualquer habilidade dele pode morar lá.
+      else if (actor.system.temAbaCaminho) rotuloAbaCaminho = actor.system.abaCaminhoLabel;
     }
 
     /* --- Caminho racial: só o primeiro define o tamanho ------------------- */
@@ -413,6 +438,18 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         label: game.i18n.localize(cfg.label),
         marcado: (sys.recursos ?? []).includes(chave)
       })),
+      /*
+       * As barras que uma habilidade pode dar: mana, energia e as de raça.
+       * PV, estamina e vontade todo personagem já tem.
+       */
+      recursosHabilidadeOpts: item.type !== "habilidade" ? [] : [
+        ["mana", "PYRO.Recursos.mana"], ["energia", "PYRO.Recursos.energia"],
+        ...Object.entries(PYRO.recursosCustom ?? {}).map(([chave, cfg]) => [chave, cfg.label])
+      ].map(([chave, label]) => ({
+        chave,
+        label: game.i18n.localize(label),
+        marcado: (sys.recursos ?? []).includes(chave)
+      })),
       tipoCustoOpts: PYRO.tiposCusto,
       // Unidades do prazo da transformação; as mesmas do construtor de efeito,
       // porque é o mesmo relógio que conta as duas coisas.
@@ -473,7 +510,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         : null,
       // Atributo com que se resiste à magia desta runa (ver RunaData.resistencias).
       atributosResistencia: ehElemento ? PYRO.atributos : null,
-      recursosDoCaminho: this.#recursosDoCaminho(),
+      recursosDoItem: this.#recursosDoItem(),
       escalaAtiva: this.#temEscala(),
       // Só a habilidade ativável é usada, e é nela que a escala faz sentido.
       podeEscalar: item.type === "habilidade" && sys.categoria === "ativavel",
@@ -947,7 +984,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       }));
     }
 
-    if (this.item.type === "caminho" && sys.recursos && !Array.isArray(sys.recursos)) {
+    if (["caminho", "habilidade"].includes(this.item.type) && sys.recursos && !Array.isArray(sys.recursos)) {
       // Checkboxes chegam como { chave: true/false }.
       sys.recursos = Object.entries(sys.recursos).filter(([, v]) => v).map(([k]) => k);
     }
@@ -957,7 +994,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       sys.atributos = Object.entries(sys.atributos).filter(([, v]) => v).map(([k]) => k);
     }
 
-    if (this.item.type === "caminho" && sys.recursosConfig && !Array.isArray(sys.recursosConfig)) {
+    if (["caminho", "habilidade"].includes(this.item.type) && sys.recursosConfig && !Array.isArray(sys.recursosConfig)) {
       /*
        * Os campos vêm indexados pela chave do recurso; o schema guarda lista.
        * O que já estava gravado e não apareceu na tela — recurso que o mestre

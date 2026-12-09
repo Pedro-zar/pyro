@@ -473,41 +473,62 @@ PYRO.custoIntencao = N => (N * (N + 1)) / 2;
 /* -------------------------------------------------------------------------- */
 
 /**
- * Recursos personalizados de raça/classe, além de PV, Estamina, Mana, Energia
- * e Vontade.
+ * Os cinco recursos que toda ficha tem. O mestre reescreve as duas fórmulas de
+ * cada um nas configurações, e estas são o ponto de partida:
  *
- * O máximo é uma fórmula, com os mesmos atalhos das fichas ([SAB], [NVL] e os
- * degraus de nível) — o Caminho que concede o recurso herda esta fórmula e
- * pode reescrevê-la. O total ainda recebe os +10% por patamar de Determinação,
- * como os outros recursos. recAtributo/recPorPonto definem a recuperação por
- * cena (vazio = não recupera).
+ *   formula      o máximo. [VIDAVIG] é a vida por VIG do tamanho (SRD 2.6),
+ *                que é o que separa o PV de um Enorme do de um Médio.
+ *   recuperacao  quanto volta a cada cena. [MAX] é o máximo do próprio
+ *                recurso, e é assim que a estamina enche inteira.
  *
- * A Energia Natural ainda não tem regra no SRD: soma a DET como a energia,
- * e na DET 1 dá o SAB x 5 de antes.
+ * Os efeitos de "PV por VIG" e "Estamina por VIG" e o bônus de máximo somam
+ * por fora da fórmula: um efeito não pode sumir porque a mesa reescreveu a
+ * conta. Mana e energia ainda podem ser reescritas pelo Caminho que concede o
+ * poder, e lá [NVL] é o nível da habilidade apontada (a Conjuração Divina, sem
+ * escolha). Os números seguem o SRD 2.6 e 6.1. A energia ainda não tem regra
+ * lá: soma a DET como a mana.
  */
-/**
- * Fórmulas base do máximo de mana e energia. O Caminho que concede o poder
- * (magia/feitiçaria) pode reescrever a dele e apontar a habilidade cujo
- * nível alimenta [NVL], como um recurso de raça. Sem habilidade apontada,
- * [NVL] é o nível da habilidade base do Caminho (a Conjuração Divina).
- *
- * Mana segue o SRD 2.6. A energia ainda não tem regra lá: soma a DET do
- * mesmo jeito, e na DET 1 dá o mesmo PRE x 5 de antes.
- */
-PYRO.formulasRecursoBase = {
-  mana: "[SAB] * ([NVL] + [DET])",
-  energia: "[PRE] * (4 + [DET])"
+PYRO.recursosBasePadrao = {
+  pv:       { formula: "[VIG] * ([VIDAVIG] + [DET])", recuperacao: "[VIG]" },
+  estamina: { formula: "[VIG] * (3 + [DET])",         recuperacao: "[MAX]" },
+  mana:     { formula: "[SAB] * ([NVL] + [DET])",     recuperacao: "[INT] / 2" },
+  energia:  { formula: "[PRE] * (4 + [DET])",         recuperacao: "[INT] / 2" },
+  vontade:  { formula: "[DET] * 5",                   recuperacao: "" }
 };
 
+PYRO.recursosBase = foundry.utils.deepClone(PYRO.recursosBasePadrao);
+
+/**
+ * Recursos de raça ou classe, além dos cinco do sistema. As duas fórmulas têm
+ * o mesmo sentido das deles, e a de máximo é o ponto de partida do Caminho que
+ * concede o recurso, que pode reescrevê-la.
+ *
+ * A Energia Natural ainda não tem regra no SRD: soma a DET como a energia.
+ */
 PYRO.recursosCustomPadrao = {
   energiaNatural: {
     label: "PYRO.Recursos.energiaNatural",
     formula: "[SAB] * (4 + [DET])",
-    recAtributo: "int", recPorPonto: 1
+    recuperacao: "[INT] / 2"
   }
 };
 
+/**
+ * De que o ar da região é feito para cada recurso, quando a densidade pesa na
+ * recuperação dele. Mana e os recursos de raça respiram a mana do ar, e a
+ * energia, a energia. Vida, estamina e vontade são do corpo e da cabeça: a
+ * região não mexe nelas.
+ */
+PYRO.arDoRecurso = chave => {
+  if (chave === "energia") return "energia";
+  if (chave === "mana" || PYRO.recursosCustom?.[chave]) return "mana";
+  return null;
+};
+
 PYRO.recursosCustom = foundry.utils.deepClone(PYRO.recursosCustomPadrao);
+
+/** O recurso de raça que dá o selo e o tema natural à ficha (ver tema.mjs). */
+PYRO.RECURSO_TEMA_NATURAL = "energiaNatural";
 
 /*
  * Reforço de magia: quem tem o recurso pode gastá-lo junto da conjuração,
@@ -1361,9 +1382,15 @@ PYRO.alvosEfeito = {
     alvos: Object.fromEntries(Object.entries(PYRO.atributos)
       .map(([k, label]) => [`system.atributos.${k}.bonus`, label]))
   },
+  /*
+   * Função, como a de Custo: os recursos de raça são configuração do mundo e
+   * entram aqui sozinhos, cada um com a linha de máximo dele, como os do
+   * sistema. Uma lista congelada no carregamento perderia o recurso que a
+   * mesa criou depois.
+   */
   recursos: {
     label: "PYRO.Efeitos.Cat.recursos",
-    alvos: {
+    alvos: () => ({
       "system.recursos.pv.bonus": "PYRO.Efeitos.Alvo.pvBonus",
       "system.pvPorVigBonus": "PYRO.Efeitos.Alvo.pvPorVigBonus",
       "system.recursos.estamina.bonus": "PYRO.Efeitos.Alvo.estaminaBonus",
@@ -1371,8 +1398,12 @@ PYRO.alvosEfeito = {
       "system.recursos.mana.bonus": "PYRO.Efeitos.Alvo.manaBonus",
       "system.recursos.energia.bonus": "PYRO.Efeitos.Alvo.energiaBonus",
       "system.recursos.vontade.bonus": "PYRO.Efeitos.Alvo.vontadeBonus",
+      ...Object.fromEntries(Object.entries(PYRO.recursosCustom ?? {}).map(([chave, cfg]) => [
+        `system.recursos.${chave}.bonus`,
+        game.i18n.format("PYRO.Efeitos.Alvo.recursoBonus", { nome: game.i18n.localize(cfg.label) })
+      ])),
       "system.regeneracao": "PYRO.Efeitos.Alvo.regeneracao"
-    }
+    })
   },
   defesasCategoria: {
     label: "PYRO.Efeitos.Cat.defesasCategoria",

@@ -1465,15 +1465,22 @@
 }
 .pyro .config-el-cab { display: flex; align-items: center; gap: 0.5rem; }
 .pyro .config-el-cab input { flex: 1; }
+/*
+ * O rótulo fica em cima do campo, e não ao lado: ao lado, o rótulo comia a
+ * linha e sobrava um campo de 4rem, onde nem um nome de tamanho cabia, quanto
+ * mais uma fórmula.
+ */
 .pyro .config-el-campos {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-  gap: 0.3rem 0.6rem; margin: 0.3rem 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.4rem 0.6rem; margin: 0.3rem 0;
 }
 .pyro .config-el-campos label {
-  display: grid; grid-template-columns: minmax(0, 1fr) 4rem;
-  align-items: center; gap: 4px; font-size: 0.65rem; text-transform: uppercase;
+  display: flex; flex-direction: column; align-items: stretch;
+  gap: 2px; font-size: 0.65rem; text-transform: uppercase;
 }
-.pyro .config-el-campos input, .pyro .config-el-campos select { width: 100%; min-width: 0; }
+.pyro .config-el-campos input, .pyro .config-el-campos select {
+  width: 100%; min-width: 0; font-size: 0.85rem; text-transform: none;
+}
 .pyro .config-elemento textarea { width: 100%; font-size: 0.78rem; }
 .pyro .config-rodape { display: flex; justify-content: flex-end; gap: 0.5rem; }
 
@@ -1492,8 +1499,13 @@
 .pyro .campo select { min-width: 6.5rem; }
 .pyro .campo.cresce { flex: 1; min-width: 10rem; }
 .pyro .campo.cresce input { width: 100%; }
-.pyro .config-el-campos label.largo { grid-column: span 2; }
+/* Fórmula e nome são texto comprido: o campo largo ocupa a linha inteira. */
+.pyro .config-el-campos label.largo { grid-column: 1 / -1; }
 .pyro .config-el-campos label.largo input { width: 100%; }
+/* Numa fórmula cada colchete e parêntese conta, e a fonte fixa os separa. */
+.pyro .config-el-campos input[name$=".formula"],
+.pyro .config-el-campos input[name$=".recuperacao"] { font-family: var(--font-mono, monospace); }
+.pyro .config-el-cab .config-recurso-nome { flex: 1; padding: 0 0.3rem; }
 
 /* ---------- Ajustes: construtor de efeitos e mira -------------------------- */
 

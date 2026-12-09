@@ -77,14 +77,14 @@ export function custoDeCaminhoNovo(actor, quantos) {
 }
 
 /**
- * Como um Caminho calcula um recurso que ele concede: a fórmula escrita nele,
- * ou a padrão do mundo enquanto ninguém a reescreveu, e a habilidade que dá o
- * nível para a fórmula.
+ * Como um Caminho (ou uma habilidade) calcula um recurso que concede: a
+ * fórmula escrita nele, ou a padrão do mundo enquanto ninguém a reescreveu, e
+ * a habilidade que dá o nível para a fórmula.
  */
 export function configDoRecurso(caminho, chave) {
   const gravado = (caminho?.system?.recursosConfig ?? []).find(r => r.chave === chave);
   const padrao = PYRO.recursosCustom?.[chave]?.formula
-    ?? PYRO.formulasRecursoBase?.[chave] ?? "";
+    ?? PYRO.recursosBase?.[chave]?.formula ?? "";
   return {
     formula: gravado?.formula?.trim() || padrao,
     habilidadeId: gravado?.habilidadeId ?? "",
@@ -95,12 +95,14 @@ export function configDoRecurso(caminho, chave) {
 
 /**
  * Nível que alimenta [NVL] na fórmula de um recurso: o da habilidade
- * escolhida, ou o da habilidade base do Caminho quando ninguém escolheu. A
- * mana do SRD sobe com a Conjuração Divina, que é a base do Caminho mágico.
+ * escolhida, ou, quando ninguém escolheu, o da habilidade base do Caminho (a
+ * mana do SRD sobe com a Conjuração Divina, base do Caminho mágico). Quando
+ * quem concede é uma habilidade, sem escolha vale o nível dela mesma.
  */
 export function nivelDoRecurso(actor, caminho, chave) {
   const { habilidadeId } = configDoRecurso(caminho, chave);
-  const habilidade = habilidadeId ? actor?.items?.get(habilidadeId) : habilidadeBase(actor, caminho);
+  const habilidade = habilidadeId ? actor?.items?.get(habilidadeId)
+    : caminho?.type === "habilidade" ? caminho : habilidadeBase(actor, caminho);
   return Number(habilidade?.system?.nivel) || 0;
 }
 
@@ -291,6 +293,20 @@ export class HabilidadeData extends BaseItemData {
     return {
       ...super.defineSchema(),
       caminho: str(""), // id do Caminho de origem ("geral" para habilidades gerais)
+      /*
+       * Barras de recurso que a habilidade dá a quem a tem: mana, energia ou
+       * um recurso de raça. É como a Conjuração Divina dá mana a quem não tem
+       * Caminho de magia, ou uma Fúria dá a barra dela a um guerreiro. Chave
+       * apagada do mundo continua guardada e só deixa de valer.
+       */
+      recursos: new fields.ArrayField(new fields.StringField({ required: true }), { initial: [] }),
+      // A fórmula e a habilidade de nível de cada recurso concedido, como no
+      // Caminho (ver configDoRecurso).
+      recursosConfig: new fields.ArrayField(new fields.SchemaField({
+        chave: str(""),
+        formula: str(""),
+        habilidadeId: str("")
+      })),
       // Passiva, ativável, postura ou transformação — organiza a lista da ficha
       // e, nas duas últimas, decide quando os efeitos da habilidade valem.
       categoria: str("ativavel", { choices: Object.keys(PYRO.categoriasHabilidade) }),

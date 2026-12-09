@@ -1648,36 +1648,32 @@ export class PyroActor extends Actor {
   }
 
   /**
-   * Início de cena: estamina cheia, +VIG de PV, +recuperação de mana.
+   * Início de cena: cada recurso recupera o que a fórmula de recuperação dele
+   * diz (ver PYRO.recursosBasePadrao). No padrão, estamina cheia, +VIG de PV e
+   * metade da INT de mana e energia.
    * `aviso: false` deixa o card para quem chamou: o descanso conta a cena
    * junto com o resto num card só.
    */
   async recuperarCena({ aviso = true } = {}) {
     const recursos = this.system.recursos;
-    const vig = this.system.atributos.vig.total;
     /*
-     * A densidade da região onde o token está multiplica a recuperação: em
-     * mana abundante recupera-se em dobro, sem mana nenhuma não se recupera.
-     * Os recursos de raça (a Energia Natural do elfo) respiram a mesma mana
-     * do ar, então seguem o fator dela.
+     * A densidade da região onde o token está multiplica a recuperação do que
+     * vem do ar: em mana abundante recupera-se em dobro, sem mana nenhuma não
+     * se recupera (ver PYRO.arDoRecurso). O que é do corpo não depende dela.
      */
-    const fMana = multRecuperacaoDoAtor(this, "mana");
-    const fEnergia = multRecuperacaoDoAtor(this, "energia");
-    const extras = {};
-    for (const chave of this.#recursosExtras()) {
+    const fatores = {
+      mana: multRecuperacaoDoAtor(this, "mana"),
+      energia: multRecuperacaoDoAtor(this, "energia")
+    };
+    const mudancas = {};
+    for (const chave of [...Object.keys(PYRO.recursosBase), ...this.#recursosExtras()]) {
       const rec = recursos[chave];
-      extras[`system.recursos.${chave}.value`] =
-        Math.min(rec.max, rec.value + comDensidade(rec.recuperacao ?? 0, fMana));
+      if (!rec?.recuperacao) continue;
+      const ar = PYRO.arDoRecurso(chave);
+      const ganho = ar ? comDensidade(rec.recuperacao, fatores[ar]) : rec.recuperacao;
+      if (ganho > 0) mudancas[`system.recursos.${chave}.value`] = Math.min(rec.max, rec.value + ganho);
     }
-    await this.update({
-      ...extras,
-      "system.recursos.estamina.value": recursos.estamina.max,
-      "system.recursos.pv.value": Math.min(recursos.pv.max, recursos.pv.value + vig),
-      "system.recursos.mana.value": Math.min(recursos.mana.max,
-        recursos.mana.value + comDensidade(recursos.mana.recuperacao, fMana)),
-      "system.recursos.energia.value": Math.min(recursos.energia.max,
-        recursos.energia.value + comDensidade(recursos.energia.recuperacao, fEnergia))
-    });
+    if (Object.keys(mudancas).length) await this.update(mudancas);
     if (!aviso) return null;
     return ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this }),

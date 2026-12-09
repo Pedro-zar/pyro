@@ -1,10 +1,11 @@
 {{!--
-  Um bloco por recurso que este Caminho concede. A fórmula nasce igual à do
-  mundo e pode ser reescrita aqui; [NVL] nela é o nível da habilidade escolhida
-  ao lado, que é como um recurso racial cresce junto com quem o usa.
+  Um bloco por recurso que este Caminho ou esta habilidade concede. A fórmula
+  nasce igual à do mundo e pode ser reescrita aqui; [NVL] nela é o nível da
+  habilidade escolhida ao lado, que é como um recurso cresce junto com quem o
+  usa.
 --}}
 <section class="tab {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
-  {{#each recursosDoCaminho as |r|}}
+  {{#each recursosDoItem as |r|}}
   <div class="bloco">
     <h4 class="titulo-secao">{{r.nome}}</h4>
     <div class="grade-campos">
@@ -14,12 +15,14 @@
       {{#if r.temHabilidades}}
       <label class="campo cresce"><span class="rotulo">{{localize "PYRO.Recurso.HabilidadeNivel"}}</span>
         <select name="system.recursosConfig.{{r.chave}}.habilidadeId">
-          <option value="">{{localize "PYRO.Recurso.SemHabilidade"}}</option>
+          <option value="">{{r.semHabilidade}}</option>
           {{selectOptions r.habilidades selected=r.habilidadeId}}
         </select></label>
       {{/if}}
     </div>
-    {{#if r.temValor}}
+    {{#if r.caminhoManda}}
+    <p class="pyro-aviso">{{localize "PYRO.Recurso.CaminhoManda"}}</p>
+    {{else if r.temValor}}
     <p class="pyro-nota">{{localize "PYRO.Recurso.ValorAtual"}}
       <strong class="numero">{{r.valor}}</strong></p>
     {{/if}}

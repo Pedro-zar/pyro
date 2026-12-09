@@ -10,6 +10,29 @@
               title="{{localize 'PYRO.Criar'}}"><i class="fa-solid fa-plus"></i></button>
     </header>
     <p class="pyro-nota">{{localize "PYRO.Config.RecursosDica"}}</p>
+    {{!-- Os cinco do sistema vêm primeiro e não saem da lista: a ficha tem um
+          lugar fixo para cada um. O nome deles é o do idioma, e por isso
+          aparece como texto. --}}
+    {{#each recursosBase as |rb|}}
+    <div class="config-elemento">
+      <div class="config-el-cab">
+        <code>{{rb.chave}}</code>
+        <span class="config-recurso-nome">{{rb.label}}</span>
+        <span class="pyro-nota">{{localize "PYRO.Config.RecursoDoSistema"}}</span>
+      </div>
+      <div class="config-el-campos">
+        <label class="largo"><span>{{localize "PYRO.Config.FormulaMax"}}</span>
+          <input type="text" name="base.{{rb.chave}}.formula" value="{{rb.formula}}"
+                 placeholder="{{rb.padrao}}" /></label>
+        <label class="largo"><span>{{localize "PYRO.Config.FormulaRec"}}</span>
+          <input type="text" name="base.{{rb.chave}}.recuperacao" value="{{rb.recuperacao}}"
+                 placeholder="{{localize 'PYRO.Config.SemRecuperacao'}}" /></label>
+      </div>
+      {{#if rb.doCaminho}}
+      <p class="pyro-nota">{{localize "PYRO.Config.RecursoDoCaminho"}}</p>
+      {{/if}}
+    </div>
+    {{/each}}
     {{#each recursos as |rc|}}
     <div class="config-elemento">
       <div class="config-el-cab">
@@ -21,13 +44,12 @@
       <div class="config-el-campos">
         {{!-- Fórmula padrão: cada Caminho que concede o recurso começa com ela
               e pode reescrever a sua na aba do próprio recurso. --}}
-        <label class="largo"><span>{{localize "PYRO.Item.Formula"}}</span>
+        <label class="largo"><span>{{localize "PYRO.Config.FormulaMax"}}</span>
           <input type="text" name="recurso.{{rc.chave}}.formula" value="{{rc.formula}}"
                  placeholder="[SAB] * 5" /></label>
-        <label><span>{{localize "PYRO.Config.AtributoRec"}}</span>
-          <select name="recurso.{{rc.chave}}.recAtributo">{{selectOptions @root.atributosOpcionais selected=rc.recAtributo}}</select></label>
-        <label><span>{{localize "PYRO.Config.RecPorPonto"}}</span>
-          <input type="number" step="any" name="recurso.{{rc.chave}}.recPorPonto" value="{{rc.recPorPonto}}" /></label>
+        <label class="largo"><span>{{localize "PYRO.Config.FormulaRec"}}</span>
+          <input type="text" name="recurso.{{rc.chave}}.recuperacao" value="{{rc.recuperacao}}"
+                 placeholder="{{localize 'PYRO.Config.SemRecuperacao'}}" /></label>
       </div>
     </div>
     {{/each}}

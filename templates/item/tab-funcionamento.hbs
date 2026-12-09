@@ -148,6 +148,19 @@
       <div class="campo"><span class="rotulo">{{localize "PYRO.Item.CustoXp"}}</span>
         <span class="valor-texto numero">{{#if system.ehBase}}{{localize "PYRO.Item.BaseTag"}}{{else}}{{system.custoXp}}{{/if}}</span></div>
     </div>
+    {{!-- Barras que a habilidade dá a quem a tem. O [NVL] da fórmula do
+          recurso passa a ser o nível desta habilidade, salvo quando um
+          Caminho também concede a mesma barra. --}}
+    <div class="campos-check">
+      <span class="rotulo-check">{{localize "PYRO.Item.ConcedeRecurso"}}</span>
+      {{#each recursosHabilidadeOpts as |r|}}
+      <label class="check-linha">
+        <input type="checkbox" name="system.recursos.{{r.chave}}" {{checked r.marcado}} />
+        <span>{{r.label}}</span>
+      </label>
+      {{/each}}
+    </div>
+    {{pyroDica "PYRO.Item.ConcedeRecursoDica"}}
   </div>
 
   {{!-- Nível (SRD §3): o SRD ainda não fechou como ele sobe, então é editado

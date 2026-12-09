@@ -325,32 +325,56 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
 
     /* --- Recursos --------------------------------------------------------- */
     const recursos = this.recursos;
-    // A DET soma por ponto de VIG (SRD 2.6): PV = VIG x (vida do tamanho +
-    // DET) e Estamina = VIG x (3 + DET), além dos bônus de efeitos.
-    const vidaPorVig = PYRO.vidaPorVigTamanho(this.tamanho, this.tamanhoExato);
-    recursos.pv.max = atributos.vig.total * (vidaPorVig + det + this.pvPorVigBonus) + recursos.pv.bonus;
-    recursos.estamina.max = atributos.vig.total * (3 + det + this.estaminaPorVigBonus) + recursos.estamina.bonus;
     /*
-     * Mana e energia saem de fórmula, como um recurso de raça: o Caminho de
-     * magia (ou feitiçaria) pode reescrever a do mundo na aba de recursos e
-     * apontar a habilidade cujo nível alimenta [NVL]. Sem caminho ou sem
-     * fórmula própria, vale a base (ver PYRO.formulasRecursoBase).
+     * Todo recurso sai de duas fórmulas: o máximo e a recuperação por cena
+     * (ver PYRO.recursosBasePadrao). Os dados são os de uma rolagem da ficha,
+     * mais a vida por VIG do tamanho e o [NVL] de quem dá o recurso.
+     *
+     * O Caminho de magia (ou feitiçaria) ainda pode reescrever o máximo da
+     * mana (ou da energia) e apontar a habilidade de [NVL], como um recurso de
+     * raça. PV, estamina e vontade não têm dono, e vale a fórmula do mundo.
      */
-    const daFormula = this.parent.getRollData();
-    const maxDeFormula = (chave, dono) => {
-      const { formula } = configDoRecurso(dono, chave);
-      return Math.floor(calcularFormula(formula, {
-        ...daFormula, nvl: nivelDoRecurso(this.parent, dono, chave)
-      }));
+    const daFormula = {
+      ...this.parent.getRollData(),
+      vidavig: PYRO.vidaPorVigTamanho(this.tamanho, this.tamanhoExato)
     };
-    recursos.mana.max = maxDeFormula("mana",
-      caminhos.find(c => c.system.usaMagia) ?? null) + recursos.mana.bonus;
-    // Mana e energia voltam metade da INT por cena (SRD 6.1).
-    recursos.mana.recuperacao = Math.floor(atributos.int.total / 2);
-    recursos.energia.max = maxDeFormula("energia",
-      caminhos.find(c => c.system.usaFeiticaria) ?? null) + recursos.energia.bonus;
-    recursos.energia.recuperacao = Math.floor(atributos.int.total / 2);
-    recursos.vontade.max = det * 5 + recursos.vontade.bonus;
+    const vig = atributos.vig.total;
+    /*
+     * Uma habilidade também concede recurso, e então é ela a dona: a fórmula
+     * e a habilidade de nível saem da aba de recursos dela, como num Caminho
+     * (ver configDoRecurso). Um Caminho que concede a mesma barra tem a
+     * preferência. Com duas habilidades dando a mesma barra, manda a de nível
+     * maior.
+     */
+    const habilidades = this.parent.items.filter(i => i.type === "habilidade");
+    // A habilidade dá a barra como se desse a característica inteira: mana
+    // é ser mago, energia é ser feiticeiro (ver temMagia mais abaixo).
+    const daHabilidade = chave => habilidades.some(h => (h.system.recursos ?? []).includes(chave));
+    const habilidadeDona = chave => habilidades
+      .filter(h => (h.system.recursos ?? []).includes(chave))
+      .sort((a, b) => (Number(b.system.nivel) || 0) - (Number(a.system.nivel) || 0))[0] ?? null;
+    const prepararRecurso = (chave, caminhoDono, { recuperacao = "", porVig = 0 } = {}) => {
+      const rec = recursos[chave];
+      const dono = caminhoDono ?? habilidadeDona(chave);
+      const dados = { ...daFormula, nvl: nivelDoRecurso(this.parent, dono, chave) };
+      /*
+       * O "por VIG" dos efeitos e o bônus de máximo somam por fora: a mesa que
+       * reescreve a conta do PV não apaga o anel que dá +1 de vida por VIG.
+       */
+      rec.max = Math.floor(calcularFormula(configDoRecurso(dono, chave).formula, dados))
+        + vig * porVig + rec.bonus;
+      // A recuperação lê o máximo já pronto, para "[MAX]" encher o recurso.
+      rec.recuperacao = Math.max(0,
+        Math.floor(calcularFormula(recuperacao, { ...dados, max: rec.max })));
+    };
+    const doSistema = PYRO.recursosBase ?? {};
+    prepararRecurso("pv", null, { recuperacao: doSistema.pv?.recuperacao, porVig: this.pvPorVigBonus });
+    prepararRecurso("estamina", null, { recuperacao: doSistema.estamina?.recuperacao, porVig: this.estaminaPorVigBonus });
+    prepararRecurso("mana", caminhos.find(c => c.system.usaMagia) ?? null,
+      { recuperacao: doSistema.mana?.recuperacao });
+    prepararRecurso("energia", caminhos.find(c => c.system.usaFeiticaria) ?? null,
+      { recuperacao: doSistema.energia?.recuperacao });
+    prepararRecurso("vontade", null, { recuperacao: doSistema.vontade?.recuperacao });
 
     /*
      * Ensanguentado abaixo da metade da vida, Machucado abaixo de um quarto
@@ -374,27 +398,23 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
      * partida. [NVL] na fórmula é o nível da habilidade apontada lá.
      */
     for (const [chave, cfg] of Object.entries(PYRO.recursosCustom ?? {})) {
-      const rec = recursos[chave];
-      if (!rec) continue;
+      if (!recursos[chave]) continue;
       const dono = caminhos.find(c => (c.system.recursos ?? []).includes(chave));
-      const { formula } = configDoRecurso(dono, chave);
-      const bruto = calcularFormula(formula, {
-        ...daFormula, nvl: nivelDoRecurso(this.parent, dono, chave)
-      });
-      rec.max = Math.floor(bruto) + rec.bonus;
-      const attrRec = atributos[cfg.recAtributo]?.total;
-      rec.recuperacao = attrRec
-        ? Math.floor((attrRec * (cfg.recPorPonto ?? 0)) / 2) : 0;
+      prepararRecurso(chave, dono ?? null, { recuperacao: cfg.recuperacao });
     }
 
     /* --- Caminhos: magia, feitiçaria, afinidades -------------------------- */
     const magicos = caminhos.filter(i => i.system.usaMagia);
     const feiticeiros = caminhos.filter(i => i.system.usaFeiticaria);
 
-    // Abas condicionais, com fallback pra itens já existentes na ficha.
-    this.temMagia = magicos.length > 0
+    /*
+     * Abas condicionais, com fallback pra itens já existentes na ficha. Uma
+     * habilidade que dá mana ou energia vale como o Caminho que daria: libera
+     * a aba, o tema e tudo o que depende de ser mago ou feiticeiro.
+     */
+    this.temMagia = magicos.length > 0 || daHabilidade("mana")
       || this.parent.items.some(i => i.type === "runa");
-    this.temFeiticos = feiticeiros.length > 0
+    this.temFeiticos = feiticeiros.length > 0 || daHabilidade("energia")
       || this.parent.items.some(i => i.type === "feitico");
     this.temTecnicas = this.parent.items.some(i =>
       i.type === "tecnica" || (i.type === "habilidade" && i.system.ehPostura)
@@ -437,24 +457,37 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       }
     }
     this.afinidadesLista = listaAfinidades;
-    // Recursos concedidos pelos caminhos (aparecem na ficha e no token).
+    /*
+     * Recursos de raça concedidos pelos caminhos e pelas habilidades
+     * (aparecem na ficha e no token). Mana e energia não entram nesta lista:
+     * quem as tem é temMagia e temFeiticos.
+     */
     const concedidos = new Set();
-    for (const c of caminhos) {
-      for (const chave of c.system.recursos ?? []) {
+    for (const fonte of [...caminhos, ...habilidades]) {
+      for (const chave of fonte.system.recursos ?? []) {
         if (PYRO.recursosCustom?.[chave]) concedidos.add(chave);
       }
     }
     this.recursosConcedidos = [...concedidos];
 
-    // Caminhos com recurso próprio ganham uma aba dedicada às habilidades deles.
+    /*
+     * Quem tem recurso próprio ganha uma aba dedicada às habilidades dele,
+     * venha o recurso de um Caminho ou de uma habilidade. O nome da aba é o
+     * de quem a justifica: o Caminho, quando é um só, ou o recurso, quando só
+     * uma habilidade o deu.
+     */
     const comRecurso = caminhos.filter(c =>
       (c.system.recursos ?? []).some(r => PYRO.recursosCustom?.[r])
     );
+    const deHabilidade = [...concedidos].filter(chave => daHabilidade(chave));
     this.caminhosProprios = comRecurso.map(c => c.id);
-    this.temAbaCaminho = comRecurso.length > 0;
-    this.abaCaminhoLabel = comRecurso.length === 1
+    this.temAbaCaminho = concedidos.size > 0;
+    this.abaCaminhoLabel = comRecurso.length === 1 && !deHabilidade.some(c =>
+      !(comRecurso[0].system.recursos ?? []).includes(c))
       ? rotuloCurtoDoCaminho(comRecurso[0])
-      : game.i18n.localize("PYRO.Tabs.caminhoProprio");
+      : !comRecurso.length && concedidos.size === 1
+        ? game.i18n.localize(PYRO.recursosCustom[[...concedidos][0]].label)
+        : game.i18n.localize("PYRO.Tabs.caminhoProprio");
 
     this.afinidadesElementos = [...els];
     this.afinidadesTexto = rotulos.join(", ");

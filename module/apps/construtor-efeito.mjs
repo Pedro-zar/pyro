@@ -147,8 +147,10 @@ export function estadoDeEfeito(efeito) {
   }
   for (const ch of efeito.system?.changes ?? []) {
     const chave = ch.key;
-    const categoria = Object.entries(PYRO.alvosEfeito).find(([k, cfg]) =>
-      !CATEGORIAS_EM_FLAG.includes(k) && chave in (cfg.alvos ?? {}))?.[0];
+    // A lista de alvos pode ser função (Recursos), e `in` numa função não
+    // acharia a chave: a linha cairia nas avançadas sem motivo.
+    const categoria = Object.keys(PYRO.alvosEfeito).find(k =>
+      !CATEGORIAS_EM_FLAG.includes(k) && chave in alvosDaCategoria(k, efeito?.parent?.actor ?? efeito?.parent));
     if (categoria) {
       mudancas.push({
         categoria, alvo: chave, modo: ch.type ?? "add", valor: String(ch.value ?? ""),

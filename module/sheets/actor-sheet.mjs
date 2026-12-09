@@ -976,11 +976,12 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
    * Recuperação por cena de um recurso já com a densidade da região aplicada:
    * é este número que recuperarCena vai dar, e é ele que a ficha mostra —
    * anunciar o cheio numa região escassa seria prometer mana que não vem.
-   * Mana e recursos de raça respiram a mana do ar; energia, a energia.
+   * O que não vem do ar (ver PYRO.arDoRecurso) recupera o número inteiro.
    */
   #recuperacaoNaRegiao(chave, rec) {
-    const recurso = chave === "energia" ? "energia" : "mana";
-    return comDensidade(rec.recuperacao ?? 0, multRecuperacaoDoAtor(this.actor, recurso));
+    const ar = PYRO.arDoRecurso(chave);
+    if (!ar) return rec.recuperacao ?? 0;
+    return comDensidade(rec.recuperacao ?? 0, multRecuperacaoDoAtor(this.actor, ar));
   }
 
   /** Mana só aparece pra usuários de magia; energia, pra feitiçaria. */

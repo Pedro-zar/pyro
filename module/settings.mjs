@@ -30,6 +30,15 @@ export function registrarSettings() {
     requiresReload: true
   });
 
+  // As duas fórmulas dos cinco recursos do sistema (ver PYRO.recursosBasePadrao).
+  game.settings.register(SYSTEM_ID, "recursosBase", {
+    scope: "world",
+    config: false,
+    type: Object,
+    default: foundry.utils.deepClone(PYRO.recursosBasePadrao),
+    requiresReload: true
+  });
+
   game.settings.register(SYSTEM_ID, "recursosCustom", {
     scope: "world",
     config: false,
@@ -211,12 +220,32 @@ function comFormula(recursos) {
   return recursos;
 }
 
+/**
+ * Os cinco recursos do sistema com o que o mestre salvou por cima. A lista é
+ * sempre a do sistema: a ficha não tem onde guardar um sexto, e um dos cinco
+ * não pode sumir porque a configuração salva veio sem ele.
+ *
+ * Máximo em branco volta à fórmula padrão, porque PV ou estamina zerados em
+ * toda ficha não são uma escolha que alguém faz apagando um campo. Recuperação
+ * em branco é escolha, e quer dizer "não recupera por cena".
+ */
+function recursosDoSistema(salvo) {
+  return Object.fromEntries(Object.entries(PYRO.recursosBasePadrao).map(([chave, padrao]) => {
+    const gravado = salvo?.[chave] ?? {};
+    return [chave, {
+      formula: String(gravado.formula ?? "").trim() || padrao.formula,
+      recuperacao: String(gravado.recuperacao ?? padrao.recuperacao).trim()
+    }];
+  }));
+}
+
 /** Aplica o que estiver salvo por cima das tabelas padrão. */
 export function aplicarSettings() {
   PYRO.elementos = mesclar(PYRO.elementosPadrao, game.settings.get(SYSTEM_ID, "elementos"));
   PYRO.racas = mesclar(PYRO.racasPadrao, game.settings.get(SYSTEM_ID, "racas"));
   PYRO.recursosCustom = comFormula(
     mesclar(PYRO.recursosCustomPadrao, game.settings.get(SYSTEM_ID, "recursosCustom")));
+  PYRO.recursosBase = recursosDoSistema(game.settings.get(SYSTEM_ID, "recursosBase"));
   PYRO.densidades = mesclar(PYRO.densidadesPadrao, game.settings.get(SYSTEM_ID, "densidades"));
   // A lista de progressões nasce vazia, então vale o que o mestre salvou.
   PYRO.progressoes = foundry.utils.deepClone(game.settings.get(SYSTEM_ID, "progressoes") ?? {});

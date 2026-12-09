@@ -38,8 +38,12 @@ export function selosDePoder(actor) {
   if (sys.temFeiticos) {
     selos.push({ chave: "feiticeiro", cor: "var(--pyro-sangue)", label: loc("PYRO.Vocacao.feiticeiro") });
   }
-  // Vários recursos próprios ainda rendem um selo só: a marca é a mesma.
-  if ((sys.recursosConcedidos ?? []).some(c => PYRO.recursosCustom?.[c])) {
+  /*
+   * O selo natural é o desenho da Energia Natural, e só ela o acende. Um
+   * recurso de raça qualquer (a Fúria, a Condensação de QI) não tem tema
+   * próprio, e a ficha segue com o tema que já tinha.
+   */
+  if ((sys.recursosConcedidos ?? []).includes(PYRO.RECURSO_TEMA_NATURAL)) {
     selos.push({ chave: "natural", cor: "var(--pyro-recurso-custom)", label: loc("PYRO.Vocacao.natural") });
   }
   if (sys.vocacaoFisica) {
