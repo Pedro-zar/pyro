@@ -1,5 +1,5 @@
 import { SYSTEM_ID, naFila } from './sistema.mjs';
-import { PONTOS, ROTULOS, fisico, invDe, localDe, formato, quantidade, filhos, grupoDe, carregado, capacidades, validarDestino, limitePilha, planoJuntar, presetItem, maosDoAtor, escudo } from './inventario-regras.mjs';
+import { PONTOS, ROTULOS, fisico, invDe, localDe, formato, quantidade, filhos, grupoDe, carregado, capacidades, validarDestino, limitePilha, planoJuntar, presetItem, maosDoAtor, escudo, VERSAO_INVENTARIO } from './inventario-regras.mjs';
 
 export const itensDe = actor => [...actor.items];
 export const pontosDoAtor = actor => capacidades(actor, Object.fromEntries(Object.keys(PONTOS).map(k => [k, game.settings.get(SYSTEM_ID, `inventarioPonto_${k}`)])));
@@ -130,7 +130,7 @@ export async function migrarInventario(actor) {
       const item = actor.items.get(original._id);
       if (!item || invDe(item).versao) continue;
       const cfg = original.system.inventario?.identidade ? foundry.utils.deepClone(original.system.inventario) : presetItem(original);
-      cfg.versao = 1;
+      cfg.versao = VERSAO_INVENTARIO;
       cfg.identidade = original._stats?.compendiumSource ?? original.flags?.core?.sourceId ?? `${actor.uuid}.Item.${item.id}`;
       cfg.legado = { equipado: original.system.equipado ?? false, parte: original.system.parte ?? '', cargaBonus: original.system.cargaBonus ?? 0, pilha: original.system.pilha ?? false };
       const max = cfg.limitePilha;

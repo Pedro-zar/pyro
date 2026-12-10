@@ -150,6 +150,15 @@ export function prepararFormula(formula, dados = null) {
   return dados?.nvl === undefined ? texto : trocarDegraus(texto, nivel);
 }
 
+/**
+ * Rola uma fórmula escrita pela mesa: os atalhos viram @variáveis
+ * (prepararFormula) e os mesmos dados resolvem as variáveis no Roll.
+ * @returns {Promise<Roll>} a rolagem já avaliada.
+ */
+export function rolarFormula(formula, dados) {
+  return new Roll(prepararFormula(formula, dados), dados).evaluate();
+}
+
 /*
  * Depois dos atalhos e das @variáveis, uma conta só tem número, operador e as
  * funções de arredondamento e de limite que o Roll do Foundry já entende: é o

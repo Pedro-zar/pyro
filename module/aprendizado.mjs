@@ -8,12 +8,11 @@
  * investe o tempo e é na ficha dele que o desconto da falha fica guardado.
  */
 import { PYRO } from "./config.mjs";
-import { esc, formularioDoAtor } from "./ui.mjs";
+import { esc, formularioDoAtor, loc } from "./ui.mjs";
 import { SYSTEM_ID, flagsDe, flagsDoSistema } from "./sistema.mjs";
 import { registrarUso, progridePorUso } from "./progressao.mjs";
 import { campoSelect, campoCheckbox, garantirPericia } from "./teste.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /** Os aprendizados em andamento do aluno: { id: dados }. */
 const guardados = aluno => foundry.utils.deepClone(flagsDe(aluno)?.aprendizados ?? {});

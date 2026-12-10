@@ -202,6 +202,15 @@ globalThis.Hooks = {
   callAll(nome, ...args) { for (const fn of ganchos.get(nome) ?? []) fn(...args); return true; },
   call(nome, ...args) { for (const fn of ganchos.get(nome) ?? []) if (fn(...args) === false) return false; return true; }
 };
+class FichaBase {
+  constructor(opcoes = {}) { this.options = opcoes; this.document = opcoes.document; }
+  get actor() { return this.document; }
+  get item() { return this.document; }
+  get isEditable() { return true; }
+  async _prepareContext() { return {}; }
+  _processFormData(event, form, formData) { return foundry.utils.expandObject(formData.object); }
+}
+
 globalThis.foundry = {
   utils: {
     deepClone, mergeObject, getProperty, setProperty, flattenObject, expandObject,
@@ -227,7 +236,8 @@ globalThis.foundry = {
         input: async cfg => dialogos.proxima(cfg)
       }
     }, { get: (alvo, k) => alvo[k] ?? class {} }),
-    sheets: new Proxy({}, { get: () => class {} }),
+    // As fichas herdam daqui: o documento vem nas opções e o contexto base é vazio.
+    sheets: new Proxy({}, { get: () => FichaBase }),
     ux: {
       TextEditor: { implementation: { enrichHTML: async t => t ?? "", getDragEventData: e => e?.dados ?? {} } },
       ContextMenu: class {},

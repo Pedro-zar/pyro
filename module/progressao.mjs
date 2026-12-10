@@ -6,6 +6,7 @@
  */
 
 import { PYRO } from "./config.mjs";
+import { loc } from "./ui.mjs";
 
 export const CLASSES = ["rotineira", "dificil", "muitoDificil"];
 
@@ -216,7 +217,6 @@ export function descreverRequisito(item) {
     return { nivel, noMaximo: true, texto: game.i18n.localize("PYRO.Uso.NoMaximo") };
   }
   const req = requisitoDoNivel(tabela, nivel);
-  const loc = k => game.i18n.localize(k);
   // Minúscula porque aqui as classes estão dentro de uma frase, e não como
   // rótulo de campo — "2 Rotineiras" no meio do texto lê como nome próprio.
   const plural = (n, um, varios) =>
@@ -240,15 +240,6 @@ export function descreverRequisito(item) {
 /** Rótulo curto da classe para os cards. */
 export function rotuloDaClasse(classe) {
   return game.i18n.localize(PYRO.classesDeRolagem[classe] ?? "");
-}
-
-/**
- * A mais difícil de duas classes, na ordem da tabela (rotineira, difícil,
- * muito difícil). Classe desconhecida perde para a conhecida.
- */
-export function classeMaisDificil(a, b) {
-  const ordem = Object.keys(PYRO.classesDeRolagem);
-  return ordem.indexOf(a) >= ordem.indexOf(b) ? a : b;
 }
 
 /**

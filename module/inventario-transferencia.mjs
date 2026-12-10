@@ -1,4 +1,4 @@
-import { SYSTEM_ID } from './sistema.mjs';
+import { SYSTEM_ID, souMestreAtivo } from './sistema.mjs';
 import { fisico, grupoDe, validarDestino } from './inventario-regras.mjs';
 import { contextoRegras } from './inventario.mjs';
 
@@ -88,7 +88,6 @@ const canal = `system.${SYSTEM_ID}`;
 const aguardando = new Map();
 let fila = Promise.resolve();
 const mestre = () => game.users.activeGM;
-const ehMestre = () => mestre()?.id === game.user.id;
 const pode = (actor, user, nivel = 'OWNER') => actor?.testUserPermission(user, nivel);
 async function pastaItensDeCena() {
   return game.folders.find(f => f.type === 'Actor' && f.name === 'Itens de cena')
@@ -99,7 +98,7 @@ function operacoesDoMundo() {
   return atores.flatMap(a => Object.values(a.getFlag(SYSTEM_ID, 'inventarioTransferencias') ?? {}));
 }
 async function organizarRecipientesDeCena() {
-  if (!ehMestre()) return;
+  if (!souMestreAtivo()) return;
   const operacoes = operacoesDoMundo();
   const recipientes = game.actors.filter(a => a.type === 'recipiente' && (
     a.getFlag(SYSTEM_ID, 'inventarioItemDeCena') || operacoes.some(op => op.destino === a.uuid || op.origem === a.uuid)
@@ -115,13 +114,13 @@ async function organizarRecipientesDeCena() {
     for (const cena of game.scenes) {
       const ids = cena.tokens.filter(t => t.actorLink && t.actorId === actor.id).map(t => t.id);
       if (!ids.length) continue;
-      if (actor.items.size || !ehMestre()) break;
+      if (actor.items.size || !souMestreAtivo()) break;
       await cena.deleteEmbeddedDocuments('Token', ids);
     }
   }
 }
 function agendarLimpezaDeCena() {
-  if (!ehMestre()) return;
+  if (!souMestreAtivo()) return;
   fila = fila.catch(() => {}).then(organizarRecipientesDeCena).catch(e => {
     console.error('PYRO | Limpeza de itens de cena', e);
     ui.notifications.warn('Os itens foram preservados, mas não foi possível limpar os tokens vazios. A limpeza será tentada novamente ao recarregar.');
@@ -129,14 +128,14 @@ function agendarLimpezaDeCena() {
 }
 const recuperacoes = new Map();
 function recuperarAutomaticamente(origem, op) {
-  if (!ehMestre()) return;
+  if (!souMestreAtivo()) return;
   const chave = `${origem.uuid}:${op.id}`;
   const estado = recuperacoes.get(chave) ?? { tentativas: 0, timer: null };
   if (estado.timer || estado.tentativas >= 2) return;
   estado.tentativas++;
   estado.timer = setTimeout(() => {
     estado.timer = null;
-    if (!ehMestre()) return;
+    if (!souMestreAtivo()) return;
     fila = fila.catch(() => {}).then(async () => {
       const atual = origem.getFlag(SYSTEM_ID, 'inventarioTransferencias')?.[op.id];
       if (!atual || atual.estado === 'concluida') { recuperacoes.delete(chave); return; }
@@ -147,14 +146,14 @@ function recuperarAutomaticamente(origem, op) {
   recuperacoes.set(chave, estado);
 }
 export function recuperarInventariosPendentes() {
-  if (!ehMestre()) return;
+  if (!souMestreAtivo()) return;
   agendarLimpezaDeCena();
   const atores = [...game.actors, ...[...game.scenes].flatMap(s => [...s.tokens].filter(t => !t.actorLink).map(t => t.actor).filter(Boolean))];
   for (const actor of atores) for (const op of Object.values(actor.getFlag(SYSTEM_ID, 'inventarioTransferencias') ?? {})) if (op.estado !== 'concluida') recuperarAutomaticamente(actor, op);
 }
 
 export async function executarPedidoTransferencia(pedido) {
-  if (!ehMestre()) throw Error('Somente o mestre ativo coordena transferências.');
+  if (!souMestreAtivo()) throw Error('Somente o mestre ativo coordena transferências.');
   const user = game.users.get(pedido.usuario);
   if (!user?.active) throw Error('Usuário não conectado.');
   const origem = await fromUuid(pedido.origem);
@@ -255,7 +254,7 @@ export async function retomarTransferencia(origem, op) {
 }
 
 async function reconciliarPendentes() {
-  if (!ehMestre()) throw Error('O mestre ativo deve reconciliar as transferências.');
+  if (!souMestreAtivo()) throw Error('O mestre ativo deve reconciliar as transferências.');
   // DocumentCollection é iterável, mas não implementa Array.flatMap.
   const atores = [...game.actors, ...[...game.scenes].flatMap(s => [...s.tokens].filter(t => !t.actorLink).map(t => t.actor).filter(Boolean))];
   for (const actor of atores) for (const op of Object.values(actor.getFlag(SYSTEM_ID, 'inventarioTransferencias') ?? {})) {
@@ -268,7 +267,7 @@ export function reconciliarTransferencias() {
 export function pedirTransferencia(origem, item, { destino, cena, x, y, local } = {}) {
   if (!mestre()) return Promise.reject(Error('É necessário um mestre conectado para transferir itens.'));
   const pedido = { id: foundry.utils.randomID(), usuario: game.user.id, origem: origem.uuid, item, destino: destino?.uuid, cena: cena?.id, x, y, local };
-  if (ehMestre()) {
+  if (souMestreAtivo()) {
     const p = fila.catch(() => {}).then(() => executarPedidoTransferencia(pedido)); fila = p; return p;
   }
   return new Promise((resolve, reject) => {
@@ -286,7 +285,7 @@ export function registrarTransferencias() {
       clearTimeout(a.timer); aguardando.delete(mensagem.id);
       mensagem.erro ? a.reject(Error(mensagem.erro)) : a.resolve();
     }
-    if (mensagem?.tipo !== 'inventarioPedido' || !ehMestre()) return;
+    if (mensagem?.tipo !== 'inventarioPedido' || !souMestreAtivo()) return;
     const pedido = mensagem.pedido;
     if (!pedido || typeof pedido.id !== 'string' || !/^[A-Za-z0-9]{16}$/.test(pedido.id)) return;
     fila = fila.catch(() => {}).then(async () => {

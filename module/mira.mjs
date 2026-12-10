@@ -8,20 +8,19 @@
  */
 
 import { PYRO } from "./config.mjs";
-import { formulaTeste, poolDoAtributo } from "./dados.mjs";
-import { classificarRolagem, poolDoTeste, htmlClasseDaRolagem, ndAjustado } from "./progressao.mjs";
-import { formularioDoAtor } from "./ui.mjs";
+import { formulaTeste } from "./dados.mjs";
+import { htmlClasseDaRolagem, ndAjustado } from "./progressao.mjs";
+import { formularioDoAtor, loc } from "./ui.mjs";
 import { dicaMental, pilhasDe } from "./condicoes.mjs";
 import { alcanceDaArma } from "./efeitos.mjs";
 import {
   campoCheckbox, campoSelect, camposDeTeste, aplicarExaustaoNoTeste, aplicarVontadeNoTeste,
   valorComInspiracao, htmlVontadeGasta, periciaDeMira, ajudaDaPericia, textoDoND,
   distanciaAteAlvo, garantirPericia, nomeDaPericiaDeRegra,
-  efeitosDaPericia, aplicarEfeitosDePericia
+  efeitosDaPericia, aplicarEfeitosDePericia, classeDoTeste
 } from "./teste.mjs";
 import { htmlFalhaAutomatica } from "./chat.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /**
  * Ajustes que a distância impõe ao tiro (SRD §5): dentro do alcance
@@ -179,9 +178,7 @@ async function janelaDeMira(actor, {
    * o ponto gasto compra o resultado, não a dificuldade do que foi tentado.
    */
   const ndEscrito = opts.nd;
-  const classe = atributo && ndEscrito
-    ? classificarRolagem({ ...poolDoTeste(poolDoAtributo(atributo.total), opts), nd: ndEscrito })
-    : null;
+  const classe = atributo ? classeDoTeste(atributo.total, opts, ndEscrito) : null;
 
   const vontade = await aplicarVontadeNoTeste(actor, res);
   opts.vantagem += vontade.beneficio;

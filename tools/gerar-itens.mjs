@@ -13,11 +13,10 @@ import { presetItem, PRESETS, escudo } from '../module/inventario-regras.mjs';
  *
  *   node tools/gerar-itens.mjs
  */
-import fs, { readFileSync } from "node:fs";
+import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
+import { RAIZ, SISTEMA, idEstavel } from "./compendios.mjs";
 
-const RAIZ = path.resolve(import.meta.dirname, "..");
 const ENTRADA = path.join(RAIZ, "tools", "itens.md");
 const SAIDA = path.join(RAIZ, "packs", "_source", "itens");
 
@@ -79,9 +78,6 @@ const ATRIBUTOS = {
  * com o id do system.json: o Foundry resolve imagem a partir da raiz de dados,
  * e a cópia de desenvolvimento tem id próprio.
  */
-const SISTEMA = JSON.parse(
-  readFileSync(new URL("../system.json", import.meta.url), "utf8")
-).id;
 const icone = nome => `systems/${SISTEMA}/icons/${nome}.svg`;
 
 const ICONES = {
@@ -104,13 +100,6 @@ const ICONES = {
 
 const semAcento = t => String(t ?? "").normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-
-/** Id de 16 caracteres, estável para o mesmo nome: regerar não troca ids. */
-function idEstavel(...partes) {
-  const hash = crypto.createHash("sha1").update(partes.join("|")).digest("hex");
-  // base36 dá letras e números; o Foundry exige exatamente 16 alfanuméricos.
-  return BigInt(`0x${hash}`).toString(36).padStart(16, "0").slice(0, 16);
-}
 
 const numero = t => {
   const n = Number(String(t ?? "").replace(/[^\d.-]/g, ""));

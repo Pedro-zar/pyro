@@ -246,24 +246,6 @@
     "[\"system.velocidadeBonus\",\"multiply\"]": "system.velocidadeBonus",
     "[\"x\",\"override\"]": "x"
   },
-  "classeMaisDificil": {
-    "[null,null]": null,
-    "[null,\"rotineira\"]": "rotineira",
-    "[null,\"dificil\"]": "dificil",
-    "[null,\"muitoDificil\"]": "muitoDificil",
-    "[\"rotineira\",null]": "rotineira",
-    "[\"rotineira\",\"rotineira\"]": "rotineira",
-    "[\"rotineira\",\"dificil\"]": "dificil",
-    "[\"rotineira\",\"muitoDificil\"]": "muitoDificil",
-    "[\"dificil\",null]": "dificil",
-    "[\"dificil\",\"rotineira\"]": "dificil",
-    "[\"dificil\",\"dificil\"]": "dificil",
-    "[\"dificil\",\"muitoDificil\"]": "muitoDificil",
-    "[\"muitoDificil\",null]": "muitoDificil",
-    "[\"muitoDificil\",\"rotineira\"]": "muitoDificil",
-    "[\"muitoDificil\",\"dificil\"]": "muitoDificil",
-    "[\"muitoDificil\",\"muitoDificil\"]": "muitoDificil"
-  },
   "classificarRolagem": {
     "[{\"dados\":[{\"n\":1,\"faces\":6}],\"bonus\":1,\"nd\":1}]": "rotineira",
     "[{\"dados\":[{\"n\":1,\"faces\":6}],\"bonus\":1,\"nd\":5}]": "rotineira",

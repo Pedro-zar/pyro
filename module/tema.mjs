@@ -1,5 +1,6 @@
 import { PYRO } from "./config.mjs";
 import { SYSTEM_ID } from "./sistema.mjs";
+import { loc } from "./ui.mjs";
 
 /**
  * O tema da ficha num lugar só, para a ficha do ator, as fichas dos itens
@@ -17,7 +18,6 @@ import { SYSTEM_ID } from "./sistema.mjs";
  */
 export function selosDePoder(actor) {
   const sys = actor.system;
-  const loc = k => game.i18n.localize(k);
   const selos = [];
   const elementos = sys.afinidadesElementos ?? [];
 

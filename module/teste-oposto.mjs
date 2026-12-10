@@ -22,10 +22,9 @@ import {
 import { pilhasDe, dicaMentais } from "./condicoes.mjs";
 import { htmlFalhaAutomatica } from "./chat.mjs";
 import { temDonoJogador, donosDe } from "./tecnica.mjs";
-import { esc, formularioDoAtor } from "./ui.mjs";
-import { SYSTEM_ID, flagsDe, flagsDoSistema, naFila } from "./sistema.mjs";
+import { esc, formularioDoAtor, loc } from "./ui.mjs";
+import { SYSTEM_ID, flagsDe, flagsDoSistema, naFila, souMestreAtivo } from "./sistema.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 export const LADOS = ["a", "b"];
 
@@ -304,7 +303,7 @@ async function rolarMeuLado(message, lado) {
  */
 export function aoCriarMensagemOposto(message) {
   const rolagem = flagsDe(message)?.opostoRolagem;
-  if (!rolagem || !(game.users.activeGM?.isSelf ?? game.user.isGM)) return;
+  if (!rolagem || !souMestreAtivo()) return;
   const pedido = game.messages.get(rolagem.pedidoId);
   if (!pedido) return;
   return naFila(pedido, async () => {

@@ -9,8 +9,8 @@
  * ajuste na runa ou no ator (ver ajusteDaFrase), e não num item à parte.
  */
 import { PYRO } from "./config.mjs";
-import { esc } from "./ui.mjs";
-import { juntarDados, prepararFormula } from "./dados.mjs";
+import { esc, loc } from "./ui.mjs";
+import { juntarDados, rolarFormula } from "./dados.mjs";
 import {
   htmlEfeitosDeUso, htmlEfeitosDeRegra, bonusDeDano, multiplicadoresDeDano,
   aplicarMultDeDano, ajustesDeAtributo, ajustesDeCusto, custoAjustado,
@@ -23,7 +23,6 @@ import { htmlClasseDaRolagem, flagsDaClasse } from "./progressao.mjs";
 import { acoesComConfusao } from "./condicoes.mjs";
 import { htmlBotaoArea } from "./area.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /** Tipo de dano que desliga a rolagem: a runa só produz efeito e números. */
 export const SEM_DANO = "nenhum";
@@ -57,7 +56,7 @@ const CHAVE_DA_REGRA = {
  * O arredondamento é do total, não só do incremento: com base 0,5 e aumento
  * 0,5 a corrente do raio sai 0 na Intenção 1, 1 na 2, 1 na 3 e 2 na 4.
  */
-export function valorScaling(scaling, intencao) {
+function valorScaling(scaling, intencao) {
   return arredondar(scaling, scaling.base + scaling.porIntencao * (intencao - 1));
 }
 
@@ -106,9 +105,7 @@ export function intencaoDosNumeros(pr, intencao = pr.intencaoEfetiva ?? pr.inten
  * @param {object} pr entrada de calc.porRuna.
  */
 export function valorEfetivo(pr, scaling) {
-  const bruto = arredondar(scaling,
-    scaling.base + scaling.porIntencao * (intencaoDosNumeros(pr) - 1));
-  return comModificadores(pr, chaveVariavel(scaling.nome), bruto);
+  return comModificadores(pr, chaveVariavel(scaling.nome), valorScaling(scaling, intencaoDosNumeros(pr)));
 }
 
 /**
@@ -138,11 +135,6 @@ export const fatorPtBR = fator =>
 /** Escalonamento de uma runa pela chave de variável ("alcance", "raio"). */
 export function scalingPorChave(scalings, chave) {
   return (scalings ?? []).find(sc => chaveVariavel(sc.nome) === chave) ?? null;
-}
-
-/** A runa tem um escalonamento com esta chave de variável? */
-export function temEscalonamento(item, chave) {
-  return (item?.system?.scalings ?? []).some(sc => chaveVariavel(sc.nome) === chave);
 }
 
 /**
@@ -1203,7 +1195,7 @@ export async function conjurar(actor, frase, {
       partes.push(`<p class="pyro-forma"><strong>${rotulo}</strong> — ${origens}: ${formula}${multTexto ? ` · ${multTexto}` : ""} (${loc("PYRO.Chat.NaoRolado")})</p>`);
       continue;
     }
-    const roll = await new Roll(prepararFormula(formula, dadosDaRolagem), dadosDaRolagem).evaluate();
+    const roll = await rolarFormula(formula, dadosDaRolagem);
     rolls.push(roll);
     // A Intenção multiplica o total rolado; o card mostra a rolagem crua e a
     // linha do multiplicador embaixo explica o número final.

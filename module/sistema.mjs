@@ -39,6 +39,13 @@ export const formasAtivas = actor => {
 /** Bloco de flags para dados de criação: { [SYSTEM_ID]: dados }. */
 export const flagsDoSistema = dados => ({ [SYSTEM_ID]: dados });
 
+/**
+ * Este cliente é o mestre ativo, o único que roda o que não pode sair em
+ * dobro (relógio, cards de turno, resultado do teste oposto). Sem mestre
+ * conectado, vale qualquer cliente de mestre.
+ */
+export const souMestreAtivo = () => game.users.activeGM?.isSelf ?? game.user.isGM;
+
 /*
  * Fila por documento.
  *

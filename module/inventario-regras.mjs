@@ -176,7 +176,7 @@ export function planoJuntar(origem, destino) {
 }
 export function presetItem(item) {
   const nome = item.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const cfg = { versao: 1, linhas: 0, colunas: 0, rotacionavel: true, limitePilha: 1, identidade: '', pontos: [], vagas: 1, mao: 'qualquer', recipiente: false, suporte: false, arma: '', internasLinhas: 0, internasColunas: 0, multiplicadorPeso: 1, local: { tipo: 'organizar', recipiente: '', linha: 0, coluna: 0, girado: false, ponto: '', maos: [] }, empunhada: [] };
+  const cfg = { versao: VERSAO_INVENTARIO, linhas: 0, colunas: 0, rotacionavel: true, limitePilha: 1, identidade: '', pontos: [], vagas: 1, mao: 'qualquer', recipiente: false, suporte: false, arma: '', internasLinhas: 0, internasColunas: 0, multiplicadorPeso: 1, local: { tipo: 'organizar', recipiente: '', linha: 0, coluna: 0, girado: false, ponto: '', maos: [] }, empunhada: [] };
   const formas = [['adaga', 1, 2], ['espada curta', 1, 3], ['espada longa', 1, 4], ['claymore', 2, 4], ['capacete', 2, 2], ['botas', 2, 2], ['flecha', 2, 1]];
   const forma = formas.find(([n]) => nome.includes(n));
   if (forma) { cfg.linhas = forma[1]; cfg.colunas = forma[2]; }

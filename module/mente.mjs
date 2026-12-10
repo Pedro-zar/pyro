@@ -11,14 +11,13 @@
  */
 
 import { PYRO } from "./config.mjs";
-import { esc } from "./ui.mjs";
+import { esc, loc } from "./ui.mjs";
 import { aplicarCondicaoMental } from "./condicoes.mjs";
 import {
   rolarResistencia, textoDaResistencia, textoDasResistencias, opcoesDeResistencia
 } from "./resistencia.mjs";
 import { flagsDoSistema } from "./sistema.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /** O atributo que resiste à Mente: a mesma SAB de que sai a DT da magia. */
 export const ATRIBUTO_RESISTENCIA = "sab";

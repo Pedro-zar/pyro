@@ -7,7 +7,7 @@
 
 import { PYRO } from "./config.mjs";
 import { dadosDoEfeitoAplicado, variaveisDaMensagem } from "./efeitos.mjs";
-import { esc } from "./ui.mjs";
+import { esc, loc } from "./ui.mjs";
 import { SYSTEM_ID, flagsDe, flagsDoSistema } from "./sistema.mjs";
 import { registrarUso } from "./progressao.mjs";
 import { prepararBotaoDescanso } from "./descanso.mjs";
@@ -220,7 +220,6 @@ function injetarRodape(message, element) {
   const cura = flags.cura ?? 0;
   if (!danos.length && !cura) return;
 
-  const loc = k => game.i18n.localize(k);
 
   // Rolagem genérica (habilidade/feitiço sem tipo): um valor só, que pode
   // virar dano, cura ou estamina — sem ficha duplicada.
@@ -361,8 +360,7 @@ function prepararBotaoSorte(message, element) {
   const botao = element.querySelector(".pyro-sorte");
   if (!botao) return;
   if (flagsDe(message)?.sorteUsada) {
-    botao.disabled = true;
-    botao.innerHTML = `<i class="fa-solid fa-check"></i> ${game.i18n.localize("PYRO.Vontade.SorteUsada")}`;
+    marcarFeito(botao, "PYRO.Vontade.SorteUsada");
     return;
   }
   botao.addEventListener("click", () => usarSorte(message));
@@ -467,12 +465,8 @@ function prepararBotaoContarUso(message, element) {
 
   for (const botao of element.querySelectorAll(".pyro-contar-uso")) {
     const uuid = botao.dataset.itemUuid;
-    const marcar = () => {
-      botao.disabled = true;
-      botao.innerHTML = `<i class="fa-solid fa-check"></i> ${game.i18n.localize("PYRO.Uso.Contado")}`;
-    };
     if (tudoContado || contados.has(uuid)) {
-      marcar();
+      marcarFeito(botao, "PYRO.Uso.Contado");
       continue;
     }
     botao.addEventListener("click", async () => {
@@ -488,7 +482,7 @@ function prepararBotaoContarUso(message, element) {
         botao.disabled = false;
         return;
       }
-      marcar();
+      marcarFeito(botao, "PYRO.Uso.Contado");
       await gravarMarca(message, "usosContados", uuid);
     });
   }
@@ -501,8 +495,7 @@ function prepararBotaoContarUso(message, element) {
 function prepararBotaoSobrecarga(message, element) {
   for (const botao of element.querySelectorAll(".pyro-teste-sobrecarga")) {
     if (flagsDe(message)?.sobrecargaFeita) {
-      botao.disabled = true;
-      botao.innerHTML = `<i class="fa-solid fa-check"></i> ${game.i18n.localize("PYRO.Sobrecarga.Feito")}`;
+      marcarFeito(botao, "PYRO.Sobrecarga.Feito");
       continue;
     }
     botao.addEventListener("click", async () => {
@@ -532,11 +525,6 @@ function prepararBotaoSobrecarga(message, element) {
   }
 }
 
-/**
- * Botão do teste de mira no card do ataque. Mesma trava do de sobrecarga: o
- * diálogo não é modal, e sem desabilitar o botão dois cliques virariam dois
- * testes para o mesmo tiro.
- */
 /**
  * "Posicionar área": põe no mapa a área que a conjuração ou a execução
  * mediu, ou a cola no token de quem conjurou quando a área é presa a ele. Quem pode é quem controla o personagem do card; o botão continua
@@ -570,11 +558,15 @@ function prepararBotaoArea(message, element) {
   }
 }
 
+/**
+ * Botão do teste de mira no card do ataque. Mesma trava do de sobrecarga: o
+ * diálogo não é modal, e sem desabilitar o botão dois cliques virariam dois
+ * testes para o mesmo tiro.
+ */
 function prepararBotaoMira(message, element) {
   for (const botao of element.querySelectorAll(".pyro-teste-mira")) {
     if (flagsDe(message)?.miraFeita) {
-      botao.disabled = true;
-      botao.innerHTML = `<i class="fa-solid fa-check"></i> ${game.i18n.localize("PYRO.Mira.Feito")}`;
+      marcarFeito(botao, "PYRO.Mira.Feito");
       continue;
     }
     botao.addEventListener("click", async () => {

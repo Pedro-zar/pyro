@@ -17,9 +17,9 @@ import { bonusDeDano, operacoesDeAlcance } from "../efeitos.mjs";
 import { juntarDados } from "../dados.mjs";
 import { pintarTema } from "../tema.mjs";
 import { caminho } from "../sistema.mjs";
+import { loc } from "../ui.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 export class ConjuradorApp extends HandlebarsApplicationMixin(ApplicationV2) {
   /**

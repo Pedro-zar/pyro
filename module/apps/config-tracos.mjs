@@ -8,6 +8,7 @@
  */
 import { PYRO } from "../config.mjs";
 import { SYSTEM_ID, caminho } from "../sistema.mjs";
+import { loc } from "../ui.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -47,7 +48,6 @@ export class ConfigTracosApp extends HandlebarsApplicationMixin(ApplicationV2) {
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const tracos = this.#carregar();
-    const loc = k => game.i18n.localize(k);
 
     context.tracos = Object.entries(tracos).map(([chave, cfg]) => ({
       chave, ...cfg,

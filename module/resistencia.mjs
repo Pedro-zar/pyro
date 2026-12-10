@@ -12,21 +12,19 @@
  */
 
 import { PYRO } from "./config.mjs";
-import { formulaTeste, poolDoAtributo } from "./dados.mjs";
+import { poolDoAtributo } from "./dados.mjs";
 import {
   classificarRolagem, poolDoTeste, htmlClasseDaRolagem, flagsDaClasse, ndAjustado
 } from "./progressao.mjs";
-import { formularioDoAtor, esc } from "./ui.mjs";
+import { formularioDoAtor, esc, loc } from "./ui.mjs";
 import { dicaMental, dicaMentais } from "./condicoes.mjs";
 import {
-  campoCheckbox, campoSelect, camposDeTeste, aplicarExaustaoNoTeste, aplicarVontadeNoTeste,
-  valorComInspiracao, htmlVontadeGasta, textoDoND, periciaPorNome, ajudaDaPericia,
-  garantirPericia
+  campoCheckbox, campoSelect, camposDeTeste, aplicarExaustaoNoTeste, formulaComVontade,
+  htmlVontadeGasta, textoDoND, periciaPorNome, ajudaDaPericia, garantirPericia
 } from "./teste.mjs";
 import { htmlFalhaAutomatica, htmlResultadoND } from "./chat.mjs";
 import { flagsDoSistema } from "./sistema.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /**
  * Como se resiste a esta magia, em texto ("Vontade (Sabedoria)"). Sem perícia
@@ -175,16 +173,14 @@ export async function rolarResistencia(actor, {
     ...poolDoTeste(poolDoAtributo(attr.total), opts), nd: ndEscrito
   });
 
-  const vontade = await aplicarVontadeNoTeste(actor, res);
-  opts.vantagem += vontade.beneficio;
+  const { vontade, formula } = await formulaComVontade(actor, attr.total, opts, res,
+    { explode: !!daPericia.pericia?.system?.contaSoSucesso });
 
   // Sem a perícia aprendida, a DT pesa o dobro acima de 10.
   const ndFinal = nome ? ndAjustado(ndEscrito, {
     semTreino: !daPericia.aprendida,
     semFerramentas: !!daPericia.pericia?.system?.exigeFerramentas && !!res.semFerramentas
   }) : ndEscrito;
-  const formula = formulaTeste(valorComInspiracao(attr.total, vontade),
-    { ...opts, explode: !!daPericia.pericia?.system?.contaSoSucesso });
   // Pool zerada por desvantagens: falha sem rolar (mesma regra dos testes).
   const roll = formula === null ? null : await new Roll(formula).evaluate();
   const passou = !!roll && roll.total >= ndFinal;

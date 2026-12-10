@@ -10,23 +10,17 @@
  *
  *   node tools/gerar-runas.mjs && node tools/compilar-packs.mjs
  */
-import fs, { readFileSync } from "node:fs";
+import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
+import { RAIZ, SISTEMA, idEstavel } from "./compendios.mjs";
 
-const RAIZ = path.resolve(import.meta.dirname, "..");
 const SAIDA = path.join(RAIZ, "packs", "_source", "runas");
 
 /** Ícones do conjunto svg do núcleo, que existe em qualquer instalação. */
 /*
  * Ícones do conjunto do sistema (ver tools/gerar-icones.mjs). O caminho é
- * absoluto porque o Foundry resolve imagem a partir da raiz de dados, e o id
- * sai do system.json: numa cópia de desenvolvimento ("pyro-dev") os packs
- * precisam apontar para ela, e é por isso que eles são regerados junto.
+ * absoluto porque o Foundry resolve imagem a partir da raiz de dados.
  */
-const SISTEMA = JSON.parse(
-  readFileSync(new URL("../system.json", import.meta.url), "utf8")
-).id;
 const icone = nome => `systems/${SISTEMA}/icons/${nome}.svg`;
 
 const ICONES = Object.fromEntries([
@@ -111,12 +105,6 @@ const FORMAS = [
   { chave: "barreira", circulo: 2, nome: "Barreira", scalings: [escala("Duração (golpes)", 1, 1)],
     desc: "Envolve quem conjura numa barreira que aguenta 1 golpe, +1 golpe por Intenção." }
 ];
-
-/** Id estável: regerar não troca o id, então a runa já usada não vira outra. */
-function idEstavel(...partes) {
-  const hash = crypto.createHash("sha1").update(partes.join("|")).digest("hex");
-  return BigInt(`0x${hash}`).toString(36).padStart(16, "0").slice(0, 16);
-}
 
 function documento({
   tipoRuna, chave, elemento = chave, palavra = "", nome, scalings, desc,

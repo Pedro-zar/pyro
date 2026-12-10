@@ -9,13 +9,12 @@
  * descansa duas vezes.
  */
 import { PYRO } from "./config.mjs";
-import { esc } from "./ui.mjs";
+import { esc, loc } from "./ui.mjs";
 import { flagsDe, flagsDoSistema, SYSTEM_ID } from "./sistema.mjs";
 import { aplicarExaustao, nivelExaustao } from "./efeitos.mjs";
 import { registrarUso, progridePorUso } from "./progressao.mjs";
 import { aprendizadosDe, avancarAprendizado } from "./aprendizado.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /**
  * Qualidades do descanso, da pior para a melhor. `acoes` é quanto cabe de

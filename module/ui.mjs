@@ -4,6 +4,14 @@
 
 import { dialogoDoAtor } from "./tema.mjs";
 
+/**
+ * Traduz uma chave do i18n; com dados, interpola os `{campos}`. Declarada como
+ * função (não arrow) para já existir mesmo nos imports circulares.
+ */
+export function loc(chave, dados) {
+  return dados ? game.i18n.format(chave, dados) : game.i18n.localize(chave);
+}
+
 /** Escapa texto para entrar em HTML montado à mão. */
 export const esc = texto => Handlebars.escapeExpression(texto ?? "");
 

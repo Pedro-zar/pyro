@@ -7,7 +7,7 @@ import { PYRO } from "../config.mjs";
 import { scalingsPadrao, abrirConjurador } from "../magia.mjs";
 import { executarTecnica } from "../tecnica.mjs";
 import { ehBasica, tecnicaBasica } from "../tecnicas-basicas.mjs";
-import { formulaPool, prepararFormula, comUnidade } from "../dados.mjs";
+import { formulaPool, rolarFormula, comUnidade } from "../dados.mjs";
 import {
   htmlEfeitosDeUso, ajustesDeAtributo, ajustesDeCusto, custoAjustado
 } from "../efeitos.mjs";
@@ -134,8 +134,8 @@ export class PyroItem extends Item {
   }
 
   /**
-   * Caminhos têm nome derivado (raça/profissão) e, ao trocar de raça,
-   * herdam os recursos e as marcações de magia/feitiçaria do preset.
+   * Correções antes de gravar, uma etapa por tipo de item. Cada etapa mexe em
+   * `sys` (o system que chegou) e devolve o resultado em `changed`.
    */
   async _preUpdate(changed, options, user) {
     const permitido = await super._preUpdate(changed, options, user);
@@ -143,52 +143,54 @@ export class PyroItem extends Item {
     if (permitido === false) return false;
 
     const sys = changed.system ?? {};
+    const etapa = {
+      runa: this.#antesDeGravarRuna,
+      arma: this.#antesDeGravarArma,
+      tecnica: this.#antesDeGravarTecnica,
+      caminho: this.#antesDeGravarCaminho
+    }[this.type];
+    etapa?.call(this, changed, sys);
+  }
 
-    // Runa: o nome acompanha a palavra, o elemento ou a forma.
-    if (this.type === "runa" && ["palavra", "tipoRuna", "subtipo", "forma"].some(campo => campo in sys)) {
-      const projecao = foundry.utils.mergeObject(this.system.toObject(), sys, { inplace: false });
-      changed.name = nomeDaRuna(projecao);
-      /*
-       * Trocar o elemento não mexe nas Intenções que já estão escritas. Elas
-       * são trabalho de quem montou a runa, e apagá-las por causa de uma troca
-       * de elemento já custou perder ajustes feitos à mão — quem quiser os
-       * números do elemento novo usa o botão de restaurar o padrão.
-       *
-       * Runa que ainda não tem Intenção nenhuma ganha as do elemento novo: aí
-       * não há o que perder, e é o que faz uma runa em branco ser útil.
-       */
-      const mudouNatureza = ["tipoRuna", "subtipo", "forma"]
-        .some(campo => campo in sys && sys[campo] !== this.system[campo]);
-      if (mudouNatureza && !(this.system.scalings ?? []).length) {
-        sys.scalings = scalingsPadrao(projecao.tipoRuna, chaveDaRuna(projecao));
-        changed.system = sys;
-      }
-    }
-
+  /** Runa: o nome acompanha a palavra, o elemento ou a forma. */
+  #antesDeGravarRuna(changed, sys) {
+    if (!["palavra", "tipoRuna", "subtipo", "forma"].some(campo => campo in sys)) return;
+    const projecao = foundry.utils.mergeObject(this.system.toObject(), sys, { inplace: false });
+    changed.name = nomeDaRuna(projecao);
     /*
-     * Arma à distância: o alcance máximo nunca fica abaixo do menor. Máximo
-     * zero é corpo a corpo, e aí o menor é o alcance da arma (um bastão chega
-     * a 1m) — a correção não vale para esse caso, senão toda arma de mão
-     * viraria arma de arremesso ao ser editada.
+     * Trocar o elemento não mexe nas Intenções que já estão escritas. Elas
+     * são trabalho de quem montou a runa, e apagá-las por causa de uma troca
+     * de elemento já custou perder ajustes feitos à mão — quem quiser os
+     * números do elemento novo usa o botão de restaurar o padrão.
+     *
+     * Runa que ainda não tem Intenção nenhuma ganha as do elemento novo: aí
+     * não há o que perder, e é o que faz uma runa em branco ser útil.
      */
-    if (this.type === "arma" && ("alcanceMenor" in sys || "alcanceMaximo" in sys)) {
+    const mudouNatureza = ["tipoRuna", "subtipo", "forma"]
+      .some(campo => campo in sys && sys[campo] !== this.system[campo]);
+    if (mudouNatureza && !(this.system.scalings ?? []).length) {
+      sys.scalings = scalingsPadrao(projecao.tipoRuna, chaveDaRuna(projecao));
+      changed.system = sys;
+    }
+  }
+
+  /*
+   * Arma à distância: o alcance máximo nunca fica abaixo do menor. Máximo
+   * zero é corpo a corpo, e aí o menor é o alcance da arma (um bastão chega
+   * a 1m) — a correção não vale para esse caso, senão toda arma de mão
+   * viraria arma de arremesso ao ser editada.
+   */
+  #antesDeGravarArma(changed, sys) {
+    if ("alcanceMenor" in sys || "alcanceMaximo" in sys) {
       const menor = sys.alcanceMenor ?? this.system.alcanceMenor;
       const maximo = sys.alcanceMaximo ?? this.system.alcanceMaximo;
       if (maximo > 0 && menor > maximo) sys.alcanceMaximo = menor + 1;
       changed.system = sys;
     }
+  }
 
-    /*
-     * Técnica: a arma escolhida traz junto o custo em ações dela, que é a base
-     * da conta de pontos. Guardar o número aqui, e não ler a arma toda vez,
-     * mantém a técnica fechando a conta depois que a arma sai da ficha, e numa
-     * técnica que vive fora de um personagem.
-     *
-     * Por isso o retrato só é refeito quando há uma arma para retratar: apagar
-     * a arma, arrastar a técnica para o diretório ou abri-la num compêndio não
-     * pode apagar pontos que já estavam contados. Quem zera é escolher "sem
-     * arma" no seletor, que é uma decisão de quem edita.
-     */
+  /** Técnica: as regras da básica, da postura, do custo e da arma escolhida. */
+  #antesDeGravarTecnica(changed, sys) {
     /*
      * Técnica presa a uma postura: o nome acompanha o id escolhido, e é ele
      * que segura a regra quando a técnica é copiada para outro personagem,
@@ -198,7 +200,7 @@ export class PyroItem extends Item {
      * vez de apagá-lo: é o caso da técnica que veio de outro personagem, e é
      * justamente o nome que faz a regra continuar valendo lá.
      */
-    if (this.type === "tecnica" && sys.postura?.id !== undefined) {
+    if (sys.postura?.id !== undefined) {
       const id = sys.postura.id;
       const item = id ? this.actor?.items?.get(id) : null;
       const daFicha = item?.type === "habilidade" && item.system?.ehPostura ? item : null;
@@ -210,30 +212,29 @@ export class PyroItem extends Item {
     }
 
     /*
-     * Técnica de reação custa uma ou duas reações. Quem troca a base para
-     * Bloquear ou Esquivar vem de um custo em ações (duas, no Atacar), e
-     * herdar esse número daria a segunda reação e os pontos dela sem ninguém
-     * ter pedido: a troca volta para uma, a não ser que venha junto um número.
-     */
-    /*
      * Técnica básica: nada nela é editável. O grau do traço sai do nível
      * (ver TecnicaData), e o resto é a régua comum de todo mundo. A mudança
      * que chegar por fora da ficha (macro, arrastar dados) é descartada aqui,
      * onde todo caminho passa.
      */
-    if (this.type === "tecnica" && this.system.basica) {
+    if (this.system.basica) {
       for (const campo of ["basica", "acaoBase", "acoes", "especificidade", "filtro", "ataque",
         "onus", "ranque", "postura", "area", "tracos"]) delete sys[campo];
       changed.system = sys;
     }
 
     /*
+     * Técnica de reação custa uma ou duas reações. Quem troca a base para
+     * Bloquear ou Esquivar vem de um custo em ações (duas, no Atacar), e
+     * herdar esse número daria a segunda reação e os pontos dela sem ninguém
+     * ter pedido: a troca volta para uma, a não ser que venha junto um número.
+     *
      * Trocar a ação base leva o custo para o da ação nova: uma reação nas de
      * reação, o custo próprio no Mover, no Saltar e no Agarrar. Herdar o
      * número da base anterior daria ou cobraria pontos sem ninguém pedir. A
      * técnica de reação custa no máximo duas.
      */
-    if (this.type === "tecnica" && ("acaoBase" in sys || "acoes" in sys)) {
+    if ("acaoBase" in sys || "acoes" in sys) {
       const base = sys.acaoBase ?? this.system.acaoBase;
       const cfg = PYRO.acoesBaseTecnica[base];
       const trocouBase = "acaoBase" in sys && sys.acaoBase !== this.system.acaoBase;
@@ -247,7 +248,18 @@ export class PyroItem extends Item {
       }
     }
 
-    if (this.type === "tecnica" && "ataque" in sys) {
+    /*
+     * Técnica: a arma escolhida traz junto o custo em ações dela, que é a base
+     * da conta de pontos. Guardar o número aqui, e não ler a arma toda vez,
+     * mantém a técnica fechando a conta depois que a arma sai da ficha, e numa
+     * técnica que vive fora de um personagem.
+     *
+     * Por isso o retrato só é refeito quando há uma arma para retratar: apagar
+     * a arma, arrastar a técnica para o diretório ou abri-la num compêndio não
+     * pode apagar pontos que já estavam contados. Quem zera é escolher "sem
+     * arma" no seletor, que é uma decisão de quem edita.
+     */
+    if ("ataque" in sys) {
       const id = sys.ataque.id ?? this.system.ataque.id;
       const arma = id ? this.actor?.items?.get(id) : null;
       if (!id) sys.ataque = { ...sys.ataque, nome: "", acoes: 0 };
@@ -256,9 +268,13 @@ export class PyroItem extends Item {
       }
       changed.system = sys;
     }
+  }
 
-    if (this.type !== "caminho") return;
-
+  /**
+   * Caminho: ao trocar de raça herda os recursos e as marcações de magia e
+   * feitiçaria do preset; o tamanho fica na faixa da raça; o nome é derivado.
+   */
+  #antesDeGravarCaminho(changed, sys) {
     if (sys.raca && sys.raca !== this.system.raca) {
       const preset = PYRO.racas[sys.raca];
       if (preset) {
@@ -395,7 +411,7 @@ export class PyroItem extends Item {
     const speaker = ChatMessage.getSpeaker({ actor: this.actor });
     if (!sys.formula) return this.#postar();
     const dados = this.getRollData();
-    const roll = await new Roll(prepararFormula(sys.formula, dados), dados).evaluate();
+    const roll = await rolarFormula(sys.formula, dados);
     return ChatMessage.create({
       speaker,
       content: `<div class="pyro-chat">
@@ -502,7 +518,7 @@ export class PyroItem extends Item {
 
     if (sys.formula) {
       const dados = this.getRollData();
-    const roll = await new Roll(prepararFormula(sys.formula, dados), dados).evaluate();
+      const roll = await rolarFormula(sys.formula, dados);
       rolls.push(roll);
       // A fórmula não aparece: o que interessa é o número com o que ele é
       // ("1 minuto antes de ser percebido"). Ela fica na dica, para quem
@@ -537,7 +553,7 @@ export class PyroItem extends Item {
 
     if (sys.formula) {
       const dados = this.getRollData();
-    const roll = await new Roll(prepararFormula(sys.formula, dados), dados).evaluate();
+      const roll = await rolarFormula(sys.formula, dados);
       return ChatMessage.create({
         speaker,
         content: `<div class="pyro-chat">

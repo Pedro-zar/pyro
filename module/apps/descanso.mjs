@@ -9,9 +9,9 @@ import {
 } from "../descanso.mjs";
 import { pintarTema } from "../tema.mjs";
 import { novoAprendizado } from "../aprendizado.mjs";
+import { loc } from "../ui.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /** O rótulo do select de cada tipo de escolha, e o aviso quando a lista está vazia. */
 const ROTULO_DA_ESCOLHA = {

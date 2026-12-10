@@ -12,9 +12,9 @@ import { PYRO } from "../config.mjs";
 import { formasDisponiveis, calcular, previaRuna, combinacaoDe } from "../magia.mjs";
 import { caminho } from "../sistema.mjs";
 import { pintarTema } from "../tema.mjs";
+import { loc } from "../ui.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 const clonar = valor => foundry.utils.deepClone(valor);
 const novaLinha = () => ({ nome: "", base: 0, porIntencao: 0, faces: 0 });

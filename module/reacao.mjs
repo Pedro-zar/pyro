@@ -10,11 +10,10 @@
  */
 import { PYRO } from "./config.mjs";
 import { calcularFormula } from "./dados.mjs";
-import { esc } from "./ui.mjs";
+import { esc, loc } from "./ui.mjs";
 import { camposDeTeste } from "./teste.mjs";
 import { pilhasDe } from "./condicoes.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /** Dano mental não se esquiva nem se bloqueia (SRD 5.2). */
 const reagivel = tipo => PYRO.tiposDano[tipo]?.categoria !== "mental";

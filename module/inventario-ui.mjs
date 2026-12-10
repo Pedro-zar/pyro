@@ -1,25 +1,32 @@
 import { SYSTEM_ID } from './sistema.mjs';
-import { PONTOS, ROTULOS, fisico, invDe, localDe, formato, quantidade, filhos, pesoTotal, validarDestino, limitePilha, planoJuntar, grupoDe, maosDoAtor, armasDaBainha, carregado, escudo, aceitaBainha } from './inventario-regras.mjs';
+import { PONTOS, ROTULOS, fisico, invDe, localDe, formato, quantidade, filhos, pesoTotal, validarDestino, limitePilha, planoJuntar, grupoDe, maosDoAtor, armasDaBainha, carregado, escudo, aceitaBainha, VERSAO_INVENTARIO } from './inventario-regras.mjs';
 import { pontosDoAtor, contextoRegras, moverItem, empunharItem, dividirPilha, juntarPilhas, reconciliarPilha } from './inventario.mjs';
 import { pedirTransferencia, reconciliarTransferencias } from './inventario-transferencia.mjs';
 import { dadosDoDesarmado } from './tecnicas-basicas.mjs';
+import { esc } from './ui.mjs';
 
-const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const numero = n => Number(n ?? 0).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
-const botao = (acao, nome, id = '') => `<button type="button" data-inv-action="${acao}" data-inv-id="${esc(id)}">${esc(nome)}</button>`;
 const opcoes = (lista, atual) => lista.map(([k, v]) => `<option value="${esc(k)}" ${String(k) === String(atual) ? 'selected' : ''}>${esc(v)}</option>`).join('');
 const campo = (nome, label, valor, { min = 0, step = 1 } = {}) => `<label>${esc(label)}<input type="number" name="${esc(nome)}" value="${Number(valor ?? 0)}" min="${min}" step="${step}"></label>`;
 const check = (nome, label, ligado) => `<label class="inv-check"><input type="checkbox" name="${nome}" ${ligado ? 'checked' : ''}> ${esc(label)}</label>`;
+/**
+ * Diálogo de formulário do inventário. `ligar` recebe o elemento da janela a
+ * cada renderização, para os campos que dependem uns dos outros.
+ * @returns {Promise<FormData|null>} null quando cancelado ou fechado.
+ */
 export async function formulario(titulo, html, botoes = [], ligar = null) {
-  const hook = ligar ? Hooks.on('renderDialogV2', app => { if (app.options.window.title === titulo) ligar(app.element); }) : null;
-  try { const resultado = await foundry.applications.api.DialogV2.wait({ window: { title: titulo }, position: { width: 520 }, content: `<div class="inv-form">${html}</div>`, buttons: [
-    { action: 'salvar', label: 'Confirmar', default: true, callback: (event, button) => new FormData(button.form) },
-    ...botoes, { action: 'cancelar', label: 'Cancelar', callback: () => null }
-  ], rejectClose: false });
-    // DialogV2 pode devolver o identificador do botão quando seu callback
-    // retorna null (Cancelar/fechar); somente FormData é uma confirmação.
-    return resultado && typeof resultado.get === 'function' ? resultado : null;
-  } finally { if (hook !== null) Hooks.off('renderDialogV2', hook); }
+  const resultado = await foundry.applications.api.DialogV2.wait({
+    window: { title: titulo }, position: { width: 520 }, content: `<div class="inv-form">${html}</div>`,
+    ...(ligar ? { render: (event, dialog) => ligar(dialog.element) } : {}),
+    buttons: [
+      { action: 'salvar', label: 'Confirmar', default: true, callback: (event, button) => new FormData(button.form) },
+      ...botoes, { action: 'cancelar', label: 'Cancelar', callback: () => null }
+    ],
+    rejectClose: false
+  });
+  // DialogV2 pode devolver o identificador do botão quando seu callback
+  // retorna null (Cancelar/fechar); somente FormData é uma confirmação.
+  return resultado && typeof resultado.get === 'function' ? resultado : null;
 }
 function ligarArmazenamento(root) {
   const recipiente = root.querySelector('[name="recipiente"]'), bainha = root.querySelector('[name="suporte"]');
@@ -134,7 +141,7 @@ export async function configurarItem(item) {
   novo.pontos = Object.keys(PONTOS).filter(k => f.has(`ponto_${k}`));
   if (novo.recipiente && (!novo.internasLinhas || !novo.internasColunas)) throw Error('Defina as duas dimensões internas.');
   if (novo.recipiente || novo.suporte) novo.limitePilha = 1;
-  novo.versao = 1;
+  novo.versao = VERSAO_INVENTARIO;
   await item.update({ 'system.inventario': novo, 'system.peso': Number(f.get('peso')) });
 }
 export function botaoConfigItem(sheet) {
@@ -309,7 +316,7 @@ async function acaoGeral(sheet, acao, id) {
       await actor.createEmbeddedDocuments('Item', [{ name: f.get('nome') || 'Novo item',
         type: recipiente || tipo === 'artefato' ? 'equipamento' : tipo,
         system: { ...(recipiente ? { categoria: 'mochila' } : tipo === 'artefato' ? { categoria: 'artefato' } : {}),
-          inventario: { versao: 1, linhas: 1, colunas: 1, recipiente, internasLinhas: recipiente ? 2 : 0, internasColunas: recipiente ? 2 : 0,
+          inventario: { versao: VERSAO_INVENTARIO, linhas: 1, colunas: 1, recipiente, internasLinhas: recipiente ? 2 : 0, internasColunas: recipiente ? 2 : 0,
             pontos: recipiente ? ['costas','cintura'] : [], local: { tipo: 'organizar' } } } }]);
     }
   }

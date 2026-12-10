@@ -5,10 +5,8 @@
  * É a mesma janela do Executor de técnicas, com a conta vinda da habilidade
  * (ver escala.mjs): o preço e o risco aparecem enquanto o jogador decide.
  */
-import { PYRO } from "../config.mjs";
-import {
-  calcularEscala, usarEscala, rotuloDosPontos, nomeDoRecurso, PONTOS_MINIMOS
-} from "../escala.mjs";
+import { calcularEscala, usarEscala, rotuloDosPontos, PONTOS_MINIMOS } from "../escala.mjs";
+import { nomeDoRecurso } from "../transformacao.mjs";
 import { ajustesDeCusto, custoAjustado } from "../efeitos.mjs";
 import { pintarTema } from "../tema.mjs";
 import { caminho } from "../sistema.mjs";
@@ -177,9 +175,4 @@ export class EscalaApp extends HandlebarsApplicationMixin(ApplicationV2) {
 export function abrirEscala(actor, item) {
   if (actor && !actor.podeAgir()) return;
   return new EscalaApp({ actor, item }).render(true);
-}
-
-/** Opções da ficha da habilidade: recursos que um custo pode cobrar. */
-export function opcoesDeRecurso() {
-  return Object.fromEntries(PYRO.recursosDeGasto().map(chave => [chave, nomeDoRecurso(chave)]));
 }

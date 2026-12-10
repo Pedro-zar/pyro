@@ -13,8 +13,8 @@ import { nivelExaustao } from "./efeitos.mjs";
 import { SYSTEM_ID, flagsDe, naFila } from "./sistema.mjs";
 import { SEM_PRAZO, dadosDePrazo, updateDePrazo, rotuloDePrazo } from "./duracao.mjs";
 import { formulaPool } from "./dados.mjs";
+import { loc } from "./ui.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 export { SEM_PRAZO };
 

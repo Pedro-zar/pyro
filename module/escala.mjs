@@ -11,15 +11,15 @@
  * e para habilidades de caminho que crescem com o quanto se põe nelas.
  */
 import { PYRO } from "./config.mjs";
-import { calcularFormula, prepararFormula } from "./dados.mjs";
+import { calcularFormula, rolarFormula } from "./dados.mjs";
 import {
   htmlEfeitosDeUso, ajustesDeAtributo, ajustesDeCusto, custoAjustado
 } from "./efeitos.mjs";
-import { esc, enriquecer } from "./ui.mjs";
+import { esc, enriquecer, loc } from "./ui.mjs";
 import { htmlBotaoSobrecarga } from "./teste.mjs";
 import { flagsDoSistema } from "./sistema.mjs";
+import { nomeDoRecurso, textosDoPagamento } from "./transformacao.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /** Um escalamento nunca sai com menos de um ponto, como a Intenção e o Esforço. */
 export const PONTOS_MINIMOS = 1;
@@ -159,10 +159,6 @@ export function textosDoCustoDaEscala(sys) {
     }));
 }
 
-/** Nome do recurso como a janela e o card escrevem. */
-export const nomeDoRecurso = chave =>
-  loc(PYRO.recursosCustom?.[chave]?.label ?? `PYRO.Recursos.${chave}`);
-
 /**
  * Usa a habilidade: confere e cobra ações e recursos, rola os escalamentos
  * que têm dados e publica o card.
@@ -188,7 +184,6 @@ export async function usarEscala(actor, item, pontos = {}) {
   if (!pago) return false;
   const gasto = await actor.gastarAcoes(acoes, { tipo });
 
-  const { textosDoPagamento } = await import("./documents/actor.mjs");
   const { chaveVariavel } = await import("./magia.mjs");
   const rotulo = rotuloDosPontos(item);
   const dadosDoItem = item.getRollData();
@@ -226,7 +221,7 @@ export async function usarEscala(actor, item, pontos = {}) {
 
   // A fórmula da habilidade enxerga os escalamentos: "@dano * 2" funciona.
   if (sys.formula) {
-    const roll = await new Roll(prepararFormula(sys.formula, dados), dados).evaluate();
+    const roll = await rolarFormula(sys.formula, dados);
     rolls.push(roll);
     partes.push(`<p class="pyro-total-unidade" title="${esc(`${roll.formula} = ${roll.total}`)}">
       ${esc(`${roll.total}${sys.unidadeFormula ?? ""}`)}</p>`);

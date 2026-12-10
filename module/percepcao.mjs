@@ -52,6 +52,16 @@ export function sentidosDoAtor(itens, dados) {
 }
 
 export function registrarPercepcao() {
+  const aparencias = registrarModos();
+  registrarVeu(aparencias);
+  registrarInvalidacao();
+}
+
+/**
+ * Os modos de detecção e de visão dos sentidos.
+ * @returns {object} as aparências do cego, por id de modo de visão.
+ */
+function registrarModos() {
   const { DetectionMode, VisionMode } = foundry.canvas.perception;
   const S = foundry.canvas.rendering.shaders;
   const F = foundry.canvas.rendering.filters;
@@ -338,84 +348,14 @@ export function registrarPercepcao() {
     }
   };
 
+  return aparencias;
+}
+
+/** O véu e o halo sobre a área que só o sentido cobre, e as auras nos tokens. */
+function registrarVeu(aparencias) {
+  const F = foundry.canvas.rendering.filters;
+
   /* --- O véu: a tonalidade do sentido onde a visão não chega ---------------- */
-  /*
-   * Um modo de visão pinta a fonte inteira, e para quem enxerga isso tingia
-   * até a visão direta. O véu é o caminho do meio: um Graphics translúcido
-   * desenhado só sobre a área que apenas o sentido cobre, logo acima do grupo
-   * de visibilidade — acima da névoa, abaixo da interface (grade, bordas de
-   * token). A área já é a parte visível do los, então ficar fora da máscara
-   * de visão não vaza nada.
-   *
-   * O mesmo Graphics desenha o halo do cego: o azul no entorno do alcance,
-   * como degradê que nasce transparente no centro. É desenhado aqui, e não
-   * pela cor de visão do Foundry, porque a camada de coloração é aditiva —
-   * cor lá soma luz e estoura chão claro; o halo só tinge.
-   */
-  const COR_DO_VEU = 0x8fa0b8;
-  const ALFA_DO_VEU = 0.4;
-  const COR_DO_HALO = [77, 121, 255];
-  const TAM_HALO = 512;
-
-  let texturaDoHalo = null;
-  const criarTexturaDoHalo = () => {
-    const cv = document.createElement("canvas");
-    cv.width = cv.height = TAM_HALO;
-    const ctx = cv.getContext("2d");
-    const meio = TAM_HALO / 2;
-    const grad = ctx.createRadialGradient(meio, meio, 0, meio, meio, meio);
-    const [r, g, b] = COR_DO_HALO;
-    grad.addColorStop(0, `rgba(${r},${g},${b},0)`);
-    grad.addColorStop(0.55, `rgba(${r},${g},${b},0.1)`);
-    grad.addColorStop(1, `rgba(${r},${g},${b},0.55)`);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, TAM_HALO, TAM_HALO);
-    return PIXI.Texture.from(cv);
-  };
-
-  const desenharHalo = (veu, fonte) => {
-    const objeto = fonte.object;
-    const alcance = objeto?.document?.alcanceEspiritual ?? 0;
-    if (!(alcance > 0) || !fonte.los) return;
-    // O mesmo raio em pixels do polígono sem paredes: o los do cego é
-    // exatamente este círculo, então a textura cobre o polígono inteiro e
-    // não se repete (textura repetida vira um padrão de bolhas na cena).
-    const raio = objeto.getLightRadius?.(alcance)
-      ?? alcance * canvas.dimensions.distancePixels;
-    if (!(raio > 0)) return;
-    texturaDoHalo ??= criarTexturaDoHalo();
-    const { x, y } = fonte.origin ?? fonte;
-    const matriz = new PIXI.Matrix()
-      .scale((2 * raio) / TAM_HALO, (2 * raio) / TAM_HALO)
-      .translate(x - raio, y - raio);
-    veu.beginTextureFill({ texture: texturaDoHalo, matrix: matriz });
-    veu.drawPolygon(fonte.los);
-    veu.endFill();
-  };
-
-  /**
-   * a - b como peças prontas para desenhar: contorno + buracos (o los inteiro
-   * dentro do círculo do sentido vira um anel, e o miolo é buraco de verdade).
-   * A PolyTree preserva essa hierarquia; sem o conversor dela, cada caminho
-   * vira contorno — o anel pinta o miolo junto, feio mas inofensivo.
-   */
-  const subtrairPoligono = (a, b) => {
-    const fator = CONST.CLIPPER_SCALING_FACTOR;
-    const clipper = new ClipperLib.Clipper();
-    clipper.AddPath(a.toClipperPoints({ scalingFactor: fator }), ClipperLib.PolyType.ptSubject, true);
-    clipper.AddPath(b.toClipperPoints({ scalingFactor: fator }), ClipperLib.PolyType.ptClip, true);
-    const arvore = new ClipperLib.PolyTree();
-    clipper.Execute(ClipperLib.ClipType.ctDifference, arvore,
-      ClipperLib.PolyFillType.pftNonZero, ClipperLib.PolyFillType.pftNonZero);
-    const daClipper = pontos =>
-      new PIXI.Polygon(pontos.flatMap(p => [p.X / fator, p.Y / fator]));
-    const pecas = ClipperLib.JS?.PolyTreeToExPolygons?.(arvore)
-      ?? ClipperLib.Clipper.PolyTreeToPaths(arvore).map(c => ({ outer: c, holes: [] }));
-    return pecas.map(p => ({
-      contorno: daClipper(p.outer),
-      buracos: (p.holes ?? []).map(daClipper)
-    }));
-  };
 
   const desenharVeu = veu => {
     veu.clear();
@@ -530,7 +470,88 @@ export function registrarPercepcao() {
   Hooks.on("refreshToken", (token, flags) => {
     if (canvas?.ready && flags?.refreshPosition) aplicarAuras();
   });
+}
 
+/*
+ * Um modo de visão pinta a fonte inteira, e para quem enxerga isso tingia
+ * até a visão direta. O véu é o caminho do meio: um Graphics translúcido
+ * desenhado só sobre a área que apenas o sentido cobre, logo acima do grupo
+ * de visibilidade — acima da névoa, abaixo da interface (grade, bordas de
+ * token). A área já é a parte visível do los, então ficar fora da máscara
+ * de visão não vaza nada.
+ *
+ * O mesmo Graphics desenha o halo do cego: o azul no entorno do alcance,
+ * como degradê que nasce transparente no centro. É desenhado aqui, e não
+ * pela cor de visão do Foundry, porque a camada de coloração é aditiva —
+ * cor lá soma luz e estoura chão claro; o halo só tinge.
+ */
+const COR_DO_VEU = 0x8fa0b8;
+const ALFA_DO_VEU = 0.4;
+const COR_DO_HALO = [77, 121, 255];
+const TAM_HALO = 512;
+
+let texturaDoHalo = null;
+const criarTexturaDoHalo = () => {
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = TAM_HALO;
+  const ctx = cv.getContext("2d");
+  const meio = TAM_HALO / 2;
+  const grad = ctx.createRadialGradient(meio, meio, 0, meio, meio, meio);
+  const [r, g, b] = COR_DO_HALO;
+  grad.addColorStop(0, `rgba(${r},${g},${b},0)`);
+  grad.addColorStop(0.55, `rgba(${r},${g},${b},0.1)`);
+  grad.addColorStop(1, `rgba(${r},${g},${b},0.55)`);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, TAM_HALO, TAM_HALO);
+  return PIXI.Texture.from(cv);
+};
+
+const desenharHalo = (veu, fonte) => {
+  const objeto = fonte.object;
+  const alcance = objeto?.document?.alcanceEspiritual ?? 0;
+  if (!(alcance > 0) || !fonte.los) return;
+  // O mesmo raio em pixels do polígono sem paredes: o los do cego é
+  // exatamente este círculo, então a textura cobre o polígono inteiro e
+  // não se repete (textura repetida vira um padrão de bolhas na cena).
+  const raio = objeto.getLightRadius?.(alcance)
+    ?? alcance * canvas.dimensions.distancePixels;
+  if (!(raio > 0)) return;
+  texturaDoHalo ??= criarTexturaDoHalo();
+  const { x, y } = fonte.origin ?? fonte;
+  const matriz = new PIXI.Matrix()
+    .scale((2 * raio) / TAM_HALO, (2 * raio) / TAM_HALO)
+    .translate(x - raio, y - raio);
+  veu.beginTextureFill({ texture: texturaDoHalo, matrix: matriz });
+  veu.drawPolygon(fonte.los);
+  veu.endFill();
+};
+
+/**
+ * a - b como peças prontas para desenhar: contorno + buracos (o los inteiro
+ * dentro do círculo do sentido vira um anel, e o miolo é buraco de verdade).
+ * A PolyTree preserva essa hierarquia; sem o conversor dela, cada caminho
+ * vira contorno — o anel pinta o miolo junto, feio mas inofensivo.
+ */
+function subtrairPoligono(a, b) {
+  const fator = CONST.CLIPPER_SCALING_FACTOR;
+  const clipper = new ClipperLib.Clipper();
+  clipper.AddPath(a.toClipperPoints({ scalingFactor: fator }), ClipperLib.PolyType.ptSubject, true);
+  clipper.AddPath(b.toClipperPoints({ scalingFactor: fator }), ClipperLib.PolyType.ptClip, true);
+  const arvore = new ClipperLib.PolyTree();
+  clipper.Execute(ClipperLib.ClipType.ctDifference, arvore,
+    ClipperLib.PolyFillType.pftNonZero, ClipperLib.PolyFillType.pftNonZero);
+  const daClipper = pontos =>
+    new PIXI.Polygon(pontos.flatMap(p => [p.X / fator, p.Y / fator]));
+  const pecas = ClipperLib.JS?.PolyTreeToExPolygons?.(arvore)
+    ?? ClipperLib.Clipper.PolyTreeToPaths(arvore).map(c => ({ outer: c, holes: [] }));
+  return pecas.map(p => ({
+    contorno: daClipper(p.outer),
+    buracos: (p.holes ?? []).map(daClipper)
+  }));
+}
+
+/** Mudou o sentido ou a luz: o canvas refaz a visão. */
+function registrarInvalidacao() {
   /* --- Invalidação: mudou o sentido, o canvas refaz a visão ---------------- */
   /*
    * O dado do token é derivado e recalcula sozinho, mas a fonte de visão já
@@ -633,4 +654,4 @@ export function registrarPercepcao() {
     if (!canvas?.ready) return;
     for (const token of canvas.tokens?.placeables ?? []) conferirLuz(token.actor);
   });
-}
+}

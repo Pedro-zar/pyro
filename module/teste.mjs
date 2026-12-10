@@ -8,10 +8,11 @@
 import { PYRO } from "./config.mjs";
 import { penalidadeExaustao, dicaExaustao, ajustesDePericia } from "./efeitos.mjs";
 import { desvantagemMental } from "./condicoes.mjs";
-import { bonusPorNivel } from "./progressao.mjs";
+import { bonusPorNivel, classificarRolagem, poolDoTeste } from "./progressao.mjs";
+import { formulaTeste, poolDoAtributo } from "./dados.mjs";
 import { naFila } from "./sistema.mjs";
+import { loc } from "./ui.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 export const campoNumero = (nome, chave, valor = 0, min = null, max = null) => `
   <div class="form-group"><label>${loc(chave)}</label>
@@ -131,6 +132,37 @@ export async function aplicarVontadeNoTeste(actor, escolhas) {
     await actor.update({ "system.recursos.vontade.value": disponivel - gasto });
   }
   return { beneficio, inspiracao, gasto };
+}
+
+/**
+ * A classe da rolagem (rotineira, difícil, muito difícil), medida com a pool
+ * já ajustada e ANTES da Força de Vontade (SRD 3b): o ponto gasto compra o
+ * resultado, não a dificuldade do que foi tentado. Sem isso gastar pontos
+ * rebaixaria o teste de difícil para rotineiro, e ele deixaria de contar para
+ * o avanço. Sem ND não há o que medir.
+ *
+ * @param {number} valor o atributo que a pool usa.
+ * @param {object} opts bônus, vantagens e desvantagens já ajustados.
+ * @param {number} nd a dificuldade escrita (não a dobrada pelo sem treino).
+ */
+export function classeDoTeste(valor, opts, nd) {
+  return nd ? classificarRolagem({ ...poolDoTeste(poolDoAtributo(valor), opts), nd }) : null;
+}
+
+/**
+ * O fim de todo teste de pool: cobra a Força de Vontade, soma o Benefício às
+ * vantagens (em `opts`, que quem chama segue usando) e monta a fórmula com o
+ * atributo dobrado pela Inspiração. Fórmula null é pool zerada pelas
+ * desvantagens: falha automática, sem dado.
+ *
+ * @param {object} escolhas a resposta do formulário, com os campos de Vontade.
+ * @param {boolean} [opcoes.explode] a perícia só progride com sucesso.
+ * @returns {Promise<{vontade: object, formula: string|null}>}
+ */
+export async function formulaComVontade(actor, valor, opts, escolhas, { explode = false } = {}) {
+  const vontade = await aplicarVontadeNoTeste(actor, escolhas);
+  opts.vantagem += vontade.beneficio;
+  return { vontade, formula: formulaTeste(valorComInspiracao(valor, vontade), { ...opts, explode }) };
 }
 
 /**

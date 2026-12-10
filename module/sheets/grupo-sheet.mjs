@@ -10,11 +10,11 @@ import { caminho } from "../sistema.mjs";
 import { nivelExaustao } from "../efeitos.mjs";
 import { passarTempo } from "../tempo.mjs";
 import { pedirDescanso } from "../descanso.mjs";
+import { loc } from "../ui.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /** Quanto tempo cada botão passa, em segundos. */
 const TEMPOS = {

@@ -18,14 +18,13 @@
  * novo, e cobrar ali só deixaria o personagem sem ações para sempre.
  */
 import { PYRO } from "./config.mjs";
-import { esc } from "./ui.mjs";
+import { esc, loc } from "./ui.mjs";
 import { pilhasDe, efeitoDaCondicao } from "./condicoes.mjs";
 import { flagsDe } from "./sistema.mjs";
 import {
   combatenteDoAtor, equipeDoAtor, estadoDosTurnos, membrosDaEquipe
 } from "./equipes.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /** Quantas reações uma ação custa no turno da outra equipe (SRD 5.1). */
 export const REACOES_POR_ACAO = 2;

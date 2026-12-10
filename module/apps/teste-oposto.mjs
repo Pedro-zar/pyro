@@ -11,9 +11,9 @@
 import { PYRO } from "../config.mjs";
 import { caminho } from "../sistema.mjs";
 import { LADOS, testesDoAtor, pedirTesteOposto } from "../teste-oposto.mjs";
+import { loc } from "../ui.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 const ATRIBUTO_PADRAO = `atr:${Object.keys(PYRO.atributos)[0]}`;
 

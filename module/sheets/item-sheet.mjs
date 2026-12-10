@@ -14,19 +14,21 @@ import {
 } from "../area.mjs";
 import { pintarTema } from "../tema.mjs";
 import { caminho, flagsDe } from "../sistema.mjs";
-import { enriquecer } from "../ui.mjs";
+import { enriquecer, loc } from "../ui.mjs";
 import { calcularFormula } from "../dados.mjs";
 import { opcoesDeUnidade } from "../duracao.mjs";
 import { descreverRequisito } from "../progressao.mjs";
 import {
-  custoDaLinha, nomeDoRecurso, textosDoCustoDaEscala, limiteDaEscala
+  custoDaLinha, textosDoCustoDaEscala, limiteDaEscala
 } from "../escala.mjs";
+import { nomeDoRecurso } from "../transformacao.mjs";
 import { rotuloCurtoDoCaminho, configDoRecurso, nivelDoRecurso, afinidadesPermitidas } from "../data/item-data.mjs";
 import {
   tracosCompativeis, valorDoTraco, textoDoValor, ataquesDoAtor, posturasDoAtor, opcoesDoFiltro,
   exigePostura, temEspecificidade,
   acoesBaseDaArma, tracosDaTecnica, calcularEsforco, acoesVariam
 } from "../tecnica.mjs";
+import { adicionarNaLista, removerDaLista, acoesDeEfeito } from "./acoes.mjs";
 
 /**
  * Opções de tipo de dano de um elemento. A primeira herda o tipo do próprio
@@ -67,6 +69,22 @@ export function produzDano(sys, scalings = sys?.scalings) {
   return (scalings ?? []).some(sc => chaveVariavel(sc?.nome) === "dano");
 }
 
+/** A linha de dano de uma arma nova (e a que volta quando a última sai). */
+const danoNovo = () => ({ formula: "1d6", tipo: "impacto" });
+
+/** Checkboxes chegam como { chave: true/false }: ficam as chaves marcadas. */
+const marcadas = caixas => Object.entries(caixas).filter(([, v]) => v).map(([k]) => k);
+
+/**
+ * Linhas que o formulário manda indexadas ({ 0: …, 1: … }), em lista, na
+ * ordem do índice e cada uma por cima da guardada na mesma posição: um campo
+ * que a ficha não desenhou não some ao salvar.
+ * @param {Function} [nova] a base de uma linha que ainda não foi guardada.
+ */
+const linhasPorCima = (enviadas, guardadas, nova = () => ({})) => Object.entries(enviadas)
+  .sort(([a], [b]) => Number(a) - Number(b))
+  .map(([i, linha]) => ({ ...(guardadas?.[Number(i)] ?? nova()), ...linha }));
+
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
 
@@ -77,31 +95,48 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {
-      adicionarDano: PyroItemSheet.#adicionarDano,
-      removerDano: PyroItemSheet.#removerDano,
-      adicionarResistencia: PyroItemSheet.#adicionarResistencia,
-      removerResistencia: PyroItemSheet.#removerResistencia,
-      adicionarScaling: PyroItemSheet.#adicionarScaling,
+      // Toda arma tem pelo menos um dano: tirar o último repõe um novo.
+      adicionarDano: adicionarNaLista("danos", danoNovo),
+      removerDano: removerDaLista("danos", { repor: danoNovo }),
+      /*
+       * Resistência sem linha nenhuma é runa que só anuncia a DT, e isso é um
+       * estado legítimo: tirar a última linha não repõe uma vazia, ao
+       * contrário do dano, que toda arma precisa ter.
+       */
+      adicionarResistencia: adicionarNaLista("resistencias", () => ({ pericia: "", atributo: "sab" })),
+      removerResistencia: removerDaLista("resistencias"),
+      adicionarScaling: adicionarNaLista("scalings", () => ({ nome: "", base: 0, porIntencao: 0, faces: 0 })),
       restaurarScalings: PyroItemSheet.#restaurarScalings,
-      removerScaling: PyroItemSheet.#removerScaling,
+      removerScaling: removerDaLista("scalings"),
       novoAjuste: PyroItemSheet.#novoAjuste,
       editarAjuste: PyroItemSheet.#editarAjuste,
-      adicionarAfinidade: PyroItemSheet.#adicionarAfinidade,
-      removerAfinidade: PyroItemSheet.#removerAfinidade,
-      adicionarTraco: PyroItemSheet.#adicionarTraco,
-      removerTraco: PyroItemSheet.#removerTraco,
-      adicionarCustoEscala: PyroItemSheet.#adicionarCustoEscala,
-      removerCustoEscala: PyroItemSheet.#removerCustoEscala,
-      adicionarEscalamento: PyroItemSheet.#adicionarEscalamento,
-      removerEscalamento: PyroItemSheet.#removerEscalamento,
-      adicionarFormaArea: PyroItemSheet.#adicionarFormaArea,
-      removerFormaArea: PyroItemSheet.#removerFormaArea,
+      adicionarAfinidade: adicionarNaLista("afinidades", () => ({ tipo: "fogo", outro: "" })),
+      removerAfinidade: removerDaLista("afinidades"),
+      // Um traço que a ação base aceita e a técnica ainda não tem; sem
+      // nenhum livre, nada muda.
+      adicionarTraco: adicionarNaLista("tracos", function (lista) {
+        const usados = new Set(lista.map(t => t.chave));
+        const livre = tracosCompativeis(this.item.system.acaoBase).find(c => !usados.has(c.chave));
+        return livre ? { chave: livre.chave, grau: 1 } : null;
+      }),
+      removerTraco: removerDaLista("tracos"),
+      // Um recurso que ainda não está na lista, para a linha nova não repetir.
+      adicionarCustoEscala: adicionarNaLista("escala.custos", lista => {
+        const usados = new Set(lista.map(l => l.recurso));
+        return { recurso: PYRO.recursosDeGasto().find(c => !usados.has(c)) ?? "mana", base: 1 };
+      }),
+      removerCustoEscala: removerDaLista("escala.custos"),
+      adicionarEscalamento: adicionarNaLista("escala.escalamentos",
+        () => ({ nome: "", base: 1, porPonto: 1, faces: 0, tipoDano: "" })),
+      removerEscalamento: removerDaLista("escala.escalamentos"),
+      adicionarFormaArea: adicionarNaLista("area.formas", () => formaNova()),
+      removerFormaArea: removerDaLista("area.formas"),
       sugerirArea: PyroItemSheet.#sugerirArea,
       inserirVariavelArea: PyroItemSheet.#inserirVariavelArea,
       criarEfeito: PyroItemSheet.#criarEfeito,
-      editarEfeito: PyroItemSheet.#editarEfeito,
-      excluirEfeito: PyroItemSheet.#excluirEfeito,
-      alternarEfeito: PyroItemSheet.#alternarEfeito
+      // Os efeitos do item transferem para o ator dono; a linha diz o id.
+      ...acoesDeEfeito((ficha, alvo) =>
+        ficha.item.effects.get(alvo.closest("[data-effect-id]")?.dataset.effectId))
     }
   };
 
@@ -591,7 +626,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if (item.type !== "tecnica") return {};
     const sys = item.system;
     const actor = item.actor;
-    const loc = k => game.i18n.localize(k);
 
     const espec = PYRO.especificidades[sys.especificidade];
     const compativeis = tracosCompativeis(sys.acaoBase);
@@ -749,7 +783,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
    */
   #recursosDaHabilidade() {
     const ator = this.item.actor?.system ?? null;
-    const loc = k => game.i18n.localize(k);
     const lista = [];
     const fixo = (chave, tem) => {
       if (ator && !tem) return;
@@ -819,7 +852,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
 
   #subtitulo() {
     const sys = this.item.system;
-    const loc = k => game.i18n.localize(k);
     const partes = [];
 
     switch (this.item.type) {
@@ -930,7 +962,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   /** Coluna estreita ao lado da descrição: o que se consulta sem editar. */
   #valoresRapidos() {
     const sys = this.item.system;
-    const loc = k => game.i18n.localize(k);
     const linhas = [];
     const add = (label, valor) => linhas.push({ label: loc(label), valor });
 
@@ -985,13 +1016,11 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     }
 
     if (["caminho", "habilidade"].includes(this.item.type) && sys.recursos && !Array.isArray(sys.recursos)) {
-      // Checkboxes chegam como { chave: true/false }.
-      sys.recursos = Object.entries(sys.recursos).filter(([, v]) => v).map(([k]) => k);
+      sys.recursos = marcadas(sys.recursos);
     }
 
     if (this.item.type === "pericia" && sys.atributos && !Array.isArray(sys.atributos)) {
-      // Checkboxes chegam como { chave: true/false }.
-      sys.atributos = Object.entries(sys.atributos).filter(([, v]) => v).map(([k]) => k);
+      sys.atributos = marcadas(sys.atributos);
     }
 
     if (["caminho", "habilidade"].includes(this.item.type) && sys.recursosConfig && !Array.isArray(sys.recursosConfig)) {
@@ -1026,10 +1055,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
           .map(t => ({ chave: t.chave ?? "", grau: Math.max(1, Number(t.grau) || 1) }))
           .filter(t => t.chave);
       }
-      // Checkboxes chegam como { chave: true/false }.
-      if (sys.onus && !Array.isArray(sys.onus)) {
-        sys.onus = Object.entries(sys.onus).filter(([, v]) => v).map(([k]) => k);
-      }
+      if (sys.onus && !Array.isArray(sys.onus)) sys.onus = marcadas(sys.onus);
       /*
        * As variações chegam indexadas pelo id da postura, e não por posição:
        * a lista da ficha é montada das posturas do ator, então a ordem dela
@@ -1102,19 +1128,15 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       for (const campo of ["custos", "escalamentos"]) {
         const enviado = sys.escala[campo];
         if (!enviado || Array.isArray(enviado)) continue;
-        sys.escala[campo] = Object.entries(enviado)
-          .sort(([a], [b]) => Number(a) - Number(b))
-          .map(([i, linha]) => ({ ...(guardada[campo]?.[Number(i)] ?? {}), ...linha }));
+        sys.escala[campo] = linhasPorCima(enviado, guardada[campo]);
       }
     }
 
     // As formas da área chegam indexadas; a guardada é a base de cada linha.
     if (this.item.type === "tecnica" && sys.area?.formas
         && !Array.isArray(sys.area.formas)) {
-      const guardadas = this.item.system.toObject().area?.formas ?? [];
-      sys.area.formas = Object.entries(sys.area.formas)
-        .sort(([a], [b]) => Number(a) - Number(b))
-        .map(([i, forma]) => ({ ...(guardadas[Number(i)] ?? formaNova()), ...forma }));
+      sys.area.formas = linhasPorCima(sys.area.formas,
+        this.item.system.toObject().area?.formas, formaNova);
     }
 
     if (this.item.type === "runa" && sys.scalings && !Array.isArray(sys.scalings)) {
@@ -1130,42 +1152,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   /*  Actions de arrays                                                     */
   /* ---------------------------------------------------------------------- */
 
-  static async #adicionarDano() {
-    const arr = this.item.system.toObject().danos;
-    arr.push({ formula: "1d6", tipo: "impacto" });
-    await this.item.update({ "system.danos": arr });
-  }
-
-  static async #removerDano(event, target) {
-    const arr = this.item.system.toObject().danos;
-    arr.splice(Number(target.dataset.index), 1);
-    if (!arr.length) arr.push({ formula: "1d6", tipo: "impacto" });
-    await this.item.update({ "system.danos": arr });
-  }
-
-  /*
-   * Resistência sem linha nenhuma é runa que só anuncia a DT, e isso é um
-   * estado legítimo: tirar a última linha não repõe uma vazia, ao contrário
-   * do dano, que toda arma precisa ter.
-   */
-  static async #adicionarResistencia() {
-    const arr = this.item.system.toObject().resistencias;
-    arr.push({ pericia: "", atributo: "sab" });
-    await this.item.update({ "system.resistencias": arr });
-  }
-
-  static async #removerResistencia(event, target) {
-    const arr = this.item.system.toObject().resistencias;
-    arr.splice(Number(target.dataset.index), 1);
-    await this.item.update({ "system.resistencias": arr });
-  }
-
-  static async #adicionarScaling() {
-    const arr = this.item.system.toObject().scalings;
-    arr.push({ nome: "", base: 0, porIntencao: 0, faces: 0 });
-    await this.item.update({ "system.scalings": arr });
-  }
-
   /**
    * Repõe o que as regras dão para este elemento ou forma. Serve quando o
    * jogador mexeu demais nos números ou quando o mestre editou as tabelas.
@@ -1174,12 +1160,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const { tipoRuna, subtipo, forma } = this.item.system;
     const chave = tipoRuna === "forma" ? forma : subtipo;
     await this.item.update({ "system.scalings": scalingsPadrao(tipoRuna, chave) });
-  }
-
-  static async #removerScaling(event, target) {
-    const arr = this.item.system.toObject().scalings;
-    arr.splice(Number(target.dataset.index), 1);
-    await this.item.update({ "system.scalings": arr });
   }
 
   /** Ajuste novo desta runa: a janela abre na primeira forma, sem outra runa. */
@@ -1195,16 +1175,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const outras = (combo?.runas ?? []).filter(r => r !== this.item.id)
       .map(r => actor.items.get(r)).filter(Boolean);
     return abrirAjuste(actor, { runas: [this.item, ...outras], gesto, aoSalvar: () => this.render() });
-  }
-
-  static async #adicionarTraco() {
-    const sys = this.item.system;
-    const arr = sys.toObject().tracos;
-    const usados = new Set(arr.map(t => t.chave));
-    const livre = tracosCompativeis(sys.acaoBase).find(c => !usados.has(c.chave));
-    if (!livre) return;
-    arr.push({ chave: livre.chave, grau: 1 });
-    await this.item.update({ "system.tracos": arr });
   }
 
   /**
@@ -1237,7 +1207,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
    */
   #contextoDaArea() {
     if (!this.#temArea()) return null;
-    const loc = k => game.i18n.localize(k);
     const vars = this.#variaveisDaArea();
     const formas = this.item.system.area.formas ?? [];
     const resolvidas = resolverArea({ formas }, vars);
@@ -1296,18 +1265,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     };
   }
 
-  static async #adicionarFormaArea() {
-    const arr = this.item.system.toObject().area.formas;
-    arr.push(formaNova());
-    await this.item.update({ "system.area.formas": arr });
-  }
-
-  static async #removerFormaArea(event, target) {
-    const arr = this.item.system.toObject().area.formas;
-    arr.splice(Number(target.dataset.index), 1);
-    await this.item.update({ "system.area.formas": arr });
-  }
-
   /**
    * Formas prontas a partir dos traços de área da técnica. Elas entram depois
    * das que já existem, para não apagar um desenho feito à mão. O traço
@@ -1351,7 +1308,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   #contextoDaEscala() {
     if (!this.#temEscala()) return null;
     const escala = this.item.system.escala;
-    const loc = k => game.i18n.localize(k);
     /*
      * Os mesmos recursos do bloco de custos: numa ficha, só os que o dono
      * tem. Um recurso já escolhido continua na lista, senão o select
@@ -1381,69 +1337,9 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     };
   }
 
-  static async #adicionarCustoEscala() {
-    const arr = this.item.system.toObject().escala.custos;
-    // Um recurso que ainda não está na lista, para a linha nova não repetir.
-    const usados = new Set(arr.map(l => l.recurso));
-    const livre = PYRO.recursosDeGasto().find(c => !usados.has(c)) ?? "mana";
-    arr.push({ recurso: livre, base: 1 });
-    await this.item.update({ "system.escala.custos": arr });
-  }
-
-  static async #removerCustoEscala(event, target) {
-    const arr = this.item.system.toObject().escala.custos;
-    arr.splice(Number(target.dataset.index), 1);
-    await this.item.update({ "system.escala.custos": arr });
-  }
-
-  static async #adicionarEscalamento() {
-    const arr = this.item.system.toObject().escala.escalamentos;
-    arr.push({ nome: "", base: 1, porPonto: 1, faces: 0, tipoDano: "" });
-    await this.item.update({ "system.escala.escalamentos": arr });
-  }
-
-  static async #removerEscalamento(event, target) {
-    const arr = this.item.system.toObject().escala.escalamentos;
-    arr.splice(Number(target.dataset.index), 1);
-    await this.item.update({ "system.escala.escalamentos": arr });
-  }
-
-  static async #removerTraco(event, target) {
-    const arr = this.item.system.toObject().tracos;
-    arr.splice(Number(target.dataset.index), 1);
-    await this.item.update({ "system.tracos": arr });
-  }
-
-  static async #adicionarAfinidade() {
-    const arr = this.item.system.toObject().afinidades;
-    arr.push({ tipo: "fogo", outro: "" });
-    await this.item.update({ "system.afinidades": arr });
-  }
-
-  static async #removerAfinidade(event, target) {
-    const arr = this.item.system.toObject().afinidades;
-    arr.splice(Number(target.dataset.index), 1);
-    await this.item.update({ "system.afinidades": arr });
-  }
-
   /* --- Active Effects no item (transferem pro ator dono) ----------------- */
 
   static #criarEfeito() {
     new ConstrutorEfeitoApp({ documento: this.item }).render(true);
-  }
-
-  /** Editar reabre o construtor do PYRO, não a ficha padrão (ver actor-sheet). */
-  static #editarEfeito(event, target) {
-    const efeito = this.item.effects.get(target.closest("[data-effect-id]")?.dataset.effectId);
-    if (efeito) new ConstrutorEfeitoApp({ efeito }).render(true);
-  }
-
-  static async #excluirEfeito(event, target) {
-    await this.item.effects.get(target.closest("[data-effect-id]")?.dataset.effectId)?.delete();
-  }
-
-  static async #alternarEfeito(event, target) {
-    const ef = this.item.effects.get(target.closest("[data-effect-id]")?.dataset.effectId);
-    if (ef) await ef.update({ disabled: !ef.disabled });
   }
 }

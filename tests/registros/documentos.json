@@ -1,0 +1,269 @@
+{
+  "Arco {\"system\":{\"alcanceMaximo\":5}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "alcanceMaximo": 11,
+        "equipado": false
+      }
+    }
+  },
+  "Arco {\"system\":{\"alcanceMenor\":50}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "alcanceMenor": 50,
+        "equipado": false,
+        "alcanceMaximo": 51
+      }
+    }
+  },
+  "Básica {\"system\":{\"acoes\":4,\"ranque\":3,\"tracos\":[],\"descricao\":\"ok\"}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "descricao": "ok"
+      }
+    }
+  },
+  "Brasa {\"system\":{\"descricao\":\"x\"}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "descricao": "x"
+      }
+    }
+  },
+  "Brasa {\"system\":{\"palavra\":\"Chama\"}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "palavra": "Chama"
+      },
+      "name": "Chama"
+    }
+  },
+  "Brasa {\"system\":{\"subtipo\":\"raio\"}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "subtipo": "raio",
+        "scalings": [
+          {
+            "nome": "Dano",
+            "base": 2,
+            "porIntencao": 0.25,
+            "faces": 10
+          },
+          {
+            "nome": "Corrente (alvos extras)",
+            "base": 0.5,
+            "porIntencao": 0.5,
+            "faces": 0
+          }
+        ]
+      },
+      "name": "Brasa"
+    }
+  },
+  "Caminho do Gigante {\"system\":{\"raca\":\"humano\"}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "raca": "humano",
+        "recursos": [],
+        "usaMagia": false,
+        "usaFeiticaria": false,
+        "tamanho": "medio",
+        "tamanhoExato": 0
+      },
+      "name": "Humano"
+    }
+  },
+  "Caminho do Gigante {\"system\":{\"tamanhoExato\":99}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "tamanhoExato": 3,
+        "tamanho": "grande"
+      },
+      "name": "Demi-Humano (Gigante)"
+    }
+  },
+  "Caminho do Humano {\"system\":{\"raca\":\"demiHumano\",\"tamanho\":\"colossal\"}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "raca": "demiHumano",
+        "tamanho": "grande",
+        "recursos": [],
+        "usaMagia": false,
+        "usaFeiticaria": false,
+        "tamanhoExato": 2
+      },
+      "name": "Demi-Humano (sem nome)"
+    }
+  },
+  "Caminho do Humano {\"system\":{\"raca\":\"elfo\"}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "raca": "elfo",
+        "recursos": [
+          "energiaNatural"
+        ],
+        "usaMagia": true,
+        "usaFeiticaria": false
+      },
+      "name": "Elfo (sem nome)"
+    }
+  },
+  "Caminho do Soldado {\"name\":\"Meu nome\",\"system\":{\"xp\":3}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "name": "Meu nome",
+      "system": {
+        "xp": 3
+      }
+    }
+  },
+  "Caminho do Soldado {\"system\":{\"nomeCaminho\":\"Mercenário\"}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "nomeCaminho": "Mercenário"
+      },
+      "name": "Mercenário"
+    }
+  },
+  "Defesa {\"system\":{\"acoes\":0}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "acoes": 1
+      }
+    }
+  },
+  "Espada {\"name\":\"Sabre\"}": {
+    "retorno": "$undefined",
+    "changed": {
+      "name": "Sabre"
+    }
+  },
+  "Espada {\"system\":{\"alcanceMenor\":5}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "alcanceMenor": 5,
+        "equipado": false
+      }
+    }
+  },
+  "Golpe {\"system\":{\"acaoBase\":\"esquivar\",\"acoes\":5}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "acaoBase": "esquivar",
+        "acoes": 2
+      }
+    }
+  },
+  "Golpe {\"system\":{\"acaoBase\":\"esquivar\"}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "acaoBase": "esquivar",
+        "acoes": 1
+      }
+    }
+  },
+  "Golpe {\"system\":{\"acaoBase\":\"mover\"}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "acaoBase": "mover",
+        "acoes": 1
+      }
+    }
+  },
+  "Golpe {\"system\":{\"ataque\":{\"id\":\"\"}}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "ataque": {
+          "id": "",
+          "nome": "",
+          "acoes": 0
+        }
+      }
+    }
+  },
+  "Golpe {\"system\":{\"ataque\":{\"id\":\"$Espada\"}}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "ataque": {
+          "id": "id00000000000002",
+          "nome": "Espada",
+          "acoes": 3
+        }
+      }
+    }
+  },
+  "Golpe {\"system\":{\"postura\":{\"id\":\"\"}}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "postura": {
+          "id": "",
+          "nome": ""
+        }
+      }
+    }
+  },
+  "Golpe {\"system\":{\"postura\":{\"id\":\"$Guarda Alta\"}}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "postura": {
+          "id": "id00000000000004",
+          "nome": "Guarda Alta"
+        }
+      }
+    }
+  },
+  "Golpe {\"system\":{\"postura\":{\"id\":\"naoExiste\",\"nome\":\"Antiga\"}}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "postura": {
+          "id": "naoExiste",
+          "nome": "Antiga"
+        }
+      }
+    }
+  },
+  "Vazia {\"system\":{\"subtipo\":\"raio\"}}": {
+    "retorno": "$undefined",
+    "changed": {
+      "system": {
+        "subtipo": "raio",
+        "scalings": [
+          {
+            "nome": "Dano",
+            "base": 2,
+            "porIntencao": 0.25,
+            "faces": 10
+          },
+          {
+            "nome": "Corrente (alvos extras)",
+            "base": 0.5,
+            "porIntencao": 0.5,
+            "faces": 0
+          }
+        ]
+      },
+      "name": "Raio"
+    }
+  }
+}

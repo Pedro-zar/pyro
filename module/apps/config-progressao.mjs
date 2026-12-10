@@ -4,6 +4,7 @@
  */
 import { PYRO } from "../config.mjs";
 import { SYSTEM_ID, caminho } from "../sistema.mjs";
+import { loc } from "../ui.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -45,7 +46,6 @@ export class ConfigProgressaoApp extends HandlebarsApplicationMixin(ApplicationV
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const { curva, regras, avanco } = this.#carregar();
-    const loc = k => game.i18n.localize(k);
 
     context.curva = curva;
     context.exemploCurva = ConfigProgressaoApp.#exemplo(curva, 1);

@@ -16,8 +16,8 @@
  */
 import { PYRO } from "./config.mjs";
 import { SYSTEM_ID, flagsDe } from "./sistema.mjs";
+import { loc } from "./ui.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /** Sem prazo: o efeito fica até algo consumi-lo. */
 export const SEM_PRAZO = null;

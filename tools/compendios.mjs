@@ -1,6 +1,6 @@
 /**
- * O que os scripts de compêndio de poderes têm em comum: quais compêndios
- * existem, de que tipo é cada um e como um id nasce de um nome.
+ * O que os scripts de compêndio têm em comum: quais compêndios existem, de
+ * que tipo é cada um, o id do sistema e como um id nasce de um nome.
  *
  * Cada compêndio é um arquivo em tools/compendios/<nome>.yml, e o formato dele
  * está no cabeçalho que o importar-mundo.mjs escreve (ver CABECALHO).
@@ -11,6 +11,13 @@ import crypto from "node:crypto";
 import { load } from "js-yaml";
 
 export const RAIZ = path.resolve(import.meta.dirname, "..");
+
+/**
+ * O id do sistema, do system.json. Os ícones e as flags dos packs apontam
+ * para ele: a cópia de desenvolvimento ("pyro-dev") e a da mesa leem cada
+ * uma as suas, e é por isso que os packs são regerados junto.
+ */
+export const SISTEMA = JSON.parse(fs.readFileSync(path.join(RAIZ, "system.json"), "utf8")).id;
 export const PASTA_YAML = path.join(RAIZ, "tools", "compendios");
 export const PASTA_FONTE = path.join(RAIZ, "packs", "_source");
 

@@ -7,11 +7,10 @@
  * mesma da aplicação: as mesmas variáveis (ver variaveisDeEfeito) e a mesma
  * regra do Foundry, que só aceita número e aritmética num campo da ficha.
  */
-import { PYRO } from "./config.mjs";
 import { avaliarConta } from "./regras-efeito.mjs";
 import { degrau } from "./dados.mjs";
+import { loc } from "./ui.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /** Categorias que o sistema lê das flags em vez de virar campo da ficha. */
 const EM_FLAG = ["condicao", "dano", "multDano", "custo", "alcance", "periciaBonus", "periciaVantagem"];
@@ -132,6 +131,3 @@ export function campoInteiro(actor, chave) {
   const campo = modelo?.schema?.getField?.(chave.slice(7));
   return !!campo?.integer;
 }
-
-/** Os atributos na ordem da ficha, para os botões de variável. */
-export const chavesDeAtributo = () => Object.keys(PYRO.atributos);

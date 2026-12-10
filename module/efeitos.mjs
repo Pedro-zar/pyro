@@ -10,7 +10,7 @@ import { equipado } from './inventario-regras.mjs';
  */
 
 import { PYRO } from "./config.mjs";
-import { esc } from "./ui.mjs";
+import { esc, loc } from "./ui.mjs";
 import { SYSTEM_ID, flagsDe, flagsDoSistema, naFila } from "./sistema.mjs";
 import { UNIDADE_PADRAO, dadosDePrazo } from "./duracao.mjs";
 import { trocarDegraus } from "./dados.mjs";
@@ -713,7 +713,6 @@ export function aplicarExaustao(actor, delta) {
 }
 
 async function somarExaustao(actor, delta) {
-  const loc = k => game.i18n.localize(k);
 
   const existente = actor.effects?.find?.(e => ehAcumuladorDeExaustao(e) && !e.disabled);
   if (existente) {

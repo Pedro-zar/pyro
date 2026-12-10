@@ -72,8 +72,6 @@ test("progressão por uso", () => {
   confere("bonusPorNivel", tabela(progressao.bonusPorNivel, [0, 1, 4, 5, 9, 10, 15, 20]));
   confere("ndAjustado", tabela(progressao.ndAjustado, [5, 10, 11, 15, 20].flatMap(nd =>
     [{}, { semTreino: true }, { semFerramentas: true }, { semTreino: true, semFerramentas: true }].map(o => [nd, o]))));
-  confere("classeMaisDificil", tabela(progressao.classeMaisDificil,
-    [null, ...progressao.CLASSES].flatMap(a => [null, ...progressao.CLASSES].map(b => [a, b]))));
   confere("rotuloDaClasse", tabela(progressao.rotuloDaClasse, [...progressao.CLASSES, null, "x"]));
   confere("htmlClasseDaRolagem", tabela(c => progressao.htmlClasseDaRolagem(c), [...progressao.CLASSES, null]));
   confere("flagsDaClasse", tabela(c => progressao.flagsDaClasse(c), [...progressao.CLASSES, null]));

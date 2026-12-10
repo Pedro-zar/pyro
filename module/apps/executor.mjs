@@ -17,6 +17,7 @@ import { acoesComConfusao, regraMental } from "../condicoes.mjs";
 import { camposDaReacao, ligarCamposDeDano } from "../reacao.mjs";
 import { pintarTema } from "../tema.mjs";
 import { caminho } from "../sistema.mjs";
+import { loc } from "../ui.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -96,7 +97,6 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
    * uma rolagem no chat.
    */
   #previa(calc, ataque, segundo = null) {
-    const loc = k => game.i18n.localize(k);
     const resumo = resumoDaTecnica(this.actor, this.item, calc, ataque, segundo);
     const linhas = [];
     if (segundo) {
@@ -154,7 +154,6 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const sys = this.item.system;
     const base = PYRO.acoesBaseTecnica[sys.acaoBase];
     const estamina = this.actor.system.recursos.estamina;
-    const loc = k => game.i18n.localize(k);
 
     /* --- Ataque: a técnica pergunta sempre, entre os que a condição aceita -- */
     const ataques = base?.ataca ? ataquesDaTecnica(this.actor, sys, this.item) : [];

@@ -8,8 +8,8 @@ import { municaoDisponivel } from './inventario-regras.mjs';
  * cobra depois — a prévia nunca diverge do que aconteceu.
  */
 import { PYRO } from "./config.mjs";
-import { esc } from "./ui.mjs";
-import { prepararFormula, juntarDados } from "./dados.mjs";
+import { esc, loc } from "./ui.mjs";
+import { rolarFormula, juntarDados } from "./dados.mjs";
 import {
   htmlEfeitosDeUso, htmlEfeitosDeRegra, bonusDeDano, multiplicadoresDeDano, aplicarMultDeDano,
   ajustesDeAtributo, ajustesDeCusto, custoAjustado, operacoesDeAlcance, alcanceAjustado,
@@ -22,7 +22,6 @@ import { semForNoDano, acoesComConfusao, barradoPorMental, regraMental } from ".
 import { lerDanoRecebido } from "./reacao.mjs";
 import { dadosDaAreaNoCard, htmlBotaoArea } from "./area.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /* -------------------------------------------------------------------------- */
 /*  Pontos de criação                                                         */
@@ -920,7 +919,7 @@ export async function usarTecnica(actor, item, {
         // Os dados rolam crus: a Potência multiplica o total, mais abaixo.
         const formula = dano.formula;
         const dados = semForNoDano(actor, item.getRollData());
-        const roll = await new Roll(prepararFormula(formula, dados), dados).evaluate();
+        const roll = await rolarFormula(formula, dados);
         rolls.push(roll);
         danos.push({ tipo: dano.tipo, total: roll.total, formula });
         const rotulo = loc(PYRO.tiposDano[dano.tipo]?.label ?? dano.tipo ?? "");
@@ -931,7 +930,7 @@ export async function usarTecnica(actor, item, {
       const fontes = golpe === ataque ? [item, golpe.item] : [golpe.item];
       for (const bonus of bonusDeDano(actor, fontes)) {
         const dados = semForNoDano(actor, item.getRollData());
-        const roll = await new Roll(prepararFormula(bonus.formula, dados), dados).evaluate();
+        const roll = await rolarFormula(bonus.formula, dados);
         rolls.push(roll);
         danos.push({
           tipo: bonus.tipo || golpe.danos[0]?.tipo || "",
@@ -951,7 +950,7 @@ export async function usarTecnica(actor, item, {
       // nos multiplicadores junto com o resto do golpe.
       if (municao.system.formula) {
         const dados = semForNoDano(actor, item.getRollData());
-        const extra = await new Roll(prepararFormula(municao.system.formula, dados), dados).evaluate();
+        const extra = await rolarFormula(municao.system.formula, dados);
         rolls.push(extra);
         const tipoMun = municao.system.tipoDano;
         danos.push({ tipo: tipoMun, total: extra.total, formula: municao.system.formula });

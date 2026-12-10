@@ -1,4 +1,3 @@
-import { equipado } from '../inventario-regras.mjs';
 import { htmlInventario, ativarInventario, moverPeloDialogo } from '../inventario-ui.mjs';
 /*
  * Ficha de ator (personagem e NPC): monta as listas de cada aba a partir dos
@@ -7,15 +6,13 @@ import { htmlInventario, ativarInventario, moverPeloDialogo } from '../inventari
 import { PYRO } from "../config.mjs";
 import { ConjuradorApp } from "../apps/conjurador.mjs";
 import { NovoCaminhoApp } from "../apps/novo-caminho.mjs";
-import { textosDoCustoDaEscala } from "../escala.mjs";
 import { GuiaAcoesApp } from "../apps/guia-acoes.mjs";
 import { ConstrutorEfeitoApp } from "../apps/construtor-efeito.mjs";
 import {
-  restricaoDoEfeito, nivelExaustao, aplicarExaustao, ehExaustao, niveisDoEfeito,
-  alcanceDaArma, textoDeAlcance
+  restricaoDoEfeito, nivelExaustao, aplicarExaustao, ehExaustao, niveisDoEfeito
 } from "../efeitos.mjs";
 import { rotuloDePrazo } from "../duracao.mjs";
-import { pilhasDe, efeitosDetalhados, regraMental } from "../condicoes.mjs";
+import { pilhasDe, efeitosDetalhados } from "../condicoes.mjs";
 
 /** Condições que aparecem na barra de alertas, com o ícone de cada uma. */
 const ICONES_DE_CONDICAO = {
@@ -28,16 +25,16 @@ const ICONES_DE_CONDICAO = {
 import { selosDePoder, pintarTema } from "../tema.mjs";
 import { SYSTEM_ID, caminho, flagsDe } from "../sistema.mjs";
 import { motivoDaPausa } from "../regras-efeito.mjs";
-import { enriquecer } from "../ui.mjs";
-import { comUnidade, calcularFormula } from "../dados.mjs";
+import { enriquecer, loc } from "../ui.mjs";
 import { custoDeCaminhoNovo } from "../data/item-data.mjs";
 import { multRecuperacaoDoAtor, comDensidade } from "../regioes.mjs";
-import { descreverRequisito } from "../progressao.mjs";
-import { transformacoesDoAtor, marcadorDeForma } from "../documents/actor.mjs";
+import { transformacoesDoAtor, marcadorDeForma } from "../transformacao.mjs";
+import { posturasDoAtor } from "../tecnica.mjs";
 import {
-  posturasDoAtor, tracosDaTecnica, valorDoTraco, textoDoValor, textoDaCondicao,
-  posturaExigida, posturaAtivaVale, acoesVariam
-} from "../tecnica.mjs";
+  linhasDaLista, linhaArma, linhaEquipamento, linhaConsumivel, linhaHabilidade, linhaTecnica,
+  linhaFeitico, linhaPericia, linhaRuna, linhaCaminho
+} from "./linhas.mjs";
+import { acoesDeEfeito } from "./acoes.mjs";
 import { ehBasica } from "../tecnicas-basicas.mjs";
 
 /**
@@ -123,9 +120,11 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       escolherVocacao: PyroActorSheet.#escolherVocacao,
       escolherCorElemento: PyroActorSheet.#escolherCorElemento,
       criarEfeito: PyroActorSheet.#criarEfeito,
-      editarEfeito: PyroActorSheet.#editarEfeito,
-      excluirEfeito: PyroActorSheet.#excluirEfeito,
-      alternarEfeito: PyroActorSheet.#alternarEfeito
+      // A lista mistura efeitos do ator e dos itens dele: a linha diz o uuid.
+      ...acoesDeEfeito((ficha, alvo) => {
+        const uuid = alvo.closest("[data-effect-uuid]")?.dataset.effectUuid;
+        return uuid ? fromUuidSync(uuid) : null;
+      })
     }
   };
 
@@ -206,202 +205,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     // arcano e mochila saem de equipamentos (ver PYRO.categoriasItem).
     const porCategoria = chave =>
       ordenado(actor.items.filter(i => PYRO.itemNaCategoria(i, chave)));
-    const loc = k => game.i18n.localize(k);
-    const umOuVarios = (n, um, varios) => loc(Number(n) === 1 ? um : varios);
-    // Linha padrão das listas: nome + uma coluna só de detalhes por extenso.
-    const detalheUnico = texto =>
-      [{ texto, classe: "col-detalhes", dica: texto }];
-
-    const linhaArma = item => {
-      const sys = item.system;
-      const danos = (sys.danos ?? []).filter(d => d.formula?.trim());
-      const resumoDano = danos
-        .map(d => `${d.formula} ${loc(PYRO.tiposDano[d.tipo]?.label ?? d.tipo).toLocaleLowerCase()}`)
-        .join(" + ");
-      // O alcance da lista é o que a arma tem AGORA: um efeito que estica o
-      // golpe muda o número aqui, e não só no card do ataque.
-      const alcance = textoDeAlcance(alcanceDaArma(actor, item));
-      // "6d6 cortante, 2 ações, alcance 1m, peso 9"
-      const detalheTexto = [
-        resumoDano || null,
-        sys.acoes ? `${sys.acoes} ${umOuVarios(sys.acoes, "PYRO.Custos.acao", "PYRO.Custos.acaoPlural")}` : null,
-        `${loc("PYRO.Item.Alcance").toLocaleLowerCase()} ${alcance}`,
-        `${loc("PYRO.PesoAbrev")} ${sys.peso}`
-      ].filter(Boolean).join(", ");
-      return {
-        detalhes: detalheUnico(detalheTexto),
-        cauda: [],
-        resumo: [
-          { label: loc("PYRO.Item.Dano"), valor: resumoDano || "—" },
-          { label: loc("PYRO.Acoes"), valor: sys.acoes },
-          { label: loc("PYRO.Item.Maos"), valor: sys.maos },
-          { label: loc("PYRO.Item.Alcance"), valor: alcance },
-          { label: loc("PYRO.Item.UsaMunicao"), valor: loc(sys.usaMunicao ? "PYRO.Sim" : "PYRO.Nao") },
-          { label: loc("PYRO.Peso"),
-            valor: sys.pilha ? `${sys.peso} kg/un.` : sys.peso },
-          { label: loc("PYRO.Item.Custo"), valor: sys.custo },
-          { label: loc("PYRO.Quantidade"), valor: sys.quantidade }
-        ]
-      };
-    };
-
-    const linhaEquipamento = item => {
-      const sys = item.system;
-      const defesas = [];
-      for (const [cat, val] of Object.entries(sys.defesas.categorias)) {
-        if (val) defesas.push(`${loc(PYRO.categoriasDano[cat])} +${val}`);
-      }
-      for (const [tipo, val] of Object.entries(sys.defesas.tipos)) {
-        if (val) defesas.push(`${loc(PYRO.tiposDano[tipo].label)} +${val}`);
-      }
-      // Mochila e item arcano carregam um número que só eles têm: ele vai
-      // junto na linha, senão a lista deles não diria nada de útil.
-      const extra = [];
-      if (sys.categoria === "arcano" && sys.reducaoMana) {
-        extra.push({ chave: "PYRO.Item.ReducaoMana", texto: `-${sys.reducaoMana}` });
-      }
-      // "Costas, carga extra +54, peso 1"
-      const detalheTexto = [
-        loc(PYRO.partesCorpo[sys.parte] ?? "") || null,
-        ...extra.map(e => `${loc(e.chave).toLocaleLowerCase()} ${e.texto}`),
-        `${loc("PYRO.PesoAbrev")} ${sys.peso} kg/un.`
-      ].filter(Boolean).join(", ");
-      return {
-        equipavel: true,
-        equipado: equipado(item, [...this.actor.items]),
-        detalhes: detalheUnico(detalheTexto),
-        cauda: [],
-        resumo: [
-          { label: loc("PYRO.Item.Parte"), valor: loc(PYRO.partesCorpo[sys.parte] ?? "") },
-          ...extra.map(e => ({ label: loc(e.chave), valor: e.texto })),
-          { label: loc("PYRO.Defesas"), valor: defesas.join(" · ") || "—" },
-          { label: loc("PYRO.Bloquear"), valor: sys.bloqueio || "—" },
-          { label: loc("PYRO.Esquivar"), valor: sys.esquiva || "—" },
-          { label: loc("PYRO.Peso"), valor: sys.peso },
-          { label: loc("PYRO.Item.Custo"), valor: sys.custo },
-          { label: loc("PYRO.Quantidade"), valor: sys.quantidade }
-        ]
-      };
-    };
-
-    const linhaConsumivel = item => {
-      const sys = item.system;
-      const tipoDano = loc(PYRO.tiposDano[sys.tipoDano]?.label ?? "");
-      /*
-       * "munição, perfurante, Costas, 20 unidades, peso 2 (lote)" ou
-       * "2d4, 1 ação, 3 unidades, peso 2". O lote pesa o que está escrito,
-       * uma vez só, não importa a quantidade; o custo fica no resumo.
-       */
-      const detalheTexto = [
-        sys.municao ? loc("PYRO.Item.MunicaoTag") : null,
-        sys.municao ? (tipoDano.toLocaleLowerCase() || null) : null,
-        sys.formula || null,
-        sys.municao
-          ? (loc(PYRO.partesCorpo[sys.parte] ?? "") || null)
-          : (sys.acoes ? `${sys.acoes} ${umOuVarios(sys.acoes, "PYRO.Custos.acao", "PYRO.Custos.acaoPlural")}` : null),
-        sys.quantidade
-          ? `${sys.quantidade} ${umOuVarios(sys.quantidade, "PYRO.Item.Unidade", "PYRO.Item.UnidadePlural")}`
-          : null,
-        `${loc("PYRO.PesoAbrev")} ${sys.peso} kg/un.`
-      ].filter(Boolean).join(", ");
-      return {
-        equipavel: sys.municao,
-        // Sem botão de equipar, reserva o espaço dele: as linhas com e sem
-        // munição alinham igual.
-        espacoEquipar: !sys.municao,
-        equipado: equipado(item, [...this.actor.items]),
-        detalhes: detalheUnico(detalheTexto),
-        cauda: [],
-        resumo: [
-          { label: loc("PYRO.Item.Formula"), valor: sys.formula || "—" },
-          ...(sys.municao ? [{ label: loc("PYRO.Item.TipoDano"), valor: tipoDano }] : []),
-          { label: loc("PYRO.Quantidade"), valor: sys.quantidade },
-          { label: loc("PYRO.Peso"),
-            valor: `${sys.peso} kg/un.` },
-          { label: loc("PYRO.Item.Custo"), valor: sys.custo }
-        ]
-      };
-    };
-
-    const armas = await this.#linhas(porCategoria("arma"), linhaArma);
-    const equipamentos = await this.#linhas(porCategoria("equipamento"), linhaEquipamento);
-    const municoes = await this.#linhas(porCategoria("municao"), linhaConsumivel);
-    const artefatos = await this.#linhas(porCategoria("artefato"), linhaEquipamento);
-    const arcanos = await this.#linhas(porCategoria("arcano"), linhaEquipamento);
-    const mochilas = await this.#linhas(porCategoria("mochila"), linhaEquipamento);
-    const consumiveis = await this.#linhas(porCategoria("consumivel"), linhaConsumivel);
-
-    const habilidade = (item, agrupada = false) => {
-      const sys = item.system;
-      const caminhoNome = actor.items.get(sys.caminho)?.name
-        ?? loc(sys.caminho === "geral" ? "PYRO.CaminhoGeral" : "PYRO.CaminhoRemovido");
-      // Só a ativável cobra: mostrar o custo de uma postura seria anunciar
-      // uma cobrança que não acontece (ver PYRO.cobraCustoDeUso).
-      const custosPartes = !PYRO.cobraCustoDeUso(sys) ? [] : sys.usaEscala ? [
-        // A escalável cobra pela aba Escala: os campos antigos não valem.
-        ...textosDoCustoDaEscala(sys),
-        sys.custoAcoes
-          ? `${sys.custoAcoes} ${umOuVarios(sys.custoAcoes, `PYRO.Custos.${sys.tipoCusto}`, `PYRO.Custos.${sys.tipoCusto}Plural`)}`
-          : null
-      ].filter(Boolean) : [
-        sys.custoEstamina ? `${sys.custoEstamina} ${loc("PYRO.Recursos.estamina").toLocaleLowerCase()}` : null,
-        sys.custoMana ? `${sys.custoMana} ${loc("PYRO.Recursos.mana").toLocaleLowerCase()}` : null,
-        sys.custoEnergia ? `${sys.custoEnergia} ${loc("PYRO.Recursos.energia").toLocaleLowerCase()}` : null,
-        sys.custoVontade ? `${sys.custoVontade} ${loc("PYRO.Recursos.vontade").toLocaleLowerCase()}` : null,
-        ...Object.entries(sys.custosCustom ?? {}).map(([chave, valor]) =>
-          PYRO.recursosCustom?.[chave] && Number(valor) > 0
-            ? `${Number(valor)} ${loc(PYRO.recursosCustom[chave].label).toLocaleLowerCase()}` : null),
-        sys.custoAcoes
-          ? `${sys.custoAcoes} ${umOuVarios(sys.custoAcoes, `PYRO.Custos.${sys.tipoCusto}`, `PYRO.Custos.${sys.tipoCusto}Plural`)}`
-          : null
-      ].filter(Boolean);
-      const custos = custosPartes.join(", ");
-      /*
-       * "Passiva, ranque 1", "Ativável, 3 estamina, 1 ação, ranque 1". Nos grupos
-       * por caminho o cabeçalho do grupo já diz de onde a habilidade vem; fora
-       * deles (técnicas, aba do caminho próprio, favoritos) o caminho abre a
-       * lista.
-       */
-      /*
-       * O alcance do sentido, calculado para ESTA habilidade nesta ficha —
-       * é a resposta de "até onde eu sinto?" sem abrir item nenhum. A
-       * densidade da região não entra aqui: a ficha mostra o sentido do
-       * personagem, e a região é circunstância do mapa.
-       */
-      // loc é localize (um argumento): a linha tem placeholders, então format.
-      const sentido = sys.sentido?.tipo && PYRO.sentidos[sys.sentido.tipo]
-        ? game.i18n.format("PYRO.Sentidos.LinhaFicha", {
-            tipo: loc(`PYRO.Recursos.${sys.sentido.tipo}`).toLocaleLowerCase(),
-            alcance: calcularFormula(sys.sentido.alcance,
-              { ...actor.getRollData(), nvl: Number(sys.nivel) || 0 })
-          })
-        : null;
-      const detalheTexto = [
-        agrupada ? null : caminhoNome,
-        sys.adormecidaAtiva ? loc("PYRO.Despertar.Tag") : null,
-        loc(PYRO.categoriasHabilidade[sys.categoria] ?? ""),
-        sentido,
-        ...custosPartes,
-        `${loc("PYRO.Item.Ranque").toLocaleLowerCase()} ${sys.ranque}`,
-        `${loc("PYRO.Uso.NivelAbrev")} ${sys.nivel}`
-      ].filter(Boolean).join(", ");
-      return {
-        adormecida: sys.adormecidaAtiva,
-        detalhes: detalheUnico(detalheTexto),
-        cauda: [],
-        resumo: [
-          { label: loc("TYPES.Item.caminho"), valor: caminhoNome },
-          { label: loc("PYRO.Item.Categoria"), valor: loc(PYRO.categoriasHabilidade[sys.categoria] ?? "") },
-          { label: loc("PYRO.Item.Ranque"), valor: sys.ranque },
-          { label: loc("PYRO.Item.CustoXp"), valor: sys.ehBase ? loc("PYRO.Item.BaseTag") : sys.custoXp },
-          { label: loc("PYRO.Uso.Nivel"), valor: `${sys.nivel} / ${sys.nivelMax}` },
-          ...(sys.escalaPorNivel ? [{ label: loc("PYRO.Item.EscalaPorNivel"), valor: sys.escalaPorNivel }] : []),
-          { label: loc("PYRO.Item.Custos"), valor: custos || "—" },
-          { label: loc("PYRO.Item.Formula"), valor: comUnidade(sys.formula, sys.unidadeFormula) || "—" },
-          ...(sentido ? [{ label: loc("PYRO.Sentidos.Bloco"), valor: sentido }] : [])
-        ]
-      };
-    };
+    const linhas = (itens, montar) => linhasDaLista(itens, item => montar(actor, item));
 
     const todasHabilidades = porTipo("habilidade");
     // Agrupada por caminho para a lista; a versão plana (habilidades) serve
@@ -412,198 +216,42 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     for (const g of gruposHab) {
       habilidadesGrupos.push({
         titulo: loc(g.titulo),
-        itens: await this.#linhas(g.itens, i => habilidade(i, true))
+        itens: await linhas(g.itens, (a, i) => linhaHabilidade(a, i, true))
       });
     }
     const habilidades = habilidadesGrupos.flatMap(g => g.itens);
-    /*
-     * Técnicas são um tipo próprio: a linha resume a ação base, a condição
-     * imposta e o que cada traço rende no grau comprado, que é o que se
-     * consulta antes de escolher o Esforço.
-     */
-    const tecnicas = await this.#linhas(porTipo("tecnica"), item => {
-      const sys = item.system;
-      const base = loc(PYRO.acoesBaseTecnica[sys.acaoBase]?.label ?? "");
-      const condicao = textoDaCondicao(sys);
-      // Técnica presa a uma postura: a linha diz qual, e marca quando a
-      // guarda exigida não é a que está montada agora.
-      const exigida = posturaExigida(actor, sys);
-      const naPostura = posturaAtivaVale(actor, sys);
-      const efeitos = tracosDaTecnica(sys).map(t =>
-        `${loc(t.cfg.label)} ${textoDoValor(t.cfg, valorDoTraco(t.cfg, t.grau, 1))}`);
-      // A que aceita várias armas não tem custo fixo: o número guardado
-      // não é o que vai ser cobrado.
-      const acoes = acoesVariam(sys) ? loc("PYRO.Tecnica.AcoesDaArmaCurto") : `${sys.acoes} ${umOuVarios(sys.acoes,
-        PYRO.acoesBaseTecnica[sys.acaoBase]?.reacao ? "PYRO.Custos.reacao" : "PYRO.Custos.acao",
-        PYRO.acoesBaseTecnica[sys.acaoBase]?.reacao ? "PYRO.Custos.reacaoPlural" : "PYRO.Custos.acaoPlural")}`;
-      const detalheTexto = [
-        base, acoes, condicao,
-        `${loc("PYRO.Item.Ranque").toLocaleLowerCase()} ${sys.ranque}`,
-        `${loc("PYRO.Uso.NivelAbrev")} ${sys.progresso.nivel}`
-      ].filter(Boolean).join(", ");
-      const requisito = descreverRequisito(item);
-      /*
-       * A postura exigida é uma marca à parte, e não mais uma vírgula no
-       * meio dos detalhes: fora dela a técnica não sai, e isso precisa
-       * saltar aos olhos antes do clique.
-       */
-      const marcaPostura = exigida ? [{
-        texto: loc("PYRO.Tecnica.NaPostura", { nome: exigida.name ?? "" }),
-        classe: naPostura ? "" : "perigo",
-        dica: naPostura ? loc("PYRO.Tecnica.PosturaOk")
-          : exigida.ausente
-            ? game.i18n.format("PYRO.Tecnica.PosturaSumiu", { nome: exigida.name ?? "" })
-            : loc("PYRO.Tecnica.PosturaFalta")
-      }] : [];
-      return {
-        detalhes: [...detalheUnico(detalheTexto), ...marcaPostura],
-        cauda: [],
-        resumo: [
-          { label: loc("PYRO.Tecnica.AcaoBase"), valor: base },
-          { label: loc("PYRO.Acoes"), valor: sys.acoes },
-          ...(condicao ? [{ label: loc("PYRO.Tecnica.Condicao"), valor: condicao }] : []),
-        ...(exigida
-          ? [{ label: loc("PYRO.Tecnica.PosturaExigida"), valor: exigida.name ?? "—" }] : []),
-          { label: loc("PYRO.Item.Ranque"), valor: sys.ranque },
-          { label: loc("PYRO.Tecnica.Pontos"), valor: `${sys.pontos.gastos} / ${sys.pontos.disponiveis}` },
-          { label: loc("PYRO.Tecnica.Tracos"), valor: efeitos.join(" · ") || "—" },
-          { label: loc("PYRO.Uso.Nivel"), valor: `${sys.progresso.nivel} / ${sys.progresso.nivelMax}` },
-          ...(requisito ? [{
-            label: requisito.noMaximo ? "" : game.i18n.format("PYRO.Uso.ParaONivel", { nivel: requisito.nivel }),
-            valor: requisito.texto
-          }] : [])
-        ]
-      };
-    });
-    const habilidadesCaminho = await this.#linhas(
-      todasHabilidades.filter(i => i.system.abaCaminho), habilidade);
-
-    const feiticos = await this.#linhas(porTipo("feitico"), item => {
-      const sys = item.system;
-      return {
-        detalhes: [{ texto: sys.formula, classe: "" }],
-        cauda: [{
-          texto: sys.custoAcoes || "",
-          classe: "col-curto"
-        }],
-        resumo: [
-          { label: loc("PYRO.Acoes"), valor: sys.custoAcoes },
-          { label: loc("PYRO.Item.Formula"), valor: sys.formula || "—" }
-        ]
-      };
-    });
-
-    const pericias = await this.#linhas(porTipo("pericia"), item => {
-      const sys = item.system;
-      const atributos = sys.atributos.map(k => loc(PYRO.atributos[k])).join("/");
-      const c = sys.progresso.contadores;
-      const acumulado = [
-        `${c.rotineiras} ${loc("PYRO.Rolagem.rotineiras").toLocaleLowerCase()}`,
-        `${c.dificeis} ${loc("PYRO.Rolagem.dificeis").toLocaleLowerCase()}`,
-        `${c.muitoDificeis} ${loc("PYRO.Rolagem.muitoDificeis").toLocaleLowerCase()}`
-      ].join(", ");
-      const requisito = descreverRequisito(item);
-      const marcas = [
-        sys.exigeFerramentas ? loc("PYRO.Pericia.FerramentasTag") : null,
-        sys.contaSoSucesso ? loc("PYRO.Pericia.SoSucessoTag") : null
-      ].filter(Boolean);
-      return {
-        ajudavel: true,
-        // Inseguro não empresta confiança: o botão fica apagado, como os de
-        // reação quando o peso prega o personagem no chão.
-        semAjudar: regraMental(actor, "semAjudar"),
-        detalhes: detalheUnico([atributos, ...marcas].join(", ")),
-        cauda: [
-          { texto: `${loc("PYRO.Uso.NivelAbrev")} ${sys.progresso.nivel}`, classe: "col-curto", dica: loc("PYRO.Uso.Nivel") }
-        ],
-        resumo: [
-          { label: loc("PYRO.Pericia.Atributos"), valor: atributos || "—" },
-          { label: loc("PYRO.Uso.Nivel"), valor: `${sys.progresso.nivel} / ${sys.progresso.nivelMax}` },
-          { label: loc("PYRO.Pericia.Progresso"), valor: acumulado },
-          ...(requisito ? [{
-            label: requisito.noMaximo ? "" : game.i18n.format("PYRO.Uso.ParaONivel", { nivel: requisito.nivel }),
-            valor: requisito.texto
-          }] : []),
-          ...(marcas.length ? [{ label: "", valor: marcas.join(", ") }] : [])
-        ]
-      };
-    });
-
-    const runas = await this.#linhas(porTipo("runa"), item => {
-      const sys = item.system;
-      const ehElemento = sys.tipoRuna === "elemento";
-      const subtipo = ehElemento ? loc(PYRO.elementos[sys.subtipo]?.label ?? "") : "";
-      // "Elemento: raio" quando há elemento; o gesto diz o círculo da forma.
-      const tipo = loc(PYRO.tiposRuna[sys.tipoRuna] ?? "");
-      const circulo = PYRO.formasMagia[sys.forma]?.circulo ?? sys.circulo;
-      const detalheTexto = subtipo ? `${tipo}: ${subtipo.toLocaleLowerCase()}`
-        : `${tipo} · ${game.i18n.format("PYRO.Magia.CirculoN", { n: circulo })}`;
-      return {
-        // Marcador lateral com a cor do elemento: ajuda a varrer a lista.
-        cor: ehElemento && PYRO.elementos[sys.subtipo] ? sys.subtipo : null,
-        detalhes: detalheUnico(detalheTexto),
-        // O elemento sobe de nível pelo uso, e o nível abre círculos (SRD 8.4).
-        cauda: ehElemento ? [{
-          texto: `${loc("PYRO.Uso.NivelAbrev")} ${sys.progresso.nivel}`,
-          classe: "col-curto", dica: loc("PYRO.Uso.Nivel")
-        }] : [],
-        resumo: [
-          { label: loc("PYRO.Item.TipoRuna"), valor: loc(PYRO.tiposRuna[sys.tipoRuna] ?? "") },
-          ...(subtipo ? [{ label: loc("PYRO.Item.Subtipo"), valor: subtipo }] : []),
-          { label: loc("PYRO.Item.Palavra"), valor: sys.palavra || "—" }
-        ]
-      };
-    });
-
-    const caminhos = await this.#linhas(porTipo("caminho"), item => {
-      const sys = item.system;
-      const afinidades = (sys.afinidades ?? [])
-        .map(a => a.tipo === "outro" ? a.outro : PYRO.afinidades[a.tipo]?.label)
-        .filter(Boolean).join(", ");
-      const recursos = (sys.recursos ?? [])
-        .map(r => loc(PYRO.recursosCustom[r]?.label ?? r)).join(", ");
-      return {
-        detalhes: [],
-        cauda: [
-          {
-            texto: `${loc("PYRO.Abrev.xp")} ${sys.xpDisponivel}`,
-            classe: "col-xp", dica: loc("PYRO.XpDisponivel")
-          },
-          {
-            texto: `${loc("PYRO.Abrev.gasta")} ${sys.xpGasta}`,
-            classe: "col-xp", dica: loc("PYRO.Item.XpGasta")
-          }
-        ],
-        /*
-         * Só o que não dá para ler em outro lugar da linha. Raça e detalhe já
-         * estão no nome do caminho, logo acima; a curva de progressão é
-         * configuração do mundo, não característica do
-         * personagem. Sobra o que muda de ficha para ficha.
-         */
-        resumo: [
-          ...(sys.ehRacial ? [{ label: "", valor: loc("PYRO.Item.EhRacial") }] : []),
-          { label: loc("PYRO.Item.Xp"), valor: `${sys.xpDisponivel} / ${sys.xp}` },
-          ...(sys.usaMagia
-            ? [{ label: loc("PYRO.Item.Afinidades"), valor: afinidades || "—" }]
-            : []),
-          ...(recursos ? [{ label: loc("PYRO.Item.Concede"), valor: recursos }] : [])
-        ]
-      };
-    });
+    const tecnicas = await linhas(porTipo("tecnica"), linhaTecnica);
+    const habilidadesCaminho = await linhas(
+      todasHabilidades.filter(i => i.system.abaCaminho), linhaHabilidade);
+    const feiticos = await linhas(porTipo("feitico"), (a, i) => linhaFeitico(i));
+    const pericias = await linhas(porTipo("pericia"), linhaPericia);
+    const runas = await linhas(porTipo("runa"), (a, i) => linhaRuna(i));
+    const caminhos = await linhas(porTipo("caminho"), (a, i) => linhaCaminho(i));
 
     /*
      * Favoritos: reaproveita as linhas já montadas — o mesmo item aparece na
      * lista de origem e na seção Favoritos da aba Combate.
+     *
+     * O inventário não tem lista na ficha (ele é a grade de inventarioHTML):
+     * dele só se montam as linhas dos favoritos, balde por balde, na ordem
+     * em que a seção sempre os mostrou.
      */
     const favoritaveis = ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "feitico", "runa", "pericia"];
     const favIds = new Set(actor.items
       .filter(i => favoritaveis.includes(i.type) && i.getFlag(SYSTEM_ID, "favorito"))
       .map(i => i.id));
+    const baldesDoInventario = [
+      ["arma", linhaArma], ["equipamento", linhaEquipamento], ["municao", linhaConsumivel],
+      ["artefato", linhaEquipamento], ["arcano", linhaEquipamento], ["mochila", linhaEquipamento],
+      ["consumivel", linhaConsumivel]
+    ];
+    const inventarioFavorito = [];
+    for (const [chave, montar] of baldesDoInventario) {
+      inventarioFavorito.push(...await linhas(porCategoria(chave).filter(i => favIds.has(i.id)), montar));
+    }
     const favoritos = [
-      ...pericias, ...tecnicas, ...habilidades, ...habilidadesCaminho, ...feiticos, ...runas,
-      ...armas, ...equipamentos, ...municoes, ...artefatos, ...arcanos,
-      ...mochilas, ...consumiveis
-    ].filter(l => favIds.has(l.id));
+      ...pericias, ...tecnicas, ...habilidades, ...habilidadesCaminho, ...feiticos, ...runas
+    ].filter(l => favIds.has(l.id)).concat(inventarioFavorito);
 
     /*
      * Seções: cada lista carrega o próprio título, a legenda das colunas, o
@@ -623,7 +271,6 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     // Listas de duas colunas (nome + detalhes por extenso) não levam legenda
     // de colunas: um cabeçalho ali fica desconexo da lista.
     const colsHabilidade = { semLegenda: true };
-    const secaoSemLegenda = (chave, itens) => secao(chave, itens, { semLegenda: true });
 
     const secoes = {
       favoritos: secao("favoritos", favoritos, { semLegenda: true }),
@@ -636,13 +283,6 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         titulo: actor.system.abaCaminhoLabel || loc("PYRO.Secao.caminhoProprio"),
         ...colsHabilidade
       }),
-      armas: secaoSemLegenda("armas", armas),
-      equipamentos: secaoSemLegenda("equipamentos", equipamentos),
-      artefatos: secaoSemLegenda("artefatos", artefatos),
-      arcanos: secaoSemLegenda("arcanos", arcanos),
-      mochilas: secaoSemLegenda("mochilas", mochilas),
-      municoes: secaoSemLegenda("municoes", municoes),
-      consumiveis: secaoSemLegenda("consumiveis", consumiveis),
       feiticos: secao("feiticos", feiticos, {
         colNome: loc("PYRO.Col.feitico"),
         colunas: [col("formula", "")],
@@ -815,7 +455,6 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
    */
   #economia() {
     const eco = this.actor.economia;
-    const loc = k => game.i18n.localize(k);
     const resumo = game.i18n.format("PYRO.Economia.Resumo", { acoes: eco.acoesMax, reacoes: eco.reacoesMax });
     if (!eco.rastreia) return { rastreia: false, resumo };
     // Com um máximo grande as bolinhas viram uma fila sem leitura: fica o número.
@@ -1212,7 +851,6 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
    * nada, e o descanso sai da ficha do Grupo.
    */
   static async #abrirRecuperacao() {
-    const loc = k => game.i18n.localize(k);
     const escolha = await foundry.applications.api.DialogV2.wait({
       window: { title: loc("PYRO.Recuperar.Titulo") },
       content: `<p class="hint">${loc("PYRO.Recuperar.Explicacao")}</p>`,
@@ -1229,34 +867,6 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   #getItem(target) {
     const li = target.closest("[data-item-id]");
     return this.actor.items.get(li?.dataset.itemId);
-  }
-
-  /* ---------------------------------------------------------------------- */
-  /*  Linhas de lista (view model comum a todas as abas)                    */
-  /* ---------------------------------------------------------------------- */
-
-  /**
-   * Monta as linhas de uma lista. `montar` devolve o que muda por tipo:
-   * detalhes (colunas), linha2, resumo (pares label/valor) e flags de equipar.
-   */
-  async #linhas(itens, montar) {
-    const usaveis = ["arma", "consumivel", "habilidade", "tecnica", "feitico", "runa", "pericia"];
-    return Promise.all(itens.map(async item => ({
-      id: item.id,
-      img: item.img,
-      name: item.name,
-      detalhes: [],
-      cauda: [],
-      // Ícone de d20 que aparece no hover e dispara o mesmo "usar" do menu.
-      usavel: usaveis.includes(item.type),
-      // Favoritável = o que se usa ou equipa em combate. A runa entra porque
-      // é por ela que a magia começa; o caminho não.
-      favoritavel: ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "feitico", "runa", "pericia"]
-        .includes(item.type),
-      favorito: !!item.getFlag(SYSTEM_ID, "favorito"),
-      descricaoHTML: await enriquecer(item.system.descricao, item),
-      ...montar(item)
-    })));
   }
 
   /** Abre e fecha o resumo da linha (clique com o botão esquerdo no nome). */
@@ -1474,35 +1084,10 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     return cats;
   }
 
-  #getEfeito(target) {
-    const uuid = target.closest("[data-effect-uuid]")?.dataset.effectUuid;
-    return uuid ? fromUuidSync(uuid) : null;
-  }
-
   static #criarEfeito(event, target) {
     new ConstrutorEfeitoApp({
       documento: this.actor,
       categoria: target.dataset.categoria ?? "passivos"
     }).render(true);
-  }
-
-  /**
-   * Editar reabre o construtor do PYRO carregado com o efeito, e não a ficha
-   * padrão do Foundry: é lá que dano, custo e restrição por item fazem
-   * sentido. A ficha completa continua a um clique, no botão "abrir edição
-   * completa" do próprio construtor.
-   */
-  static #editarEfeito(event, target) {
-    const efeito = this.#getEfeito(target);
-    if (efeito) new ConstrutorEfeitoApp({ efeito }).render(true);
-  }
-
-  static async #excluirEfeito(event, target) {
-    await this.#getEfeito(target)?.delete();
-  }
-
-  static async #alternarEfeito(event, target) {
-    const ef = this.#getEfeito(target);
-    if (ef) await ef.update({ disabled: !ef.disabled });
   }
 }

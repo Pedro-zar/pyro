@@ -247,11 +247,27 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     for (const categoria of Object.keys(this.defesas.categorias)) this.defesas.categorias[categoria] = 0;
   }
 
+  /**
+   * Tudo o que a ficha calcula a partir da base, dos efeitos e dos itens, em
+   * etapas. A ordem importa: o tamanho vem antes dos recursos (o PV por VIG
+   * sai dele), os recursos antes dos caminhos (a fórmula dos sentidos usa os
+   * mesmos dados), e a carga antes das defesas e das reações (o equipamento
+   * vestido soma nas duas).
+   */
   prepareDerivedData() {
-    const det = this.det;
+    this._prepararAtributos();
+    const caminhos = this._prepararTamanho();
+    const doRecurso = this._prepararRecursos(caminhos);
+    this._prepararCaminhos(caminhos, doRecurso);
+    this.sobrecargaLimite = this.det * 2; // Intenção segura base (por runa)
+    const equipamento = this._prepararCarga();
+    this._prepararDefesas(equipamento);
+    this._prepararReacoes(equipamento);
+  }
 
-    /* --- Atributos: base mais o que os efeitos somaram ------------------- */
-    for (const [chave, attr] of Object.entries(this.atributos)) {
+  /** Atributos: base mais o que os efeitos somaram. */
+  _prepararAtributos() {
+    for (const attr of Object.values(this.atributos)) {
       attr.bonusTotal = attr.bonus ?? 0;
       // Piso 1: um efeito negativo forte não derruba o atributo abaixo da
       // primeira linha da Tabela de Dados.
@@ -277,10 +293,13 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
 
       attr.pool = formulaPool(attr.total);
     }
+  }
 
-    const atributos = this.atributos;
-
-    /* --- Caminhos e tamanho ----------------------------------------------- */
+  /**
+   * Caminhos e tamanho.
+   * @returns {Item[]} os caminhos da ficha, na ordem da lista.
+   */
+  _prepararTamanho() {
     /*
      * O tamanho é resolvido antes dos recursos porque o PV por VIG sai dele:
      * um Enorme tem 14 por VIG onde um Médio tem 7.
@@ -322,8 +341,15 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     this.alcanceTamanho = Math.max(0,
       PYRO.alcanceTamanho(this.tamanho, this.tamanhoExato) + (this.alcanceBonus ?? 0));
     this.miraLivre = PYRO.miraLivreDoAlcance(this.alcanceTamanho);
+    return caminhos;
+  }
 
-    /* --- Recursos --------------------------------------------------------- */
+  /**
+   * Recursos: máximo e recuperação de cada barra, e o estado da vida.
+   * @returns {object} o que os caminhos ainda leem: os dados das fórmulas,
+   *   as habilidades e quem delas dá cada recurso.
+   */
+  _prepararRecursos(caminhos) {
     const recursos = this.recursos;
     /*
      * Todo recurso sai de duas fórmulas: o máximo e a recuperação por cena
@@ -338,7 +364,7 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       ...this.parent.getRollData(),
       vidavig: PYRO.vidaPorVigTamanho(this.tamanho, this.tamanhoExato)
     };
-    const vig = atributos.vig.total;
+    const vig = this.atributos.vig.total;
     /*
      * Uma habilidade também concede recurso, e então é ela a dona: a fórmula
      * e a habilidade de nível saem da aba de recursos dela, como num Caminho
@@ -402,8 +428,11 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       const dono = caminhos.find(c => (c.system.recursos ?? []).includes(chave));
       prepararRecurso(chave, dono ?? null, { recuperacao: cfg.recuperacao });
     }
+    return { daFormula, habilidades, daHabilidade };
+  }
 
-    /* --- Caminhos: magia, feitiçaria, afinidades -------------------------- */
+  /** Caminhos: magia, feitiçaria, sentidos, afinidades e a aba própria. */
+  _prepararCaminhos(caminhos, { daFormula, habilidades, daHabilidade }) {
     const magicos = caminhos.filter(i => i.system.usaMagia);
     const feiticeiros = caminhos.filter(i => i.system.usaFeiticaria);
 
@@ -492,18 +521,20 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     this.afinidadesElementos = [...els];
     this.afinidadesTexto = rotulos.join(", ");
     this.semAfinidade = this.temMagia && magicos.length > 0 && !rotulos.length;
+  }
 
-    /* --- Magia ------------------------------------------------------------ */
-    this.sobrecargaLimite = det * 2; // Intenção segura base (por runa)
-
-    /* --- Deslocamento e carga --------------------------------------------- */
+  /**
+   * Deslocamento, carga e o que o equipamento vestido soma.
+   * @returns {object} as defesas e os dados de reação do equipamento.
+   */
+  _prepararCarga() {
     // Metros por ação de Mover, sem meio metro. Bônus entra antes do
     // multiplicador, então "+3m" e "metade" resultam em (base + 3) / 2.
-    this.velocidadeBase = Math.floor(atributos.agi.total / 2);
+    this.velocidadeBase = Math.floor(this.atributos.agi.total / 2);
     this.velocidade = Math.max(0, Math.floor(
       (this.velocidadeBase + (this.velocidadeBonus ?? 0)) * (this.velocidadeMult ?? 1)
     ));
-    this.carga = { max: capacidadeCarga(atributos.for.total, this.tamanho, this.escalaTamanho), atual: pesoTotal([...this.parent.items]) };
+    this.carga = { max: capacidadeCarga(this.atributos.for.total, this.tamanho, this.escalaTamanho), atual: pesoTotal([...this.parent.items]) };
     this.maosDisponiveis = maosDisponiveis(this.parent);
 
     /* --- Soma de itens carregados/equipados ------------------------------- */
@@ -572,8 +603,11 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
      */
     this.luz.penumbra = Math.max(this.luz.normal, this.luz.penumbra);
     this.temLuz = this.luz.penumbra > 0;
+    return { equipBonus, equipTipos, bloqueioExtra, esquivaExtra };
+  }
 
-    /* --- Defesas totais: base + equipamento ------------------------------- */
+  /** Defesas totais: base + equipamento. */
+  _prepararDefesas({ equipBonus, equipTipos }) {
     const defesas = this.defesas;
     defesas.categoriasTotais = {};
     for (const cat of Object.keys(defesas.categorias)) {
@@ -585,15 +619,17 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       defesas.totais[tipo] = defesas.categoriasTotais[cfg.categoria]
         + defesas.tipos[tipo] + equipTipos[tipo];
     }
+  }
 
-    /* --- Fórmulas de reação ------------------------------------------------ */
+  /** Fórmulas de reação. */
+  _prepararReacoes({ bloqueioExtra, esquivaExtra }) {
     /*
      * Base do sistema + DET mais o que o efeito somar, e o equipamento entra por
      * fora com a fórmula que estiver escrita nele. Bônus negativo tira dados
      * mas para em zero: rolar dado nenhum já é o pior caso.
      */
     const reacao = (cfg, bonus, mult, extras) => multiplicarDados(juntarDados([
-      `${Math.max(0, cfg.dados + det + (bonus ?? 0))}d${cfg.faces}`,
+      `${Math.max(0, cfg.dados + this.det + (bonus ?? 0))}d${cfg.faces}`,
       ...extras
     ]), mult);
     this.bloqueio = reacao(PYRO.reacoes.bloqueio, this.bloqueioBonus, this.bloqueioMult, bloqueioExtra);

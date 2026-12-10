@@ -23,9 +23,6 @@ export function tecnicaBasica(actor, chave) {
   return actor?.items?.find(i => i.type === "tecnica" && i.system.basica === chave) ?? null;
 }
 
-/** O único traço que a básica tem e pode subir. */
-export const tracoDaBasica = chave => PYRO.tecnicasBasicas[chave]?.traco ?? null;
-
 /** Dados de criação de uma básica, no estado em que todo mundo a recebe. */
 export function dadosDaBasica(chave) {
   const cfg = PYRO.tecnicasBasicas[chave];

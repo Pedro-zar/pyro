@@ -17,10 +17,9 @@
 import { PYRO } from "./config.mjs";
 import { prepararFormula } from "./dados.mjs";
 import { avaliarConta } from "./regras-efeito.mjs";
-import { esc } from "./ui.mjs";
+import { esc, loc } from "./ui.mjs";
 import { SYSTEM_ID } from "./sistema.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /**
  * Os tipos de forma e as medidas de cada um, na ordem dos campos da ficha.

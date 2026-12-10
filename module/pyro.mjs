@@ -29,7 +29,7 @@ import { registrarCombate } from "./documents/combat.mjs";
 import { registrarPercepcao } from "./percepcao.mjs";
 import { registrarRegioes } from "./regioes.mjs";
 import { registrarTecnicasBasicas } from "./tecnicas-basicas.mjs";
-import { SYSTEM_ID, flagsDe, formasAtivas, caminho } from "./sistema.mjs";
+import { SYSTEM_ID, flagsDe, formasAtivas, caminho, souMestreAtivo } from "./sistema.mjs";
 
 Hooks.once("init", () => {
   console.log(`PYRO | Inicializando sistema (id: ${SYSTEM_ID})`);
@@ -215,7 +215,7 @@ Hooks.once("ready", () => {
 Hooks.once('ready', async () => {
   registrarTransferencias();
   recuperarInventariosPendentes();
-  if (game.users.activeGM?.id !== game.user.id) return;
+  if (!souMestreAtivo()) return;
   const atores = [...game.actors, ...[...game.scenes].flatMap(s => [...s.tokens].filter(t => !t.actorLink).map(t => t.actor).filter(Boolean))];
   for (const actor of atores) {
     try { await migrarInventario(actor); }

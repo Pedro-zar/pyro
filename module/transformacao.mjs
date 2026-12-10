@@ -4,12 +4,15 @@
  *
  * Quem entra, sai e cobra é o ator (ver PyroActor). Aqui fica só o que dá
  * para decidir olhando os dados, para a regra ser a mesma na ficha, no card
- * e no relógio.
+ * e no relógio: quais formas o ator tem, o prazo, o que o fim cobra e as
+ * frases do que foi pago.
  */
 import { PYRO } from "./config.mjs";
 import { calcularFormula } from "./dados.mjs";
+import { loc } from "./ui.mjs";
+import { flagsDe } from "./sistema.mjs";
+import { UNIDADE_PADRAO, contaEmTurnos, daUnidade, turnosDe } from "./duracao.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /**
  * A imagem e o token que as formas ligadas pedem, na ordem em que o
@@ -111,4 +114,77 @@ export function textoDaManutencao(item) {
   return loc("PYRO.Transformacao.Manutencao.Texto", {
     custos, n: intervalo, unidade: loc(intervalo === 1 ? unidade.um : unidade.varios)
   });
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Transformações: seleção e prazo                                           */
+/* -------------------------------------------------------------------------- */
+
+/** Habilidades marcadas como transformação, na ordem da ficha. */
+export function transformacoesDoAtor(actor) {
+  return actor?.items
+    .filter(i => i.type === "habilidade" && i.system.ehTransformacao)
+    .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)) ?? [];
+}
+
+/** O efeito que conta o prazo de uma forma, se ela estiver ligada. */
+export function marcadorDeForma(actor, itemId) {
+  return (actor?.effects ?? []).find(e => flagsDe(e)?.transformacao === itemId) ?? null;
+}
+
+/**
+ * Quanto a forma dura, com a fórmula já resolvida no nível atual da
+ * habilidade. Null quando a forma não tem prazo — ela fica até o jogador sair.
+ */
+export function duracaoDaForma(item) {
+  const escrito = String(item?.system?.duracao?.valor ?? "").trim();
+  if (!escrito) return null;
+  const bruto = Math.floor(calcularFormula(escrito, item.getRollData()));
+  if (!(bruto > 0)) return null;
+  const unidade = item.system.duracao.unidade || UNIDADE_PADRAO;
+  /*
+   * Em segundos o prazo é arredondado para os turnos que o relógio vai contar
+   * (10s cabem em 2 turnos, ou seja 12s), que é o número guardado no
+   * marcador. Anunciar o escrito faria o card dizer 10 e a ficha mostrar 12
+   * no instante seguinte.
+   */
+  const valor = contaEmTurnos(unidade) ? daUnidade(turnosDe(bruto, unidade), unidade) : bruto;
+  return { valor, unidade };
+}
+
+/**
+ * O que pagarCustos devolveu, em frases de card: a estamina, os PV que
+ * cobriram a estamina que faltou e cada recurso gasto.
+ */
+export function textosDoPagamento(pago) {
+  const frases = [];
+  for (const [chave, valor] of Object.entries(pago ?? {})) {
+    if (!(valor > 0)) continue;
+    if (chave === "daEstamina") frases.push(game.i18n.format("PYRO.Chat.CustoEstamina", { valor }));
+    else if (chave === "dosPv") frases.push(game.i18n.format("PYRO.Chat.CustoPv", { valor }));
+    else frases.push(game.i18n.format("PYRO.Chat.CustoRecurso", { valor, recurso: nomeDoRecurso(chave) }));
+  }
+  return frases;
+}
+
+/** "12 turnos", na unidade em que o prazo foi escrito. */
+export function textoDePrazo({ valor, unidade }) {
+  return `${valor} ${game.i18n.localize(
+    PYRO.unidadesDeDuracao[unidade]?.curto ?? unidade)}`;
+}
+
+/**
+ * Quanto sai de um recurso quando a forma acaba: o que a linha pede, limitado
+ * ao que o personagem tem. "Zerar" leva tudo o que sobrou; "gastar" resolve a
+ * fórmula escrita (aceita @nvl, como a duração) e arredonda.
+ *
+ * O limite é do lado do personagem de propósito: a forma já caiu, e cobrar
+ * mais do que existe viraria dívida ou dano que ninguém pediu.
+ */
+export function gastoDoFim(linha, atual, dados = null) {
+  const valor = Number(atual);
+  if (!Number.isFinite(valor) || valor <= 0) return 0;
+  if (linha?.modo === "zerar") return valor;
+  const pedido = Math.max(0, Math.round(calcularFormula(String(linha?.valor ?? ""), dados)));
+  return Math.min(valor, pedido);
 }

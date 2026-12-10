@@ -9,10 +9,10 @@
  *
  *   node tools/gerar-compendios.mjs && node tools/compilar-packs.mjs
  */
-import fs, { readFileSync } from "node:fs";
+import fs from "node:fs";
 import path from "node:path";
 import {
-  PASTA_FONTE, COMPENDIOS, CAMPOS_DA_ENTRADA, idEstavel, idValido, lerCompendio
+  PASTA_FONTE, COMPENDIOS, CAMPOS_DA_ENTRADA, SISTEMA, idEstavel, idValido, lerCompendio
 } from "./compendios.mjs";
 
 /*
@@ -20,7 +20,6 @@ import {
  * flags, e o build põe o id do system.json: a cópia de desenvolvimento
  * ("pyro-dev") e a da mesa leem cada uma as suas.
  */
-const SISTEMA = JSON.parse(readFileSync(new URL("../system.json", import.meta.url), "utf8")).id;
 const ESCOPO = "pyro";
 const imagemDoSistema = img => (typeof img === "string"
   ? img.replace(`systems/${ESCOPO}/`, `systems/${SISTEMA}/`) : img);

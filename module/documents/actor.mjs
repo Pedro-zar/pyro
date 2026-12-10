@@ -4,34 +4,35 @@
  */
 import { PYRO } from "../config.mjs";
 import {
-  formulaTeste, formulaReacao, prepararFormula, poolDoAtributo, calcularFormula
+  formulaReacao, rolarFormula
 } from "../dados.mjs";
 import {
-  classificarRolagem, poolDoTeste, htmlClasseDaRolagem, flagsDaClasse, bonusPorNivel, ndAjustado
+  htmlClasseDaRolagem, flagsDaClasse, bonusPorNivel, ndAjustado
 } from "../progressao.mjs";
 import {
   sincronizarSobrepeso, sincronizarDesmaio, sincronizarEstadoDeVida, aplicarExaustao,
   dadosDoEfeitoAplicado
 } from "../efeitos.mjs";
-import { formularioDoAtor, esc } from "../ui.mjs";
+import { formularioDoAtor, esc, loc } from "../ui.mjs";
 import {
   custoDeFriagem, dadosDeMolhado, reduzirCondicao, pilhasDe, empilharCondicao, efeitoDaCondicao,
   regraMental, barradoPorMental, dicaMental, dicaMentais
 } from "../condicoes.mjs";
 import {
   campoCheckbox, campoNumero, campoSelect, camposDeTeste, aplicarExaustaoNoTeste,
-  aplicarVontadeNoTeste, valorComInspiracao, htmlVontadeGasta, sufixoND,
+  aplicarVontadeNoTeste, classeDoTeste, formulaComVontade, htmlVontadeGasta, sufixoND,
   periciaDeSobrecarga, ajudaDaPericia, textoDoND, ehPericiaDeRegra, garantirPericia,
   nomeDaPericiaDeRegra, efeitosDaPericia, aplicarEfeitosDePericia
 } from "../teste.mjs";
 import { htmlFalhaAutomatica, htmlResultadoND, htmlBotaoSorte } from "../chat.mjs";
-import { SYSTEM_ID, flagsDe, flagsDoSistema, formasAtivas, naFila } from "../sistema.mjs";
+import { SYSTEM_ID, flagsDe, flagsDoSistema, formasAtivas, naFila, souMestreAtivo } from "../sistema.mjs";
 import {
   aparenciaDasFormas, intervaloDaManutencao, custoDaManutencao, cobrancasDaManutencao,
-  cobrancasPagaveis, textoDaManutencao, nomeDoRecurso
+  cobrancasPagaveis, textoDaManutencao, marcadorDeForma, duracaoDaForma, textosDoPagamento,
+  textoDePrazo, gastoDoFim
 } from "../transformacao.mjs";
 import {
-  dadosDePrazo, UNIDADE_PADRAO, contaEmTurnos, daUnidade, turnosDe
+  dadosDePrazo, UNIDADE_PADRAO
 } from "../duracao.mjs";
 import { donosDe, temDonoJogador, executarTecnica } from "../tecnica.mjs";
 import { basicasQueFaltam, dadosDaBasica, tecnicaBasica, dadosDoDesarmado, temDesarmado, TIPOS_COM_BASICAS } from "../tecnicas-basicas.mjs";
@@ -204,7 +205,7 @@ export class PyroActor extends Actor {
     const anterior = this.prototypeToken.getFlag(SYSTEM_ID, "tamanho");
     if (anterior === marca) return;
     // Um cliente só faz a atualização, senão todos disparam a mesma coisa.
-    if (!(game.users.activeGM?.isSelf ?? game.user.isGM)) return;
+    if (!souMestreAtivo()) return;
 
     const mudancas = { [`prototypeToken.flags.${SYSTEM_ID}.tamanho`]: marca };
     const escala = this.system.escalaTamanho;
@@ -294,22 +295,8 @@ export class PyroActor extends Actor {
     }
     aplicarExaustaoNoTeste(this, opts, chave);
 
-    const valorBase = attr.total;
-
-    /*
-     * A classe da rolagem é medida antes da Força de Vontade entrar: por
-     * regra ela fica fora dessa conta (SRD 3b), senão gastar pontos num teste
-     * o rebaixaria de difícil para rotineiro e ele deixaria de contar para o
-     * avanço — exatamente ao contrário do que o gasto significa.
-     */
-    const classe = opts.nd
-      ? classificarRolagem({ ...poolDoTeste(poolDoAtributo(valorBase), opts), nd: Number(opts.nd) })
-      : null;
-
-    const vontade = await aplicarVontadeNoTeste(this, opts);
-    opts.vantagem += vontade.beneficio;
-    const valor = valorComInspiracao(valorBase, vontade);
-    const formula = formulaTeste(valor, opts);
+    const classe = classeDoTeste(attr.total, opts, opts.nd);
+    const { vontade, formula } = await formulaComVontade(this, attr.total, opts, opts);
     const flavor = game.i18n.format("PYRO.Chat.TesteDe", { atributo: label }) + sufixoND(opts.nd);
     const extra = htmlVontadeGasta(vontade);
     if (formula === null) return this.#falhaAutomatica(flavor, extra);
@@ -364,7 +351,6 @@ export class PyroActor extends Actor {
     const sys = pericia.system;
     const nivel = sys.progresso.nivel;
     const porNivel = bonusPorNivel(nivel);
-    const loc = k => game.i18n.localize(k);
 
     const aceitos = sys.atributos.length ? sys.atributos : Object.keys(PYRO.atributos);
     const atributoOpts = Object.fromEntries(aceitos.map(k => [k, loc(PYRO.atributos[k])]));
@@ -413,9 +399,7 @@ export class PyroActor extends Actor {
     const ndOriginal = Number(res.nd) || 0;
     const semFerramentas = sys.exigeFerramentas && !!res.semFerramentas;
     const nd = ndAjustado(ndOriginal, { semTreino: !sys.aprendida, semFerramentas });
-    const classe = ndOriginal
-      ? classificarRolagem({ ...poolDoTeste(poolDoAtributo(attr.total), opts), nd: ndOriginal })
-      : null;
+    const classe = classeDoTeste(attr.total, opts, ndOriginal);
     const rotuloAtributo = loc(PYRO.atributos[chave]);
     const ajustes = [
       !sys.aprendida ? loc("PYRO.Pericia.SemTreinoTag") : null,
@@ -431,14 +415,9 @@ export class PyroActor extends Actor {
       return this.#cardDeAjuda(pericia, rotuloAtributo, porNivel, classe, textoND);
     }
 
-    // Depois da classe, pelo mesmo motivo do teste de atributo: a Vontade
-    // não entra na medida de dificuldade da rolagem.
-    const vontade = await aplicarVontadeNoTeste(this, res);
-    opts.vantagem += vontade.beneficio;
-
+    const { vontade, formula } = await formulaComVontade(this, attr.total, opts, res,
+      { explode: sys.contaSoSucesso });
     const flavor = game.i18n.format("PYRO.Pericia.TesteDe", { nome: pericia.name, atributo: rotuloAtributo }) + textoND;
-    const formula = formulaTeste(valorComInspiracao(attr.total, vontade),
-      { ...opts, explode: sys.contaSoSucesso });
     if (formula === null) {
       const card = await this.#falhaAutomatica(flavor, htmlVontadeGasta(vontade));
       await aoResolver?.({ sucesso: false });
@@ -490,7 +469,6 @@ export class PyroActor extends Actor {
    */
   async rolarSobrecarga({ nd = 0, exaustao = 1, atributo = null, bonusAtributo = 0,
                           itemUuid = null, pericia: dePericia = null } = {}) {
-    const loc = k => game.i18n.localize(k);
     // A perícia clicada manda; só quando a chamada veio de um card é que ela
     // é procurada pelo nome.
     const { pericia: achada, aprendida, dica, bonus, vantagens } =
@@ -571,22 +549,12 @@ export class PyroActor extends Actor {
     const ndOriginal = Number(res.nd) || 0;
     const semFerramentas = !!pericia?.system?.exigeFerramentas && !!res.semFerramentas;
     const ndFinal = ndAjustado(ndOriginal, { semTreino: !aprendida, semFerramentas });
-    /*
-     * A classe é medida antes da Força de Vontade, como em toda perícia — e
-     * só existe quando há ND: apagar o campo é rolar por rolar, e uma
-     * rolagem sem dificuldade não mede nada nem conta uso nenhum.
-     */
-    const classe = ndOriginal
-      ? classificarRolagem({ ...poolDoTeste(poolDoAtributo(valorAtributo), opts), nd: ndOriginal })
-      : null;
+    // Apagar o ND é rolar por rolar: sem dificuldade, sem classe e sem uso.
+    const classe = classeDoTeste(valorAtributo, opts, ndOriginal);
     const textoND = textoDoND(ndOriginal, ndFinal);
-
-    const vontade = await aplicarVontadeNoTeste(this, res);
-    opts.vantagem += vontade.beneficio;
-
+    const { vontade, formula } = await formulaComVontade(this, valorAtributo, opts, res,
+      { explode: !!pericia?.system?.contaSoSucesso });
     const flavor = game.i18n.format("PYRO.Sobrecarga.Flavor", { atributo: rotuloAtributo }) + textoND;
-    const formula = formulaTeste(valorComInspiracao(valorAtributo, vontade),
-      { ...opts, explode: !!pericia?.system?.contaSoSucesso });
     const roll = formula === null ? null : await new Roll(formula).evaluate();
     const sucesso = !!roll && roll.total >= ndFinal;
 
@@ -764,7 +732,7 @@ export class PyroActor extends Actor {
     }
 
     const dados = this.getRollData();
-    const roll = await new Roll(prepararFormula(formula, dados), dados).evaluate();
+    const roll = await rolarFormula(formula, dados);
     /*
      * O multiplicador do resultado entra depois do dado, arredondado para
      * baixo, e o card mostra a conta: o total da rolagem sozinho não bateria
@@ -1681,77 +1649,4 @@ export class PyroActor extends Actor {
     });
   }
 
-}
-
-/* -------------------------------------------------------------------------- */
-/*  Transformações: seleção e prazo                                           */
-/* -------------------------------------------------------------------------- */
-
-/** Habilidades marcadas como transformação, na ordem da ficha. */
-export function transformacoesDoAtor(actor) {
-  return actor?.items
-    .filter(i => i.type === "habilidade" && i.system.ehTransformacao)
-    .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)) ?? [];
-}
-
-/** O efeito que conta o prazo de uma forma, se ela estiver ligada. */
-export function marcadorDeForma(actor, itemId) {
-  return (actor?.effects ?? []).find(e => flagsDe(e)?.transformacao === itemId) ?? null;
-}
-
-/**
- * Quanto a forma dura, com a fórmula já resolvida no nível atual da
- * habilidade. Null quando a forma não tem prazo — ela fica até o jogador sair.
- */
-export function duracaoDaForma(item) {
-  const escrito = String(item?.system?.duracao?.valor ?? "").trim();
-  if (!escrito) return null;
-  const bruto = Math.floor(calcularFormula(escrito, item.getRollData()));
-  if (!(bruto > 0)) return null;
-  const unidade = item.system.duracao.unidade || UNIDADE_PADRAO;
-  /*
-   * Em segundos o prazo é arredondado para os turnos que o relógio vai contar
-   * (10s cabem em 2 turnos, ou seja 12s), que é o número guardado no
-   * marcador. Anunciar o escrito faria o card dizer 10 e a ficha mostrar 12
-   * no instante seguinte.
-   */
-  const valor = contaEmTurnos(unidade) ? daUnidade(turnosDe(bruto, unidade), unidade) : bruto;
-  return { valor, unidade };
-}
-
-/**
- * O que pagarCustos devolveu, em frases de card: a estamina, os PV que
- * cobriram a estamina que faltou e cada recurso gasto.
- */
-export function textosDoPagamento(pago) {
-  const frases = [];
-  for (const [chave, valor] of Object.entries(pago ?? {})) {
-    if (!(valor > 0)) continue;
-    if (chave === "daEstamina") frases.push(game.i18n.format("PYRO.Chat.CustoEstamina", { valor }));
-    else if (chave === "dosPv") frases.push(game.i18n.format("PYRO.Chat.CustoPv", { valor }));
-    else frases.push(game.i18n.format("PYRO.Chat.CustoRecurso", { valor, recurso: nomeDoRecurso(chave) }));
-  }
-  return frases;
-}
-
-/** "12 turnos", na unidade em que o prazo foi escrito. */
-export function textoDePrazo({ valor, unidade }) {
-  return `${valor} ${game.i18n.localize(
-    PYRO.unidadesDeDuracao[unidade]?.curto ?? unidade)}`;
-}
-
-/**
- * Quanto sai de um recurso quando a forma acaba: o que a linha pede, limitado
- * ao que o personagem tem. "Zerar" leva tudo o que sobrou; "gastar" resolve a
- * fórmula escrita (aceita @nvl, como a duração) e arredonda.
- *
- * O limite é do lado do personagem de propósito: a forma já caiu, e cobrar
- * mais do que existe viraria dívida ou dano que ninguém pediu.
- */
-export function gastoDoFim(linha, atual, dados = null) {
-  const valor = Number(atual);
-  if (!Number.isFinite(valor) || valor <= 0) return 0;
-  if (linha?.modo === "zerar") return valor;
-  const pedido = Math.max(0, Math.round(calcularFormula(String(linha?.valor ?? ""), dados)));
-  return Math.min(valor, pedido);
 }

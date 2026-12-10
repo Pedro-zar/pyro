@@ -14,7 +14,7 @@
  * equipe não pertence a nenhum jogador sozinho.
  */
 import { PYRO } from "../config.mjs";
-import { esc } from "../ui.mjs";
+import { esc, loc } from "../ui.mjs";
 import { SYSTEM_ID, flagsDe } from "../sistema.mjs";
 import {
   EQUIPES, outraEquipe, equipePadrao, equipeDoCombatente, estadoDosTurnos, membrosDaEquipe,
@@ -22,7 +22,6 @@ import {
 } from "../equipes.mjs";
 import { economiaDoAtor, gastoDaEquipeNoTurno } from "../economia.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /** Alguém da equipe ainda tem ação nesta rodada? */
 export function equipeTemAcoes(combate, equipe) {

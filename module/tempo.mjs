@@ -12,13 +12,12 @@
  * o que mudou.
  */
 import { PYRO } from "./config.mjs";
-import { esc } from "./ui.mjs";
-import { SYSTEM_ID, flagsDe, flagsDoSistema, naFila } from "./sistema.mjs";
+import { esc, loc } from "./ui.mjs";
+import { SYSTEM_ID, flagsDe, flagsDoSistema, naFila, souMestreAtivo } from "./sistema.mjs";
 import { pilhasDe, efeitoDaCondicao } from "./condicoes.mjs";
 import { equipeDoAtor, estadoDosTurnos } from "./equipes.mjs";
 import { lembrarPosturas } from "./tecnica.mjs";
 
-const loc = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 
 /**
  * Atores em cena no combate, sem repetir quem tem mais de um token.
@@ -390,7 +389,7 @@ export function registrarRelogio() {
    * criaria o mesmo card.
    */
   Hooks.on("combatStart", async combate => {
-    if (!(game.users.activeGM?.isSelf ?? game.user.isGM)) return;
+    if (!souMestreAtivo()) return;
     // Zerar e recomeçar o mesmo combate dispararia o lembrete de novo; a marca
     // no próprio combate diz que essa luta já foi lembrada.
     if (combate.getFlag(SYSTEM_ID, "lembrouPosturas")) return;
@@ -401,7 +400,7 @@ export function registrarRelogio() {
   Hooks.on("updateCombat", async combate => {
     const { passou, equipe, virouRodada } = avancouUmTurno(combate);
     if (!passou) return;
-    if (!(game.users.activeGM?.isSelf ?? game.user.isGM)) return;
+    if (!souMestreAtivo()) return;
     await passarTurno(combate, equipe, virouRodada);
   });
 
