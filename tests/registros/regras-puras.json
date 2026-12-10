@@ -1,0 +1,5477 @@
+{
+  "afinidades": {
+    "fogo": {
+      "label": "Fogo",
+      "elementos": [
+        "fogo"
+      ]
+    },
+    "aguaGelo": {
+      "label": "Água/Gelo",
+      "elementos": [
+        "agua",
+        "gelo"
+      ]
+    },
+    "arVento": {
+      "label": "Ar/Vento",
+      "elementos": [
+        "vento"
+      ]
+    },
+    "pedraTerra": {
+      "label": "Pedra/Terra",
+      "elementos": [
+        "terra"
+      ]
+    },
+    "raio": {
+      "label": "Raio",
+      "elementos": [
+        "raio"
+      ]
+    },
+    "vida": {
+      "label": "Vida",
+      "elementos": [
+        "vida"
+      ]
+    },
+    "mente": {
+      "label": "Mente",
+      "elementos": [
+        "mente"
+      ]
+    },
+    "morte": {
+      "label": "Morte",
+      "elementos": [
+        "morte"
+      ]
+    },
+    "espaco": {
+      "label": "Espaço",
+      "elementos": [
+        "espaco"
+      ]
+    },
+    "outro": {
+      "label": "Outro",
+      "elementos": []
+    }
+  },
+  "alcanceAjustado": {
+    "[[{\"valor\":1,\"ordem\":0}],[]]": 1,
+    "[[{\"valor\":1,\"ordem\":0},{\"valor\":2,\"ordem\":1}],[{\"valor\":2,\"ordem\":2,\"multiplica\":true}]]": 6,
+    "[[{\"valor\":6,\"ordem\":0}],[{\"valor\":0.5,\"ordem\":0,\"multiplica\":true},{\"valor\":3,\"ordem\":5}]]": 6,
+    "[[{\"valor\":2.7,\"ordem\":0}],[{\"valor\":-5,\"ordem\":1}]]": 0
+  },
+  "alcanceTamanho": {
+    "[\"minusculo\",0]": 0,
+    "[\"minusculo\",8]": 0,
+    "[\"minusculo\",12]": 0,
+    "[\"minusculo\",16]": 0,
+    "[\"minusculo\",24]": 0,
+    "[\"pequenino\",0]": 1,
+    "[\"pequenino\",8]": 1,
+    "[\"pequenino\",12]": 1,
+    "[\"pequenino\",16]": 1,
+    "[\"pequenino\",24]": 1,
+    "[\"pequeno\",0]": 1,
+    "[\"pequeno\",8]": 1,
+    "[\"pequeno\",12]": 1,
+    "[\"pequeno\",16]": 1,
+    "[\"pequeno\",24]": 1,
+    "[\"medio\",0]": 1,
+    "[\"medio\",8]": 1,
+    "[\"medio\",12]": 1,
+    "[\"medio\",16]": 1,
+    "[\"medio\",24]": 1,
+    "[\"grande\",0]": 2,
+    "[\"grande\",8]": 3,
+    "[\"grande\",12]": 3,
+    "[\"grande\",16]": 3,
+    "[\"grande\",24]": 3,
+    "[\"gigante\",0]": 4,
+    "[\"gigante\",8]": 7,
+    "[\"gigante\",12]": 7,
+    "[\"gigante\",16]": 7,
+    "[\"gigante\",24]": 7,
+    "[\"massivo\",0]": 8,
+    "[\"massivo\",8]": 8,
+    "[\"massivo\",12]": 12,
+    "[\"massivo\",16]": 15,
+    "[\"massivo\",24]": 15,
+    "[\"colossal\",0]": 16,
+    "[\"colossal\",8]": 16,
+    "[\"colossal\",12]": 16,
+    "[\"colossal\",16]": 16,
+    "[\"colossal\",24]": 24
+  },
+  "aplicarMultDeDano": {
+    "[[{\"tipo\":\"corte\",\"total\":10}],[]]": [],
+    "[[{\"tipo\":\"cortante\",\"total\":20},{\"tipo\":\"calor\",\"total\":10}],[{\"fator\":2,\"tipo\":\"\"}]]": [
+      " ×2: dano 10 → 20.",
+      " ×2: dano 5 → 10."
+    ],
+    "[[{\"tipo\":\"cortante\",\"total\":3}],[{\"fator\":0.5,\"tipo\":\"cortante\"},{\"fator\":3,\"tipo\":\"calor\"}]]": [
+      " ×0,5: dano 7 → 3."
+    ]
+  },
+  "arDoRecurso": {
+    "[\"estamina\"]": null,
+    "[\"mana\"]": "mana",
+    "[\"energia\"]": "energia",
+    "[\"pv\"]": null,
+    "[\"x\"]": null
+  },
+  "avaliarConta": {
+    "[\"2+3\"]": 5,
+    "[\"10/4\"]": 2.5,
+    "[\"floor(7/2)\"]": "$NaN",
+    "[\"2*(3+1)\"]": 8,
+    "[\"abc\"]": "$NaN",
+    "[\"\"]": "$NaN",
+    "[\"3-\"]": "$NaN",
+    "[\"-5\"]": -5
+  },
+  "avancar": {
+    "[\"rotineira\"]": {
+      "nivel": 2,
+      "contadores": {
+        "rotineiras": 4,
+        "dificeis": 1,
+        "muitoDificeis": 0
+      },
+      "subiu": false
+    },
+    "[\"dificil\"]": {
+      "nivel": 3,
+      "contadores": {
+        "rotineiras": 0,
+        "dificeis": 0,
+        "muitoDificeis": 0
+      },
+      "subiu": true
+    },
+    "[\"muitoDificil\"]": {
+      "nivel": 3,
+      "contadores": {
+        "rotineiras": 0,
+        "dificeis": 0,
+        "muitoDificeis": 0
+      },
+      "subiu": true
+    }
+  },
+  "bonusPorNivel": {
+    "[0]": {
+      "bonus": 0,
+      "vantagens": 0
+    },
+    "[1]": {
+      "bonus": 1,
+      "vantagens": 0
+    },
+    "[4]": {
+      "bonus": 4,
+      "vantagens": 0
+    },
+    "[5]": {
+      "bonus": 5,
+      "vantagens": 1
+    },
+    "[9]": {
+      "bonus": 9,
+      "vantagens": 1
+    },
+    "[10]": {
+      "bonus": 10,
+      "vantagens": 2
+    },
+    "[15]": {
+      "bonus": 15,
+      "vantagens": 3
+    },
+    "[20]": {
+      "bonus": 20,
+      "vantagens": 4
+    }
+  },
+  "calcularFormula": {
+    "[\"2d6\"]": 0,
+    "[\"2d6+3\"]": 0,
+    "[\"1d8 + 2d8\"]": 0,
+    "[\"[FOR]d6\"]": 0,
+    "[\"[VIG] * 2\"]": 8,
+    "[\"@nvl + 1\"]": 8,
+    "[\"[NVL]\"]": 7,
+    "[\"2d6 [NVL5:+1d6]\"]": 0,
+    "[\"floor(@sab/2)\"]": 0,
+    "[\"\"]": 0,
+    "[null]": 0,
+    "[\"1d4 + [SAB]\"]": 0,
+    "[\"3d6x\"]": 0,
+    "[\"texto\"]": 0
+  },
+  "chanceDeSucesso": {
+    "[[{\"n\":1,\"faces\":6}],0,5]": 0.3333333333333333,
+    "[[{\"n\":1,\"faces\":6}],2,10]": 0,
+    "[[{\"n\":1,\"faces\":6}],-1,15]": 0,
+    "[[{\"n\":1,\"faces\":6}],0,30]": 0,
+    "[[{\"n\":2,\"faces\":4}],0,5]": 0.625,
+    "[[{\"n\":2,\"faces\":4}],2,10]": 0.0625,
+    "[[{\"n\":2,\"faces\":4}],-1,15]": 0,
+    "[[{\"n\":2,\"faces\":4}],0,30]": 0,
+    "[[{\"n\":3,\"faces\":6}],0,5]": 0.9814814814814815,
+    "[[{\"n\":3,\"faces\":6}],2,10]": 0.8379629629629629,
+    "[[{\"n\":3,\"faces\":6}],-1,15]": 0.046296296296296294,
+    "[[{\"n\":3,\"faces\":6}],0,30]": 0,
+    "[[{\"n\":2,\"faces\":6},{\"n\":1,\"faces\":4}],0,5]": 0.9722222222222222,
+    "[[{\"n\":2,\"faces\":6},{\"n\":1,\"faces\":4}],2,10]": 0.7638888888888888,
+    "[[{\"n\":2,\"faces\":6},{\"n\":1,\"faces\":4}],-1,15]": 0.006944444444444444,
+    "[[{\"n\":2,\"faces\":6},{\"n\":1,\"faces\":4}],0,30]": 0,
+    "[[],0,5]": 0,
+    "[[],2,10]": 0,
+    "[[],-1,15]": 0,
+    "[[],0,30]": 0
+  },
+  "chaveDaClasse": {
+    "[\"Espada Longa\"]": "espada-longa",
+    "[\"Arco-Curto\"]": "arco-curto",
+    "[\" Machado de Guerra! \"]": "machado-de-guerra"
+  },
+  "chaveDaMudanca": {
+    "[\"system.atributos.for.bonus\",\"add\"]": "system.atributos.for.bonus",
+    "[\"system.velocidadeBonus\",\"multiply\"]": "system.velocidadeBonus",
+    "[\"x\",\"override\"]": "x"
+  },
+  "classeMaisDificil": {
+    "[null,null]": null,
+    "[null,\"rotineira\"]": "rotineira",
+    "[null,\"dificil\"]": "dificil",
+    "[null,\"muitoDificil\"]": "muitoDificil",
+    "[\"rotineira\",null]": "rotineira",
+    "[\"rotineira\",\"rotineira\"]": "rotineira",
+    "[\"rotineira\",\"dificil\"]": "dificil",
+    "[\"rotineira\",\"muitoDificil\"]": "muitoDificil",
+    "[\"dificil\",null]": "dificil",
+    "[\"dificil\",\"rotineira\"]": "dificil",
+    "[\"dificil\",\"dificil\"]": "dificil",
+    "[\"dificil\",\"muitoDificil\"]": "muitoDificil",
+    "[\"muitoDificil\",null]": "muitoDificil",
+    "[\"muitoDificil\",\"rotineira\"]": "muitoDificil",
+    "[\"muitoDificil\",\"dificil\"]": "muitoDificil",
+    "[\"muitoDificil\",\"muitoDificil\"]": "muitoDificil"
+  },
+  "classificarRolagem": {
+    "[{\"dados\":[{\"n\":1,\"faces\":6}],\"bonus\":1,\"nd\":1}]": "rotineira",
+    "[{\"dados\":[{\"n\":1,\"faces\":6}],\"bonus\":1,\"nd\":5}]": "rotineira",
+    "[{\"dados\":[{\"n\":1,\"faces\":6}],\"bonus\":1,\"nd\":10}]": "muitoDificil",
+    "[{\"dados\":[{\"n\":1,\"faces\":6}],\"bonus\":1,\"nd\":15}]": "muitoDificil",
+    "[{\"dados\":[{\"n\":1,\"faces\":6}],\"bonus\":1,\"nd\":20}]": "muitoDificil",
+    "[{\"dados\":[{\"n\":1,\"faces\":6}],\"bonus\":1,\"nd\":30}]": "muitoDificil",
+    "[{\"dados\":[{\"n\":2,\"faces\":4}],\"bonus\":1,\"nd\":1}]": "rotineira",
+    "[{\"dados\":[{\"n\":2,\"faces\":4}],\"bonus\":1,\"nd\":5}]": "rotineira",
+    "[{\"dados\":[{\"n\":2,\"faces\":4}],\"bonus\":1,\"nd\":10}]": "muitoDificil",
+    "[{\"dados\":[{\"n\":2,\"faces\":4}],\"bonus\":1,\"nd\":15}]": "muitoDificil",
+    "[{\"dados\":[{\"n\":2,\"faces\":4}],\"bonus\":1,\"nd\":20}]": "muitoDificil",
+    "[{\"dados\":[{\"n\":2,\"faces\":4}],\"bonus\":1,\"nd\":30}]": "muitoDificil",
+    "[{\"dados\":[{\"n\":3,\"faces\":6}],\"bonus\":1,\"nd\":1}]": "rotineira",
+    "[{\"dados\":[{\"n\":3,\"faces\":6}],\"bonus\":1,\"nd\":5}]": "rotineira",
+    "[{\"dados\":[{\"n\":3,\"faces\":6}],\"bonus\":1,\"nd\":10}]": "rotineira",
+    "[{\"dados\":[{\"n\":3,\"faces\":6}],\"bonus\":1,\"nd\":15}]": "dificil",
+    "[{\"dados\":[{\"n\":3,\"faces\":6}],\"bonus\":1,\"nd\":20}]": "muitoDificil",
+    "[{\"dados\":[{\"n\":3,\"faces\":6}],\"bonus\":1,\"nd\":30}]": "muitoDificil",
+    "[{\"dados\":[{\"n\":2,\"faces\":6},{\"n\":1,\"faces\":4}],\"bonus\":1,\"nd\":1}]": "rotineira",
+    "[{\"dados\":[{\"n\":2,\"faces\":6},{\"n\":1,\"faces\":4}],\"bonus\":1,\"nd\":5}]": "rotineira",
+    "[{\"dados\":[{\"n\":2,\"faces\":6},{\"n\":1,\"faces\":4}],\"bonus\":1,\"nd\":10}]": "rotineira",
+    "[{\"dados\":[{\"n\":2,\"faces\":6},{\"n\":1,\"faces\":4}],\"bonus\":1,\"nd\":15}]": "dificil",
+    "[{\"dados\":[{\"n\":2,\"faces\":6},{\"n\":1,\"faces\":4}],\"bonus\":1,\"nd\":20}]": "muitoDificil",
+    "[{\"dados\":[{\"n\":2,\"faces\":6},{\"n\":1,\"faces\":4}],\"bonus\":1,\"nd\":30}]": "muitoDificil",
+    "[{\"dados\":[],\"bonus\":1,\"nd\":1}]": "rotineira",
+    "[{\"dados\":[],\"bonus\":1,\"nd\":5}]": "muitoDificil",
+    "[{\"dados\":[],\"bonus\":1,\"nd\":10}]": "muitoDificil",
+    "[{\"dados\":[],\"bonus\":1,\"nd\":15}]": "muitoDificil",
+    "[{\"dados\":[],\"bonus\":1,\"nd\":20}]": "muitoDificil",
+    "[{\"dados\":[],\"bonus\":1,\"nd\":30}]": "muitoDificil"
+  },
+  "cobraCustoDeUso": {
+    "[{\"categoria\":\"passiva\"}]": false,
+    "[{\"categoria\":\"ativavel\"}]": true,
+    "[{\"categoria\":\"postura\"}]": false,
+    "[{\"categoria\":\"transformacao\"}]": true
+  },
+  "cobrancasDaManutencao": {
+    "[{}]": {
+      "vezes": 0,
+      "resto": 0
+    },
+    "[{\"acumulado\":1,\"turnos\":1,\"intervalo\":2}]": {
+      "vezes": 1,
+      "resto": 0
+    },
+    "[{\"acumulado\":0,\"turnos\":5,\"intervalo\":2}]": {
+      "vezes": 2,
+      "resto": 1
+    },
+    "[{\"acumulado\":1,\"turnos\":3,\"restam\":1,\"intervalo\":1}]": {
+      "vezes": 1,
+      "resto": 1
+    },
+    "[{\"turnos\":4,\"intervalo\":0}]": {
+      "vezes": 0,
+      "resto": 0
+    }
+  },
+  "cobrancasPagaveis": {
+    "[{\"mana\":2},{\"mana\":{\"value\":5}},3]": 2,
+    "[{\"mana\":2,\"estamina\":1},{\"mana\":{\"value\":1},\"estamina\":{\"value\":9}},2]": 0,
+    "[{},{},4]": 4
+  },
+  "comUnidade": {
+    "[\"3\",\"m\"]": "3m",
+    "[\"\",\"m\"]": "",
+    "[\"2d6\",\"\"]": "2d6",
+    "[5,null]": "5"
+  },
+  "contaEmTurnos": {
+    "[\"turnos\"]": true,
+    "[\"rodadas\"]": false,
+    "[\"minutos\"]": true
+  },
+  "custoAjustado": {
+    "[10,-2]": 8,
+    "[1,-5]": 1,
+    "[6,-6]": 1,
+    "[6,-5]": 1,
+    "[0,-3]": 0,
+    "[0,2]": 2,
+    "[6,null]": 6,
+    "[6,2]": 8,
+    "[2,-3]": 1,
+    "[10,{\"soma\":-2,\"mult\":1}]": 8,
+    "[10,{\"soma\":0,\"mult\":0.5}]": 5,
+    "[1,{\"soma\":0,\"mult\":0.1}]": 1,
+    "[7,{\"soma\":1,\"mult\":2}]": 15,
+    "[0,{\"soma\":0,\"mult\":0.5}]": 0,
+    "[null,null]": 0
+  },
+  "custoDoCaminhoNovo": {
+    "[0]": 0,
+    "[1]": 10,
+    "[2]": 20,
+    "[3.4]": 30,
+    "[-1]": 0,
+    "[\"2\"]": 20
+  },
+  "custoDoEsforco": {
+    "[0]": 0,
+    "[1]": 2,
+    "[2]": 6,
+    "[3]": 12,
+    "[4]": 20,
+    "[5]": 30,
+    "[6]": 42
+  },
+  "custoDoGrau": {
+    "[0]": 0,
+    "[1]": 1,
+    "[2]": 3,
+    "[3]": 6,
+    "[4]": 10,
+    "[5]": 15
+  },
+  "custoDoRanque": {
+    "[1]": 4,
+    "[1,2]": 8,
+    "[1,0.5]": 2,
+    "[2]": 8,
+    "[2,2]": 16,
+    "[2,0.5]": 4,
+    "[3]": 16,
+    "[3,2]": 32,
+    "[3,0.5]": 8,
+    "[5]": 64,
+    "[5,2]": 128,
+    "[5,0.5]": 32,
+    "[9]": 1024,
+    "[9,2]": 2048,
+    "[9,0.5]": 512,
+    "[10]": 2048,
+    "[10,2]": 4096,
+    "[10,0.5]": 1024
+  },
+  "custoIntencao": {
+    "[0]": 0,
+    "[1]": 1,
+    "[2]": 3,
+    "[3]": 6,
+    "[5]": 15,
+    "[9]": 45
+  },
+  "dadosArmaTamanho": {
+    "[\"minusculo\",0]": 0.25,
+    "[\"minusculo\",8]": 0.25,
+    "[\"minusculo\",12]": 0.25,
+    "[\"minusculo\",16]": 0.25,
+    "[\"minusculo\",24]": 0.25,
+    "[\"pequenino\",0]": 0.5,
+    "[\"pequenino\",8]": 0.5,
+    "[\"pequenino\",12]": 0.5,
+    "[\"pequenino\",16]": 0.5,
+    "[\"pequenino\",24]": 0.5,
+    "[\"pequeno\",0]": 1,
+    "[\"pequeno\",8]": 1,
+    "[\"pequeno\",12]": 1,
+    "[\"pequeno\",16]": 1,
+    "[\"pequeno\",24]": 1,
+    "[\"medio\",0]": 1,
+    "[\"medio\",8]": 1,
+    "[\"medio\",12]": 1,
+    "[\"medio\",16]": 1,
+    "[\"medio\",24]": 1,
+    "[\"grande\",0]": 2,
+    "[\"grande\",8]": 3,
+    "[\"grande\",12]": 3,
+    "[\"grande\",16]": 3,
+    "[\"grande\",24]": 3,
+    "[\"gigante\",0]": 4,
+    "[\"gigante\",8]": 7,
+    "[\"gigante\",12]": 7,
+    "[\"gigante\",16]": 7,
+    "[\"gigante\",24]": 7,
+    "[\"massivo\",0]": 8,
+    "[\"massivo\",8]": 8,
+    "[\"massivo\",12]": 12,
+    "[\"massivo\",16]": 15,
+    "[\"massivo\",24]": 15,
+    "[\"colossal\",0]": 16,
+    "[\"colossal\",8]": 16,
+    "[\"colossal\",12]": 16,
+    "[\"colossal\",16]": 16,
+    "[\"colossal\",24]": 24
+  },
+  "daUnidade": {
+    "[0,null]": 0,
+    "[0,\"turnos\"]": 0,
+    "[0,\"segundos\"]": 0,
+    "[0,\"rodadas\"]": 0,
+    "[1,null]": 1,
+    "[1,\"turnos\"]": 1,
+    "[1,\"segundos\"]": 6,
+    "[1,\"rodadas\"]": 1,
+    "[7,null]": 7,
+    "[7,\"turnos\"]": 7,
+    "[7,\"segundos\"]": 42,
+    "[7,\"rodadas\"]": 7,
+    "[60,null]": 60,
+    "[60,\"turnos\"]": 60,
+    "[60,\"segundos\"]": 360,
+    "[60,\"rodadas\"]": 60
+  },
+  "degrau": {
+    "[0,5]": 0,
+    "[5,5]": 1,
+    "[6,5]": 1,
+    "[\"7\",\"5\"]": 1,
+    "[null,1]": 0
+  },
+  "degrausDeNivel": {
+    "[0]": {
+      "nvl1": 0,
+      "nvl2": 0,
+      "nvl3": 0,
+      "nvl4": 0,
+      "nvl5": 0,
+      "nvl6": 0,
+      "nvl7": 0,
+      "nvl8": 0,
+      "nvl9": 0,
+      "nvl10": 0,
+      "nvl11": 0,
+      "nvl12": 0,
+      "nvl13": 0,
+      "nvl14": 0,
+      "nvl15": 0,
+      "nvl16": 0,
+      "nvl17": 0,
+      "nvl18": 0,
+      "nvl19": 0,
+      "nvl20": 0,
+      "nvl21": 0,
+      "nvl22": 0,
+      "nvl23": 0,
+      "nvl24": 0,
+      "nvl25": 0,
+      "nvl26": 0,
+      "nvl27": 0,
+      "nvl28": 0,
+      "nvl29": 0,
+      "nvl30": 0,
+      "nvl31": 0,
+      "nvl32": 0,
+      "nvl33": 0,
+      "nvl34": 0,
+      "nvl35": 0,
+      "nvl36": 0,
+      "nvl37": 0,
+      "nvl38": 0,
+      "nvl39": 0,
+      "nvl40": 0,
+      "nvl41": 0,
+      "nvl42": 0,
+      "nvl43": 0,
+      "nvl44": 0,
+      "nvl45": 0,
+      "nvl46": 0,
+      "nvl47": 0,
+      "nvl48": 0,
+      "nvl49": 0,
+      "nvl50": 0,
+      "nvl51": 0,
+      "nvl52": 0,
+      "nvl53": 0,
+      "nvl54": 0,
+      "nvl55": 0,
+      "nvl56": 0,
+      "nvl57": 0,
+      "nvl58": 0,
+      "nvl59": 0,
+      "nvl60": 0,
+      "nvl61": 0,
+      "nvl62": 0,
+      "nvl63": 0,
+      "nvl64": 0,
+      "nvl65": 0,
+      "nvl66": 0,
+      "nvl67": 0,
+      "nvl68": 0,
+      "nvl69": 0,
+      "nvl70": 0,
+      "nvl71": 0,
+      "nvl72": 0,
+      "nvl73": 0,
+      "nvl74": 0,
+      "nvl75": 0,
+      "nvl76": 0,
+      "nvl77": 0,
+      "nvl78": 0,
+      "nvl79": 0,
+      "nvl80": 0,
+      "nvl81": 0,
+      "nvl82": 0,
+      "nvl83": 0,
+      "nvl84": 0,
+      "nvl85": 0,
+      "nvl86": 0,
+      "nvl87": 0,
+      "nvl88": 0,
+      "nvl89": 0,
+      "nvl90": 0,
+      "nvl91": 0,
+      "nvl92": 0,
+      "nvl93": 0,
+      "nvl94": 0,
+      "nvl95": 0,
+      "nvl96": 0,
+      "nvl97": 0,
+      "nvl98": 0,
+      "nvl99": 0,
+      "nvl100": 0
+    },
+    "[1]": {
+      "nvl1": 1,
+      "nvl2": 0,
+      "nvl3": 0,
+      "nvl4": 0,
+      "nvl5": 0,
+      "nvl6": 0,
+      "nvl7": 0,
+      "nvl8": 0,
+      "nvl9": 0,
+      "nvl10": 0,
+      "nvl11": 0,
+      "nvl12": 0,
+      "nvl13": 0,
+      "nvl14": 0,
+      "nvl15": 0,
+      "nvl16": 0,
+      "nvl17": 0,
+      "nvl18": 0,
+      "nvl19": 0,
+      "nvl20": 0,
+      "nvl21": 0,
+      "nvl22": 0,
+      "nvl23": 0,
+      "nvl24": 0,
+      "nvl25": 0,
+      "nvl26": 0,
+      "nvl27": 0,
+      "nvl28": 0,
+      "nvl29": 0,
+      "nvl30": 0,
+      "nvl31": 0,
+      "nvl32": 0,
+      "nvl33": 0,
+      "nvl34": 0,
+      "nvl35": 0,
+      "nvl36": 0,
+      "nvl37": 0,
+      "nvl38": 0,
+      "nvl39": 0,
+      "nvl40": 0,
+      "nvl41": 0,
+      "nvl42": 0,
+      "nvl43": 0,
+      "nvl44": 0,
+      "nvl45": 0,
+      "nvl46": 0,
+      "nvl47": 0,
+      "nvl48": 0,
+      "nvl49": 0,
+      "nvl50": 0,
+      "nvl51": 0,
+      "nvl52": 0,
+      "nvl53": 0,
+      "nvl54": 0,
+      "nvl55": 0,
+      "nvl56": 0,
+      "nvl57": 0,
+      "nvl58": 0,
+      "nvl59": 0,
+      "nvl60": 0,
+      "nvl61": 0,
+      "nvl62": 0,
+      "nvl63": 0,
+      "nvl64": 0,
+      "nvl65": 0,
+      "nvl66": 0,
+      "nvl67": 0,
+      "nvl68": 0,
+      "nvl69": 0,
+      "nvl70": 0,
+      "nvl71": 0,
+      "nvl72": 0,
+      "nvl73": 0,
+      "nvl74": 0,
+      "nvl75": 0,
+      "nvl76": 0,
+      "nvl77": 0,
+      "nvl78": 0,
+      "nvl79": 0,
+      "nvl80": 0,
+      "nvl81": 0,
+      "nvl82": 0,
+      "nvl83": 0,
+      "nvl84": 0,
+      "nvl85": 0,
+      "nvl86": 0,
+      "nvl87": 0,
+      "nvl88": 0,
+      "nvl89": 0,
+      "nvl90": 0,
+      "nvl91": 0,
+      "nvl92": 0,
+      "nvl93": 0,
+      "nvl94": 0,
+      "nvl95": 0,
+      "nvl96": 0,
+      "nvl97": 0,
+      "nvl98": 0,
+      "nvl99": 0,
+      "nvl100": 0
+    },
+    "[4]": {
+      "nvl1": 1,
+      "nvl2": 1,
+      "nvl3": 1,
+      "nvl4": 1,
+      "nvl5": 0,
+      "nvl6": 0,
+      "nvl7": 0,
+      "nvl8": 0,
+      "nvl9": 0,
+      "nvl10": 0,
+      "nvl11": 0,
+      "nvl12": 0,
+      "nvl13": 0,
+      "nvl14": 0,
+      "nvl15": 0,
+      "nvl16": 0,
+      "nvl17": 0,
+      "nvl18": 0,
+      "nvl19": 0,
+      "nvl20": 0,
+      "nvl21": 0,
+      "nvl22": 0,
+      "nvl23": 0,
+      "nvl24": 0,
+      "nvl25": 0,
+      "nvl26": 0,
+      "nvl27": 0,
+      "nvl28": 0,
+      "nvl29": 0,
+      "nvl30": 0,
+      "nvl31": 0,
+      "nvl32": 0,
+      "nvl33": 0,
+      "nvl34": 0,
+      "nvl35": 0,
+      "nvl36": 0,
+      "nvl37": 0,
+      "nvl38": 0,
+      "nvl39": 0,
+      "nvl40": 0,
+      "nvl41": 0,
+      "nvl42": 0,
+      "nvl43": 0,
+      "nvl44": 0,
+      "nvl45": 0,
+      "nvl46": 0,
+      "nvl47": 0,
+      "nvl48": 0,
+      "nvl49": 0,
+      "nvl50": 0,
+      "nvl51": 0,
+      "nvl52": 0,
+      "nvl53": 0,
+      "nvl54": 0,
+      "nvl55": 0,
+      "nvl56": 0,
+      "nvl57": 0,
+      "nvl58": 0,
+      "nvl59": 0,
+      "nvl60": 0,
+      "nvl61": 0,
+      "nvl62": 0,
+      "nvl63": 0,
+      "nvl64": 0,
+      "nvl65": 0,
+      "nvl66": 0,
+      "nvl67": 0,
+      "nvl68": 0,
+      "nvl69": 0,
+      "nvl70": 0,
+      "nvl71": 0,
+      "nvl72": 0,
+      "nvl73": 0,
+      "nvl74": 0,
+      "nvl75": 0,
+      "nvl76": 0,
+      "nvl77": 0,
+      "nvl78": 0,
+      "nvl79": 0,
+      "nvl80": 0,
+      "nvl81": 0,
+      "nvl82": 0,
+      "nvl83": 0,
+      "nvl84": 0,
+      "nvl85": 0,
+      "nvl86": 0,
+      "nvl87": 0,
+      "nvl88": 0,
+      "nvl89": 0,
+      "nvl90": 0,
+      "nvl91": 0,
+      "nvl92": 0,
+      "nvl93": 0,
+      "nvl94": 0,
+      "nvl95": 0,
+      "nvl96": 0,
+      "nvl97": 0,
+      "nvl98": 0,
+      "nvl99": 0,
+      "nvl100": 0
+    },
+    "[5]": {
+      "nvl1": 1,
+      "nvl2": 1,
+      "nvl3": 1,
+      "nvl4": 1,
+      "nvl5": 1,
+      "nvl6": 0,
+      "nvl7": 0,
+      "nvl8": 0,
+      "nvl9": 0,
+      "nvl10": 0,
+      "nvl11": 0,
+      "nvl12": 0,
+      "nvl13": 0,
+      "nvl14": 0,
+      "nvl15": 0,
+      "nvl16": 0,
+      "nvl17": 0,
+      "nvl18": 0,
+      "nvl19": 0,
+      "nvl20": 0,
+      "nvl21": 0,
+      "nvl22": 0,
+      "nvl23": 0,
+      "nvl24": 0,
+      "nvl25": 0,
+      "nvl26": 0,
+      "nvl27": 0,
+      "nvl28": 0,
+      "nvl29": 0,
+      "nvl30": 0,
+      "nvl31": 0,
+      "nvl32": 0,
+      "nvl33": 0,
+      "nvl34": 0,
+      "nvl35": 0,
+      "nvl36": 0,
+      "nvl37": 0,
+      "nvl38": 0,
+      "nvl39": 0,
+      "nvl40": 0,
+      "nvl41": 0,
+      "nvl42": 0,
+      "nvl43": 0,
+      "nvl44": 0,
+      "nvl45": 0,
+      "nvl46": 0,
+      "nvl47": 0,
+      "nvl48": 0,
+      "nvl49": 0,
+      "nvl50": 0,
+      "nvl51": 0,
+      "nvl52": 0,
+      "nvl53": 0,
+      "nvl54": 0,
+      "nvl55": 0,
+      "nvl56": 0,
+      "nvl57": 0,
+      "nvl58": 0,
+      "nvl59": 0,
+      "nvl60": 0,
+      "nvl61": 0,
+      "nvl62": 0,
+      "nvl63": 0,
+      "nvl64": 0,
+      "nvl65": 0,
+      "nvl66": 0,
+      "nvl67": 0,
+      "nvl68": 0,
+      "nvl69": 0,
+      "nvl70": 0,
+      "nvl71": 0,
+      "nvl72": 0,
+      "nvl73": 0,
+      "nvl74": 0,
+      "nvl75": 0,
+      "nvl76": 0,
+      "nvl77": 0,
+      "nvl78": 0,
+      "nvl79": 0,
+      "nvl80": 0,
+      "nvl81": 0,
+      "nvl82": 0,
+      "nvl83": 0,
+      "nvl84": 0,
+      "nvl85": 0,
+      "nvl86": 0,
+      "nvl87": 0,
+      "nvl88": 0,
+      "nvl89": 0,
+      "nvl90": 0,
+      "nvl91": 0,
+      "nvl92": 0,
+      "nvl93": 0,
+      "nvl94": 0,
+      "nvl95": 0,
+      "nvl96": 0,
+      "nvl97": 0,
+      "nvl98": 0,
+      "nvl99": 0,
+      "nvl100": 0
+    },
+    "[9]": {
+      "nvl1": 1,
+      "nvl2": 1,
+      "nvl3": 1,
+      "nvl4": 1,
+      "nvl5": 1,
+      "nvl6": 1,
+      "nvl7": 1,
+      "nvl8": 1,
+      "nvl9": 1,
+      "nvl10": 0,
+      "nvl11": 0,
+      "nvl12": 0,
+      "nvl13": 0,
+      "nvl14": 0,
+      "nvl15": 0,
+      "nvl16": 0,
+      "nvl17": 0,
+      "nvl18": 0,
+      "nvl19": 0,
+      "nvl20": 0,
+      "nvl21": 0,
+      "nvl22": 0,
+      "nvl23": 0,
+      "nvl24": 0,
+      "nvl25": 0,
+      "nvl26": 0,
+      "nvl27": 0,
+      "nvl28": 0,
+      "nvl29": 0,
+      "nvl30": 0,
+      "nvl31": 0,
+      "nvl32": 0,
+      "nvl33": 0,
+      "nvl34": 0,
+      "nvl35": 0,
+      "nvl36": 0,
+      "nvl37": 0,
+      "nvl38": 0,
+      "nvl39": 0,
+      "nvl40": 0,
+      "nvl41": 0,
+      "nvl42": 0,
+      "nvl43": 0,
+      "nvl44": 0,
+      "nvl45": 0,
+      "nvl46": 0,
+      "nvl47": 0,
+      "nvl48": 0,
+      "nvl49": 0,
+      "nvl50": 0,
+      "nvl51": 0,
+      "nvl52": 0,
+      "nvl53": 0,
+      "nvl54": 0,
+      "nvl55": 0,
+      "nvl56": 0,
+      "nvl57": 0,
+      "nvl58": 0,
+      "nvl59": 0,
+      "nvl60": 0,
+      "nvl61": 0,
+      "nvl62": 0,
+      "nvl63": 0,
+      "nvl64": 0,
+      "nvl65": 0,
+      "nvl66": 0,
+      "nvl67": 0,
+      "nvl68": 0,
+      "nvl69": 0,
+      "nvl70": 0,
+      "nvl71": 0,
+      "nvl72": 0,
+      "nvl73": 0,
+      "nvl74": 0,
+      "nvl75": 0,
+      "nvl76": 0,
+      "nvl77": 0,
+      "nvl78": 0,
+      "nvl79": 0,
+      "nvl80": 0,
+      "nvl81": 0,
+      "nvl82": 0,
+      "nvl83": 0,
+      "nvl84": 0,
+      "nvl85": 0,
+      "nvl86": 0,
+      "nvl87": 0,
+      "nvl88": 0,
+      "nvl89": 0,
+      "nvl90": 0,
+      "nvl91": 0,
+      "nvl92": 0,
+      "nvl93": 0,
+      "nvl94": 0,
+      "nvl95": 0,
+      "nvl96": 0,
+      "nvl97": 0,
+      "nvl98": 0,
+      "nvl99": 0,
+      "nvl100": 0
+    },
+    "[10]": {
+      "nvl1": 1,
+      "nvl2": 1,
+      "nvl3": 1,
+      "nvl4": 1,
+      "nvl5": 1,
+      "nvl6": 1,
+      "nvl7": 1,
+      "nvl8": 1,
+      "nvl9": 1,
+      "nvl10": 1,
+      "nvl11": 0,
+      "nvl12": 0,
+      "nvl13": 0,
+      "nvl14": 0,
+      "nvl15": 0,
+      "nvl16": 0,
+      "nvl17": 0,
+      "nvl18": 0,
+      "nvl19": 0,
+      "nvl20": 0,
+      "nvl21": 0,
+      "nvl22": 0,
+      "nvl23": 0,
+      "nvl24": 0,
+      "nvl25": 0,
+      "nvl26": 0,
+      "nvl27": 0,
+      "nvl28": 0,
+      "nvl29": 0,
+      "nvl30": 0,
+      "nvl31": 0,
+      "nvl32": 0,
+      "nvl33": 0,
+      "nvl34": 0,
+      "nvl35": 0,
+      "nvl36": 0,
+      "nvl37": 0,
+      "nvl38": 0,
+      "nvl39": 0,
+      "nvl40": 0,
+      "nvl41": 0,
+      "nvl42": 0,
+      "nvl43": 0,
+      "nvl44": 0,
+      "nvl45": 0,
+      "nvl46": 0,
+      "nvl47": 0,
+      "nvl48": 0,
+      "nvl49": 0,
+      "nvl50": 0,
+      "nvl51": 0,
+      "nvl52": 0,
+      "nvl53": 0,
+      "nvl54": 0,
+      "nvl55": 0,
+      "nvl56": 0,
+      "nvl57": 0,
+      "nvl58": 0,
+      "nvl59": 0,
+      "nvl60": 0,
+      "nvl61": 0,
+      "nvl62": 0,
+      "nvl63": 0,
+      "nvl64": 0,
+      "nvl65": 0,
+      "nvl66": 0,
+      "nvl67": 0,
+      "nvl68": 0,
+      "nvl69": 0,
+      "nvl70": 0,
+      "nvl71": 0,
+      "nvl72": 0,
+      "nvl73": 0,
+      "nvl74": 0,
+      "nvl75": 0,
+      "nvl76": 0,
+      "nvl77": 0,
+      "nvl78": 0,
+      "nvl79": 0,
+      "nvl80": 0,
+      "nvl81": 0,
+      "nvl82": 0,
+      "nvl83": 0,
+      "nvl84": 0,
+      "nvl85": 0,
+      "nvl86": 0,
+      "nvl87": 0,
+      "nvl88": 0,
+      "nvl89": 0,
+      "nvl90": 0,
+      "nvl91": 0,
+      "nvl92": 0,
+      "nvl93": 0,
+      "nvl94": 0,
+      "nvl95": 0,
+      "nvl96": 0,
+      "nvl97": 0,
+      "nvl98": 0,
+      "nvl99": 0,
+      "nvl100": 0
+    },
+    "[15]": {
+      "nvl1": 1,
+      "nvl2": 1,
+      "nvl3": 1,
+      "nvl4": 1,
+      "nvl5": 1,
+      "nvl6": 1,
+      "nvl7": 1,
+      "nvl8": 1,
+      "nvl9": 1,
+      "nvl10": 1,
+      "nvl11": 1,
+      "nvl12": 1,
+      "nvl13": 1,
+      "nvl14": 1,
+      "nvl15": 1,
+      "nvl16": 0,
+      "nvl17": 0,
+      "nvl18": 0,
+      "nvl19": 0,
+      "nvl20": 0,
+      "nvl21": 0,
+      "nvl22": 0,
+      "nvl23": 0,
+      "nvl24": 0,
+      "nvl25": 0,
+      "nvl26": 0,
+      "nvl27": 0,
+      "nvl28": 0,
+      "nvl29": 0,
+      "nvl30": 0,
+      "nvl31": 0,
+      "nvl32": 0,
+      "nvl33": 0,
+      "nvl34": 0,
+      "nvl35": 0,
+      "nvl36": 0,
+      "nvl37": 0,
+      "nvl38": 0,
+      "nvl39": 0,
+      "nvl40": 0,
+      "nvl41": 0,
+      "nvl42": 0,
+      "nvl43": 0,
+      "nvl44": 0,
+      "nvl45": 0,
+      "nvl46": 0,
+      "nvl47": 0,
+      "nvl48": 0,
+      "nvl49": 0,
+      "nvl50": 0,
+      "nvl51": 0,
+      "nvl52": 0,
+      "nvl53": 0,
+      "nvl54": 0,
+      "nvl55": 0,
+      "nvl56": 0,
+      "nvl57": 0,
+      "nvl58": 0,
+      "nvl59": 0,
+      "nvl60": 0,
+      "nvl61": 0,
+      "nvl62": 0,
+      "nvl63": 0,
+      "nvl64": 0,
+      "nvl65": 0,
+      "nvl66": 0,
+      "nvl67": 0,
+      "nvl68": 0,
+      "nvl69": 0,
+      "nvl70": 0,
+      "nvl71": 0,
+      "nvl72": 0,
+      "nvl73": 0,
+      "nvl74": 0,
+      "nvl75": 0,
+      "nvl76": 0,
+      "nvl77": 0,
+      "nvl78": 0,
+      "nvl79": 0,
+      "nvl80": 0,
+      "nvl81": 0,
+      "nvl82": 0,
+      "nvl83": 0,
+      "nvl84": 0,
+      "nvl85": 0,
+      "nvl86": 0,
+      "nvl87": 0,
+      "nvl88": 0,
+      "nvl89": 0,
+      "nvl90": 0,
+      "nvl91": 0,
+      "nvl92": 0,
+      "nvl93": 0,
+      "nvl94": 0,
+      "nvl95": 0,
+      "nvl96": 0,
+      "nvl97": 0,
+      "nvl98": 0,
+      "nvl99": 0,
+      "nvl100": 0
+    },
+    "[20]": {
+      "nvl1": 1,
+      "nvl2": 1,
+      "nvl3": 1,
+      "nvl4": 1,
+      "nvl5": 1,
+      "nvl6": 1,
+      "nvl7": 1,
+      "nvl8": 1,
+      "nvl9": 1,
+      "nvl10": 1,
+      "nvl11": 1,
+      "nvl12": 1,
+      "nvl13": 1,
+      "nvl14": 1,
+      "nvl15": 1,
+      "nvl16": 1,
+      "nvl17": 1,
+      "nvl18": 1,
+      "nvl19": 1,
+      "nvl20": 1,
+      "nvl21": 0,
+      "nvl22": 0,
+      "nvl23": 0,
+      "nvl24": 0,
+      "nvl25": 0,
+      "nvl26": 0,
+      "nvl27": 0,
+      "nvl28": 0,
+      "nvl29": 0,
+      "nvl30": 0,
+      "nvl31": 0,
+      "nvl32": 0,
+      "nvl33": 0,
+      "nvl34": 0,
+      "nvl35": 0,
+      "nvl36": 0,
+      "nvl37": 0,
+      "nvl38": 0,
+      "nvl39": 0,
+      "nvl40": 0,
+      "nvl41": 0,
+      "nvl42": 0,
+      "nvl43": 0,
+      "nvl44": 0,
+      "nvl45": 0,
+      "nvl46": 0,
+      "nvl47": 0,
+      "nvl48": 0,
+      "nvl49": 0,
+      "nvl50": 0,
+      "nvl51": 0,
+      "nvl52": 0,
+      "nvl53": 0,
+      "nvl54": 0,
+      "nvl55": 0,
+      "nvl56": 0,
+      "nvl57": 0,
+      "nvl58": 0,
+      "nvl59": 0,
+      "nvl60": 0,
+      "nvl61": 0,
+      "nvl62": 0,
+      "nvl63": 0,
+      "nvl64": 0,
+      "nvl65": 0,
+      "nvl66": 0,
+      "nvl67": 0,
+      "nvl68": 0,
+      "nvl69": 0,
+      "nvl70": 0,
+      "nvl71": 0,
+      "nvl72": 0,
+      "nvl73": 0,
+      "nvl74": 0,
+      "nvl75": 0,
+      "nvl76": 0,
+      "nvl77": 0,
+      "nvl78": 0,
+      "nvl79": 0,
+      "nvl80": 0,
+      "nvl81": 0,
+      "nvl82": 0,
+      "nvl83": 0,
+      "nvl84": 0,
+      "nvl85": 0,
+      "nvl86": 0,
+      "nvl87": 0,
+      "nvl88": 0,
+      "nvl89": 0,
+      "nvl90": 0,
+      "nvl91": 0,
+      "nvl92": 0,
+      "nvl93": 0,
+      "nvl94": 0,
+      "nvl95": 0,
+      "nvl96": 0,
+      "nvl97": 0,
+      "nvl98": 0,
+      "nvl99": 0,
+      "nvl100": 0
+    },
+    "[101]": {
+      "nvl1": 1,
+      "nvl2": 1,
+      "nvl3": 1,
+      "nvl4": 1,
+      "nvl5": 1,
+      "nvl6": 1,
+      "nvl7": 1,
+      "nvl8": 1,
+      "nvl9": 1,
+      "nvl10": 1,
+      "nvl11": 1,
+      "nvl12": 1,
+      "nvl13": 1,
+      "nvl14": 1,
+      "nvl15": 1,
+      "nvl16": 1,
+      "nvl17": 1,
+      "nvl18": 1,
+      "nvl19": 1,
+      "nvl20": 1,
+      "nvl21": 1,
+      "nvl22": 1,
+      "nvl23": 1,
+      "nvl24": 1,
+      "nvl25": 1,
+      "nvl26": 1,
+      "nvl27": 1,
+      "nvl28": 1,
+      "nvl29": 1,
+      "nvl30": 1,
+      "nvl31": 1,
+      "nvl32": 1,
+      "nvl33": 1,
+      "nvl34": 1,
+      "nvl35": 1,
+      "nvl36": 1,
+      "nvl37": 1,
+      "nvl38": 1,
+      "nvl39": 1,
+      "nvl40": 1,
+      "nvl41": 1,
+      "nvl42": 1,
+      "nvl43": 1,
+      "nvl44": 1,
+      "nvl45": 1,
+      "nvl46": 1,
+      "nvl47": 1,
+      "nvl48": 1,
+      "nvl49": 1,
+      "nvl50": 1,
+      "nvl51": 1,
+      "nvl52": 1,
+      "nvl53": 1,
+      "nvl54": 1,
+      "nvl55": 1,
+      "nvl56": 1,
+      "nvl57": 1,
+      "nvl58": 1,
+      "nvl59": 1,
+      "nvl60": 1,
+      "nvl61": 1,
+      "nvl62": 1,
+      "nvl63": 1,
+      "nvl64": 1,
+      "nvl65": 1,
+      "nvl66": 1,
+      "nvl67": 1,
+      "nvl68": 1,
+      "nvl69": 1,
+      "nvl70": 1,
+      "nvl71": 1,
+      "nvl72": 1,
+      "nvl73": 1,
+      "nvl74": 1,
+      "nvl75": 1,
+      "nvl76": 1,
+      "nvl77": 1,
+      "nvl78": 1,
+      "nvl79": 1,
+      "nvl80": 1,
+      "nvl81": 1,
+      "nvl82": 1,
+      "nvl83": 1,
+      "nvl84": 1,
+      "nvl85": 1,
+      "nvl86": 1,
+      "nvl87": 1,
+      "nvl88": 1,
+      "nvl89": 1,
+      "nvl90": 1,
+      "nvl91": 1,
+      "nvl92": 1,
+      "nvl93": 1,
+      "nvl94": 1,
+      "nvl95": 1,
+      "nvl96": 1,
+      "nvl97": 1,
+      "nvl98": 1,
+      "nvl99": 1,
+      "nvl100": 1
+    }
+  },
+  "distribuicaoDaPool": {
+    "[[{\"n\":1,\"faces\":6}]]": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "[[{\"n\":2,\"faces\":4}]]": [
+      0,
+      0,
+      1,
+      2,
+      3,
+      4,
+      3,
+      2,
+      1
+    ],
+    "[[{\"n\":3,\"faces\":6}]]": [
+      0,
+      0,
+      0,
+      1,
+      3,
+      6,
+      10,
+      15,
+      21,
+      25,
+      27,
+      27,
+      25,
+      21,
+      15,
+      10,
+      6,
+      3,
+      1
+    ],
+    "[[{\"n\":2,\"faces\":6},{\"n\":1,\"faces\":4}]]": [
+      0,
+      0,
+      0,
+      1,
+      3,
+      6,
+      10,
+      14,
+      18,
+      20,
+      20,
+      18,
+      14,
+      10,
+      6,
+      3,
+      1
+    ],
+    "[[]]": [
+      1
+    ]
+  },
+  "escalaTamanho": {
+    "[\"minusculo\",0]": 0.25,
+    "[\"minusculo\",8]": 0.25,
+    "[\"minusculo\",12]": 0.25,
+    "[\"minusculo\",16]": 0.25,
+    "[\"minusculo\",24]": 0.25,
+    "[\"pequenino\",0]": 0.5,
+    "[\"pequenino\",8]": 0.5,
+    "[\"pequenino\",12]": 0.5,
+    "[\"pequenino\",16]": 0.5,
+    "[\"pequenino\",24]": 0.5,
+    "[\"pequeno\",0]": 1,
+    "[\"pequeno\",8]": 1,
+    "[\"pequeno\",12]": 1,
+    "[\"pequeno\",16]": 1,
+    "[\"pequeno\",24]": 1,
+    "[\"medio\",0]": 1,
+    "[\"medio\",8]": 1,
+    "[\"medio\",12]": 1,
+    "[\"medio\",16]": 1,
+    "[\"medio\",24]": 1,
+    "[\"grande\",0]": 2,
+    "[\"grande\",8]": 3,
+    "[\"grande\",12]": 3,
+    "[\"grande\",16]": 3,
+    "[\"grande\",24]": 3,
+    "[\"gigante\",0]": 4,
+    "[\"gigante\",8]": 7,
+    "[\"gigante\",12]": 7,
+    "[\"gigante\",16]": 7,
+    "[\"gigante\",24]": 7,
+    "[\"massivo\",0]": 8,
+    "[\"massivo\",8]": 8,
+    "[\"massivo\",12]": 12,
+    "[\"massivo\",16]": 15,
+    "[\"massivo\",24]": 15,
+    "[\"colossal\",0]": 16,
+    "[\"colossal\",8]": 16,
+    "[\"colossal\",12]": 16,
+    "[\"colossal\",16]": 16,
+    "[\"colossal\",24]": 24
+  },
+  "faixaTamanho": {
+    "[\"humano\"]": [
+      "pequeno",
+      "medio"
+    ],
+    "[\"elfo\"]": [
+      "medio"
+    ],
+    "[\"demiHumano\"]": [
+      "pequeno",
+      "medio",
+      "grande"
+    ],
+    "[\"sumida\"]": [
+      "minusculo",
+      "pequenino",
+      "pequeno",
+      "medio",
+      "grande",
+      "gigante",
+      "massivo",
+      "colossal"
+    ]
+  },
+  "flagsDaClasse": {
+    "[\"rotineira\"]": {
+      "classeRolagem": "rotineira",
+      "usoDe": null
+    },
+    "[\"dificil\"]": {
+      "classeRolagem": "dificil",
+      "usoDe": null
+    },
+    "[\"muitoDificil\"]": {
+      "classeRolagem": "muitoDificil",
+      "usoDe": null
+    },
+    "[null]": {
+      "classeRolagem": null,
+      "usoDe": null
+    }
+  },
+  "formatarNumero": {
+    "[0]": "0",
+    "[1]": "1",
+    "[1.5]": "1,5",
+    "[2.25]": "2,25",
+    "[-3]": "-3",
+    "[1000]": "1.000",
+    "[0.3333333333333333]": "0,33"
+  },
+  "formulaPool": {
+    "[-3]": "1",
+    "[0]": "1",
+    "[1]": "1",
+    "[2]": "1d2",
+    "[5]": "1d8",
+    "[8]": "2d6",
+    "[10]": "3d6",
+    "[13]": "3d8",
+    "[14]": "4d6",
+    "[20]": "4d10",
+    "[27]": "9d6",
+    "[35]": "12d6",
+    "[50]": "10d12",
+    "[51]": "10d12",
+    "[80]": "10d12",
+    "[2.6]": "1d4"
+  },
+  "formulaReacao": {
+    "[\"2d12\",12,{}]": "2d12",
+    "[\"2d12\",12,{\"vantagem\":1}]": "3d12",
+    "[\"2d12\",12,{\"desvantagem\":2}]": null,
+    "[\"2d12\",12,{\"desvantagem\":9}]": null,
+    "[\"2d12\",12,{\"cobertura\":true}]": "4d12",
+    "[\"2d12\",12,{\"bonus\":3}]": "2d12 + 3",
+    "[\"2d12\",12,{\"bonus\":-2,\"vantagem\":1,\"cobertura\":true}]": "6d12 - 2",
+    "[\"2d12\",4,{}]": "2d12",
+    "[\"2d12\",4,{\"vantagem\":1}]": "2d12 + 1d4",
+    "[\"2d12\",4,{\"desvantagem\":2}]": "2d12",
+    "[\"2d12\",4,{\"desvantagem\":9}]": "2d12",
+    "[\"2d12\",4,{\"cobertura\":true}]": "4d12",
+    "[\"2d12\",4,{\"bonus\":3}]": "2d12 + 3",
+    "[\"2d12\",4,{\"bonus\":-2,\"vantagem\":1,\"cobertura\":true}]": "4d12 + 2d4 - 2",
+    "[\"2d12 + 2d4\",12,{}]": "2d12 + 2d4",
+    "[\"2d12 + 2d4\",12,{\"vantagem\":1}]": "3d12 + 2d4",
+    "[\"2d12 + 2d4\",12,{\"desvantagem\":2}]": "2d4",
+    "[\"2d12 + 2d4\",12,{\"desvantagem\":9}]": "2d4",
+    "[\"2d12 + 2d4\",12,{\"cobertura\":true}]": "4d12 + 4d4",
+    "[\"2d12 + 2d4\",12,{\"bonus\":3}]": "2d12 + 2d4 + 3",
+    "[\"2d12 + 2d4\",12,{\"bonus\":-2,\"vantagem\":1,\"cobertura\":true}]": "6d12 + 4d4 - 2",
+    "[\"2d12 + 2d4\",4,{}]": "2d12 + 2d4",
+    "[\"2d12 + 2d4\",4,{\"vantagem\":1}]": "2d12 + 3d4",
+    "[\"2d12 + 2d4\",4,{\"desvantagem\":2}]": "2d12",
+    "[\"2d12 + 2d4\",4,{\"desvantagem\":9}]": "2d12",
+    "[\"2d12 + 2d4\",4,{\"cobertura\":true}]": "4d12 + 4d4",
+    "[\"2d12 + 2d4\",4,{\"bonus\":3}]": "2d12 + 2d4 + 3",
+    "[\"2d12 + 2d4\",4,{\"bonus\":-2,\"vantagem\":1,\"cobertura\":true}]": "4d12 + 6d4 - 2",
+    "[\"2d4 + 1d12\",12,{}]": "1d12 + 2d4",
+    "[\"2d4 + 1d12\",12,{\"vantagem\":1}]": "2d12 + 2d4",
+    "[\"2d4 + 1d12\",12,{\"desvantagem\":2}]": "2d4",
+    "[\"2d4 + 1d12\",12,{\"desvantagem\":9}]": "2d4",
+    "[\"2d4 + 1d12\",12,{\"cobertura\":true}]": "2d12 + 4d4",
+    "[\"2d4 + 1d12\",12,{\"bonus\":3}]": "1d12 + 2d4 + 3",
+    "[\"2d4 + 1d12\",12,{\"bonus\":-2,\"vantagem\":1,\"cobertura\":true}]": "4d12 + 4d4 - 2",
+    "[\"2d4 + 1d12\",4,{}]": "1d12 + 2d4",
+    "[\"2d4 + 1d12\",4,{\"vantagem\":1}]": "1d12 + 3d4",
+    "[\"2d4 + 1d12\",4,{\"desvantagem\":2}]": "1d12",
+    "[\"2d4 + 1d12\",4,{\"desvantagem\":9}]": "1d12",
+    "[\"2d4 + 1d12\",4,{\"cobertura\":true}]": "2d12 + 4d4",
+    "[\"2d4 + 1d12\",4,{\"bonus\":3}]": "1d12 + 2d4 + 3",
+    "[\"2d4 + 1d12\",4,{\"bonus\":-2,\"vantagem\":1,\"cobertura\":true}]": "2d12 + 6d4 - 2",
+    "[\"\",12,{}]": null,
+    "[\"\",12,{\"vantagem\":1}]": "1d12",
+    "[\"\",12,{\"desvantagem\":2}]": null,
+    "[\"\",12,{\"desvantagem\":9}]": null,
+    "[\"\",12,{\"cobertura\":true}]": null,
+    "[\"\",12,{\"bonus\":3}]": null,
+    "[\"\",12,{\"bonus\":-2,\"vantagem\":1,\"cobertura\":true}]": "2d12 - 2",
+    "[\"\",4,{}]": null,
+    "[\"\",4,{\"vantagem\":1}]": "1d4",
+    "[\"\",4,{\"desvantagem\":2}]": null,
+    "[\"\",4,{\"desvantagem\":9}]": null,
+    "[\"\",4,{\"cobertura\":true}]": null,
+    "[\"\",4,{\"bonus\":3}]": null,
+    "[\"\",4,{\"bonus\":-2,\"vantagem\":1,\"cobertura\":true}]": "2d4 - 2",
+    "[\"2d12+2d12\",12,{}]": "4d12",
+    "[\"2d12+2d12\",12,{\"vantagem\":1}]": "5d12",
+    "[\"2d12+2d12\",12,{\"desvantagem\":2}]": "2d12",
+    "[\"2d12+2d12\",12,{\"desvantagem\":9}]": null,
+    "[\"2d12+2d12\",12,{\"cobertura\":true}]": "8d12",
+    "[\"2d12+2d12\",12,{\"bonus\":3}]": "4d12 + 3",
+    "[\"2d12+2d12\",12,{\"bonus\":-2,\"vantagem\":1,\"cobertura\":true}]": "10d12 - 2",
+    "[\"2d12+2d12\",4,{}]": "4d12",
+    "[\"2d12+2d12\",4,{\"vantagem\":1}]": "4d12 + 1d4",
+    "[\"2d12+2d12\",4,{\"desvantagem\":2}]": "4d12",
+    "[\"2d12+2d12\",4,{\"desvantagem\":9}]": "4d12",
+    "[\"2d12+2d12\",4,{\"cobertura\":true}]": "8d12",
+    "[\"2d12+2d12\",4,{\"bonus\":3}]": "4d12 + 3",
+    "[\"2d12+2d12\",4,{\"bonus\":-2,\"vantagem\":1,\"cobertura\":true}]": "8d12 + 2d4 - 2",
+    "[\"2d12 + @sab\",12,{}]": "2d12 + @sab",
+    "[\"2d12 + @sab\",12,{\"vantagem\":1}]": "3d12 + @sab",
+    "[\"2d12 + @sab\",12,{\"desvantagem\":2}]": null,
+    "[\"2d12 + @sab\",12,{\"desvantagem\":9}]": null,
+    "[\"2d12 + @sab\",12,{\"cobertura\":true}]": "4d12 + @sab",
+    "[\"2d12 + @sab\",12,{\"bonus\":3}]": "2d12 + @sab + 3",
+    "[\"2d12 + @sab\",12,{\"bonus\":-2,\"vantagem\":1,\"cobertura\":true}]": "6d12 + @sab - 2",
+    "[\"2d12 + @sab\",4,{}]": "2d12 + @sab",
+    "[\"2d12 + @sab\",4,{\"vantagem\":1}]": "2d12 + 1d4 + @sab",
+    "[\"2d12 + @sab\",4,{\"desvantagem\":2}]": "2d12 + @sab",
+    "[\"2d12 + @sab\",4,{\"desvantagem\":9}]": "2d12 + @sab",
+    "[\"2d12 + @sab\",4,{\"cobertura\":true}]": "4d12 + @sab",
+    "[\"2d12 + @sab\",4,{\"bonus\":3}]": "2d12 + @sab + 3",
+    "[\"2d12 + @sab\",4,{\"bonus\":-2,\"vantagem\":1,\"cobertura\":true}]": "4d12 + 2d4 + @sab - 2",
+    "[\"3d4 - 1\",12,{}]": "3d4 - 1",
+    "[\"3d4 - 1\",12,{\"vantagem\":1}]": "1d12 + 3d4 - 1",
+    "[\"3d4 - 1\",12,{\"desvantagem\":2}]": "3d4 - 1",
+    "[\"3d4 - 1\",12,{\"desvantagem\":9}]": "3d4 - 1",
+    "[\"3d4 - 1\",12,{\"cobertura\":true}]": "6d4 - 1",
+    "[\"3d4 - 1\",12,{\"bonus\":3}]": "3d4 - 1 + 3",
+    "[\"3d4 - 1\",12,{\"bonus\":-2,\"vantagem\":1,\"cobertura\":true}]": "2d12 + 6d4 - 1 - 2",
+    "[\"3d4 - 1\",4,{}]": "3d4 - 1",
+    "[\"3d4 - 1\",4,{\"vantagem\":1}]": "4d4 - 1",
+    "[\"3d4 - 1\",4,{\"desvantagem\":2}]": "1d4 - 1",
+    "[\"3d4 - 1\",4,{\"desvantagem\":9}]": null,
+    "[\"3d4 - 1\",4,{\"cobertura\":true}]": "6d4 - 1",
+    "[\"3d4 - 1\",4,{\"bonus\":3}]": "3d4 - 1 + 3",
+    "[\"3d4 - 1\",4,{\"bonus\":-2,\"vantagem\":1,\"cobertura\":true}]": "8d4 - 1 - 2"
+  },
+  "formulaTeste": {
+    "[-3,{}]": null,
+    "[-3,{\"vantagem\":2}]": null,
+    "[-3,{\"desvantagem\":1}]": null,
+    "[-3,{\"desvantagem\":9}]": null,
+    "[-3,{\"bonus\":3}]": null,
+    "[-3,{\"bonus\":-4}]": null,
+    "[-3,{\"explode\":true}]": null,
+    "[-3,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": null,
+    "[0,{}]": null,
+    "[0,{\"vantagem\":2}]": null,
+    "[0,{\"desvantagem\":1}]": null,
+    "[0,{\"desvantagem\":9}]": null,
+    "[0,{\"bonus\":3}]": null,
+    "[0,{\"bonus\":-4}]": null,
+    "[0,{\"explode\":true}]": null,
+    "[0,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": null,
+    "[1,{}]": null,
+    "[1,{\"vantagem\":2}]": null,
+    "[1,{\"desvantagem\":1}]": null,
+    "[1,{\"desvantagem\":9}]": null,
+    "[1,{\"bonus\":3}]": null,
+    "[1,{\"bonus\":-4}]": null,
+    "[1,{\"explode\":true}]": null,
+    "[1,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": null,
+    "[2,{}]": "1d2",
+    "[2,{\"vantagem\":2}]": "3d2",
+    "[2,{\"desvantagem\":1}]": null,
+    "[2,{\"desvantagem\":9}]": null,
+    "[2,{\"bonus\":3}]": "1d2 + 3",
+    "[2,{\"bonus\":-4}]": "1d2 - 4",
+    "[2,{\"explode\":true}]": "1d2x",
+    "[2,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "1d2x - 2",
+    "[5,{}]": "1d8",
+    "[5,{\"vantagem\":2}]": "3d8",
+    "[5,{\"desvantagem\":1}]": null,
+    "[5,{\"desvantagem\":9}]": null,
+    "[5,{\"bonus\":3}]": "1d8 + 3",
+    "[5,{\"bonus\":-4}]": "1d8 - 4",
+    "[5,{\"explode\":true}]": "1d8x",
+    "[5,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "1d8x - 2",
+    "[8,{}]": "2d6",
+    "[8,{\"vantagem\":2}]": "4d6",
+    "[8,{\"desvantagem\":1}]": "1d6",
+    "[8,{\"desvantagem\":9}]": null,
+    "[8,{\"bonus\":3}]": "2d6 + 3",
+    "[8,{\"bonus\":-4}]": "2d6 - 4",
+    "[8,{\"explode\":true}]": "2d6x",
+    "[8,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "2d6x - 2",
+    "[10,{}]": "3d6",
+    "[10,{\"vantagem\":2}]": "5d6",
+    "[10,{\"desvantagem\":1}]": "2d6",
+    "[10,{\"desvantagem\":9}]": null,
+    "[10,{\"bonus\":3}]": "3d6 + 3",
+    "[10,{\"bonus\":-4}]": "3d6 - 4",
+    "[10,{\"explode\":true}]": "3d6x",
+    "[10,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "3d6x - 2",
+    "[13,{}]": "3d8",
+    "[13,{\"vantagem\":2}]": "5d8",
+    "[13,{\"desvantagem\":1}]": "2d8",
+    "[13,{\"desvantagem\":9}]": null,
+    "[13,{\"bonus\":3}]": "3d8 + 3",
+    "[13,{\"bonus\":-4}]": "3d8 - 4",
+    "[13,{\"explode\":true}]": "3d8x",
+    "[13,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "3d8x - 2",
+    "[14,{}]": "4d6",
+    "[14,{\"vantagem\":2}]": "6d6",
+    "[14,{\"desvantagem\":1}]": "3d6",
+    "[14,{\"desvantagem\":9}]": null,
+    "[14,{\"bonus\":3}]": "4d6 + 3",
+    "[14,{\"bonus\":-4}]": "4d6 - 4",
+    "[14,{\"explode\":true}]": "4d6x",
+    "[14,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "4d6x - 2",
+    "[20,{}]": "4d10",
+    "[20,{\"vantagem\":2}]": "6d10",
+    "[20,{\"desvantagem\":1}]": "3d10",
+    "[20,{\"desvantagem\":9}]": null,
+    "[20,{\"bonus\":3}]": "4d10 + 3",
+    "[20,{\"bonus\":-4}]": "4d10 - 4",
+    "[20,{\"explode\":true}]": "4d10x",
+    "[20,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "4d10x - 2",
+    "[27,{}]": "9d6",
+    "[27,{\"vantagem\":2}]": "11d6",
+    "[27,{\"desvantagem\":1}]": "8d6",
+    "[27,{\"desvantagem\":9}]": null,
+    "[27,{\"bonus\":3}]": "9d6 + 3",
+    "[27,{\"bonus\":-4}]": "9d6 - 4",
+    "[27,{\"explode\":true}]": "9d6x",
+    "[27,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "9d6x - 2",
+    "[35,{}]": "12d6",
+    "[35,{\"vantagem\":2}]": "14d6",
+    "[35,{\"desvantagem\":1}]": "11d6",
+    "[35,{\"desvantagem\":9}]": "3d6",
+    "[35,{\"bonus\":3}]": "12d6 + 3",
+    "[35,{\"bonus\":-4}]": "12d6 - 4",
+    "[35,{\"explode\":true}]": "12d6x",
+    "[35,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "12d6x - 2",
+    "[50,{}]": "10d12",
+    "[50,{\"vantagem\":2}]": "12d12",
+    "[50,{\"desvantagem\":1}]": "9d12",
+    "[50,{\"desvantagem\":9}]": "1d12",
+    "[50,{\"bonus\":3}]": "10d12 + 3",
+    "[50,{\"bonus\":-4}]": "10d12 - 4",
+    "[50,{\"explode\":true}]": "10d12x",
+    "[50,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "10d12x - 2",
+    "[51,{}]": "10d12",
+    "[51,{\"vantagem\":2}]": "12d12",
+    "[51,{\"desvantagem\":1}]": "9d12",
+    "[51,{\"desvantagem\":9}]": "1d12",
+    "[51,{\"bonus\":3}]": "10d12 + 3",
+    "[51,{\"bonus\":-4}]": "10d12 - 4",
+    "[51,{\"explode\":true}]": "10d12x",
+    "[51,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "10d12x - 2",
+    "[80,{}]": "10d12",
+    "[80,{\"vantagem\":2}]": "12d12",
+    "[80,{\"desvantagem\":1}]": "9d12",
+    "[80,{\"desvantagem\":9}]": "1d12",
+    "[80,{\"bonus\":3}]": "10d12 + 3",
+    "[80,{\"bonus\":-4}]": "10d12 - 4",
+    "[80,{\"explode\":true}]": "10d12x",
+    "[80,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "10d12x - 2",
+    "[2.6,{}]": "1d4",
+    "[2.6,{\"vantagem\":2}]": "3d4",
+    "[2.6,{\"desvantagem\":1}]": null,
+    "[2.6,{\"desvantagem\":9}]": null,
+    "[2.6,{\"bonus\":3}]": "1d4 + 3",
+    "[2.6,{\"bonus\":-4}]": "1d4 - 4",
+    "[2.6,{\"explode\":true}]": "1d4x",
+    "[2.6,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "1d4x - 2"
+  },
+  "funcoesDoPYRO": [
+    "alcanceTamanho",
+    "arDoRecurso",
+    "chaveDaClasse",
+    "cobraCustoDeUso",
+    "construirAfinidades",
+    "custoDoCaminhoNovo",
+    "custoDoEsforco",
+    "custoDoGrau",
+    "custoDoRanque",
+    "custoIntencao",
+    "dadosArmaTamanho",
+    "escalaTamanho",
+    "faixaTamanho",
+    "icone",
+    "indexarProgressoes",
+    "itemNaCategoria",
+    "miraLivre",
+    "miraLivreDoAlcance",
+    "multiplicadorSubjulgar",
+    "nomeDaRaca",
+    "normalizarTexto",
+    "opcoesFiltroFamilia",
+    "opcoesFiltroTipo",
+    "parteDoDado",
+    "pedeTamanhoExato",
+    "pontosDeAcoes",
+    "pontosDeReacoes",
+    "razaoVida",
+    "recursosDeGasto",
+    "recursosDrenaveis",
+    "regraAtiva",
+    "tamanhoExatoNaFaixa",
+    "tamanhoNaFaixa",
+    "turnosDeSegundos",
+    "vidaPorVigTamanho"
+  ],
+  "htmlClasseDaRolagem": {
+    "[\"rotineira\"]": "<div class=\"pyro-classe-rolagem classe-rotineira\">\n    <span class=\"pyro-classe-rotulo\">Rotineira</span>\n    \n  </div>",
+    "[\"dificil\"]": "<div class=\"pyro-classe-rolagem classe-dificil\">\n    <span class=\"pyro-classe-rotulo\">Difícil</span>\n    \n  </div>",
+    "[\"muitoDificil\"]": "<div class=\"pyro-classe-rolagem classe-muitoDificil\">\n    <span class=\"pyro-classe-rotulo\">Muito difícil</span>\n    \n  </div>",
+    "[null]": ""
+  },
+  "iniciativaDaEquipe": {
+    "[\"a\",\"a\"]": 2,
+    "[\"b\",\"a\"]": 1,
+    "[\"a\",\"b\"]": 1
+  },
+  "itemNaCategoria": {
+    "[{\"type\":\"arma\",\"system\":{}},\"equipamento\"]": false,
+    "[{\"type\":\"arma\",\"system\":{}},\"arma\"]": true,
+    "[{\"type\":\"arma\",\"system\":{}},\"municao\"]": false,
+    "[{\"type\":\"arma\",\"system\":{}},\"artefato\"]": false,
+    "[{\"type\":\"arma\",\"system\":{}},\"arcano\"]": false,
+    "[{\"type\":\"arma\",\"system\":{}},\"mochila\"]": false,
+    "[{\"type\":\"arma\",\"system\":{}},\"consumivel\"]": false,
+    "[{\"type\":\"equipamento\",\"system\":{\"categoria\":\"mochila\"}},\"equipamento\"]": false,
+    "[{\"type\":\"equipamento\",\"system\":{\"categoria\":\"mochila\"}},\"arma\"]": false,
+    "[{\"type\":\"equipamento\",\"system\":{\"categoria\":\"mochila\"}},\"municao\"]": false,
+    "[{\"type\":\"equipamento\",\"system\":{\"categoria\":\"mochila\"}},\"artefato\"]": false,
+    "[{\"type\":\"equipamento\",\"system\":{\"categoria\":\"mochila\"}},\"arcano\"]": false,
+    "[{\"type\":\"equipamento\",\"system\":{\"categoria\":\"mochila\"}},\"mochila\"]": true,
+    "[{\"type\":\"equipamento\",\"system\":{\"categoria\":\"mochila\"}},\"consumivel\"]": false,
+    "[{\"type\":\"consumivel\",\"system\":{\"municao\":true}},\"equipamento\"]": false,
+    "[{\"type\":\"consumivel\",\"system\":{\"municao\":true}},\"arma\"]": false,
+    "[{\"type\":\"consumivel\",\"system\":{\"municao\":true}},\"municao\"]": true,
+    "[{\"type\":\"consumivel\",\"system\":{\"municao\":true}},\"artefato\"]": false,
+    "[{\"type\":\"consumivel\",\"system\":{\"municao\":true}},\"arcano\"]": false,
+    "[{\"type\":\"consumivel\",\"system\":{\"municao\":true}},\"mochila\"]": false,
+    "[{\"type\":\"consumivel\",\"system\":{\"municao\":true}},\"consumivel\"]": false,
+    "[{\"type\":\"consumivel\",\"system\":{}},\"equipamento\"]": false,
+    "[{\"type\":\"consumivel\",\"system\":{}},\"arma\"]": false,
+    "[{\"type\":\"consumivel\",\"system\":{}},\"municao\"]": false,
+    "[{\"type\":\"consumivel\",\"system\":{}},\"artefato\"]": false,
+    "[{\"type\":\"consumivel\",\"system\":{}},\"arcano\"]": false,
+    "[{\"type\":\"consumivel\",\"system\":{}},\"mochila\"]": false,
+    "[{\"type\":\"consumivel\",\"system\":{}},\"consumivel\"]": true,
+    "[{\"type\":\"equipamento\",\"system\":{}},\"equipamento\"]": false,
+    "[{\"type\":\"equipamento\",\"system\":{}},\"arma\"]": false,
+    "[{\"type\":\"equipamento\",\"system\":{}},\"municao\"]": false,
+    "[{\"type\":\"equipamento\",\"system\":{}},\"artefato\"]": false,
+    "[{\"type\":\"equipamento\",\"system\":{}},\"arcano\"]": false,
+    "[{\"type\":\"equipamento\",\"system\":{}},\"mochila\"]": false,
+    "[{\"type\":\"equipamento\",\"system\":{}},\"consumivel\"]": false
+  },
+  "juntarDados": {
+    "[[\"2d4\",\"2d4\",\"2d4\"]]": "6d4",
+    "[[\"2d12\",\"1d4\"]]": "2d12 + 1d4",
+    "[[\"2d6-1\",\"1d6+2\"]]": "3d6 + 1",
+    "[[\"[FOR]\",\"1d6\"]]": "1d6 + [FOR]",
+    "[[\"-1d4\",\"2d4\"]]": "1d4",
+    "[[]]": "",
+    "[[\"\",null,\"3\"]]": "3",
+    "[[\"1d12 + 2d4\",\"@sab\"]]": "1d12 + 2d4 + @sab"
+  },
+  "miraLivre": {
+    "[\"minusculo\",0]": 0,
+    "[\"minusculo\",8]": 0,
+    "[\"minusculo\",12]": 0,
+    "[\"minusculo\",16]": 0,
+    "[\"minusculo\",24]": 0,
+    "[\"pequenino\",0]": 4,
+    "[\"pequenino\",8]": 4,
+    "[\"pequenino\",12]": 4,
+    "[\"pequenino\",16]": 4,
+    "[\"pequenino\",24]": 4,
+    "[\"pequeno\",0]": 4,
+    "[\"pequeno\",8]": 4,
+    "[\"pequeno\",12]": 4,
+    "[\"pequeno\",16]": 4,
+    "[\"pequeno\",24]": 4,
+    "[\"medio\",0]": 4,
+    "[\"medio\",8]": 4,
+    "[\"medio\",12]": 4,
+    "[\"medio\",16]": 4,
+    "[\"medio\",24]": 4,
+    "[\"grande\",0]": 8,
+    "[\"grande\",8]": 12,
+    "[\"grande\",12]": 12,
+    "[\"grande\",16]": 12,
+    "[\"grande\",24]": 12,
+    "[\"gigante\",0]": 16,
+    "[\"gigante\",8]": 28,
+    "[\"gigante\",12]": 28,
+    "[\"gigante\",16]": 28,
+    "[\"gigante\",24]": 28,
+    "[\"massivo\",0]": 32,
+    "[\"massivo\",8]": 32,
+    "[\"massivo\",12]": 48,
+    "[\"massivo\",16]": 60,
+    "[\"massivo\",24]": 60,
+    "[\"colossal\",0]": 64,
+    "[\"colossal\",8]": 64,
+    "[\"colossal\",12]": 64,
+    "[\"colossal\",16]": 64,
+    "[\"colossal\",24]": 96
+  },
+  "miraLivreDoAlcance": {
+    "[0]": 0,
+    "[1]": 4,
+    "[2]": 8,
+    "[4]": 16,
+    "[-1]": 0,
+    "[null]": 0
+  },
+  "multiplicadorSubjulgar": {
+    "[-5]": 0,
+    "[-2]": 0,
+    "[-1]": 0.25,
+    "[0]": 0.5,
+    "[1]": 1,
+    "[2]": 2,
+    "[3]": 4,
+    "[4]": 5,
+    "[5]": 10,
+    "[9]": 10
+  },
+  "multiplicarDados": {
+    "[\"2d6\",0]": "",
+    "[\"2d6\",0.5]": "1d6",
+    "[\"2d6\",1]": "2d6",
+    "[\"2d6\",1.5]": "3d6",
+    "[\"2d6\",2]": "4d6",
+    "[\"2d6\",3]": "6d6",
+    "[\"1d8 + 2d8\",0]": "",
+    "[\"1d8 + 2d8\",0.5]": "1d8",
+    "[\"1d8 + 2d8\",1]": "1d8 + 2d8",
+    "[\"1d8 + 2d8\",1.5]": "4d8",
+    "[\"1d8 + 2d8\",2]": "6d8",
+    "[\"1d8 + 2d8\",3]": "9d8",
+    "[\"2d6+3\",0]": "3",
+    "[\"2d6+3\",0.5]": "1d6 + 3",
+    "[\"2d6+3\",1]": "2d6+3",
+    "[\"2d6+3\",1.5]": "3d6 + 3",
+    "[\"2d6+3\",2]": "4d6 + 3",
+    "[\"2d6+3\",3]": "6d6 + 3",
+    "[\"\",0]": "",
+    "[\"\",0.5]": "",
+    "[\"\",1]": "",
+    "[\"\",1.5]": "",
+    "[\"\",2]": "",
+    "[\"\",3]": "",
+    "[\"1d4\",0]": "",
+    "[\"1d4\",0.5]": "",
+    "[\"1d4\",1]": "1d4",
+    "[\"1d4\",1.5]": "1d4",
+    "[\"1d4\",2]": "2d4",
+    "[\"1d4\",3]": "3d4"
+  },
+  "ndAjustado": {
+    "[5,{}]": 5,
+    "[5,{\"semTreino\":true}]": 5,
+    "[5,{\"semFerramentas\":true}]": 5,
+    "[5,{\"semTreino\":true,\"semFerramentas\":true}]": 5,
+    "[10,{}]": 10,
+    "[10,{\"semTreino\":true}]": 10,
+    "[10,{\"semFerramentas\":true}]": 10,
+    "[10,{\"semTreino\":true,\"semFerramentas\":true}]": 10,
+    "[11,{}]": 11,
+    "[11,{\"semTreino\":true}]": 12,
+    "[11,{\"semFerramentas\":true}]": 12,
+    "[11,{\"semTreino\":true,\"semFerramentas\":true}]": 14,
+    "[15,{}]": 15,
+    "[15,{\"semTreino\":true}]": 20,
+    "[15,{\"semFerramentas\":true}]": 20,
+    "[15,{\"semTreino\":true,\"semFerramentas\":true}]": 30,
+    "[20,{}]": 20,
+    "[20,{\"semTreino\":true}]": 30,
+    "[20,{\"semFerramentas\":true}]": 30,
+    "[20,{\"semTreino\":true,\"semFerramentas\":true}]": 50
+  },
+  "nomeDaRaca": {
+    "[\"humano\",\"Corvo\"]": "Humano",
+    "[\"humano\",\"\"]": "Humano",
+    "[\"humano\",\"  \"]": "Humano",
+    "[\"elfo\",\"Corvo\"]": "Elfo (Corvo)",
+    "[\"elfo\",\"\"]": "Elfo",
+    "[\"elfo\",\"  \"]": "Elfo",
+    "[\"demiHumano\",\"Corvo\"]": "Demi-Humano (Corvo)",
+    "[\"demiHumano\",\"\"]": "Demi-Humano",
+    "[\"demiHumano\",\"  \"]": "Demi-Humano",
+    "[\"sumida\",\"X\"]": ""
+  },
+  "normalizarTexto": {
+    "[\"Água/Gelo\"]": "agua/gelo",
+    "[\"  Sobrecarga \"]": "sobrecarga",
+    "[\"ÇÃO\"]": "cao",
+    "[null]": ""
+  },
+  "opcoesDeUnidade": {
+    "turnos": "Turnos",
+    "segundos": "Segundos",
+    "rodadas": "Rodadas"
+  },
+  "opcoesFiltroFamilia": {
+    "vel:leve": "PYRO.Tecnica.Filtro.leve",
+    "vel:media": "PYRO.Tecnica.Filtro.media",
+    "vel:pesada": "PYRO.Tecnica.Filtro.pesada",
+    "arremesso": "PYRO.Tecnica.Filtro.arremesso",
+    "dano:impacto": "Armas de dano Impacto",
+    "dano:cortante": "Armas de dano Cortante",
+    "dano:perfurante": "Armas de dano Perfurante",
+    "dano:calor": "Armas de dano Calor",
+    "dano:frio": "Armas de dano Frio",
+    "dano:energia": "Armas de dano Energia",
+    "dano:mental": "Armas de dano Mental"
+  },
+  "opcoesFiltroTipo": {
+    "espadas": "Espadas",
+    "adagas": "Adagas",
+    "machados": "Machados",
+    "lancas": "Lanças",
+    "macas": "Maças e martelos",
+    "haste": "Armas de haste",
+    "arcos": "Arcos",
+    "bestas": "Bestas",
+    "chicotes": "Chicotes",
+    "escudos": "Escudos",
+    "desarmado": "PYRO.Tecnica.Filtro.desarmado"
+  },
+  "outraEquipe": {
+    "[\"a\"]": "b",
+    "[\"b\"]": "a",
+    "[\"x\"]": "a"
+  },
+  "parteDoDado": {
+    "[1]": "cabeca",
+    "[2]": "torso",
+    "[3]": "torso",
+    "[4]": "torso",
+    "[5]": "bracoDireito",
+    "[6]": "bracoEsquerdo",
+    "[7]": "pernaDireita",
+    "[8]": "pernaDireita",
+    "[9]": "pernaEsquerda",
+    "[10]": "pernaEsquerda",
+    "[11]": "torso",
+    "[12]": "torso"
+  },
+  "pedeTamanhoExato": {
+    "[\"minusculo\"]": false,
+    "[\"pequenino\"]": false,
+    "[\"pequeno\"]": false,
+    "[\"medio\"]": false,
+    "[\"grande\"]": true,
+    "[\"gigante\"]": true,
+    "[\"massivo\"]": true,
+    "[\"colossal\"]": true
+  },
+  "pontosDeAcoes": {
+    "[1,0]": 0,
+    "[1,1]": 0,
+    "[1,2]": 5,
+    "[1,3]": 8,
+    "[1,4]": 10,
+    "[1,6]": 12,
+    "[2,0]": -5,
+    "[2,1]": -5,
+    "[2,2]": 0,
+    "[2,3]": 3,
+    "[2,4]": 5,
+    "[2,6]": 7,
+    "[3,0]": -8,
+    "[3,1]": -8,
+    "[3,2]": -3,
+    "[3,3]": 0,
+    "[3,4]": 2,
+    "[3,6]": 4
+  },
+  "pontosDeReacoes": {
+    "[0]": 0,
+    "[1]": 0,
+    "[2]": 3,
+    "[3]": 3,
+    "[4]": 3
+  },
+  "poolDoAtributo": {
+    "[-3]": {
+      "n": 1,
+      "faces": 0
+    },
+    "[0]": {
+      "n": 1,
+      "faces": 0
+    },
+    "[1]": {
+      "n": 1,
+      "faces": 0
+    },
+    "[2]": {
+      "n": 1,
+      "faces": 2
+    },
+    "[5]": {
+      "n": 1,
+      "faces": 8
+    },
+    "[8]": {
+      "n": 2,
+      "faces": 6
+    },
+    "[10]": {
+      "n": 3,
+      "faces": 6
+    },
+    "[13]": {
+      "n": 3,
+      "faces": 8
+    },
+    "[14]": {
+      "n": 4,
+      "faces": 6
+    },
+    "[20]": {
+      "n": 4,
+      "faces": 10
+    },
+    "[27]": {
+      "n": 9,
+      "faces": 6
+    },
+    "[35]": {
+      "n": 12,
+      "faces": 6
+    },
+    "[50]": {
+      "n": 10,
+      "faces": 12
+    },
+    "[51]": {
+      "n": 10,
+      "faces": 12
+    },
+    "[80]": {
+      "n": 10,
+      "faces": 12
+    },
+    "[2.6]": {
+      "n": 1,
+      "faces": 4
+    }
+  },
+  "poolDoTeste": {
+    "[{\"n\":2,\"faces\":6},{}]": {
+      "dados": [
+        {
+          "n": 2,
+          "faces": 6
+        }
+      ],
+      "bonus": 0
+    },
+    "[{\"n\":2,\"faces\":6},{\"vantagem\":2}]": {
+      "dados": [
+        {
+          "n": 4,
+          "faces": 6
+        }
+      ],
+      "bonus": 0
+    },
+    "[{\"n\":2,\"faces\":6},{\"desvantagem\":3,\"bonus\":-1}]": {
+      "dados": [],
+      "bonus": -1
+    },
+    "[{\"n\":4,\"faces\":6},{}]": {
+      "dados": [
+        {
+          "n": 4,
+          "faces": 6
+        }
+      ],
+      "bonus": 0
+    },
+    "[{\"n\":4,\"faces\":6},{\"vantagem\":2}]": {
+      "dados": [
+        {
+          "n": 6,
+          "faces": 6
+        }
+      ],
+      "bonus": 0
+    },
+    "[{\"n\":4,\"faces\":6},{\"desvantagem\":3,\"bonus\":-1}]": {
+      "dados": [
+        {
+          "n": 1,
+          "faces": 6
+        }
+      ],
+      "bonus": -1
+    },
+    "[{\"n\":1,\"faces\":0},{}]": {
+      "dados": [],
+      "bonus": 1
+    },
+    "[{\"n\":1,\"faces\":0},{\"vantagem\":2}]": {
+      "dados": [],
+      "bonus": 1
+    },
+    "[{\"n\":1,\"faces\":0},{\"desvantagem\":3,\"bonus\":-1}]": {
+      "dados": [],
+      "bonus": 0
+    },
+    "[{\"n\":3,\"faces\":10},{}]": {
+      "dados": [
+        {
+          "n": 3,
+          "faces": 10
+        }
+      ],
+      "bonus": 0
+    },
+    "[{\"n\":3,\"faces\":10},{\"vantagem\":2}]": {
+      "dados": [
+        {
+          "n": 5,
+          "faces": 10
+        }
+      ],
+      "bonus": 0
+    },
+    "[{\"n\":3,\"faces\":10},{\"desvantagem\":3,\"bonus\":-1}]": {
+      "dados": [],
+      "bonus": -1
+    }
+  },
+  "prepararFormula": {
+    "[\"2d6\"]": "2d6",
+    "[\"2d6+3\"]": "2d6+3",
+    "[\"1d8 + 2d8\"]": "1d8 + 2d8",
+    "[\"[FOR]d6\"]": "@ford6",
+    "[\"[VIG] * 2\"]": "@vig * 2",
+    "[\"@nvl + 1\"]": "@nvl + 1",
+    "[\"[NVL]\"]": "@nvl",
+    "[\"2d6 [NVL5:+1d6]\"]": "2d6 [NVL5:+1d6]",
+    "[\"floor(@sab/2)\"]": "floor(@sab/2)",
+    "[\"\"]": "",
+    "[null]": "",
+    "[\"1d4 + [SAB]\"]": "1d4 + @sab",
+    "[\"3d6x\"]": "3d6x",
+    "[\"texto\"]": "texto"
+  },
+  "prepararFormulaSemDados": {
+    "[\"2d6\"]": "2d6",
+    "[\"2d6+3\"]": "2d6+3",
+    "[\"1d8 + 2d8\"]": "1d8 + 2d8",
+    "[\"[FOR]d6\"]": "@ford6",
+    "[\"[VIG] * 2\"]": "@vig * 2",
+    "[\"@nvl + 1\"]": "@nvl + 1",
+    "[\"[NVL]\"]": "@nvl",
+    "[\"2d6 [NVL5:+1d6]\"]": "2d6 [NVL5:+1d6]",
+    "[\"floor(@sab/2)\"]": "floor(@sab/2)",
+    "[\"\"]": "",
+    "[null]": "",
+    "[\"1d4 + [SAB]\"]": "1d4 + @sab",
+    "[\"3d6x\"]": "3d6x",
+    "[\"texto\"]": "texto"
+  },
+  "previaDaLinha": {
+    "[{\"valor\":\"@intencao * 2\",\"modo\":\"add\"},{\"varsCampo\":{\"intencao\":2}}]": {
+      "texto": "",
+      "classe": "",
+      "dica": ""
+    },
+    "[{\"valor\":\"3\",\"modo\":\"multiply\"},{}]": {
+      "texto": "",
+      "classe": "",
+      "dica": ""
+    },
+    "[{\"valor\":\"@dano\",\"modo\":\"add\"},{\"varsUso\":{\"dano\":7},\"doUso\":[\"dano\"]}]": {
+      "texto": "",
+      "classe": "",
+      "dica": ""
+    },
+    "[{\"valor\":\"1.5\",\"modo\":\"add\"},{\"inteiro\":true}]": {
+      "texto": "",
+      "classe": "",
+      "dica": ""
+    }
+  },
+  "PYRO": {
+    "atributos": {
+      "for": "PYRO.Atributos.for",
+      "vig": "PYRO.Atributos.vig",
+      "des": "PYRO.Atributos.des",
+      "agi": "PYRO.Atributos.agi",
+      "int": "PYRO.Atributos.int",
+      "sab": "PYRO.Atributos.sab",
+      "pre": "PYRO.Atributos.pre"
+    },
+    "tabelaDados": [
+      null,
+      "1",
+      "1d2",
+      "1d4",
+      "1d6",
+      "1d8",
+      "1d10",
+      "1d12",
+      "2d6",
+      "2d8",
+      "3d6",
+      "2d10",
+      "2d12",
+      "3d8",
+      "4d6",
+      "3d10",
+      "5d6",
+      "4d8",
+      "3d12",
+      "6d6",
+      "4d10",
+      "5d8",
+      "7d6",
+      "4d12",
+      "6d8",
+      "5d10",
+      "8d6",
+      "9d6",
+      "5d12",
+      "6d10",
+      "10d6",
+      "8d8",
+      "7d10",
+      "6d12",
+      "9d8",
+      "12d6",
+      "8d10",
+      "10d8",
+      "7d12",
+      "14d6",
+      "9d10",
+      "8d12",
+      "15d6",
+      "12d8",
+      "10d10",
+      "16d6",
+      "9d12",
+      "17d6",
+      "11d10",
+      "18d6",
+      "10d12"
+    ],
+    "categoriasDano": {
+      "fisico": "PYRO.Dano.fisico",
+      "energetico": "PYRO.Dano.energetico",
+      "mental": "PYRO.Dano.mental"
+    },
+    "tiposDano": {
+      "impacto": {
+        "label": "PYRO.Dano.impacto",
+        "categoria": "fisico"
+      },
+      "cortante": {
+        "label": "PYRO.Dano.cortante",
+        "categoria": "fisico"
+      },
+      "perfurante": {
+        "label": "PYRO.Dano.perfurante",
+        "categoria": "fisico"
+      },
+      "calor": {
+        "label": "PYRO.Dano.calor",
+        "categoria": "energetico"
+      },
+      "frio": {
+        "label": "PYRO.Dano.frio",
+        "categoria": "energetico"
+      },
+      "energia": {
+        "label": "PYRO.Dano.energia",
+        "categoria": "energetico"
+      },
+      "mental": {
+        "label": "PYRO.Dano.mentalTipo",
+        "categoria": "mental"
+      }
+    },
+    "reacoes": {
+      "bloqueio": {
+        "dados": 1,
+        "faces": 4
+      },
+      "esquiva": {
+        "dados": 1,
+        "faces": 12
+      }
+    },
+    "tamanhos": {
+      "minusculo": {
+        "label": "PYRO.Tamanhos.minusculo",
+        "token": 0.25,
+        "dadosArma": 0.25,
+        "alcance": 0,
+        "vidaPorVig": 0.25,
+        "multCarga": 0.25
+      },
+      "pequenino": {
+        "label": "PYRO.Tamanhos.pequenino",
+        "token": 0.5,
+        "dadosArma": 0.5,
+        "alcance": 1,
+        "vidaPorVig": 0.5,
+        "multCarga": 0.5
+      },
+      "pequeno": {
+        "label": "PYRO.Tamanhos.pequeno",
+        "token": 1,
+        "dadosArma": 1,
+        "alcance": 1,
+        "vidaPorVig": 1,
+        "multCarga": 1
+      },
+      "medio": {
+        "label": "PYRO.Tamanhos.medio",
+        "token": 1,
+        "dadosArma": 1,
+        "alcance": 1,
+        "vidaPorVig": 2,
+        "multCarga": 2
+      },
+      "grande": {
+        "label": "PYRO.Tamanhos.grande",
+        "token": 2,
+        "dadosArma": 2,
+        "alcance": 2,
+        "vidaPorVig": 4,
+        "multCarga": 4,
+        "exato": [
+          2,
+          3
+        ]
+      },
+      "gigante": {
+        "label": "PYRO.Tamanhos.gigante",
+        "token": 4,
+        "dadosArma": 4,
+        "alcance": 4,
+        "vidaPorVig": 8,
+        "multCarga": 8,
+        "exato": [
+          4,
+          7
+        ]
+      },
+      "massivo": {
+        "label": "PYRO.Tamanhos.massivo",
+        "token": 8,
+        "dadosArma": 8,
+        "alcance": 8,
+        "vidaPorVig": 16,
+        "multCarga": 16,
+        "exato": [
+          8,
+          15
+        ]
+      },
+      "colossal": {
+        "label": "PYRO.Tamanhos.colossal",
+        "token": 16,
+        "dadosArma": 16,
+        "alcance": 16,
+        "vidaPorVig": 32,
+        "multCarga": 32,
+        "exato": [
+          16,
+          null
+        ]
+      }
+    },
+    "ORDEM_CORPO": 0,
+    "ORDEM_BASE": 2,
+    "partesCorpo": {
+      "cabeca": "PYRO.Partes.cabeca",
+      "peitoral": "PYRO.Partes.peitoral",
+      "costas": "PYRO.Partes.costas",
+      "cintura": "PYRO.Partes.cintura",
+      "pescoco": "PYRO.Partes.pescoco",
+      "aneis": "PYRO.Partes.aneis",
+      "maos": "PYRO.Partes.maos",
+      "pes": "PYRO.Partes.pes"
+    },
+    "partesMunicao": [
+      "costas",
+      "cintura"
+    ],
+    "categoriasEquipamento": {
+      "equipamento": "PYRO.CatItem.equipamento",
+      "artefato": "PYRO.CatItem.artefato",
+      "arcano": "PYRO.CatItem.arcano",
+      "mochila": "PYRO.CatItem.mochila"
+    },
+    "categoriasItem": {
+      "equipamento": {
+        "rotulo": "PYRO.CatItem.equipamento",
+        "secao": "PYRO.Secao.equipamentos",
+        "tipo": "equipamento",
+        "categoria": "equipamento"
+      },
+      "arma": {
+        "rotulo": "PYRO.CatItem.arma",
+        "secao": "PYRO.Secao.armas",
+        "tipo": "arma"
+      },
+      "municao": {
+        "rotulo": "PYRO.CatItem.municao",
+        "secao": "PYRO.Secao.municoes",
+        "tipo": "consumivel",
+        "municao": true
+      },
+      "artefato": {
+        "rotulo": "PYRO.CatItem.artefato",
+        "secao": "PYRO.Secao.artefatos",
+        "tipo": "equipamento",
+        "categoria": "artefato"
+      },
+      "arcano": {
+        "rotulo": "PYRO.CatItem.arcano",
+        "secao": "PYRO.Secao.arcanos",
+        "tipo": "equipamento",
+        "categoria": "arcano"
+      },
+      "mochila": {
+        "rotulo": "PYRO.CatItem.mochila",
+        "secao": "PYRO.Secao.mochilas",
+        "tipo": "equipamento",
+        "categoria": "mochila"
+      },
+      "consumivel": {
+        "rotulo": "PYRO.CatItem.consumivel",
+        "secao": "PYRO.Secao.consumiveis",
+        "tipo": "consumivel",
+        "municao": false
+      }
+    },
+    "elementosPadrao": {
+      "fogo": {
+        "label": "PYRO.Elementos.fogo",
+        "grupo": "fogo",
+        "tipoDano": "calor",
+        "base": 3,
+        "porIntencao": 1,
+        "faces": 6,
+        "efeito": "PYRO.Elementos.Efeito.fogo"
+      },
+      "agua": {
+        "label": "PYRO.Elementos.agua",
+        "grupo": "aguaGelo",
+        "tipoDano": "impacto",
+        "base": 4,
+        "porIntencao": 1,
+        "faces": 4,
+        "efeito": "PYRO.Elementos.Efeito.agua",
+        "extras": [
+          {
+            "nome": "PYRO.Scaling.Molhado",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "gelo": {
+        "label": "PYRO.Elementos.gelo",
+        "grupo": "aguaGelo",
+        "tipoDano": "frio",
+        "base": 4,
+        "porIntencao": 0.5,
+        "faces": 8,
+        "efeito": "PYRO.Elementos.Efeito.gelo",
+        "extras": [
+          {
+            "nome": "PYRO.Scaling.Friagem",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "vento": {
+        "label": "PYRO.Elementos.vento",
+        "grupo": "arVento",
+        "tipoDano": "impacto",
+        "base": 4,
+        "porIntencao": 1,
+        "faces": 4,
+        "efeito": "PYRO.Elementos.Efeito.vento",
+        "extras": [
+          {
+            "nome": "PYRO.Scaling.Empurrado",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "terra": {
+        "label": "PYRO.Elementos.terra",
+        "grupo": "pedraTerra",
+        "tipoDano": "impacto",
+        "base": 3,
+        "porIntencao": 0.5,
+        "faces": 12,
+        "efeito": "PYRO.Elementos.Efeito.terra",
+        "extras": [
+          {
+            "nome": "PYRO.Scaling.DefesaFisica",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "raio": {
+        "label": "PYRO.Elementos.raio",
+        "grupo": "raio",
+        "tipoDano": "energia",
+        "base": 2,
+        "porIntencao": 0.25,
+        "faces": 10,
+        "efeito": "PYRO.Elementos.Efeito.raio",
+        "extras": [
+          {
+            "nome": "PYRO.Scaling.Corrente",
+            "base": 0.5,
+            "porIntencao": 0.5,
+            "faces": 0
+          }
+        ]
+      },
+      "vida": {
+        "label": "PYRO.Elementos.vida",
+        "grupo": "vida",
+        "tipoDano": "cura",
+        "base": 2,
+        "porIntencao": 1,
+        "faces": 8,
+        "efeito": "PYRO.Elementos.Efeito.vida"
+      },
+      "mente": {
+        "label": "PYRO.Elementos.mente",
+        "grupo": "mente",
+        "tipoDano": "mental",
+        "base": 1,
+        "porIntencao": 1,
+        "faces": 6,
+        "efeito": "PYRO.Elementos.Efeito.mente",
+        "extras": [
+          {
+            "nome": "PYRO.Scaling.CondicoesMentais",
+            "base": 0,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "morte": {
+        "label": "PYRO.Elementos.morte",
+        "grupo": "morte",
+        "tipoDano": "indefinido",
+        "base": 2,
+        "porIntencao": 1,
+        "faces": 12,
+        "efeito": "PYRO.Elementos.Efeito.morte",
+        "subjulgar": true
+      },
+      "espaco": {
+        "label": "PYRO.Elementos.espaco",
+        "grupo": "espaco",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "PYRO.Elementos.Efeito.espaco"
+      }
+    },
+    "elementos": {
+      "fogo": {
+        "label": "PYRO.Elementos.fogo",
+        "grupo": "fogo",
+        "tipoDano": "calor",
+        "base": 3,
+        "porIntencao": 1,
+        "faces": 6,
+        "efeito": "PYRO.Elementos.Efeito.fogo"
+      },
+      "agua": {
+        "label": "PYRO.Elementos.agua",
+        "grupo": "aguaGelo",
+        "tipoDano": "impacto",
+        "base": 4,
+        "porIntencao": 1,
+        "faces": 4,
+        "efeito": "PYRO.Elementos.Efeito.agua",
+        "extras": [
+          {
+            "nome": "PYRO.Scaling.Molhado",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "gelo": {
+        "label": "PYRO.Elementos.gelo",
+        "grupo": "aguaGelo",
+        "tipoDano": "frio",
+        "base": 4,
+        "porIntencao": 0.5,
+        "faces": 8,
+        "efeito": "PYRO.Elementos.Efeito.gelo",
+        "extras": [
+          {
+            "nome": "PYRO.Scaling.Friagem",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "vento": {
+        "label": "PYRO.Elementos.vento",
+        "grupo": "arVento",
+        "tipoDano": "impacto",
+        "base": 4,
+        "porIntencao": 1,
+        "faces": 4,
+        "efeito": "PYRO.Elementos.Efeito.vento",
+        "extras": [
+          {
+            "nome": "PYRO.Scaling.Empurrado",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "terra": {
+        "label": "PYRO.Elementos.terra",
+        "grupo": "pedraTerra",
+        "tipoDano": "impacto",
+        "base": 3,
+        "porIntencao": 0.5,
+        "faces": 12,
+        "efeito": "PYRO.Elementos.Efeito.terra",
+        "extras": [
+          {
+            "nome": "PYRO.Scaling.DefesaFisica",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "raio": {
+        "label": "PYRO.Elementos.raio",
+        "grupo": "raio",
+        "tipoDano": "energia",
+        "base": 2,
+        "porIntencao": 0.25,
+        "faces": 10,
+        "efeito": "PYRO.Elementos.Efeito.raio",
+        "extras": [
+          {
+            "nome": "PYRO.Scaling.Corrente",
+            "base": 0.5,
+            "porIntencao": 0.5,
+            "faces": 0
+          }
+        ]
+      },
+      "vida": {
+        "label": "PYRO.Elementos.vida",
+        "grupo": "vida",
+        "tipoDano": "cura",
+        "base": 2,
+        "porIntencao": 1,
+        "faces": 8,
+        "efeito": "PYRO.Elementos.Efeito.vida"
+      },
+      "mente": {
+        "label": "PYRO.Elementos.mente",
+        "grupo": "mente",
+        "tipoDano": "mental",
+        "base": 1,
+        "porIntencao": 1,
+        "faces": 6,
+        "efeito": "PYRO.Elementos.Efeito.mente",
+        "extras": [
+          {
+            "nome": "PYRO.Scaling.CondicoesMentais",
+            "base": 0,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "morte": {
+        "label": "PYRO.Elementos.morte",
+        "grupo": "morte",
+        "tipoDano": "indefinido",
+        "base": 2,
+        "porIntencao": 1,
+        "faces": 12,
+        "efeito": "PYRO.Elementos.Efeito.morte",
+        "subjulgar": true
+      },
+      "espaco": {
+        "label": "PYRO.Elementos.espaco",
+        "grupo": "espaco",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "PYRO.Elementos.Efeito.espaco"
+      }
+    },
+    "afinidades": {
+      "fogo": {
+        "label": "Fogo",
+        "elementos": [
+          "fogo"
+        ]
+      },
+      "aguaGelo": {
+        "label": "Água/Gelo",
+        "elementos": [
+          "agua",
+          "gelo"
+        ]
+      },
+      "arVento": {
+        "label": "Ar/Vento",
+        "elementos": [
+          "vento"
+        ]
+      },
+      "pedraTerra": {
+        "label": "Pedra/Terra",
+        "elementos": [
+          "terra"
+        ]
+      },
+      "raio": {
+        "label": "Raio",
+        "elementos": [
+          "raio"
+        ]
+      },
+      "vida": {
+        "label": "Vida",
+        "elementos": [
+          "vida"
+        ]
+      },
+      "mente": {
+        "label": "Mente",
+        "elementos": [
+          "mente"
+        ]
+      },
+      "morte": {
+        "label": "Morte",
+        "elementos": [
+          "morte"
+        ]
+      },
+      "espaco": {
+        "label": "Espaço",
+        "elementos": [
+          "espaco"
+        ]
+      },
+      "outro": {
+        "label": "Outro",
+        "elementos": []
+      }
+    },
+    "formasMagia": {
+      "projetil": {
+        "label": "PYRO.Formas.projetil",
+        "circulo": 1,
+        "amplo": "raioAlvo",
+        "dividir": "alvos",
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.Alcance",
+            "base": 6,
+            "porIntencao": 4,
+            "faces": 0
+          }
+        ]
+      },
+      "toque": {
+        "label": "PYRO.Formas.toque",
+        "circulo": 1,
+        "amplo": "raioAlvo",
+        "dividir": "alvos",
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.IntencaoExtra",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "linha": {
+        "label": "PYRO.Formas.linha",
+        "circulo": 2,
+        "amplo": "grossura",
+        "dividir": "area",
+        "area": {
+          "tipo": "linha",
+          "medida": "comprimento"
+        },
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.Comprimento",
+            "base": 6,
+            "porIntencao": 4,
+            "faces": 0
+          }
+        ]
+      },
+      "anel": {
+        "label": "PYRO.Formas.anel",
+        "circulo": 2,
+        "dividir": "area",
+        "area": {
+          "tipo": "circulo",
+          "medida": "raioInterno",
+          "soma": "grossura"
+        },
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.RaioInterno",
+            "base": 0.5,
+            "porIntencao": 1,
+            "faces": 0,
+            "fracionado": true
+          },
+          {
+            "nome": "PYRO.Scaling.Grossura",
+            "base": 1,
+            "porIntencao": 0,
+            "faces": 0
+          }
+        ]
+      },
+      "cone": {
+        "label": "PYRO.Formas.cone",
+        "circulo": 3,
+        "amplo": "abertura",
+        "dividir": "area",
+        "area": {
+          "tipo": "cone",
+          "medida": "comprimento"
+        },
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.Comprimento",
+            "base": 2,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "aura": {
+        "label": "PYRO.Formas.aura",
+        "circulo": 3,
+        "amplo": "raio",
+        "area": {
+          "tipo": "circulo",
+          "medida": "raio",
+          "presa": true
+        },
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.Raio",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "esfera": {
+        "label": "PYRO.Formas.esfera",
+        "circulo": 4,
+        "amplo": "raio",
+        "dividir": "area",
+        "area": {
+          "tipo": "circulo",
+          "medida": "raio"
+        },
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.Raio",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          },
+          {
+            "nome": "PYRO.Scaling.Alcance",
+            "base": 6,
+            "porIntencao": 2,
+            "faces": 0
+          }
+        ]
+      },
+      "imbuir": {
+        "label": "PYRO.Formas.imbuir",
+        "circulo": 2,
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.DuracaoSegundos",
+            "base": 30,
+            "porIntencao": 30,
+            "faces": 0
+          }
+        ]
+      },
+      "muro": {
+        "label": "PYRO.Formas.muro",
+        "circulo": 2,
+        "dividir": "area",
+        "area": {
+          "tipo": "linha",
+          "medida": "comprimento"
+        },
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.Comprimento",
+            "base": 3,
+            "porIntencao": 2,
+            "faces": 0
+          },
+          {
+            "nome": "PYRO.Scaling.Alcance",
+            "base": 6,
+            "porIntencao": 0,
+            "faces": 0
+          }
+        ]
+      }
+    },
+    "modificadoresMagia": {
+      "dividir": {
+        "label": "PYRO.Modificadores.dividir",
+        "dica": "PYRO.Modificadores.Dica.dividir"
+      },
+      "amplo": {
+        "label": "PYRO.Modificadores.amplo",
+        "dica": "PYRO.Modificadores.Dica.amplo"
+      },
+      "persistente": {
+        "label": "PYRO.Modificadores.persistente",
+        "dica": "PYRO.Modificadores.Dica.persistente"
+      },
+      "potente": {
+        "label": "PYRO.Modificadores.potente",
+        "dica": "PYRO.Modificadores.Dica.potente"
+      },
+      "longo": {
+        "label": "PYRO.Modificadores.longo",
+        "dica": "PYRO.Modificadores.Dica.longo"
+      },
+      "preciso": {
+        "label": "PYRO.Modificadores.preciso",
+        "dica": "PYRO.Modificadores.Dica.preciso"
+      },
+      "aprimorado": {
+        "label": "PYRO.Modificadores.aprimorado",
+        "dica": "PYRO.Modificadores.Dica.aprimorado"
+      }
+    },
+    "CIRCULO_MAX": 9,
+    "NIVEIS_POR_CIRCULO": 5,
+    "ND_POR_APRIMORADO": 5,
+    "regrasDeIntencao": {
+      "molhado": {
+        "regra": "molhado"
+      },
+      "friagem": {
+        "regra": "friagem"
+      },
+      "defesaFisica": {
+        "regra": "defesaTerra",
+        "noConjurador": true
+      },
+      "condicoesMentais": {
+        "regra": "mental"
+      }
+    },
+    "regraDosSeis": {
+      "fogo": {
+        "regra": "queimando"
+      }
+    },
+    "condicoesDeTraco": {
+      "sangramento": {
+        "regra": "sangramento",
+        "turnos": 3
+      },
+      "atordoado": {
+        "regra": "atordoado",
+        "valorFixo": 1
+      }
+    },
+    "iconePorTipo": {
+      "arma": "arma",
+      "equipamento": "equipamento",
+      "consumivel": "consumivel",
+      "habilidade": "habilidade",
+      "tecnica": "tecnica",
+      "pericia": "pericia",
+      "runa": "runa",
+      "caminho": "caminho",
+      "feitico": "feitico"
+    },
+    "tiposRuna": {
+      "elemento": "PYRO.Runas.elemento",
+      "forma": "PYRO.Runas.forma"
+    },
+    "recursosBasePadrao": {
+      "pv": {
+        "formula": "[VIG] * ([VIDAVIG] + [DET])",
+        "recuperacao": "[VIG]"
+      },
+      "estamina": {
+        "formula": "[VIG] * (3 + [DET])",
+        "recuperacao": "[MAX]"
+      },
+      "mana": {
+        "formula": "[SAB] * ([NVL] + [DET])",
+        "recuperacao": "[INT] / 2"
+      },
+      "energia": {
+        "formula": "[PRE] * (4 + [DET])",
+        "recuperacao": "[INT] / 2"
+      },
+      "vontade": {
+        "formula": "[DET] * 5",
+        "recuperacao": ""
+      }
+    },
+    "recursosBase": {
+      "pv": {
+        "formula": "[VIG] * ([VIDAVIG] + [DET])",
+        "recuperacao": "[VIG]"
+      },
+      "estamina": {
+        "formula": "[VIG] * (3 + [DET])",
+        "recuperacao": "[MAX]"
+      },
+      "mana": {
+        "formula": "[SAB] * ([NVL] + [DET])",
+        "recuperacao": "[INT] / 2"
+      },
+      "energia": {
+        "formula": "[PRE] * (4 + [DET])",
+        "recuperacao": "[INT] / 2"
+      },
+      "vontade": {
+        "formula": "[DET] * 5",
+        "recuperacao": ""
+      }
+    },
+    "recursosCustomPadrao": {
+      "energiaNatural": {
+        "label": "PYRO.Recursos.energiaNatural",
+        "formula": "[SAB] * (4 + [DET])",
+        "recuperacao": "[INT] / 2"
+      }
+    },
+    "recursosCustom": {
+      "energiaNatural": {
+        "label": "PYRO.Recursos.energiaNatural",
+        "formula": "[SAB] * (4 + [DET])",
+        "recuperacao": "[INT] / 2"
+      }
+    },
+    "RECURSO_TEMA_NATURAL": "energiaNatural",
+    "reforcoDeMagia": {
+      "recurso": "energiaNatural",
+      "fator": 2
+    },
+    "sentidos": {
+      "mana": {
+        "label": "PYRO.Sentidos.mana",
+        "brilha": "[função brilha]",
+        "cor": [
+          0.35,
+          0.55,
+          1,
+          1
+        ]
+      },
+      "energia": {
+        "label": "PYRO.Sentidos.energia",
+        "brilha": "[função brilha]",
+        "cor": [
+          0.761,
+          0.231,
+          0.322,
+          1
+        ]
+      }
+    },
+    "COR_DO_VAZIO": [
+      0.25,
+      0.25,
+      0.3,
+      1
+    ],
+    "densidadesPadrao": {
+      "nenhuma": {
+        "label": "PYRO.Densidade.nenhuma",
+        "ordem": 0,
+        "multRecuperacao": 0,
+        "multAlcance": 0
+      },
+      "escassa": {
+        "label": "PYRO.Densidade.escassa",
+        "ordem": 1,
+        "multRecuperacao": 0.5,
+        "multAlcance": 0.5
+      },
+      "normal": {
+        "label": "PYRO.Densidade.normal",
+        "ordem": 2,
+        "multRecuperacao": 1,
+        "multAlcance": 1
+      },
+      "abundante": {
+        "label": "PYRO.Densidade.abundante",
+        "ordem": 3,
+        "multRecuperacao": 1.5,
+        "multAlcance": 1.5
+      }
+    },
+    "densidades": {
+      "nenhuma": {
+        "label": "PYRO.Densidade.nenhuma",
+        "ordem": 0,
+        "multRecuperacao": 0,
+        "multAlcance": 0
+      },
+      "escassa": {
+        "label": "PYRO.Densidade.escassa",
+        "ordem": 1,
+        "multRecuperacao": 0.5,
+        "multAlcance": 0.5
+      },
+      "normal": {
+        "label": "PYRO.Densidade.normal",
+        "ordem": 2,
+        "multRecuperacao": 1,
+        "multAlcance": 1
+      },
+      "abundante": {
+        "label": "PYRO.Densidade.abundante",
+        "ordem": 3,
+        "multRecuperacao": 1.5,
+        "multAlcance": 1.5
+      }
+    },
+    "recursosDeDensidade": {
+      "ambos": "PYRO.Densidade.ambos",
+      "mana": "PYRO.Recursos.mana",
+      "energia": "PYRO.Recursos.energia"
+    },
+    "aparenciasSentido": {
+      "azulEtereo": "PYRO.Aparencia.azulEtereo",
+      "brancoBrilho": "PYRO.Aparencia.brancoBrilho",
+      "ecoOnda": "PYRO.Aparencia.ecoOnda"
+    },
+    "racasPadrao": {
+      "humano": {
+        "label": "PYRO.Racas.humano",
+        "nome": "PYRO.Racas.Nome.humano",
+        "magia": false,
+        "feiticos": false,
+        "detalhe": false,
+        "custom": true,
+        "tamanhoMin": "pequeno",
+        "tamanhoMax": "medio"
+      },
+      "elfo": {
+        "label": "PYRO.Racas.elfo",
+        "nome": "PYRO.Racas.Nome.elfo",
+        "magia": true,
+        "feiticos": false,
+        "detalhe": true,
+        "custom": false,
+        "tamanhoMin": "medio",
+        "tamanhoMax": "medio",
+        "recursos": [
+          "energiaNatural"
+        ]
+      },
+      "demiHumano": {
+        "label": "PYRO.Racas.demiHumano",
+        "nome": "PYRO.Racas.Nome.demiHumano",
+        "magia": false,
+        "feiticos": false,
+        "detalhe": true,
+        "custom": true,
+        "tamanhoMin": "pequeno",
+        "tamanhoMax": "grande"
+      }
+    },
+    "racas": {
+      "humano": {
+        "label": "PYRO.Racas.humano",
+        "nome": "PYRO.Racas.Nome.humano",
+        "magia": false,
+        "feiticos": false,
+        "detalhe": false,
+        "custom": true,
+        "tamanhoMin": "pequeno",
+        "tamanhoMax": "medio"
+      },
+      "elfo": {
+        "label": "PYRO.Racas.elfo",
+        "nome": "PYRO.Racas.Nome.elfo",
+        "magia": true,
+        "feiticos": false,
+        "detalhe": true,
+        "custom": false,
+        "tamanhoMin": "medio",
+        "tamanhoMax": "medio",
+        "recursos": [
+          "energiaNatural"
+        ]
+      },
+      "demiHumano": {
+        "label": "PYRO.Racas.demiHumano",
+        "nome": "PYRO.Racas.Nome.demiHumano",
+        "magia": false,
+        "feiticos": false,
+        "detalhe": true,
+        "custom": true,
+        "tamanhoMin": "pequeno",
+        "tamanhoMax": "grande"
+      }
+    },
+    "classesDeRolagem": {
+      "rotineira": "PYRO.Rolagem.rotineira",
+      "dificil": "PYRO.Rolagem.dificil",
+      "muitoDificil": "PYRO.Rolagem.muitoDificil"
+    },
+    "avancoPorUsoPadrao": {
+      "pericia": [
+        {
+          "rr": 1,
+          "rd": 1,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 2,
+          "rd": 1,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 3,
+          "rd": 1,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 4,
+          "rd": 2,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 5,
+          "rd": 2,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 0,
+          "rd": 3,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 3,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 4,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 4,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 5,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 5,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 6,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 6,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 7,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 7,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 8,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 8,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 9,
+          "rmd": 5,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 9,
+          "rmd": 5,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 10,
+          "rmd": 5,
+          "modo": "e"
+        }
+      ],
+      "magiaTecnica": [
+        {
+          "rr": 1,
+          "rd": 1,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 2,
+          "rd": 1,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 3,
+          "rd": 1,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 4,
+          "rd": 2,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 5,
+          "rd": 2,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 0,
+          "rd": 3,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 3,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 4,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 4,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 5,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 5,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 6,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 6,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 7,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 7,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 8,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 8,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 9,
+          "rmd": 5,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 9,
+          "rmd": 5,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 10,
+          "rmd": 5,
+          "modo": "e"
+        }
+      ]
+    },
+    "avancoPorUso": {
+      "pericia": [
+        {
+          "rr": 1,
+          "rd": 1,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 2,
+          "rd": 1,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 3,
+          "rd": 1,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 4,
+          "rd": 2,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 5,
+          "rd": 2,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 0,
+          "rd": 3,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 3,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 4,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 4,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 5,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 5,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 6,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 6,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 7,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 7,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 8,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 8,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 9,
+          "rmd": 5,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 9,
+          "rmd": 5,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 10,
+          "rmd": 5,
+          "modo": "e"
+        }
+      ],
+      "magiaTecnica": [
+        {
+          "rr": 1,
+          "rd": 1,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 2,
+          "rd": 1,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 3,
+          "rd": 1,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 4,
+          "rd": 2,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 5,
+          "rd": 2,
+          "rmd": 1,
+          "modo": "ou"
+        },
+        {
+          "rr": 0,
+          "rd": 3,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 3,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 4,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 4,
+          "rmd": 2,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 5,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 5,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 6,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 6,
+          "rmd": 3,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 7,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 7,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 8,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 8,
+          "rmd": 4,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 9,
+          "rmd": 5,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 9,
+          "rmd": 5,
+          "modo": "e"
+        },
+        {
+          "rr": 0,
+          "rd": 10,
+          "rmd": 5,
+          "modo": "e"
+        }
+      ]
+    },
+    "curvaXpPadrao": {
+      "custoBase": 4,
+      "fator": 2
+    },
+    "curvaXp": {
+      "custoBase": 4,
+      "fator": 2
+    },
+    "ranques": {
+      "1": "PYRO.Ranque.1",
+      "2": "PYRO.Ranque.2",
+      "3": "PYRO.Ranque.3",
+      "4": "PYRO.Ranque.4",
+      "5": "PYRO.Ranque.5",
+      "6": "PYRO.Ranque.6",
+      "7": "PYRO.Ranque.7",
+      "8": "PYRO.Ranque.8",
+      "9": "PYRO.Ranque.9"
+    },
+    "progressaoPadrao": {
+      "chave": "",
+      "label": "",
+      "multiplicador": 1
+    },
+    "progressoesPadrao": {},
+    "progressoes": {},
+    "progressaoPorNome": {
+      "$map": []
+    },
+    "regrasOpcionais": {
+      "despertar": {
+        "label": "PYRO.Regras.despertar.Nome",
+        "dica": "PYRO.Regras.despertar.Dica",
+        "srd": "SRD §3"
+      },
+      "det0": {
+        "label": "PYRO.Regras.det0.Nome",
+        "dica": "PYRO.Regras.det0.Dica",
+        "srd": "SRD Atributos"
+      }
+    },
+    "regrasAtivas": {
+      "despertar": false,
+      "det0": false
+    },
+    "SEGUNDOS_POR_TURNO": 6,
+    "ACOES_POR_TURNO_DE_EQUIPE": 6,
+    "unidadesDeDuracao": {
+      "turnos": {
+        "label": "PYRO.Duracao.Turnos",
+        "curto": "PYRO.Duracao.TurnosCurto"
+      },
+      "segundos": {
+        "label": "PYRO.Duracao.Segundos",
+        "curto": "PYRO.Duracao.SegundosCurto"
+      },
+      "rodadas": {
+        "label": "PYRO.Duracao.Rodadas",
+        "curto": "PYRO.Duracao.RodadasCurto"
+      }
+    },
+    "unidadesDeManutencao": {
+      "turnos": {
+        "label": "PYRO.Duracao.Turnos",
+        "um": "PYRO.Manutencao.turno",
+        "varios": "PYRO.Manutencao.turnos",
+        "turnos": 1
+      },
+      "minutos": {
+        "label": "PYRO.Duracao.Minutos",
+        "um": "PYRO.Manutencao.minuto",
+        "varios": "PYRO.Manutencao.minutos",
+        "turnos": 10
+      },
+      "horas": {
+        "label": "PYRO.Duracao.Horas",
+        "um": "PYRO.Manutencao.hora",
+        "varios": "PYRO.Manutencao.horas",
+        "turnos": 600
+      }
+    },
+    "condicoesMentais": {
+      "irritado": {
+        "atributo": "des"
+      },
+      "apavorado": {
+        "atributo": "agi"
+      },
+      "culpado": {
+        "atributo": "vig",
+        "tomarArMetade": true
+      },
+      "inseguro": {
+        "atributo": "pre",
+        "semAjudar": true
+      },
+      "insensato": {
+        "atributo": "sab",
+        "semReacoes": true
+      },
+      "abatido": {
+        "atributo": "for",
+        "semForNoDano": true
+      },
+      "confuso": {
+        "atributo": "int",
+        "acaoExtraAcima3": true
+      }
+    },
+    "mentalDoAtributo": {
+      "des": "irritado",
+      "agi": "apavorado",
+      "vig": "culpado",
+      "pre": "inseguro",
+      "sab": "insensato",
+      "for": "abatido",
+      "int": "confuso"
+    },
+    "ACOES_CONFUSO": 3,
+    "CUSTO_SORTE": 1,
+    "CUSTO_VONTADE_DE_VIVER": 2,
+    "CUSTO_INSPIRACAO": 5,
+    "categoriasHabilidade": {
+      "passiva": "PYRO.Item.Cat.passiva",
+      "ativavel": "PYRO.Item.Cat.ativavel",
+      "postura": "PYRO.Item.Cat.postura",
+      "transformacao": "PYRO.Item.Cat.transformacao"
+    },
+    "modosDeGasto": {
+      "gastar": "PYRO.Transformacao.Fim.gastar",
+      "zerar": "PYRO.Transformacao.Fim.zerar"
+    },
+    "tiposCusto": {
+      "acao": "PYRO.Item.Acao",
+      "reacao": "PYRO.Item.Reacao"
+    },
+    "acoesBaseTecnica": {
+      "atacar": {
+        "label": "PYRO.Tecnica.Base.atacar",
+        "ataca": true
+      },
+      "agarrar": {
+        "label": "PYRO.Tecnica.Base.agarrar",
+        "ataca": true,
+        "acoes": 3,
+        "estamina": 10
+      },
+      "mover": {
+        "label": "PYRO.Tecnica.Base.mover",
+        "acoes": 1
+      },
+      "saltar": {
+        "label": "PYRO.Tecnica.Base.saltar",
+        "acoes": 3,
+        "estamina": 15
+      },
+      "bloquear": {
+        "label": "PYRO.Tecnica.Base.bloquear",
+        "reacao": "bloqueio"
+      },
+      "esquivar": {
+        "label": "PYRO.Tecnica.Base.esquivar",
+        "reacao": "esquiva"
+      }
+    },
+    "tecnicasBasicas": {
+      "atacar": {
+        "nome": "PYRO.Tecnica.Basica.atacar",
+        "traco": "potencia",
+        "img": "icons/svg/sword.svg"
+      },
+      "esquivar": {
+        "nome": "PYRO.Tecnica.Basica.esquivar",
+        "traco": "evasao",
+        "img": "icons/svg/wing.svg"
+      },
+      "bloquear": {
+        "nome": "PYRO.Tecnica.Basica.bloquear",
+        "traco": "guarda",
+        "img": "icons/svg/shield.svg"
+      }
+    },
+    "especificidades": {
+      "nenhuma": {
+        "label": "PYRO.Tecnica.Espec.nenhuma",
+        "pontos": 0,
+        "filtro": ""
+      },
+      "alcance": {
+        "label": "PYRO.Tecnica.Espec.alcance",
+        "pontos": 1,
+        "filtro": "alcance"
+      },
+      "familia": {
+        "label": "PYRO.Tecnica.Espec.familia",
+        "pontos": 2,
+        "filtro": "familia"
+      },
+      "tipo": {
+        "label": "PYRO.Tecnica.Espec.tipo",
+        "pontos": 3,
+        "filtro": "tipo"
+      },
+      "especifica": {
+        "label": "PYRO.Tecnica.Espec.especifica",
+        "pontos": 4,
+        "filtro": "ataque"
+      }
+    },
+    "custoDeAcoes": {
+      "1": {
+        "subir": 5
+      },
+      "2": {
+        "subir": 3,
+        "descer": 5
+      },
+      "3": {
+        "subir": 2,
+        "descer": 3
+      },
+      "4": {
+        "subir": 1,
+        "descer": 2
+      },
+      "5": {
+        "subir": 1,
+        "descer": 1
+      },
+      "6": {
+        "descer": 1
+      }
+    },
+    "ACOES_MAX_TECNICA": 6,
+    "custoDeReacoes": {
+      "1": {
+        "subir": 3
+      }
+    },
+    "REACOES_MAX_TECNICA": 2,
+    "filtrosEspecificidade": {
+      "alcance": {
+        "corpoACorpo": "PYRO.Tecnica.Filtro.corpoACorpo",
+        "distante": "PYRO.Tecnica.Filtro.distante"
+      }
+    },
+    "classesArmaPadrao": {
+      "espadas": "Espadas",
+      "adagas": "Adagas",
+      "machados": "Machados",
+      "lancas": "Lanças",
+      "macas": "Maças e martelos",
+      "haste": "Armas de haste",
+      "arcos": "Arcos",
+      "bestas": "Bestas",
+      "chicotes": "Chicotes",
+      "escudos": "Escudos"
+    },
+    "classesArma": {
+      "espadas": "Espadas",
+      "adagas": "Adagas",
+      "machados": "Machados",
+      "lancas": "Lanças",
+      "macas": "Maças e martelos",
+      "haste": "Armas de haste",
+      "arcos": "Arcos",
+      "bestas": "Bestas",
+      "chicotes": "Chicotes",
+      "escudos": "Escudos"
+    },
+    "FILTRO_DESARMADO": "desarmado",
+    "FILTRO_ARREMESSO": "arremesso",
+    "tracosTecnicaPadrao": {
+      "potencia": {
+        "grupo": "ofensivo",
+        "base": 0.25,
+        "porGrau": 0.25,
+        "unidade": "PYRO.Tecnica.Un.multDano",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "regra": "danoMult",
+        "label": "PYRO.Tecnica.Traco.potencia"
+      },
+      "area": {
+        "grupo": "ofensivo",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.raio",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.area"
+      },
+      "cone": {
+        "grupo": "ofensivo",
+        "base": 2,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.cone",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.cone"
+      },
+      "linha": {
+        "grupo": "ofensivo",
+        "base": 3,
+        "porGrau": 2,
+        "unidade": "PYRO.Tecnica.Un.linha",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.linha"
+      },
+      "alcance": {
+        "grupo": "ofensivo",
+        "base": 5,
+        "porGrau": 5,
+        "unidade": "PYRO.Tecnica.Un.alcanceMira",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "regra": "mira",
+        "label": "PYRO.Tecnica.Traco.alcance"
+      },
+      "alvos": {
+        "grupo": "ofensivo",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.alvos",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.alvos"
+      },
+      "empurrao": {
+        "grupo": "ofensivo",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.metros",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.empurrao"
+      },
+      "derrubar": {
+        "grupo": "ofensivo",
+        "base": 0,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.dadosTeste",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.derrubar"
+      },
+      "sangramento": {
+        "grupo": "ofensivo",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.sangramento",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "regra": "sangramento",
+        "label": "PYRO.Tecnica.Traco.sangramento"
+      },
+      "quebraGuarda": {
+        "grupo": "ofensivo",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.bloqueioIgnorado",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.quebraGuarda"
+      },
+      "atordoar": {
+        "grupo": "ofensivo",
+        "base": -2,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.vantagensAtordoar",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "regra": "atordoado",
+        "label": "PYRO.Tecnica.Traco.atordoar"
+      },
+      "desarmar": {
+        "grupo": "ofensivo",
+        "base": -1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.vantagens",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.desarmar"
+      },
+      "passo": {
+        "grupo": "mobilidade",
+        "base": 2,
+        "porGrau": 2,
+        "unidade": "PYRO.Tecnica.Un.metros",
+        "bases": [],
+        "label": "PYRO.Tecnica.Traco.passo"
+      },
+      "corrida": {
+        "grupo": "mobilidade",
+        "base": 3,
+        "porGrau": 3,
+        "unidade": "PYRO.Tecnica.Un.metros",
+        "bases": [
+          "mover"
+        ],
+        "label": "PYRO.Tecnica.Traco.corrida"
+      },
+      "salto": {
+        "grupo": "mobilidade",
+        "base": 2,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.multSalto",
+        "bases": [],
+        "label": "PYRO.Tecnica.Traco.salto"
+      },
+      "vertical": {
+        "grupo": "mobilidade",
+        "base": 2,
+        "porGrau": 2,
+        "unidade": "PYRO.Tecnica.Un.metrosVertical",
+        "bases": [],
+        "label": "PYRO.Tecnica.Traco.vertical"
+      },
+      "queda": {
+        "grupo": "mobilidade",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.dadosQueda",
+        "bases": [],
+        "label": "PYRO.Tecnica.Traco.queda"
+      },
+      "arrombar": {
+        "grupo": "mobilidade",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.multObjetos",
+        "bases": [],
+        "label": "PYRO.Tecnica.Traco.arrombar"
+      },
+      "silencioso": {
+        "grupo": "mobilidade",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.dadosFurtividade",
+        "bases": [],
+        "label": "PYRO.Tecnica.Traco.silencioso"
+      },
+      "guarda": {
+        "grupo": "defesa",
+        "base": 0.25,
+        "porGrau": 0.25,
+        "unidade": "PYRO.Tecnica.Un.dadosBloqueio",
+        "bases": [
+          "bloquear"
+        ],
+        "regra": "bloqueio",
+        "label": "PYRO.Tecnica.Traco.guarda"
+      },
+      "evasao": {
+        "grupo": "defesa",
+        "base": 0.25,
+        "porGrau": 0.25,
+        "unidade": "PYRO.Tecnica.Un.dadosEsquiva",
+        "bases": [
+          "esquivar"
+        ],
+        "regra": "esquiva",
+        "label": "PYRO.Tecnica.Traco.evasao"
+      },
+      "firmeza": {
+        "grupo": "defesa",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.dadosFirmeza",
+        "bases": [
+          "bloquear",
+          "esquivar"
+        ],
+        "label": "PYRO.Tecnica.Traco.firmeza"
+      }
+    },
+    "tracosTecnica": {
+      "potencia": {
+        "grupo": "ofensivo",
+        "base": 0.25,
+        "porGrau": 0.25,
+        "unidade": "PYRO.Tecnica.Un.multDano",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "regra": "danoMult",
+        "label": "PYRO.Tecnica.Traco.potencia"
+      },
+      "area": {
+        "grupo": "ofensivo",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.raio",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.area"
+      },
+      "cone": {
+        "grupo": "ofensivo",
+        "base": 2,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.cone",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.cone"
+      },
+      "linha": {
+        "grupo": "ofensivo",
+        "base": 3,
+        "porGrau": 2,
+        "unidade": "PYRO.Tecnica.Un.linha",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.linha"
+      },
+      "alcance": {
+        "grupo": "ofensivo",
+        "base": 5,
+        "porGrau": 5,
+        "unidade": "PYRO.Tecnica.Un.alcanceMira",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "regra": "mira",
+        "label": "PYRO.Tecnica.Traco.alcance"
+      },
+      "alvos": {
+        "grupo": "ofensivo",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.alvos",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.alvos"
+      },
+      "empurrao": {
+        "grupo": "ofensivo",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.metros",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.empurrao"
+      },
+      "derrubar": {
+        "grupo": "ofensivo",
+        "base": 0,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.dadosTeste",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.derrubar"
+      },
+      "sangramento": {
+        "grupo": "ofensivo",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.sangramento",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "regra": "sangramento",
+        "label": "PYRO.Tecnica.Traco.sangramento"
+      },
+      "quebraGuarda": {
+        "grupo": "ofensivo",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.bloqueioIgnorado",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.quebraGuarda"
+      },
+      "atordoar": {
+        "grupo": "ofensivo",
+        "base": -2,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.vantagensAtordoar",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "regra": "atordoado",
+        "label": "PYRO.Tecnica.Traco.atordoar"
+      },
+      "desarmar": {
+        "grupo": "ofensivo",
+        "base": -1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.vantagens",
+        "bases": [
+          "atacar",
+          "agarrar"
+        ],
+        "label": "PYRO.Tecnica.Traco.desarmar"
+      },
+      "passo": {
+        "grupo": "mobilidade",
+        "base": 2,
+        "porGrau": 2,
+        "unidade": "PYRO.Tecnica.Un.metros",
+        "bases": [],
+        "label": "PYRO.Tecnica.Traco.passo"
+      },
+      "corrida": {
+        "grupo": "mobilidade",
+        "base": 3,
+        "porGrau": 3,
+        "unidade": "PYRO.Tecnica.Un.metros",
+        "bases": [
+          "mover"
+        ],
+        "label": "PYRO.Tecnica.Traco.corrida"
+      },
+      "salto": {
+        "grupo": "mobilidade",
+        "base": 2,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.multSalto",
+        "bases": [],
+        "label": "PYRO.Tecnica.Traco.salto"
+      },
+      "vertical": {
+        "grupo": "mobilidade",
+        "base": 2,
+        "porGrau": 2,
+        "unidade": "PYRO.Tecnica.Un.metrosVertical",
+        "bases": [],
+        "label": "PYRO.Tecnica.Traco.vertical"
+      },
+      "queda": {
+        "grupo": "mobilidade",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.dadosQueda",
+        "bases": [],
+        "label": "PYRO.Tecnica.Traco.queda"
+      },
+      "arrombar": {
+        "grupo": "mobilidade",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.multObjetos",
+        "bases": [],
+        "label": "PYRO.Tecnica.Traco.arrombar"
+      },
+      "silencioso": {
+        "grupo": "mobilidade",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.dadosFurtividade",
+        "bases": [],
+        "label": "PYRO.Tecnica.Traco.silencioso"
+      },
+      "guarda": {
+        "grupo": "defesa",
+        "base": 0.25,
+        "porGrau": 0.25,
+        "unidade": "PYRO.Tecnica.Un.dadosBloqueio",
+        "bases": [
+          "bloquear"
+        ],
+        "regra": "bloqueio",
+        "label": "PYRO.Tecnica.Traco.guarda"
+      },
+      "evasao": {
+        "grupo": "defesa",
+        "base": 0.25,
+        "porGrau": 0.25,
+        "unidade": "PYRO.Tecnica.Un.dadosEsquiva",
+        "bases": [
+          "esquivar"
+        ],
+        "regra": "esquiva",
+        "label": "PYRO.Tecnica.Traco.evasao"
+      },
+      "firmeza": {
+        "grupo": "defesa",
+        "base": 1,
+        "porGrau": 1,
+        "unidade": "PYRO.Tecnica.Un.dadosFirmeza",
+        "bases": [
+          "bloquear",
+          "esquivar"
+        ],
+        "label": "PYRO.Tecnica.Traco.firmeza"
+      }
+    },
+    "onusTecnicaPadrao": {
+      "posturaUnica": {
+        "label": "PYRO.Tecnica.Onus.posturaUnica",
+        "pontos": 2,
+        "regra": "posturaUnica"
+      },
+      "alvoNoChao": {
+        "label": "PYRO.Tecnica.Onus.alvoNoChao",
+        "pontos": 1
+      },
+      "custaPv": {
+        "label": "PYRO.Tecnica.Onus.custaPv",
+        "pontos": 3,
+        "regra": "custaPv"
+      },
+      "umaVezPorCena": {
+        "label": "PYRO.Tecnica.Onus.umaVezPorCena",
+        "pontos": 3
+      }
+    },
+    "onusTecnica": {
+      "posturaUnica": {
+        "label": "PYRO.Tecnica.Onus.posturaUnica",
+        "pontos": 2,
+        "regra": "posturaUnica"
+      },
+      "alvoNoChao": {
+        "label": "PYRO.Tecnica.Onus.alvoNoChao",
+        "pontos": 1
+      },
+      "custaPv": {
+        "label": "PYRO.Tecnica.Onus.custaPv",
+        "pontos": 3,
+        "regra": "custaPv"
+      },
+      "umaVezPorCena": {
+        "label": "PYRO.Tecnica.Onus.umaVezPorCena",
+        "pontos": 3
+      }
+    },
+    "faixasSubjulgar": [
+      {
+        "dif": -2,
+        "mult": 0,
+        "faixa": "acima"
+      },
+      {
+        "dif": -1,
+        "mult": 0.25
+      },
+      {
+        "dif": 0,
+        "mult": 0.5
+      },
+      {
+        "dif": 1,
+        "mult": 1
+      },
+      {
+        "dif": 2,
+        "mult": 2
+      },
+      {
+        "dif": 3,
+        "mult": 4
+      },
+      {
+        "dif": 4,
+        "mult": 5
+      },
+      {
+        "dif": 5,
+        "mult": 10,
+        "faixa": "abaixo"
+      }
+    ],
+    "condicoes": {
+      "queimando": {
+        "label": "PYRO.Condicoes.queimando",
+        "img": "icons/svg/fire.svg"
+      },
+      "sangramento": {
+        "label": "PYRO.Condicoes.sangramento",
+        "img": "icons/svg/blood.svg"
+      },
+      "molhado": {
+        "label": "PYRO.Condicoes.molhado",
+        "img": "icons/svg/acid.svg"
+      },
+      "friagem": {
+        "label": "PYRO.Condicoes.friagem",
+        "img": "icons/svg/frozen.svg"
+      },
+      "irritado": {
+        "label": "PYRO.Condicoes.irritado",
+        "img": "icons/svg/combat.svg"
+      },
+      "inseguro": {
+        "label": "PYRO.Condicoes.inseguro",
+        "img": "icons/svg/downgrade.svg"
+      },
+      "apavorado": {
+        "label": "PYRO.Condicoes.apavorado",
+        "img": "icons/svg/terror.svg"
+      },
+      "culpado": {
+        "label": "PYRO.Condicoes.culpado",
+        "img": "icons/svg/degen.svg"
+      },
+      "insensato": {
+        "label": "PYRO.Condicoes.insensato",
+        "img": "icons/svg/daze.svg"
+      },
+      "abatido": {
+        "label": "PYRO.Condicoes.abatido",
+        "img": "icons/svg/unconscious.svg"
+      },
+      "confuso": {
+        "label": "PYRO.Condicoes.confuso",
+        "img": "icons/svg/stoned.svg"
+      },
+      "desmaiado": {
+        "label": "PYRO.Condicoes.desmaiado",
+        "img": "icons/svg/unconscious.svg"
+      },
+      "ensanguentado": {
+        "label": "PYRO.Condicoes.ensanguentado",
+        "img": "icons/svg/blood.svg"
+      },
+      "machucado": {
+        "label": "PYRO.Condicoes.machucado",
+        "img": "icons/svg/bones.svg"
+      },
+      "exausto": {
+        "label": "PYRO.Condicoes.exausto",
+        "img": "icons/svg/sleep.svg"
+      },
+      "atordoado": {
+        "label": "PYRO.Condicoes.atordoado",
+        "img": "icons/svg/paralysis.svg"
+      },
+      "invisivel": {
+        "label": "PYRO.Condicoes.invisivel",
+        "img": "icons/svg/invisible.svg"
+      },
+      "mirando": {
+        "label": "PYRO.Condicoes.mirando",
+        "img": "icons/svg/target.svg"
+      },
+      "coberto": {
+        "label": "PYRO.Condicoes.coberto",
+        "img": "icons/svg/castle.svg"
+      }
+    },
+    "partesDoGolpe": {
+      "cabeca": {
+        "label": "PYRO.Golpe.cabeca",
+        "mira": -6,
+        "faces": [
+          1
+        ]
+      },
+      "torso": {
+        "label": "PYRO.Golpe.torso",
+        "mira": -1,
+        "faces": [
+          2,
+          3,
+          4
+        ]
+      },
+      "bracoDireito": {
+        "label": "PYRO.Golpe.bracoDireito",
+        "mira": -3,
+        "faces": [
+          5
+        ]
+      },
+      "bracoEsquerdo": {
+        "label": "PYRO.Golpe.bracoEsquerdo",
+        "mira": -3,
+        "faces": [
+          6
+        ]
+      },
+      "pernaDireita": {
+        "label": "PYRO.Golpe.pernaDireita",
+        "mira": -2,
+        "faces": [
+          7,
+          8
+        ]
+      },
+      "pernaEsquerda": {
+        "label": "PYRO.Golpe.pernaEsquerda",
+        "mira": -2,
+        "faces": [
+          9,
+          10
+        ]
+      }
+    },
+    "alvosEfeito": {
+      "atributos": {
+        "label": "PYRO.Efeitos.Cat.atributos",
+        "alvos": {
+          "system.atributos.for.bonus": "PYRO.Atributos.for",
+          "system.atributos.vig.bonus": "PYRO.Atributos.vig",
+          "system.atributos.des.bonus": "PYRO.Atributos.des",
+          "system.atributos.agi.bonus": "PYRO.Atributos.agi",
+          "system.atributos.int.bonus": "PYRO.Atributos.int",
+          "system.atributos.sab.bonus": "PYRO.Atributos.sab",
+          "system.atributos.pre.bonus": "PYRO.Atributos.pre"
+        }
+      },
+      "recursos": {
+        "label": "PYRO.Efeitos.Cat.recursos",
+        "alvos": "[função alvos]"
+      },
+      "defesasCategoria": {
+        "label": "PYRO.Efeitos.Cat.defesasCategoria",
+        "alvos": {
+          "system.defesas.categorias.fisico": "PYRO.Dano.fisico",
+          "system.defesas.categorias.energetico": "PYRO.Dano.energetico",
+          "system.defesas.categorias.mental": "PYRO.Dano.mental"
+        }
+      },
+      "defesasTipo": {
+        "label": "PYRO.Efeitos.Cat.defesasTipo",
+        "alvos": {
+          "system.defesas.tipos.impacto": "PYRO.Dano.impacto",
+          "system.defesas.tipos.cortante": "PYRO.Dano.cortante",
+          "system.defesas.tipos.perfurante": "PYRO.Dano.perfurante",
+          "system.defesas.tipos.calor": "PYRO.Dano.calor",
+          "system.defesas.tipos.frio": "PYRO.Dano.frio",
+          "system.defesas.tipos.energia": "PYRO.Dano.energia",
+          "system.defesas.tipos.mental": "PYRO.Dano.mentalTipo"
+        }
+      },
+      "reacoes": {
+        "label": "PYRO.Efeitos.Cat.reacoes",
+        "alvos": {
+          "system.bloqueioBonus": "PYRO.Efeitos.Alvo.bloqueioBonus",
+          "system.esquivaBonus": "PYRO.Efeitos.Alvo.esquivaBonus",
+          "system.bloqueioMultResultado": "PYRO.Efeitos.Alvo.bloqueioResultado",
+          "system.esquivaMultResultado": "PYRO.Efeitos.Alvo.esquivaResultado"
+        }
+      },
+      "periciaBonus": {
+        "label": "PYRO.Efeitos.Cat.periciaBonus",
+        "alvos": "[função alvosDePericia]"
+      },
+      "periciaVantagem": {
+        "label": "PYRO.Efeitos.Cat.periciaVantagem",
+        "alvos": "[função alvosDePericia]"
+      },
+      "condicao": {
+        "label": "PYRO.Efeitos.Cat.condicao",
+        "alvos": {
+          "queimando": "PYRO.Condicoes.queimando",
+          "sangramento": "PYRO.Condicoes.sangramento",
+          "molhado": "PYRO.Condicoes.molhado",
+          "friagem": "PYRO.Condicoes.friagem",
+          "irritado": "PYRO.Condicoes.irritado",
+          "inseguro": "PYRO.Condicoes.inseguro",
+          "apavorado": "PYRO.Condicoes.apavorado",
+          "culpado": "PYRO.Condicoes.culpado",
+          "insensato": "PYRO.Condicoes.insensato",
+          "abatido": "PYRO.Condicoes.abatido",
+          "confuso": "PYRO.Condicoes.confuso",
+          "desmaiado": "PYRO.Condicoes.desmaiado",
+          "ensanguentado": "PYRO.Condicoes.ensanguentado",
+          "machucado": "PYRO.Condicoes.machucado",
+          "exausto": "PYRO.Condicoes.exausto",
+          "atordoado": "PYRO.Condicoes.atordoado",
+          "invisivel": "PYRO.Condicoes.invisivel",
+          "mirando": "PYRO.Condicoes.mirando",
+          "coberto": "PYRO.Condicoes.coberto"
+        }
+      },
+      "dano": {
+        "label": "PYRO.Efeitos.Cat.dano",
+        "alvos": {
+          "": "PYRO.Efeitos.DanoHerdado",
+          "impacto": "PYRO.Dano.impacto",
+          "cortante": "PYRO.Dano.cortante",
+          "perfurante": "PYRO.Dano.perfurante",
+          "calor": "PYRO.Dano.calor",
+          "frio": "PYRO.Dano.frio",
+          "energia": "PYRO.Dano.energia",
+          "mental": "PYRO.Dano.mentalTipo"
+        }
+      },
+      "multDano": {
+        "label": "PYRO.Efeitos.Cat.multDano",
+        "alvos": {
+          "": "PYRO.Efeitos.MultDanoTodos",
+          "impacto": "PYRO.Dano.impacto",
+          "cortante": "PYRO.Dano.cortante",
+          "perfurante": "PYRO.Dano.perfurante",
+          "calor": "PYRO.Dano.calor",
+          "frio": "PYRO.Dano.frio",
+          "energia": "PYRO.Dano.energia",
+          "mental": "PYRO.Dano.mentalTipo"
+        }
+      },
+      "alcance": {
+        "label": "PYRO.Efeitos.Cat.alcance",
+        "alvos": {}
+      },
+      "custo": {
+        "label": "PYRO.Efeitos.Cat.custo",
+        "alvos": "[função alvos]"
+      },
+      "movimento": {
+        "label": "PYRO.Efeitos.Cat.movimento",
+        "alvos": {
+          "system.velocidadeBonus": "PYRO.Efeitos.Alvo.velocidadeBonus",
+          "system.velocidadeMult": "PYRO.Efeitos.Alvo.velocidadeMult",
+          "system.deslocamentoAereo": "PYRO.Efeitos.Alvo.deslocamentoAereo",
+          "system.deslocamentoNatacao": "PYRO.Efeitos.Alvo.deslocamentoNatacao"
+        }
+      },
+      "luz": {
+        "label": "PYRO.Efeitos.Cat.luz",
+        "alvos": {
+          "system.luz.normal": "PYRO.Efeitos.Alvo.luzNormal",
+          "system.luz.penumbra": "PYRO.Efeitos.Alvo.luzPenumbra"
+        }
+      },
+      "economia": {
+        "label": "PYRO.Efeitos.Cat.economia",
+        "alvos": {
+          "system.acoesMax": "PYRO.Efeitos.Alvo.acoesMax",
+          "system.reacoesMax": "PYRO.Efeitos.Alvo.reacoesMax"
+        }
+      },
+      "inventario": {
+        "label": "Inventário",
+        "alvos": {
+          "system.inventario.pontos.cabeca": "PYRO.Partes.cabeca",
+          "system.inventario.pontos.peitoral": "PYRO.Partes.peitoral",
+          "system.inventario.pontos.costas": "PYRO.Partes.costas",
+          "system.inventario.pontos.cintura": "PYRO.Partes.cintura",
+          "system.inventario.pontos.pescoco": "PYRO.Partes.pescoco",
+          "system.inventario.pontos.aneis": "PYRO.Partes.aneis",
+          "system.inventario.pontos.maos": "PYRO.Partes.maos",
+          "system.inventario.pontos.pes": "PYRO.Partes.pes",
+          "system.inventario.linhas": "Inventário pessoal — linhas",
+          "system.inventario.colunas": "Inventário pessoal — colunas",
+          "system.inventario.maosDireitas": "Mãos direitas — ajuste de quantidade",
+          "system.inventario.maosEsquerdas": "Mãos esquerdas — ajuste de quantidade",
+          "system.maos": "Mãos — quantidade total"
+        }
+      },
+      "outros": {
+        "label": "PYRO.Efeitos.Cat.outros",
+        "alvos": {
+          "system.det": "PYRO.DET",
+          "system.dinheiro": "PYRO.Dinheiro",
+          "system.tamanhoMod": "PYRO.Efeitos.Alvos.tamanhoMod",
+          "system.tamanho": "PYRO.Efeitos.Alvos.tamanho",
+          "system.alcanceBonus": "PYRO.Efeitos.Alvos.alcanceBonus"
+        }
+      }
+    },
+    "modosEfeito": {
+      "add": "PYRO.Efeitos.Modo.somar",
+      "multiply": "PYRO.Efeitos.Modo.multiplicar",
+      "override": "PYRO.Efeitos.Modo.substituir",
+      "upgrade": "PYRO.Efeitos.Modo.minimo",
+      "downgrade": "PYRO.Efeitos.Modo.maximo"
+    },
+    "NOME_PERICIA_SOBRECARGA": "sobrecarga",
+    "NOME_PERICIA_MIRA": "mirar",
+    "NOME_PERICIA_FURTIVIDADE": "furtividade",
+    "NOME_PERICIA_ENSINO": "ensino",
+    "aprendizado": {
+      "areas": {
+        "geral": {
+          "label": "PYRO.Aprendizado.Areas.geral",
+          "penalidade": 0
+        },
+        "arte": {
+          "label": "PYRO.Aprendizado.Areas.arte",
+          "penalidade": 2
+        },
+        "medicina": {
+          "label": "PYRO.Aprendizado.Areas.medicina",
+          "penalidade": 4
+        },
+        "magia": {
+          "label": "PYRO.Aprendizado.Areas.magia",
+          "penalidade": 6
+        }
+      },
+      "dificuldades": {
+        "rotineira": {
+          "label": "PYRO.Rolagem.rotineira",
+          "penalidade": 0
+        },
+        "dificil": {
+          "label": "PYRO.Rolagem.dificil",
+          "penalidade": 4
+        },
+        "muitoDificil": {
+          "label": "PYRO.Rolagem.muitoDificil",
+          "penalidade": 6
+        }
+      }
+    },
+    "modosDeCusto": {
+      "add": "PYRO.Efeitos.Modo.somar",
+      "multiply": "PYRO.Efeitos.Modo.multiplicar"
+    },
+    "modosDeAlcance": {
+      "add": "PYRO.Efeitos.Modo.somar",
+      "multiply": "PYRO.Efeitos.Modo.multiplicar"
+    },
+    "QUEDA_MINIMA": 2,
+    "guiaAcoes": [
+      "atacar",
+      "mirar",
+      "mover",
+      "sacarArma",
+      "tomarAr",
+      "salto",
+      "queda",
+      "agarrar",
+      "escalar",
+      "furtividade",
+      "bloquear",
+      "esquivar",
+      "cobertura",
+      "ajudar",
+      "foraDoTurno"
+    ],
+    "acoesDoGuia": {
+      "atacar": {
+        "acoes": 2,
+        "basica": "atacar"
+      },
+      "mirar": {
+        "acoes": 1,
+        "metodo": "mirar"
+      },
+      "mover": {
+        "acoes": 1,
+        "metodo": "mover"
+      },
+      "sacarArma": {
+        "acoes": 1
+      },
+      "tomarAr": {
+        "acoes": 1,
+        "metodo": "tomarAr"
+      },
+      "salto": {
+        "acoes": 3,
+        "estamina": 15
+      },
+      "queda": {
+        "acoes": 0,
+        "metodo": "sofrerQueda"
+      },
+      "agarrar": {
+        "acoes": 3,
+        "estamina": 10
+      },
+      "escalar": {
+        "acoes": 3,
+        "estamina": 20
+      },
+      "bloquear": {
+        "acoes": 1,
+        "tipo": "reacao",
+        "basica": "bloquear"
+      },
+      "esquivar": {
+        "acoes": 1,
+        "tipo": "reacao",
+        "basica": "esquivar"
+      },
+      "cobertura": {
+        "acoes": 1,
+        "tipo": "reacao",
+        "metodo": "tomarCobertura"
+      },
+      "ajudar": {
+        "acoes": 1,
+        "tipo": "reacao"
+      }
+    }
+  },
+  "razaoVida": {
+    "[\"minusculo\",\"medio\",1]": 2.4,
+    "[\"minusculo\",\"medio\",3]": 1.5384615384615385,
+    "[\"minusculo\",\"gigante\",1]": 7.2,
+    "[\"minusculo\",\"gigante\",3]": 3.3846153846153846,
+    "[\"minusculo\",\"colossal\",1]": 26.4,
+    "[\"minusculo\",\"colossal\",3]": 10.76923076923077,
+    "[\"pequenino\",\"medio\",1]": 2,
+    "[\"pequenino\",\"medio\",3]": 1.4285714285714286,
+    "[\"pequenino\",\"gigante\",1]": 6,
+    "[\"pequenino\",\"gigante\",3]": 3.142857142857143,
+    "[\"pequenino\",\"colossal\",1]": 22,
+    "[\"pequenino\",\"colossal\",3]": 10,
+    "[\"pequeno\",\"medio\",1]": 1.5,
+    "[\"pequeno\",\"medio\",3]": 1.25,
+    "[\"pequeno\",\"gigante\",1]": 4.5,
+    "[\"pequeno\",\"gigante\",3]": 2.75,
+    "[\"pequeno\",\"colossal\",1]": 16.5,
+    "[\"pequeno\",\"colossal\",3]": 8.75,
+    "[\"medio\",\"medio\",1]": 1,
+    "[\"medio\",\"medio\",3]": 1,
+    "[\"medio\",\"gigante\",1]": 3,
+    "[\"medio\",\"gigante\",3]": 2.2,
+    "[\"medio\",\"colossal\",1]": 11,
+    "[\"medio\",\"colossal\",3]": 7,
+    "[\"grande\",\"medio\",1]": 0.6,
+    "[\"grande\",\"medio\",3]": 0.7142857142857143,
+    "[\"grande\",\"gigante\",1]": 1.8,
+    "[\"grande\",\"gigante\",3]": 1.5714285714285714,
+    "[\"grande\",\"colossal\",1]": 6.6,
+    "[\"grande\",\"colossal\",3]": 5,
+    "[\"gigante\",\"medio\",1]": 0.3333333333333333,
+    "[\"gigante\",\"medio\",3]": 0.45454545454545453,
+    "[\"gigante\",\"gigante\",1]": 1,
+    "[\"gigante\",\"gigante\",3]": 1,
+    "[\"gigante\",\"colossal\",1]": 3.6666666666666665,
+    "[\"gigante\",\"colossal\",3]": 3.1818181818181817,
+    "[\"massivo\",\"medio\",1]": 0.17647058823529413,
+    "[\"massivo\",\"medio\",3]": 0.2631578947368421,
+    "[\"massivo\",\"gigante\",1]": 0.5294117647058824,
+    "[\"massivo\",\"gigante\",3]": 0.5789473684210527,
+    "[\"massivo\",\"colossal\",1]": 1.9411764705882353,
+    "[\"massivo\",\"colossal\",3]": 1.8421052631578947,
+    "[\"colossal\",\"medio\",1]": 0.09090909090909091,
+    "[\"colossal\",\"medio\",3]": 0.14285714285714285,
+    "[\"colossal\",\"gigante\",1]": 0.2727272727272727,
+    "[\"colossal\",\"gigante\",3]": 0.3142857142857143,
+    "[\"colossal\",\"colossal\",1]": 1,
+    "[\"colossal\",\"colossal\",3]": 1
+  },
+  "recursosDeGasto": [
+    "estamina",
+    "mana",
+    "energia",
+    "vontade",
+    "energiaNatural"
+  ],
+  "recursosDrenaveis": {
+    "mana": "PYRO.Recursos.mana",
+    "estamina": "PYRO.Recursos.estamina",
+    "energia": "PYRO.Recursos.energia",
+    "energiaNatural": "PYRO.Recursos.energiaNatural"
+  },
+  "regraAtiva": {
+    "[\"despertar\"]": false,
+    "[\"det0\"]": false,
+    "[\"inexistente\"]": false
+  },
+  "requisitoCumprido": {
+    "[{\"rotineiras\":0,\"dificeis\":0,\"muitoDificeis\":0}]": false,
+    "[{\"rotineiras\":50,\"dificeis\":0,\"muitoDificeis\":0}]": false,
+    "[{\"rotineiras\":0,\"dificeis\":50,\"muitoDificeis\":50}]": false
+  },
+  "requisitoDoNivel.magiaTecnica": {
+    "[1]": {
+      "rr": 1,
+      "rd": 1,
+      "rmd": 1,
+      "modo": "ou"
+    },
+    "[2]": {
+      "rr": 2,
+      "rd": 1,
+      "rmd": 1,
+      "modo": "ou"
+    },
+    "[5]": {
+      "rr": 5,
+      "rd": 2,
+      "rmd": 1,
+      "modo": "ou"
+    },
+    "[10]": {
+      "rr": 0,
+      "rd": 5,
+      "rmd": 3,
+      "modo": "e"
+    },
+    "[15]": {
+      "rr": 0,
+      "rd": 7,
+      "rmd": 4,
+      "modo": "e"
+    },
+    "[16]": {
+      "rr": 0,
+      "rd": 8,
+      "rmd": 4,
+      "modo": "e"
+    }
+  },
+  "requisitoDoNivel.pericia": {
+    "[1]": {
+      "rr": 1,
+      "rd": 1,
+      "rmd": 1,
+      "modo": "ou"
+    },
+    "[2]": {
+      "rr": 2,
+      "rd": 1,
+      "rmd": 1,
+      "modo": "ou"
+    },
+    "[5]": {
+      "rr": 5,
+      "rd": 2,
+      "rmd": 1,
+      "modo": "ou"
+    },
+    "[10]": {
+      "rr": 0,
+      "rd": 5,
+      "rmd": 3,
+      "modo": "e"
+    },
+    "[15]": {
+      "rr": 0,
+      "rd": 7,
+      "rmd": 4,
+      "modo": "e"
+    },
+    "[16]": {
+      "rr": 0,
+      "rd": 8,
+      "rmd": 4,
+      "modo": "e"
+    }
+  },
+  "resolverValorEfeito": {
+    "[\"@intencao\",{\"intencao\":3}]": "3",
+    "[\"@intencao * 2\",{\"intencao\":3}]": "6",
+    "[\"5\",{}]": "5",
+    "[\"@nada\",{}]": "0",
+    "[\"2d6\",{}]": "2d6"
+  },
+  "rotuloDaClasse": {
+    "[\"rotineira\"]": "Rotineira",
+    "[\"dificil\"]": "Difícil",
+    "[\"muitoDificil\"]": "Muito difícil",
+    "[null]": "",
+    "[\"x\"]": ""
+  },
+  "tamanhoExatoNaFaixa": {
+    "[\"minusculo\",0]": 0,
+    "[\"minusculo\",8]": 0,
+    "[\"minusculo\",12]": 0,
+    "[\"minusculo\",16]": 0,
+    "[\"minusculo\",24]": 0,
+    "[\"pequenino\",0]": 0,
+    "[\"pequenino\",8]": 0,
+    "[\"pequenino\",12]": 0,
+    "[\"pequenino\",16]": 0,
+    "[\"pequenino\",24]": 0,
+    "[\"pequeno\",0]": 0,
+    "[\"pequeno\",8]": 0,
+    "[\"pequeno\",12]": 0,
+    "[\"pequeno\",16]": 0,
+    "[\"pequeno\",24]": 0,
+    "[\"medio\",0]": 0,
+    "[\"medio\",8]": 0,
+    "[\"medio\",12]": 0,
+    "[\"medio\",16]": 0,
+    "[\"medio\",24]": 0,
+    "[\"grande\",0]": 2,
+    "[\"grande\",8]": 3,
+    "[\"grande\",12]": 3,
+    "[\"grande\",16]": 3,
+    "[\"grande\",24]": 3,
+    "[\"gigante\",0]": 4,
+    "[\"gigante\",8]": 7,
+    "[\"gigante\",12]": 7,
+    "[\"gigante\",16]": 7,
+    "[\"gigante\",24]": 7,
+    "[\"massivo\",0]": 8,
+    "[\"massivo\",8]": 8,
+    "[\"massivo\",12]": 12,
+    "[\"massivo\",16]": 15,
+    "[\"massivo\",24]": 15,
+    "[\"colossal\",0]": 16,
+    "[\"colossal\",8]": 16,
+    "[\"colossal\",12]": 16,
+    "[\"colossal\",16]": 16,
+    "[\"colossal\",24]": 24
+  },
+  "tamanhoNaFaixa": {
+    "[\"humano\",\"minusculo\"]": "pequeno",
+    "[\"humano\",\"medio\"]": "medio",
+    "[\"humano\",\"colossal\"]": "medio",
+    "[\"elfo\",\"minusculo\"]": "medio",
+    "[\"elfo\",\"medio\"]": "medio",
+    "[\"elfo\",\"colossal\"]": "medio",
+    "[\"demiHumano\",\"minusculo\"]": "pequeno",
+    "[\"demiHumano\",\"medio\"]": "medio",
+    "[\"demiHumano\",\"colossal\"]": "grande"
+  },
+  "textoDeAlcance": {
+    "[{\"menor\":1,\"maximo\":0}]": "1m",
+    "[{\"menor\":6,\"maximo\":30}]": "6/30m",
+    "[{\"menor\":0,\"maximo\":0}]": "0m"
+  },
+  "trocarDegraus": {
+    "[\"[NVL5:+1]\",0]": "[NVL5:+1]",
+    "[\"[NVL5:+1]\",5]": "[NVL5:+1]",
+    "[\"[NVL5:+1]\",10]": "[NVL5:+1]",
+    "[\"2d6 [NVL5:+1d6] [NVL10:+2d6]\",0]": "2d6 [NVL5:+1d6] [NVL10:+2d6]",
+    "[\"2d6 [NVL5:+1d6] [NVL10:+2d6]\",5]": "2d6 [NVL5:+1d6] [NVL10:+2d6]",
+    "[\"2d6 [NVL5:+1d6] [NVL10:+2d6]\",10]": "2d6 [NVL5:+1d6] [NVL10:+2d6]",
+    "[\"sem degrau\",0]": "sem degrau",
+    "[\"sem degrau\",5]": "sem degrau",
+    "[\"sem degrau\",10]": "sem degrau",
+    "[\"\",0]": "",
+    "[\"\",5]": "",
+    "[\"\",10]": ""
+  },
+  "trocarVariaveis": {
+    "[\"@intencao + 1\",{\"intencao\":3}]": {
+      "trocado": "3 + 1",
+      "faltando": [],
+      "noUso": []
+    },
+    "[\"@alcance / 2\",{\"alcance\":9}]": {
+      "trocado": "9 / 2",
+      "faltando": [],
+      "noUso": []
+    },
+    "[\"@nada\",{}]": {
+      "trocado": "@nada",
+      "faltando": [
+        "nada"
+      ],
+      "noUso": []
+    },
+    "[\"2 * @dano\",{\"dano\":4},[\"dano\"]]": {
+      "trocado": "2 * 4",
+      "faltando": [],
+      "noUso": []
+    },
+    "[\"sem variável\",{\"x\":1}]": {
+      "trocado": "sem variável",
+      "faltando": [],
+      "noUso": []
+    }
+  },
+  "turnosDe": {
+    "[0,null]": 0,
+    "[0,\"turnos\"]": 0,
+    "[0,\"segundos\"]": 0,
+    "[0,\"rodadas\"]": 0,
+    "[1,null]": 1,
+    "[1,\"turnos\"]": 1,
+    "[1,\"segundos\"]": 1,
+    "[1,\"rodadas\"]": 0,
+    "[3,null]": 3,
+    "[3,\"turnos\"]": 3,
+    "[3,\"segundos\"]": 1,
+    "[3,\"rodadas\"]": 0,
+    "[10,null]": 10,
+    "[10,\"turnos\"]": 10,
+    "[10,\"segundos\"]": 2,
+    "[10,\"rodadas\"]": 0
+  },
+  "turnosDeSegundos": {
+    "[0]": 1,
+    "[6]": 1,
+    "[7]": 1,
+    "[60]": 10,
+    "[600]": 100,
+    "[3600]": 600
+  },
+  "valorInteiroDaMudanca": {
+    "[\"add\",10,3]": null,
+    "[\"add\",10,-4]": null,
+    "[\"add\",7,0.5]": 7,
+    "[\"add\",0,\"2\"]": null,
+    "[\"multiply\",10,3]": null,
+    "[\"multiply\",10,-4]": null,
+    "[\"multiply\",7,0.5]": 3,
+    "[\"multiply\",0,\"2\"]": null,
+    "[\"override\",10,3]": null,
+    "[\"override\",10,-4]": null,
+    "[\"override\",7,0.5]": 0,
+    "[\"override\",0,\"2\"]": null,
+    "[\"upgrade\",10,3]": null,
+    "[\"upgrade\",10,-4]": null,
+    "[\"upgrade\",7,0.5]": null,
+    "[\"upgrade\",0,\"2\"]": null,
+    "[\"downgrade\",10,3]": null,
+    "[\"downgrade\",10,-4]": null,
+    "[\"downgrade\",7,0.5]": 0,
+    "[\"downgrade\",0,\"2\"]": null,
+    "[\"subtract\",10,3]": null,
+    "[\"subtract\",10,-4]": null,
+    "[\"subtract\",7,0.5]": 6,
+    "[\"subtract\",0,\"2\"]": null,
+    "[\"custom\",10,3]": null,
+    "[\"custom\",10,-4]": null,
+    "[\"custom\",7,0.5]": null,
+    "[\"custom\",0,\"2\"]": null
+  },
+  "vidaPorVigTamanho": {
+    "[\"minusculo\",0]": 0.25,
+    "[\"minusculo\",8]": 0.25,
+    "[\"minusculo\",12]": 0.25,
+    "[\"minusculo\",16]": 0.25,
+    "[\"minusculo\",24]": 0.25,
+    "[\"pequenino\",0]": 0.5,
+    "[\"pequenino\",8]": 0.5,
+    "[\"pequenino\",12]": 0.5,
+    "[\"pequenino\",16]": 0.5,
+    "[\"pequenino\",24]": 0.5,
+    "[\"pequeno\",0]": 1,
+    "[\"pequeno\",8]": 1,
+    "[\"pequeno\",12]": 1,
+    "[\"pequeno\",16]": 1,
+    "[\"pequeno\",24]": 1,
+    "[\"medio\",0]": 2,
+    "[\"medio\",8]": 2,
+    "[\"medio\",12]": 2,
+    "[\"medio\",16]": 2,
+    "[\"medio\",24]": 2,
+    "[\"grande\",0]": 4,
+    "[\"grande\",8]": 6,
+    "[\"grande\",12]": 6,
+    "[\"grande\",16]": 6,
+    "[\"grande\",24]": 6,
+    "[\"gigante\",0]": 8,
+    "[\"gigante\",8]": 14,
+    "[\"gigante\",12]": 14,
+    "[\"gigante\",16]": 14,
+    "[\"gigante\",24]": 14,
+    "[\"massivo\",0]": 16,
+    "[\"massivo\",8]": 16,
+    "[\"massivo\",12]": 24,
+    "[\"massivo\",16]": 30,
+    "[\"massivo\",24]": 30,
+    "[\"colossal\",0]": 32,
+    "[\"colossal\",8]": 32,
+    "[\"colossal\",12]": 32,
+    "[\"colossal\",16]": 32,
+    "[\"colossal\",24]": 48
+  }
+}

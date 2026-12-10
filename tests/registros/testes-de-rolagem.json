@@ -1,0 +1,1007 @@
+{
+  "aplicarCura": {
+    "retorno": "Herói: +7 PV (agora 17)",
+    "janelas": [],
+    "mensagens": [],
+    "ficha": {
+      "vontade": 0,
+      "pv": 17,
+      "estamina": 32,
+      "exaustao": []
+    }
+  },
+  "aplicarDano": {
+    "retorno": "Herói: -13 PV (agora 27) (Cortante 9 + Calor 4)",
+    "janelas": [],
+    "mensagens": [],
+    "ficha": {
+      "vontade": 6,
+      "pv": 27,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "aplicarDano.cheio.dobro": {
+    "retorno": "Herói: -10 PV (agora 30) (Impacto 10)",
+    "janelas": [],
+    "mensagens": [],
+    "ficha": {
+      "vontade": 6,
+      "pv": 30,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "aplicarDano.mental": {
+    "retorno": "Herói: -6 de Mana (Mental 6)",
+    "janelas": [],
+    "mensagens": [],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "aplicarEstamina": {
+    "retorno": "Herói: 9 de estamina",
+    "janelas": [],
+    "mensagens": [],
+    "ficha": {
+      "vontade": 0,
+      "pv": 56,
+      "estamina": 19,
+      "exaustao": []
+    }
+  },
+  "atributo.cancelado": {
+    "retorno": "$undefined",
+    "janelas": [
+      {
+        "titulo": "Teste de FOR",
+        "conteudo": "<div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" placeholder=\"—\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "atributo.comND.falha": {
+    "retorno": "[objeto]",
+    "janelas": [
+      {
+        "titulo": "Teste de DES",
+        "conteudo": "<div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" placeholder=\"—\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de DES (ND 30)",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d8\">3</div><p class=\"pyro-resultado falha\"> Falha</p><div class=\"pyro-classe-rolagem classe-muitoDificil\"> <span class=\"pyro-classe-rotulo\">Muito difícil</span> </div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "3d8",
+            "total": 3
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "muitoDificil",
+            "usoDe": null
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "atributo.comND.sucesso": {
+    "retorno": "[objeto]",
+    "janelas": [
+      {
+        "titulo": "Teste de FOR",
+        "conteudo": "<div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" placeholder=\"—\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de FOR (ND 12)",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"4d6 + 2\">26</div><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> </div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "4d6 + 2",
+            "total": 26
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "rotineira",
+            "usoDe": null
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "atributo.exausto": {
+    "retorno": "[objeto]",
+    "janelas": [
+      {
+        "titulo": "Teste de FOR",
+        "conteudo": "<p class=\"hint\">Exaustão 3: -3 no resultado de todos os testes.</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" placeholder=\"—\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de FOR (ND 10)",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"4d6 - 3\">21</div><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> </div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "4d6 - 3",
+            "total": 21
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "rotineira",
+            "usoDe": null
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": [
+        {
+          "nome": "Exaustão",
+          "statuses": [
+            "exausto"
+          ]
+        }
+      ]
+    }
+  },
+  "atributo.poolZerada": {
+    "retorno": "[objeto]",
+    "janelas": [
+      {
+        "titulo": "Teste de VIG",
+        "conteudo": "<div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" placeholder=\"—\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de VIG (ND 10)",
+        "content": "<p class=\"pyro-falha-auto\">Falha automática: atributo 1 ou pool sem dados.</p>",
+        "rolls": [],
+        "flags": null
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "atributo.rapido": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "Teste de FOR",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"4d6\">24</div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "4d6",
+            "total": 24
+          }
+        ],
+        "flags": null
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "atributo.vontade": {
+    "retorno": "[objeto]",
+    "janelas": [
+      {
+        "titulo": "Teste de SAB",
+        "conteudo": "<div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" placeholder=\"—\"></div> <p class=\"hint\">Força de Vontade: 9 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de SAB (ND 15)",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"8d8\">64</div><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-classe-rolagem classe-dificil\"> <span class=\"pyro-classe-rotulo\">Difícil</span> </div><p class=\"pyro-vontade-gasta\"><i class=\"fa-solid fa-fire-flame-curved\"></i> Gastou 7 de Força de Vontade — Benefício +2 vantagem(ns) · Inspiração Divina: atributo dobrado</p><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "8d8",
+            "total": 64
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "dificil",
+            "usoDe": null
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 2,
+      "pv": 56,
+      "estamina": 32,
+      "exaustao": []
+    }
+  },
+  "bloqueio.semDano": {
+    "retorno": "$undefined",
+    "janelas": [
+      {
+        "titulo": "Bloquear",
+        "conteudo": "<p class=\"hint\">Dados base: 3d4</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <fieldset class=\"pyro-dano-recebido\"> <legend>Dano <button type=\"button\" class=\"icone\" data-pyro-adicionar-dano title=\"Adicionar outro tipo de dano\"> <i class=\"fa-solid fa-plus\"></i></button> </legend> <div class=\"pyro-dano-recebido-linhas\"><div class=\"pyro-dano-recebido-linha\"> <input type=\"text\" name=\"danoRecebido.0.valor\" placeholder=\"0\" inputmode=\"decimal\" /> <select name=\"danoRecebido.0.tipo\"><option value=\"\" selected>Sem tipo</option><option value=\"impacto\">Impacto</option><option value=\"cortante\">Cortante</option><option value=\"perfurante\">Perfurante</option><option value=\"calor\">Calor</option><option value=\"frio\">Frio</option><option value=\"energia\">Energia</option></select> <button type=\"button\" class=\"icone\" data-pyro-remover-dano title=\"Excluir\"> <i class=\"fa-solid fa-xmark\"></i></button> </div></div> <p class=\"pyro-dano-aviso\" hidden>Informe o dano para esquivar ou bloquear.</p> </fieldset> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div>"
+      }
+    ],
+    "mensagens": [],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "bloqueio.vantagem": {
+    "retorno": "[objeto]",
+    "janelas": [
+      {
+        "titulo": "Bloquear",
+        "conteudo": "<p class=\"hint\">Dados base: 3d4</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <fieldset class=\"pyro-dano-recebido\"> <legend>Dano <button type=\"button\" class=\"icone\" data-pyro-adicionar-dano title=\"Adicionar outro tipo de dano\"> <i class=\"fa-solid fa-plus\"></i></button> </legend> <div class=\"pyro-dano-recebido-linhas\"><div class=\"pyro-dano-recebido-linha\"> <input type=\"text\" name=\"danoRecebido.0.valor\" placeholder=\"0\" inputmode=\"decimal\" /> <select name=\"danoRecebido.0.tipo\"><option value=\"\" selected>Sem tipo</option><option value=\"impacto\">Impacto</option><option value=\"cortante\">Cortante</option><option value=\"perfurante\">Perfurante</option><option value=\"calor\">Calor</option><option value=\"frio\">Frio</option><option value=\"energia\">Energia</option></select> <button type=\"button\" class=\"icone\" data-pyro-remover-dano title=\"Excluir\"> <i class=\"fa-solid fa-xmark\"></i></button> </div></div> <p class=\"pyro-dano-aviso\" hidden>Informe o dano para esquivar ou bloquear.</p> </fieldset> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Bloquear (reduz o dano) (ND 9) · 1 reação",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"5d4\">20</div><p class=\"pyro-nota pyro-conta-dano\">Impacto 9 · ND 9</p><p class=\"pyro-resultado sucesso\"> Sucesso</p><p class=\"pyro-dano-restante segurou\">Bloqueou todo o dano.</p><p class=\"pyro-vontade-gasta\"><i class=\"fa-solid fa-fire-flame-curved\"></i> Gastou 1 de Força de Vontade — Benefício +1 vantagem(ns)</p><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "5d4",
+            "total": 20
+          }
+        ],
+        "flags": null
+      }
+    ],
+    "ficha": {
+      "vontade": 5,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "esquiva.doisTipos": {
+    "retorno": "[objeto]",
+    "janelas": [
+      {
+        "titulo": "Esquivar",
+        "conteudo": "<p class=\"hint\">Dados base: 3d12</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <fieldset class=\"pyro-dano-recebido\"> <legend>Dano <button type=\"button\" class=\"icone\" data-pyro-adicionar-dano title=\"Adicionar outro tipo de dano\"> <i class=\"fa-solid fa-plus\"></i></button> </legend> <div class=\"pyro-dano-recebido-linhas\"><div class=\"pyro-dano-recebido-linha\"> <input type=\"text\" name=\"danoRecebido.0.valor\" placeholder=\"0\" inputmode=\"decimal\" /> <select name=\"danoRecebido.0.tipo\"><option value=\"\" selected>Sem tipo</option><option value=\"impacto\">Impacto</option><option value=\"cortante\">Cortante</option><option value=\"perfurante\">Perfurante</option><option value=\"calor\">Calor</option><option value=\"frio\">Frio</option><option value=\"energia\">Energia</option></select> <button type=\"button\" class=\"icone\" data-pyro-remover-dano title=\"Excluir\"> <i class=\"fa-solid fa-xmark\"></i></button> </div></div> <p class=\"pyro-dano-aviso\" hidden>Informe o dano para esquivar ou bloquear.</p> </fieldset> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Esquivar (2d12 + bônus) (ND 13) · 1 reação",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d12\">36</div><p class=\"pyro-nota pyro-conta-dano\">Cortante 8 · Calor 5 · ND 13</p><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "3d12",
+            "total": 36
+          }
+        ],
+        "flags": null
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "esquiva.falha": {
+    "retorno": "[objeto]",
+    "janelas": [
+      {
+        "titulo": "Esquivar",
+        "conteudo": "<p class=\"hint\">Dados base: 3d12</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <fieldset class=\"pyro-dano-recebido\"> <legend>Dano <button type=\"button\" class=\"icone\" data-pyro-adicionar-dano title=\"Adicionar outro tipo de dano\"> <i class=\"fa-solid fa-plus\"></i></button> </legend> <div class=\"pyro-dano-recebido-linhas\"><div class=\"pyro-dano-recebido-linha\"> <input type=\"text\" name=\"danoRecebido.0.valor\" placeholder=\"0\" inputmode=\"decimal\" /> <select name=\"danoRecebido.0.tipo\"><option value=\"\" selected>Sem tipo</option><option value=\"impacto\">Impacto</option><option value=\"cortante\">Cortante</option><option value=\"perfurante\">Perfurante</option><option value=\"calor\">Calor</option><option value=\"frio\">Frio</option><option value=\"energia\">Energia</option></select> <button type=\"button\" class=\"icone\" data-pyro-remover-dano title=\"Excluir\"> <i class=\"fa-solid fa-xmark\"></i></button> </div></div> <p class=\"pyro-dano-aviso\" hidden>Informe o dano para esquivar ou bloquear.</p> </fieldset> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Esquivar (2d12 + bônus) (ND 30) · 1 reação",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d12\">3</div><p class=\"pyro-nota pyro-conta-dano\">Cortante 30 · ND 30</p><p class=\"pyro-resultado falha\"> Falha</p><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "3d12",
+            "total": 3
+          }
+        ],
+        "flags": null
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "esquiva.sucesso": {
+    "retorno": "[objeto]",
+    "janelas": [
+      {
+        "titulo": "Esquivar",
+        "conteudo": "<p class=\"hint\">Dados base: 3d12</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <fieldset class=\"pyro-dano-recebido\"> <legend>Dano <button type=\"button\" class=\"icone\" data-pyro-adicionar-dano title=\"Adicionar outro tipo de dano\"> <i class=\"fa-solid fa-plus\"></i></button> </legend> <div class=\"pyro-dano-recebido-linhas\"><div class=\"pyro-dano-recebido-linha\"> <input type=\"text\" name=\"danoRecebido.0.valor\" placeholder=\"0\" inputmode=\"decimal\" /> <select name=\"danoRecebido.0.tipo\"><option value=\"\" selected>Sem tipo</option><option value=\"impacto\">Impacto</option><option value=\"cortante\">Cortante</option><option value=\"perfurante\">Perfurante</option><option value=\"calor\">Calor</option><option value=\"frio\">Frio</option><option value=\"energia\">Energia</option></select> <button type=\"button\" class=\"icone\" data-pyro-remover-dano title=\"Excluir\"> <i class=\"fa-solid fa-xmark\"></i></button> </div></div> <p class=\"pyro-dano-aviso\" hidden>Informe o dano para esquivar ou bloquear.</p> </fieldset> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Esquivar (2d12 + bônus) (ND 12) · 1 reação",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d12\">36</div><p class=\"pyro-nota pyro-conta-dano\">Cortante 12 · ND 12</p><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "3d12",
+            "total": 36
+          }
+        ],
+        "flags": null
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "mira.longe.erra": {
+    "retorno": true,
+    "janelas": [
+      {
+        "titulo": "Teste de mira",
+        "conteudo": "<p class=\"hint\">Alvo marcado a 40m - ND sugerido igual à distância. Além do alcance menor: +1 desvantagem. (já aplicado)</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" value=\"40\" min=\"0\"></div> <div class=\"form-group\"><label>Distância até o alvo (m)</label> <input type=\"number\" name=\"distancia\" value=\"40\" min=\"0\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de mira",
+        "content": "<div class=\"pyro-chat pyro-teste\"> <div class=\"pyro-mira falha\"><p>Mira a 40m (ND 40 → 70, sem treino) — <strong><i class=\"fa-solid fa-xmark\"></i> Errou o alvo</strong></p><div class=\"dice-roll\" data-formula=\"2d8\">2</div><div class=\"pyro-desvio\"> <p>O tiro foi para 0 graus, a 34m do alvo.</p> <div class=\"dice-roll\" data-formula=\"1d12\">1</div> <p class=\"pyro-nota\">Conte em sentido horário a partir de além do alvo: 1 é atrás dele, 7 à frente. O que estiver no ponto vira o novo alvo.</p> </div><div class=\"pyro-classe-rolagem classe-muitoDificil\"> <span class=\"pyro-classe-rotulo\">Muito difícil</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000002\" data-classe=\"muitoDificil\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div></div> </div>",
+        "rolls": [
+          {
+            "formula": "2d8",
+            "total": 2
+          },
+          {
+            "formula": "1d12",
+            "total": 1
+          }
+        ],
+        "flags": null
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "mira.pericia": {
+    "retorno": true,
+    "janelas": [
+      {
+        "titulo": "Teste de mira",
+        "conteudo": "<p class=\"hint\">Alvo marcado a 12m - ND sugerido igual à distância. Sem um ataque por trás, o alcance não ajusta nada: use os campos abaixo se a mesa conceder vantagem ou desvantagem. Nível 5: +5 e +1 vantagem(ns) já incluídos.</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" value=\"12\" min=\"0\"></div> <div class=\"form-group\"><label>Distância até o alvo (m)</label> <input type=\"number\" name=\"distancia\" value=\"12\" min=\"0\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de mira",
+        "content": "<div class=\"pyro-chat pyro-teste\"> <div class=\"pyro-mira sucesso\"><p>Mira a 12m (ND 12) — <strong><i class=\"fa-solid fa-check\"></i> Acertou</strong></p><div class=\"dice-roll\" data-formula=\"4d8 + 5\">37</div><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000002\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div></div> </div>",
+        "rolls": [
+          {
+            "formula": "4d8 + 5",
+            "total": 37
+          }
+        ],
+        "flags": null
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "mira.perto": {
+    "retorno": true,
+    "janelas": [
+      {
+        "titulo": "Teste de mira",
+        "conteudo": "<p class=\"hint\">Alvo marcado a 6m - ND sugerido igual à distância. Dentro do alcance menor: +1 vantagem. (já aplicado)</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" value=\"6\" min=\"0\"></div> <div class=\"form-group\"><label>Distância até o alvo (m)</label> <input type=\"number\" name=\"distancia\" value=\"6\" min=\"0\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de mira",
+        "content": "<div class=\"pyro-chat pyro-teste\"> <div class=\"pyro-mira sucesso\"><p>Mira a 6m (ND 6) — <strong><i class=\"fa-solid fa-check\"></i> Acertou</strong></p><div class=\"dice-roll\" data-formula=\"4d8\">32</div><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000002\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div></div> </div>",
+        "rolls": [
+          {
+            "formula": "4d8",
+            "total": 32
+          }
+        ],
+        "flags": null
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "oposto.desempates": {
+    "maior": {
+      "vencedor": "a",
+      "criterio": "total"
+    },
+    "falhaPerde": {
+      "vencedor": "b",
+      "criterio": "total"
+    },
+    "jogadorVence": {
+      "vencedor": "a",
+      "criterio": "jogador"
+    },
+    "defensorVence": {
+      "vencedor": "b",
+      "criterio": "defensor"
+    },
+    "semDefensor": {
+      "vencedor": "a",
+      "criterio": "modificador"
+    },
+    "sorteio": {
+      "vencedor": null,
+      "criterio": "sorteio"
+    }
+  },
+  "oposto.lados": {
+    "a": {
+      "atributo": "for",
+      "valor": 14,
+      "opts": {
+        "bonus": 1,
+        "vantagem": 0,
+        "desvantagem": 0
+      },
+      "pool": {
+        "dados": [
+          {
+            "n": 4,
+            "faces": 6
+          }
+        ],
+        "bonus": 1
+      },
+      "modificador": 1,
+      "det": 2,
+      "jogador": false,
+      "pericia": null
+    },
+    "b": {
+      "atributo": "for",
+      "valor": 12,
+      "opts": {
+        "bonus": 0,
+        "vantagem": 1,
+        "desvantagem": 0
+      },
+      "pool": {
+        "dados": [
+          {
+            "n": 3,
+            "faces": 12
+          }
+        ],
+        "bonus": 0
+      },
+      "modificador": 0,
+      "det": 3,
+      "jogador": false,
+      "pericia": null
+    }
+  },
+  "oposto.resultado": {
+    "totais": [
+      25,
+      6
+    ],
+    "falhas": [
+      false,
+      false
+    ],
+    "vencedor": {
+      "vencedor": "a",
+      "criterio": "total"
+    },
+    "classes": [
+      "rotineira",
+      "dificil"
+    ]
+  },
+  "pericia.ajudar": {
+    "retorno": "[objeto]",
+    "janelas": [
+      {
+        "titulo": "Ajudar com Atletismo",
+        "conteudo": "<div class=\"form-group\"><label>Atributo</label> <select name=\"atributo\"><option value=\"for\" selected>FOR</option><option value=\"vig\">VIG</option></select></div> <p class=\"hint\">Nível 6: +6 e +1 vantagem(ns) já incluídos.</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" placeholder=\"—\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Ajuda com Atletismo (FOR) (ND 12)",
+        "content": "<div class=\"pyro-chat\"> <p class=\"pyro-ajuda\">O aliado recebe +2 vantagem(ns) no teste.</p> <div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000002\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div> </div>",
+        "rolls": [],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "rotineira",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000002"
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "pericia.contaSoSucesso.falha": {
+    "retorno": "[objeto]",
+    "janelas": [
+      {
+        "titulo": "Teste de Atletismo",
+        "conteudo": "<div class=\"form-group\"><label>Atributo</label> <select name=\"atributo\"><option value=\"for\" selected>FOR</option><option value=\"vig\">VIG</option></select></div> <p class=\"hint\">Nível 6: +6 e +1 vantagem(ns) já incluídos.</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" placeholder=\"—\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de Atletismo (FOR) (ND 25)",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"5d6x + 6\">11</div><p class=\"pyro-resultado falha\"> Falha</p><div class=\"pyro-classe-rolagem classe-dificil\"> <span class=\"pyro-classe-rotulo\">Difícil</span> </div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "5d6x + 6",
+            "total": 11
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "dificil",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000002"
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "pericia.ndPedido": {
+    "retorno": "[objeto]",
+    "janelas": [
+      {
+        "titulo": "Teste de Atletismo",
+        "conteudo": "<div class=\"form-group\"><label>Atributo</label> <select name=\"atributo\"><option value=\"for\" selected>FOR</option><option value=\"vig\">VIG</option></select></div> <p class=\"hint\">Nível 6: +6 e +1 vantagem(ns) já incluídos.</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" value=\"18\" min=\"0\" readonly></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de Atletismo (FOR) (ND 18)",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"5d6 + 6\">36</div><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000002\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "5d6 + 6",
+            "total": 36
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "rotineira",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000002"
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "pericia.semFerramentas": {
+    "retorno": "[objeto]",
+    "janelas": [
+      {
+        "titulo": "Teste de Atletismo",
+        "conteudo": "<div class=\"form-group\"><label>Atributo</label> <select name=\"atributo\"><option value=\"for\" selected>FOR</option><option value=\"vig\">VIG</option></select></div> <p class=\"hint\">Nível 6: +6 e +1 vantagem(ns) já incluídos.</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" placeholder=\"—\"></div> <div class=\"form-group\"><label>Sem as ferramentas</label> <input type=\"checkbox\" name=\"semFerramentas\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de Atletismo (FOR) (ND 14 → 18, sem ferramentas)",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"5d6 + 6\">36</div><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000002\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "5d6 + 6",
+            "total": 36
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "rotineira",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000002"
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "pericia.semTreino": {
+    "retorno": "[objeto]",
+    "janelas": [
+      {
+        "titulo": "Teste de Atletismo",
+        "conteudo": "<div class=\"form-group\"><label>Atributo</label> <select name=\"atributo\"><option value=\"for\" selected>FOR</option><option value=\"vig\">VIG</option></select></div> <p class=\"hint\">Perícia ainda não aprendida (nível 0): o ND acima de 10 dobra.</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" placeholder=\"—\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de Atletismo (FOR) (ND 14 → 18, sem treino)",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"4d6\">24</div><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000002\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "4d6",
+            "total": 24
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "rotineira",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000002"
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "pericia.treinada": {
+    "retorno": "[objeto]",
+    "janelas": [
+      {
+        "titulo": "Teste de Atletismo",
+        "conteudo": "<div class=\"form-group\"><label>Atributo</label> <select name=\"atributo\"><option value=\"for\" selected>FOR</option><option value=\"vig\">VIG</option></select></div> <p class=\"hint\">Nível 6: +6 e +1 vantagem(ns) já incluídos.</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" placeholder=\"—\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de Atletismo (VIG) (ND 15)",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d10 + 6\">36</div><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000002\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "3d10 + 6",
+            "total": 36
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "rotineira",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000002"
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "resistencia.atributo": {
+    "retorno": true,
+    "janelas": [
+      {
+        "titulo": "Resistir",
+        "conteudo": "<div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" value=\"14\" min=\"0\" readonly></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Resistência: SAB (ND 14)",
+        "content": "<div class=\"pyro-chat pyro-teste\"><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"dice-roll\" data-formula=\"2d12\">24</div><div class=\"pyro-classe-rolagem classe-dificil\"> <span class=\"pyro-classe-rotulo\">Difícil</span> </div></div>",
+        "rolls": [
+          {
+            "formula": "2d12",
+            "total": 24
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "dificil",
+            "usoDe": null
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "resistencia.escolha": {
+    "retorno": true,
+    "janelas": [
+      {
+        "titulo": "Resistir",
+        "conteudo": "<p class=\"hint\">Nível 4: +4 e +0 vantagem(ns) já incluídos.</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" value=\"14\" min=\"0\" readonly></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Resistência: Vontade de Ferro (SAB) (ND 14)",
+        "content": "<div class=\"pyro-chat pyro-teste\"><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"dice-roll\" data-formula=\"2d12 + 4\">28</div><p>resistiu</p><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000002\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div></div>",
+        "rolls": [
+          {
+            "formula": "2d12 + 4",
+            "total": 28
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "rotineira",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000002"
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "resistencia.falha": {
+    "retorno": false,
+    "janelas": [
+      {
+        "titulo": "Resistir",
+        "conteudo": "<div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" value=\"25\" min=\"0\" readonly></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Resistência: SAB (ND 25)",
+        "content": "<div class=\"pyro-chat pyro-teste\"><p class=\"pyro-resultado falha\"> Falha</p><div class=\"dice-roll\" data-formula=\"2d12\">2</div><p>falhou</p><div class=\"pyro-classe-rolagem classe-muitoDificil\"> <span class=\"pyro-classe-rotulo\">Muito difícil</span> </div></div>",
+        "rolls": [
+          {
+            "formula": "2d12",
+            "total": 2
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "muitoDificil",
+            "usoDe": null
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "resistencia.semDt": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "sobrecarga.cancelada": {
+    "retorno": false,
+    "janelas": [
+      {
+        "titulo": "Teste de Sobrecarga",
+        "conteudo": "<p class=\"hint\">Sem a perícia Sobrecarga: o ND dobra no que passar de 10.</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" value=\"12\" min=\"0\"></div> <div class=\"form-group\"><label>Exaustão ao falhar</label> <input type=\"number\" name=\"exaustao\" value=\"1\" min=\"0\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "sobrecarga.falha": {
+    "retorno": true,
+    "janelas": [
+      {
+        "titulo": "Teste de Sobrecarga",
+        "conteudo": "<p class=\"hint\">Sem a perícia Sobrecarga: o ND dobra no que passar de 10.<br>VIG 13 (+2 de um efeito do item).</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" value=\"20\" min=\"0\"></div> <div class=\"form-group\"><label>Exaustão ao falhar</label> <input type=\"number\" name=\"exaustao\" value=\"3\" min=\"0\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de Sobrecarga (VIG) (ND 20 → 30, sem treino)",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d8\">3</div><p class=\"pyro-resultado falha\"> Falha</p><p>+3 de Exaustão (total: 3).</p><div class=\"pyro-classe-rolagem classe-dificil\"> <span class=\"pyro-classe-rotulo\">Difícil</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000002\" data-classe=\"dificil\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "3d8",
+            "total": 3
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "dificil",
+            "usoDe": null
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": [
+        {
+          "nome": "Exaustão",
+          "statuses": [
+            "exausto"
+          ]
+        }
+      ]
+    }
+  },
+  "sobrecarga.pelaFicha": {
+    "retorno": true,
+    "janelas": [
+      {
+        "titulo": "Teste de Sobrecarga",
+        "conteudo": "<div class=\"form-group\"><label>Atributo</label> <select name=\"atributo\"><option value=\"for\">FOR</option><option value=\"vig\" selected>VIG</option><option value=\"des\">DES</option><option value=\"agi\">AGI</option><option value=\"int\">INT</option><option value=\"sab\">SAB</option><option value=\"pre\">PRE</option></select></div> <p class=\"hint\">Sem a perícia Sobrecarga: o ND dobra no que passar de 10.</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" placeholder=\"—\"></div> <div class=\"form-group\"><label>Exaustão ao falhar</label> <input type=\"number\" name=\"exaustao\" value=\"1\" min=\"0\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de Sobrecarga (SAB) (ND 12 → 14, sem treino)",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"2d12\">24</div><p class=\"pyro-resultado sucesso\"> Sucesso</p><p>Resistiu: sem exaustão.</p><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000002\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "2d12",
+            "total": 24
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "rotineira",
+            "usoDe": null
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "sobrecarga.sucesso": {
+    "retorno": true,
+    "janelas": [
+      {
+        "titulo": "Teste de Sobrecarga",
+        "conteudo": "<p class=\"hint\">Sem a perícia Sobrecarga: o ND dobra no que passar de 10.</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>ND (opcional)</label><input type=\"number\" name=\"nd\" value=\"14\" min=\"0\"></div> <div class=\"form-group\"><label>Exaustão ao falhar</label> <input type=\"number\" name=\"exaustao\" value=\"2\" min=\"0\"></div> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div> <div class=\"form-group\"><label>Inspiração Divina (5 pts: dobra o atributo)</label> <input type=\"checkbox\" name=\"vontadeInspiracao\"></div>"
+      }
+    ],
+    "mensagens": [
+      {
+        "flavor": "Teste de Sobrecarga (SAB) (ND 14 → 18, sem treino)",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"2d12\">24</div><p class=\"pyro-resultado sucesso\"> Sucesso</p><p>Resistiu: sem exaustão.</p><div class=\"pyro-classe-rolagem classe-dificil\"> <span class=\"pyro-classe-rotulo\">Difícil</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000002\" data-classe=\"dificil\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "2d12",
+            "total": 24
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "classeRolagem": "dificil",
+            "usoDe": null
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "vontade": 6,
+      "pv": 40,
+      "estamina": 40,
+      "exaustao": []
+    }
+  },
+  "tomarAr": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<p>Tomar ar: recupera 5 de estamina · 1 ação</p>",
+        "rolls": [],
+        "flags": null
+      }
+    ],
+    "ficha": {
+      "vontade": 0,
+      "pv": 56,
+      "estamina": 10,
+      "exaustao": []
+    }
+  }
+}

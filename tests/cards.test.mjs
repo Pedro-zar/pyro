@@ -1,0 +1,209 @@
+/**
+ * Caracterização dos cards de ação: conjuração de magia, técnicas (ataque,
+ * reação, movimento) e o uso de itens (consumível, habilidade, feitiço). É a
+ * rede da fase que junta o fechamento dos cards e a rolagem de dano: o HTML,
+ * as rolagens, as flags e o que foi cobrado da ficha não podem mudar.
+ */
+import test from "node:test";
+import { dialogos, mensagens, dadosFixos } from "./ambiente.mjs";
+import { registro, nomeDoTeste } from "./registro.mjs";
+import { criarAtor, darItem, reiniciarIds } from "./fabrica.mjs";
+import { calcular, montarFrase, resumoDaFrase, conjurar, itensDaFrase } from "../module/magia.mjs";
+import { usarTecnica } from "../module/tecnica.mjs";
+import { completarBasicas } from "../module/tecnicas-basicas.mjs";
+
+const confere = registro(nomeDoTeste(import.meta.url));
+const atrib = (v = {}) => Object.fromEntries(
+  ["for", "vig", "des", "agi", "int", "sab", "pre"].map(k => [k, { valor: v[k] ?? 10 }]));
+
+function mago() {
+  return criarAtor({
+    name: "Maga",
+    system: {
+      det: 3,
+      atributos: atrib({ int: 14, sab: 14, vig: 10 }),
+      recursos: { mana: { value: 200 }, estamina: { value: 80 }, pv: { value: 60 }, vontade: { value: 5 } }
+    },
+    items: [
+      { type: "caminho", name: "Caminho da Maga", system: { nomeCaminho: "Maga", usaMagia: true,
+        afinidades: [{ tipo: "fogo", outro: "" }, { tipo: "raio", outro: "" }] } },
+      { type: "runa", name: "Brasa", system: { tipoRuna: "elemento", subtipo: "fogo", palavra: "Brasa" } },
+      { type: "runa", name: "Choque", system: { tipoRuna: "elemento", subtipo: "raio", palavra: "Choque" } },
+      { type: "runa", name: "Lâmina", system: { tipoRuna: "elemento", subtipo: "morte", palavra: "Lâmina" } }
+    ]
+  });
+}
+
+function lutador() {
+  return criarAtor({
+    name: "Lutador",
+    system: {
+      det: 2,
+      atributos: atrib({ for: 15, vig: 13, des: 12, agi: 12 }),
+      recursos: { estamina: { value: 80 }, pv: { value: 50 }, vontade: { value: 3 } }
+    },
+    items: [
+      { type: "arma", name: "Espada", system: { peso: 3, equipado: true, acoes: 2,
+        danos: [{ formula: "2d8", tipo: "cortante" }] } },
+      { type: "arma", name: "Arco", system: { peso: 2, equipado: true, acoes: 2, alcanceMenor: 10, alcanceMaximo: 40,
+        danos: [{ formula: "1d10", tipo: "perfurante" }] } }
+    ]
+  });
+}
+
+/** O que um card produziu e o que ele cobrou. */
+function retrato(ator, retorno) {
+  return {
+    retorno: retorno === undefined ? "$undefined" : (retorno && typeof retorno === "object" ? "[objeto]" : retorno),
+    janelas: dialogos.abertos.map(d => d.titulo),
+    mensagens: mensagens.lista.map(m => ({
+      flavor: m.flavor ?? "",
+      content: String(m.content ?? "").replace(/\s+/g, " ").trim(),
+      rolls: (m.rolls ?? []).map(r => ({ formula: r.formula, total: r.total })),
+      flags: m.flags ?? null
+    })),
+    ficha: {
+      recursos: Object.fromEntries(Object.entries(ator.system.recursos).map(([k, r]) => [k, r.value])),
+      economia: ator.system.economia ?? null,
+      efeitos: ator.effects.map(e => ({ nome: e.name, statuses: [...e.statuses], flags: e.flags }))
+    }
+  };
+}
+
+async function cenario(nome, { respostas = [], dado = null } = {}, montar) {
+  dialogos.limpar();
+  mensagens.limpar();
+  reiniciarIds();
+  dadosFixos.valor = dado;
+  dialogos.responder(...respostas);
+  const { ator, rodar } = await montar();
+  let retorno;
+  try { retorno = await rodar(); } catch (erro) { retorno = `erro: ${erro.message}`; }
+  confere(nome, retrato(ator, retorno));
+  dadosFixos.valor = null;
+}
+
+const idDe = (ator, nome) => ator.items.find(i => i.name === nome).id;
+
+test("magia: cálculo e prévia", () => {
+  reiniciarIds();
+  const ator = mago();
+  const frases = {
+    simples: { runas: [{ id: idDe(ator, "Brasa"), intencao: 1 }], formas: [{ chave: "projetil", intencao: 1 }] },
+    intensa: { runas: [{ id: idDe(ator, "Brasa"), intencao: 4 }], formas: [{ chave: "projetil", intencao: 2 }] },
+    duasRunas: { runas: [{ id: idDe(ator, "Brasa"), intencao: 2 }, { id: idDe(ator, "Choque"), intencao: 2 }],
+      formas: [{ chave: "linha", intencao: 1 }] },
+    modificada: { runas: [{ id: idDe(ator, "Choque"), intencao: 2 }], formas: [{ chave: "projetil", intencao: 1 }],
+      modificadores: [{ chave: "amplo", usos: 1, forma: "projetil" }, { chave: "dividir", usos: 2, forma: "projetil" }] },
+    subjulgar: { runas: [{ id: idDe(ator, "Lâmina"), intencao: 2 }], formas: [{ chave: "toque", intencao: 1 }] },
+    semForma: { runas: [{ id: idDe(ator, "Brasa"), intencao: 1 }], formas: [] }
+  };
+  for (const [nome, estado] of Object.entries(frases)) {
+    const frase = montarFrase(ator, estado);
+    const calc = calcular(ator, frase);
+    const semItens = ({ porRuna, ...resto }) => ({
+      ...resto,
+      porRuna: porRuna.map(({ item, forma, ...pr }) => ({ ...pr, item: item?.name, forma: forma?.chave }))
+    });
+    confere(`calcular.${nome}`, semItens(calc));
+    confere(`calcular.${nome}.reforco`, semItens(calcular(ator, frase, { reforco: true })));
+    confere(`resumo.${nome}`, resumoDaFrase(calc));
+    confere(`itens.${nome}`, itensDaFrase(calc).map(i => i.name));
+  }
+});
+
+test("magia: conjuração", async () => {
+  const conjurarFrase = (estado, opcoes = {}) => () => {
+    const ator = mago();
+    const frase = montarFrase(ator, typeof estado === "function" ? estado(ator) : estado);
+    return { ator, rodar: () => conjurar(ator, frase, opcoes) };
+  };
+  await cenario("conjurar.simples", {}, conjurarFrase(a => ({
+    runas: [{ id: idDe(a, "Brasa"), intencao: 1 }], formas: [{ chave: "projetil", intencao: 1 }] })));
+  await cenario("conjurar.sobrecarga", {}, conjurarFrase(a => ({
+    runas: [{ id: idDe(a, "Brasa"), intencao: 8 }], formas: [{ chave: "projetil", intencao: 1 }] })));
+  await cenario("conjurar.duasRunas.semRolar", {}, conjurarFrase(a => ({
+    runas: [{ id: idDe(a, "Brasa"), intencao: 2 }, { id: idDe(a, "Choque"), intencao: 3 }],
+    formas: [{ chave: "linha", intencao: 1 }] }), { rolarDano: false, nome: "Tempestade" }));
+  await cenario("conjurar.subjulgar", {}, conjurarFrase(a => ({
+    runas: [{ id: idDe(a, "Lâmina"), intencao: 2 }], formas: [{ chave: "toque", intencao: 1 }] })));
+  await cenario("conjurar.semForma", {}, conjurarFrase(a => ({
+    runas: [{ id: idDe(a, "Brasa"), intencao: 1 }], formas: [] })));
+  await cenario("conjurar.semDt.reforco", {}, conjurarFrase(a => ({
+    runas: [{ id: idDe(a, "Choque"), intencao: 2 }], formas: [{ chave: "projetil", intencao: 1 }],
+    modificadores: [{ chave: "dividir", usos: 1, forma: "projetil" }] }), { usaDt: false, reforco: true }));
+});
+
+test("técnicas", async () => {
+  const comBasicas = ator => { completarBasicas?.(ator); return ator; };
+  const tecnica = (ator, dados) => darItem(ator, "tecnica", dados);
+
+  await cenario("tecnica.ataque", {}, () => {
+    const ator = comBasicas(lutador());
+    const t = tecnica(ator, { name: "Golpe Pesado", system: { acaoBase: "atacar", ranque: 2,
+      tracos: [{ chave: "potencia", grau: 1 }] } });
+    const ataque = ator.items.find(i => i.name === "Espada");
+    return { ator, rodar: () => usarTecnica(ator, t, { ataqueId: ataque.id, esforcos: { potencia: 1 } }) };
+  });
+  await cenario("tecnica.ataque.distancia", {}, () => {
+    const ator = comBasicas(lutador());
+    const t = tecnica(ator, { name: "Tiro", system: { acaoBase: "atacar" } });
+    const arco = ator.items.find(i => i.name === "Arco");
+    return { ator, rodar: () => usarTecnica(ator, t, { ataqueId: arco.id }) };
+  });
+  await cenario("tecnica.mover", {}, () => {
+    const ator = comBasicas(lutador());
+    const t = tecnica(ator, { name: "Avanço", system: { acaoBase: "mover" } });
+    return { ator, rodar: () => usarTecnica(ator, t) };
+  });
+  await cenario("tecnica.esquiva", {}, () => {
+    const ator = comBasicas(lutador());
+    const t = tecnica(ator, { name: "Rolamento", system: { acaoBase: "esquivar" } });
+    return { ator, rodar: () => usarTecnica(ator, t, {
+      respostas: { bonus: 0, vantagem: 0, desvantagem: 0, "danoRecebido.0.valor": "10", "danoRecebido.0.tipo": "cortante" } }) };
+  });
+  await cenario("tecnica.esquiva.semDano", {}, () => {
+    const ator = comBasicas(lutador());
+    const t = tecnica(ator, { name: "Rolamento", system: { acaoBase: "esquivar" } });
+    return { ator, rodar: () => usarTecnica(ator, t, { respostas: { bonus: 0 } }) };
+  });
+});
+
+test("uso de itens", async () => {
+  await cenario("consumivel", {}, () => {
+    const ator = lutador();
+    const pocao = darItem(ator, "consumivel", { name: "Poção", system: { quantidade: 2, formula: "2d4+2", acoes: 1 } });
+    return { ator, rodar: () => pocao.usar() };
+  });
+  await cenario("consumivel.acabou", {}, () => {
+    const ator = lutador();
+    const pocao = darItem(ator, "consumivel", { name: "Poção", system: { quantidade: 0, formula: "2d4" } });
+    return { ator, rodar: () => pocao.usar() };
+  });
+  await cenario("habilidade.ativavel", {}, () => {
+    const ator = lutador();
+    const h = darItem(ator, "habilidade", { name: "Fúria", system: { categoria: "ativavel",
+      custoEstamina: 5, custoAcoes: 1, formula: "1d6 + [FOR]" } });
+    return { ator, rodar: () => h.usar() };
+  });
+  await cenario("habilidade.semRecurso", {}, () => {
+    const ator = lutador();
+    const h = darItem(ator, "habilidade", { name: "Explosão", system: { categoria: "ativavel", custoMana: 500 } });
+    return { ator, rodar: () => h.usar() };
+  });
+  await cenario("habilidade.passiva", {}, () => {
+    const ator = lutador();
+    const h = darItem(ator, "habilidade", { name: "Pele Dura", system: { categoria: "passiva", formula: "2" } });
+    return { ator, rodar: () => h.usar() };
+  });
+  await cenario("feitico", {}, () => {
+    const ator = lutador();
+    const f = darItem(ator, "feitico", { name: "Toque Sombrio", system: { formula: "3d6", custoAcoes: 2 } });
+    return { ator, rodar: () => f.usar() };
+  });
+  await cenario("mostrarNoChat", {}, () => {
+    const ator = lutador();
+    const e = darItem(ator, "equipamento", { name: "Capa", system: { descricao: "<p>Uma capa.</p>" } });
+    return { ator, rodar: () => e.mostrarNoChat() };
+  });
+});

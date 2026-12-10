@@ -11,6 +11,7 @@
     "importar": "node tools/importar-mundo.mjs",
     "packs": "node tools/compilar-packs.mjs",
     "build": "npm run gerar && npm run gerar:runas && npm run gerar:compendios && npm run packs",
+    "test": "node --test tests/*.test.mjs",
     "test:inventario": "node --test tests/inventario*.test.mjs"
   },
   "devDependencies": {

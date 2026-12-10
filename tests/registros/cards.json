@@ -1,0 +1,1916 @@
+{
+  "calcular.duasRunas": {
+    "circulo": 2,
+    "circuloMax": 3,
+    "excedeCirculo": false,
+    "custoTotal": 15,
+    "custoBase": 15,
+    "custoEstamina": 15,
+    "reforco": false,
+    "custoReforco": 0,
+    "sobrecarga": 0,
+    "somaIntencoes": 5,
+    "maos": 1,
+    "modificadores": [],
+    "divisorMira": 1,
+    "bonusMira": 0,
+    "acoes": 3,
+    "acoesBase": 3,
+    "nd": 15,
+    "dt": 14,
+    "temElemento": true,
+    "temForma": true,
+    "porRuna": [
+      {
+        "intencao": 2,
+        "intencaoEfetiva": 2,
+        "limite": 6,
+        "custo": 6,
+        "nCusto": 3,
+        "excesso": 0,
+        "efeitoMult": 1,
+        "mods": {},
+        "dadosExtra": 0,
+        "scalings": [],
+        "subjulgar": false,
+        "tipoDano": "",
+        "tipoSobreposto": "",
+        "item": "Brasa",
+        "forma": "$undefined"
+      },
+      {
+        "intencao": 2,
+        "intencaoEfetiva": 2,
+        "limite": 6,
+        "custo": 6,
+        "nCusto": 3,
+        "excesso": 0,
+        "efeitoMult": 1,
+        "mods": {},
+        "dadosExtra": 0,
+        "scalings": [],
+        "subjulgar": false,
+        "tipoDano": "",
+        "tipoSobreposto": "",
+        "item": "Choque",
+        "forma": "$undefined"
+      },
+      {
+        "intencao": 1,
+        "intencaoEfetiva": 1,
+        "limite": 6,
+        "custo": 3,
+        "nCusto": 2,
+        "excesso": 0,
+        "efeitoMult": 1,
+        "mods": {},
+        "dadosExtra": 0,
+        "ehForma": true,
+        "chaveVar": "linha",
+        "scalings": [
+          {
+            "nome": "Comprimento (metros)",
+            "base": 6,
+            "porIntencao": 4,
+            "faces": 0
+          }
+        ],
+        "subjulgar": false,
+        "tipoDano": "nenhum",
+        "tipoSobreposto": "",
+        "item": "Linha",
+        "forma": "linha"
+      }
+    ]
+  },
+  "calcular.duasRunas.reforco": {
+    "circulo": 2,
+    "circuloMax": 3,
+    "excedeCirculo": false,
+    "custoTotal": 15,
+    "custoBase": 15,
+    "custoEstamina": 15,
+    "reforco": true,
+    "custoReforco": 15,
+    "sobrecarga": 0,
+    "somaIntencoes": 5,
+    "maos": 1,
+    "modificadores": [],
+    "divisorMira": 1,
+    "bonusMira": 0,
+    "acoes": 3,
+    "acoesBase": 3,
+    "nd": 15,
+    "dt": 14,
+    "temElemento": true,
+    "temForma": true,
+    "porRuna": [
+      {
+        "intencao": 2,
+        "intencaoEfetiva": 2,
+        "limite": 6,
+        "custo": 6,
+        "nCusto": 3,
+        "excesso": 0,
+        "efeitoMult": 2,
+        "mods": {},
+        "dadosExtra": 0,
+        "scalings": [],
+        "subjulgar": false,
+        "tipoDano": "",
+        "tipoSobreposto": "",
+        "item": "Brasa",
+        "forma": "$undefined"
+      },
+      {
+        "intencao": 2,
+        "intencaoEfetiva": 2,
+        "limite": 6,
+        "custo": 6,
+        "nCusto": 3,
+        "excesso": 0,
+        "efeitoMult": 2,
+        "mods": {},
+        "dadosExtra": 0,
+        "scalings": [],
+        "subjulgar": false,
+        "tipoDano": "",
+        "tipoSobreposto": "",
+        "item": "Choque",
+        "forma": "$undefined"
+      },
+      {
+        "intencao": 1,
+        "intencaoEfetiva": 1,
+        "limite": 6,
+        "custo": 3,
+        "nCusto": 2,
+        "excesso": 0,
+        "efeitoMult": 2,
+        "mods": {},
+        "dadosExtra": 0,
+        "ehForma": true,
+        "chaveVar": "linha",
+        "scalings": [
+          {
+            "nome": "Comprimento (metros)",
+            "base": 6,
+            "porIntencao": 4,
+            "faces": 0
+          }
+        ],
+        "subjulgar": false,
+        "tipoDano": "nenhum",
+        "tipoSobreposto": "",
+        "item": "Linha",
+        "forma": "linha"
+      }
+    ]
+  },
+  "calcular.intensa": {
+    "circulo": 1,
+    "circuloMax": 3,
+    "excedeCirculo": false,
+    "custoTotal": 13,
+    "custoBase": 13,
+    "custoEstamina": 13,
+    "reforco": false,
+    "custoReforco": 0,
+    "sobrecarga": 0,
+    "somaIntencoes": 6,
+    "maos": 1,
+    "modificadores": [],
+    "divisorMira": 1,
+    "bonusMira": 0,
+    "acoes": 2,
+    "acoesBase": 2,
+    "nd": 16,
+    "dt": 14,
+    "temElemento": true,
+    "temForma": true,
+    "porRuna": [
+      {
+        "intencao": 4,
+        "intencaoEfetiva": 4,
+        "limite": 6,
+        "custo": 10,
+        "nCusto": 4,
+        "excesso": 0,
+        "efeitoMult": 1,
+        "mods": {},
+        "dadosExtra": 0,
+        "scalings": [],
+        "subjulgar": false,
+        "tipoDano": "",
+        "tipoSobreposto": "",
+        "item": "Brasa",
+        "forma": "$undefined"
+      },
+      {
+        "intencao": 2,
+        "intencaoEfetiva": 2,
+        "limite": 6,
+        "custo": 3,
+        "nCusto": 2,
+        "excesso": 0,
+        "efeitoMult": 1,
+        "mods": {},
+        "dadosExtra": 0,
+        "ehForma": true,
+        "chaveVar": "projetil",
+        "scalings": [
+          {
+            "nome": "Alcance (metros)",
+            "base": 6,
+            "porIntencao": 4,
+            "faces": 0
+          }
+        ],
+        "subjulgar": false,
+        "tipoDano": "nenhum",
+        "tipoSobreposto": "",
+        "item": "Projétil",
+        "forma": "projetil"
+      }
+    ]
+  },
+  "calcular.intensa.reforco": {
+    "circulo": 1,
+    "circuloMax": 3,
+    "excedeCirculo": false,
+    "custoTotal": 13,
+    "custoBase": 13,
+    "custoEstamina": 13,
+    "reforco": true,
+    "custoReforco": 13,
+    "sobrecarga": 0,
+    "somaIntencoes": 6,
+    "maos": 1,
+    "modificadores": [],
+    "divisorMira": 1,
+    "bonusMira": 0,
+    "acoes": 2,
+    "acoesBase": 2,
+    "nd": 16,
+    "dt": 14,
+    "temElemento": true,
+    "temForma": true,
+    "porRuna": [
+      {
+        "intencao": 4,
+        "intencaoEfetiva": 4,
+        "limite": 6,
+        "custo": 10,
+        "nCusto": 4,
+        "excesso": 0,
+        "efeitoMult": 2,
+        "mods": {},
+        "dadosExtra": 0,
+        "scalings": [],
+        "subjulgar": false,
+        "tipoDano": "",
+        "tipoSobreposto": "",
+        "item": "Brasa",
+        "forma": "$undefined"
+      },
+      {
+        "intencao": 2,
+        "intencaoEfetiva": 2,
+        "limite": 6,
+        "custo": 3,
+        "nCusto": 2,
+        "excesso": 0,
+        "efeitoMult": 2,
+        "mods": {},
+        "dadosExtra": 0,
+        "ehForma": true,
+        "chaveVar": "projetil",
+        "scalings": [
+          {
+            "nome": "Alcance (metros)",
+            "base": 6,
+            "porIntencao": 4,
+            "faces": 0
+          }
+        ],
+        "subjulgar": false,
+        "tipoDano": "nenhum",
+        "tipoSobreposto": "",
+        "item": "Projétil",
+        "forma": "projetil"
+      }
+    ]
+  },
+  "calcular.modificada": {
+    "circulo": 4,
+    "circuloMax": 3,
+    "excedeCirculo": true,
+    "custoTotal": 25,
+    "custoBase": 25,
+    "custoEstamina": 25,
+    "reforco": false,
+    "custoReforco": 0,
+    "sobrecarga": 0,
+    "somaIntencoes": 3,
+    "maos": 3,
+    "modificadores": [
+      {
+        "chave": "amplo",
+        "usos": 1,
+        "forma": "projetil"
+      },
+      {
+        "chave": "dividir",
+        "usos": 2,
+        "forma": "projetil"
+      }
+    ],
+    "divisorMira": 1,
+    "bonusMira": 0,
+    "acoes": 2,
+    "acoesBase": 2,
+    "nd": 13,
+    "dt": 14,
+    "temElemento": true,
+    "temForma": true,
+    "porRuna": [
+      {
+        "intencao": 2,
+        "intencaoEfetiva": 2,
+        "limite": 6,
+        "custo": 15,
+        "nCusto": 5,
+        "excesso": 0,
+        "efeitoMult": 1,
+        "mods": {},
+        "dadosExtra": 0,
+        "scalings": [],
+        "subjulgar": false,
+        "tipoDano": "",
+        "tipoSobreposto": "",
+        "item": "Choque",
+        "forma": "$undefined"
+      },
+      {
+        "intencao": 1,
+        "intencaoEfetiva": 1,
+        "limite": 6,
+        "custo": 10,
+        "nCusto": 4,
+        "excesso": 0,
+        "efeitoMult": 1,
+        "mods": {
+          "amplo": 1,
+          "dividir": 2
+        },
+        "dadosExtra": 0,
+        "ehForma": true,
+        "chaveVar": "projetil",
+        "scalings": [
+          {
+            "nome": "Alcance (metros)",
+            "base": 6,
+            "porIntencao": 4,
+            "faces": 0
+          }
+        ],
+        "subjulgar": false,
+        "tipoDano": "nenhum",
+        "tipoSobreposto": "",
+        "item": "Projétil",
+        "forma": "projetil"
+      }
+    ]
+  },
+  "calcular.modificada.reforco": {
+    "circulo": 4,
+    "circuloMax": 3,
+    "excedeCirculo": true,
+    "custoTotal": 25,
+    "custoBase": 25,
+    "custoEstamina": 25,
+    "reforco": true,
+    "custoReforco": 25,
+    "sobrecarga": 0,
+    "somaIntencoes": 3,
+    "maos": 3,
+    "modificadores": [
+      {
+        "chave": "amplo",
+        "usos": 1,
+        "forma": "projetil"
+      },
+      {
+        "chave": "dividir",
+        "usos": 2,
+        "forma": "projetil"
+      }
+    ],
+    "divisorMira": 1,
+    "bonusMira": 0,
+    "acoes": 2,
+    "acoesBase": 2,
+    "nd": 13,
+    "dt": 14,
+    "temElemento": true,
+    "temForma": true,
+    "porRuna": [
+      {
+        "intencao": 2,
+        "intencaoEfetiva": 2,
+        "limite": 6,
+        "custo": 15,
+        "nCusto": 5,
+        "excesso": 0,
+        "efeitoMult": 2,
+        "mods": {},
+        "dadosExtra": 0,
+        "scalings": [],
+        "subjulgar": false,
+        "tipoDano": "",
+        "tipoSobreposto": "",
+        "item": "Choque",
+        "forma": "$undefined"
+      },
+      {
+        "intencao": 1,
+        "intencaoEfetiva": 1,
+        "limite": 6,
+        "custo": 10,
+        "nCusto": 4,
+        "excesso": 0,
+        "efeitoMult": 2,
+        "mods": {
+          "amplo": 1,
+          "dividir": 2
+        },
+        "dadosExtra": 0,
+        "ehForma": true,
+        "chaveVar": "projetil",
+        "scalings": [
+          {
+            "nome": "Alcance (metros)",
+            "base": 6,
+            "porIntencao": 4,
+            "faces": 0
+          }
+        ],
+        "subjulgar": false,
+        "tipoDano": "nenhum",
+        "tipoSobreposto": "",
+        "item": "Projétil",
+        "forma": "projetil"
+      }
+    ]
+  },
+  "calcular.semForma": {
+    "circulo": 0,
+    "circuloMax": 3,
+    "excedeCirculo": false,
+    "custoTotal": 1,
+    "custoBase": 1,
+    "custoEstamina": 1,
+    "reforco": false,
+    "custoReforco": 0,
+    "sobrecarga": 0,
+    "somaIntencoes": 1,
+    "maos": 0,
+    "modificadores": [],
+    "divisorMira": 1,
+    "bonusMira": 0,
+    "acoes": 1,
+    "acoesBase": 1,
+    "nd": 11,
+    "dt": 14,
+    "temElemento": true,
+    "temForma": false,
+    "porRuna": [
+      {
+        "intencao": 1,
+        "intencaoEfetiva": 1,
+        "limite": 6,
+        "custo": 1,
+        "nCusto": 1,
+        "excesso": 0,
+        "efeitoMult": 1,
+        "mods": {},
+        "dadosExtra": 0,
+        "scalings": [],
+        "subjulgar": false,
+        "tipoDano": "",
+        "tipoSobreposto": "",
+        "item": "Brasa",
+        "forma": "$undefined"
+      }
+    ]
+  },
+  "calcular.semForma.reforco": {
+    "circulo": 0,
+    "circuloMax": 3,
+    "excedeCirculo": false,
+    "custoTotal": 1,
+    "custoBase": 1,
+    "custoEstamina": 1,
+    "reforco": true,
+    "custoReforco": 1,
+    "sobrecarga": 0,
+    "somaIntencoes": 1,
+    "maos": 0,
+    "modificadores": [],
+    "divisorMira": 1,
+    "bonusMira": 0,
+    "acoes": 1,
+    "acoesBase": 1,
+    "nd": 11,
+    "dt": 14,
+    "temElemento": true,
+    "temForma": false,
+    "porRuna": [
+      {
+        "intencao": 1,
+        "intencaoEfetiva": 1,
+        "limite": 6,
+        "custo": 1,
+        "nCusto": 1,
+        "excesso": 0,
+        "efeitoMult": 2,
+        "mods": {},
+        "dadosExtra": 0,
+        "scalings": [],
+        "subjulgar": false,
+        "tipoDano": "",
+        "tipoSobreposto": "",
+        "item": "Brasa",
+        "forma": "$undefined"
+      }
+    ]
+  },
+  "calcular.simples": {
+    "circulo": 1,
+    "circuloMax": 3,
+    "excedeCirculo": false,
+    "custoTotal": 2,
+    "custoBase": 2,
+    "custoEstamina": 2,
+    "reforco": false,
+    "custoReforco": 0,
+    "sobrecarga": 0,
+    "somaIntencoes": 2,
+    "maos": 1,
+    "modificadores": [],
+    "divisorMira": 1,
+    "bonusMira": 0,
+    "acoes": 2,
+    "acoesBase": 2,
+    "nd": 12,
+    "dt": 14,
+    "temElemento": true,
+    "temForma": true,
+    "porRuna": [
+      {
+        "intencao": 1,
+        "intencaoEfetiva": 1,
+        "limite": 6,
+        "custo": 1,
+        "nCusto": 1,
+        "excesso": 0,
+        "efeitoMult": 1,
+        "mods": {},
+        "dadosExtra": 0,
+        "scalings": [],
+        "subjulgar": false,
+        "tipoDano": "",
+        "tipoSobreposto": "",
+        "item": "Brasa",
+        "forma": "$undefined"
+      },
+      {
+        "intencao": 1,
+        "intencaoEfetiva": 1,
+        "limite": 6,
+        "custo": 1,
+        "nCusto": 1,
+        "excesso": 0,
+        "efeitoMult": 1,
+        "mods": {},
+        "dadosExtra": 0,
+        "ehForma": true,
+        "chaveVar": "projetil",
+        "scalings": [
+          {
+            "nome": "Alcance (metros)",
+            "base": 6,
+            "porIntencao": 4,
+            "faces": 0
+          }
+        ],
+        "subjulgar": false,
+        "tipoDano": "nenhum",
+        "tipoSobreposto": "",
+        "item": "Projétil",
+        "forma": "projetil"
+      }
+    ]
+  },
+  "calcular.simples.reforco": {
+    "circulo": 1,
+    "circuloMax": 3,
+    "excedeCirculo": false,
+    "custoTotal": 2,
+    "custoBase": 2,
+    "custoEstamina": 2,
+    "reforco": true,
+    "custoReforco": 2,
+    "sobrecarga": 0,
+    "somaIntencoes": 2,
+    "maos": 1,
+    "modificadores": [],
+    "divisorMira": 1,
+    "bonusMira": 0,
+    "acoes": 2,
+    "acoesBase": 2,
+    "nd": 12,
+    "dt": 14,
+    "temElemento": true,
+    "temForma": true,
+    "porRuna": [
+      {
+        "intencao": 1,
+        "intencaoEfetiva": 1,
+        "limite": 6,
+        "custo": 1,
+        "nCusto": 1,
+        "excesso": 0,
+        "efeitoMult": 2,
+        "mods": {},
+        "dadosExtra": 0,
+        "scalings": [],
+        "subjulgar": false,
+        "tipoDano": "",
+        "tipoSobreposto": "",
+        "item": "Brasa",
+        "forma": "$undefined"
+      },
+      {
+        "intencao": 1,
+        "intencaoEfetiva": 1,
+        "limite": 6,
+        "custo": 1,
+        "nCusto": 1,
+        "excesso": 0,
+        "efeitoMult": 2,
+        "mods": {},
+        "dadosExtra": 0,
+        "ehForma": true,
+        "chaveVar": "projetil",
+        "scalings": [
+          {
+            "nome": "Alcance (metros)",
+            "base": 6,
+            "porIntencao": 4,
+            "faces": 0
+          }
+        ],
+        "subjulgar": false,
+        "tipoDano": "nenhum",
+        "tipoSobreposto": "",
+        "item": "Projétil",
+        "forma": "projetil"
+      }
+    ]
+  },
+  "calcular.subjulgar": {
+    "circulo": 1,
+    "circuloMax": 3,
+    "excedeCirculo": false,
+    "custoTotal": 4,
+    "custoBase": 4,
+    "custoEstamina": 4,
+    "reforco": false,
+    "custoReforco": 0,
+    "sobrecarga": 0,
+    "somaIntencoes": 3,
+    "maos": 1,
+    "modificadores": [],
+    "divisorMira": 1,
+    "bonusMira": 0,
+    "acoes": 2,
+    "acoesBase": 2,
+    "nd": 13,
+    "dt": 14,
+    "temElemento": true,
+    "temForma": true,
+    "porRuna": [
+      {
+        "intencao": 2,
+        "intencaoEfetiva": 3,
+        "limite": 6,
+        "custo": 3,
+        "nCusto": 2,
+        "excesso": 0,
+        "efeitoMult": 1,
+        "mods": {},
+        "dadosExtra": 0,
+        "scalings": [],
+        "subjulgar": false,
+        "tipoDano": "",
+        "tipoSobreposto": "",
+        "item": "Lâmina",
+        "forma": "$undefined"
+      },
+      {
+        "intencao": 1,
+        "intencaoEfetiva": 1,
+        "limite": 6,
+        "custo": 1,
+        "nCusto": 1,
+        "excesso": 0,
+        "efeitoMult": 1,
+        "mods": {},
+        "dadosExtra": 0,
+        "ehForma": true,
+        "chaveVar": "toque",
+        "scalings": [
+          {
+            "nome": "Intenção extra",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ],
+        "subjulgar": false,
+        "tipoDano": "nenhum",
+        "tipoSobreposto": "",
+        "item": "Toque",
+        "forma": "toque"
+      }
+    ]
+  },
+  "calcular.subjulgar.reforco": {
+    "circulo": 1,
+    "circuloMax": 3,
+    "excedeCirculo": false,
+    "custoTotal": 4,
+    "custoBase": 4,
+    "custoEstamina": 4,
+    "reforco": true,
+    "custoReforco": 4,
+    "sobrecarga": 0,
+    "somaIntencoes": 3,
+    "maos": 1,
+    "modificadores": [],
+    "divisorMira": 1,
+    "bonusMira": 0,
+    "acoes": 2,
+    "acoesBase": 2,
+    "nd": 13,
+    "dt": 14,
+    "temElemento": true,
+    "temForma": true,
+    "porRuna": [
+      {
+        "intencao": 2,
+        "intencaoEfetiva": 4,
+        "limite": 6,
+        "custo": 3,
+        "nCusto": 2,
+        "excesso": 0,
+        "efeitoMult": 2,
+        "mods": {},
+        "dadosExtra": 0,
+        "scalings": [],
+        "subjulgar": false,
+        "tipoDano": "",
+        "tipoSobreposto": "",
+        "item": "Lâmina",
+        "forma": "$undefined"
+      },
+      {
+        "intencao": 1,
+        "intencaoEfetiva": 1,
+        "limite": 6,
+        "custo": 1,
+        "nCusto": 1,
+        "excesso": 0,
+        "efeitoMult": 2,
+        "mods": {},
+        "dadosExtra": 0,
+        "ehForma": true,
+        "chaveVar": "toque",
+        "scalings": [
+          {
+            "nome": "Intenção extra",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ],
+        "subjulgar": false,
+        "tipoDano": "nenhum",
+        "tipoSobreposto": "",
+        "item": "Toque",
+        "forma": "toque"
+      }
+    ]
+  },
+  "conjurar.duasRunas.semRolar": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<div class=\"pyro-chat\"><header class=\"pyro-magia-titulo\"> <h3>Tempestade</h3> <span class=\"pyro-magia-meta\">Círculo 2 · 19 de mana · 3 ações · 19 de estamina</span> </header><ul class=\"pyro-runas-usadas\"><li><strong>Brasa</strong> <span class=\"pyro-runa-meta\">Elemento · Intenção 2 · 6 Mana</span></li><li><strong>Choque</strong> <span class=\"pyro-runa-meta\">Elemento · Intenção 3 · 10 Mana</span></li><li><strong>Linha</strong> <span class=\"pyro-runa-meta\">Gesto · Intenção 1 · 3 Mana</span></li></ul><p class=\"pyro-dt\">Resistir: ND 14</p><p class=\"pyro-forma\"><strong>Comprimento (metros)</strong> — Linha: 6</p><p class=\"pyro-efeito\">Para cada 6 rolado, aumente o Queimando do alvo em 1 por intenção da runa. Se a duração de Queimando for menor que 2, ela se torna 2.</p><p class=\"pyro-efeito\">A partir da Intenção 2, pode afetar alvos próximos ao alvo principal.</p><div class=\"pyro-area-card\"> <button type=\"button\" class=\"pyro-posicionar-area\"> <i class=\"fa-solid fa-draw-polygon\"></i> Posicionar área</button> <span class=\"pyro-nota\">Linha 6 × 1 m · dura 1 turno</span> </div><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000003\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar em Brasa</span> </button><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000004\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar em Choque</span> </button></div> </div></div>",
+        "rolls": [],
+        "flags": {
+          "pyro": {
+            "danos": [],
+            "cura": 0,
+            "variaveis": {
+              "intencao": 6,
+              "intencaoMax": 3,
+              "circulo": 2,
+              "mana": 19,
+              "estamina": 19,
+              "reforco": 0,
+              "acoes": 3,
+              "danoTotal": 0,
+              "cura": 0,
+              "runas": {
+                "brasa": {
+                  "intencao": 2
+                },
+                "choque": {
+                  "intencao": 3
+                },
+                "linha": {
+                  "intencao": 1,
+                  "comprimento": 6
+                }
+              },
+              "comprimento": 6
+            },
+            "efeitosRegra": [],
+            "resistencia": {
+              "nd": 14,
+              "opcoes": []
+            },
+            "recursoMental": "mana",
+            "area": {
+              "nome": "Tempestade",
+              "formas": [
+                {
+                  "tipo": "linha",
+                  "raio": 1,
+                  "comprimento": 6,
+                  "largura": 1,
+                  "angulo": 60,
+                  "divisoes": 1,
+                  "x": 0,
+                  "y": 0,
+                  "rotacao": 0
+                }
+              ],
+              "presa": false,
+              "duracao": {
+                "valor": 1,
+                "unidade": "turnos",
+                "turnos": 1
+              },
+              "alvos": 1
+            },
+            "classeRolagem": "rotineira",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000003"
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "recursos": {
+        "pv": 60,
+        "estamina": 61,
+        "mana": 181,
+        "energia": 40,
+        "vontade": 5,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "conjurar.semDt.reforco": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<div class=\"pyro-chat\"><header class=\"pyro-magia-titulo\"> <h3>Choque Projétil</h3> <span class=\"pyro-magia-meta\">Círculo 2 · 9 de mana · 2 ações · 9 de estamina</span> </header><ul class=\"pyro-runas-usadas\"><li><strong>Choque</strong> <span class=\"pyro-runa-meta\">Elemento · Intenção 2 · 6 Mana</span></li><li><strong>Projétil</strong> <span class=\"pyro-runa-meta\">Gesto · Intenção 1 · 3 Mana</span></li></ul><p class=\"pyro-nota\">Modificadores: Dividir (Projétil).</p><p class=\"pyro-forma\"><strong>Alcance (metros)</strong> — Projétil: 6</p><p class=\"pyro-forma\"><strong>Alvos</strong> — Projétil: 2</p><div class=\"pyro-mira pendente\"> <p>Tiro além de 4m: falta o teste de mira.</p> <button type=\"button\" class=\"pyro-teste-mira\" data-ator-uuid=\"Actor.id00000000000001\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000004\" data-distancia=\"\" data-limite=\"4\" data-alcance=\"6\" data-mirado=\"0\" data-corpo=\"0\" data-divisor=\"1\"> <i class=\"fa-solid fa-crosshairs\"></i> Teste de Mira </button> </div><p class=\"pyro-efeito\">A partir da Intenção 2, pode afetar alvos próximos ao alvo principal.</p><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000004\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div></div>",
+        "rolls": [],
+        "flags": {
+          "pyro": {
+            "danos": [],
+            "cura": 0,
+            "variaveis": {
+              "intencao": 3,
+              "intencaoMax": 2,
+              "circulo": 2,
+              "mana": 9,
+              "estamina": 9,
+              "reforco": 0,
+              "acoes": 2,
+              "danoTotal": 0,
+              "cura": 0,
+              "runas": {
+                "choque": {
+                  "intencao": 2
+                },
+                "projetil": {
+                  "intencao": 1,
+                  "alcance": 6
+                }
+              },
+              "alcance": 6,
+              "alvos": 2
+            },
+            "efeitosRegra": [],
+            "recursoMental": "mana",
+            "classeRolagem": "rotineira",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000004"
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "recursos": {
+        "pv": 60,
+        "estamina": 71,
+        "mana": 191,
+        "energia": 40,
+        "vontade": 5,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "conjurar.semForma": {
+    "retorno": false,
+    "janelas": [],
+    "mensagens": [],
+    "ficha": {
+      "recursos": {
+        "pv": 60,
+        "estamina": 80,
+        "mana": 200,
+        "energia": 40,
+        "vontade": 5,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "conjurar.simples": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<div class=\"pyro-chat\"><header class=\"pyro-magia-titulo\"> <h3>Brasa Projétil</h3> <span class=\"pyro-magia-meta\">Círculo 1 · 2 de mana · 2 ações · 2 de estamina</span> </header><ul class=\"pyro-runas-usadas\"><li><strong>Brasa</strong> <span class=\"pyro-runa-meta\">Elemento · Intenção 1 · 1 Mana</span></li><li><strong>Projétil</strong> <span class=\"pyro-runa-meta\">Gesto · Intenção 1 · 1 Mana</span></li></ul><p class=\"pyro-dt\">Resistir: ND 14</p><p class=\"pyro-forma\"><strong>Alcance (metros)</strong> — Projétil: 6</p><div class=\"pyro-mira pendente\"> <p>Tiro além de 4m: falta o teste de mira.</p> <button type=\"button\" class=\"pyro-teste-mira\" data-ator-uuid=\"Actor.id00000000000001\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000003\" data-distancia=\"\" data-limite=\"4\" data-alcance=\"6\" data-mirado=\"0\" data-corpo=\"0\" data-divisor=\"1\"> <i class=\"fa-solid fa-crosshairs\"></i> Teste de Mira </button> </div><p class=\"pyro-efeito\">Para cada 6 rolado, aumente o Queimando do alvo em 1 por intenção da runa. Se a duração de Queimando for menor que 2, ela se torna 2.</p><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000003\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div></div>",
+        "rolls": [],
+        "flags": {
+          "pyro": {
+            "danos": [],
+            "cura": 0,
+            "variaveis": {
+              "intencao": 2,
+              "intencaoMax": 1,
+              "circulo": 1,
+              "mana": 2,
+              "estamina": 2,
+              "reforco": 0,
+              "acoes": 2,
+              "danoTotal": 0,
+              "cura": 0,
+              "runas": {
+                "brasa": {
+                  "intencao": 1
+                },
+                "projetil": {
+                  "intencao": 1,
+                  "alcance": 6
+                }
+              },
+              "alcance": 6
+            },
+            "efeitosRegra": [],
+            "resistencia": {
+              "nd": 14,
+              "opcoes": []
+            },
+            "recursoMental": "mana",
+            "classeRolagem": "rotineira",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000003"
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "recursos": {
+        "pv": 60,
+        "estamina": 78,
+        "mana": 198,
+        "energia": 40,
+        "vontade": 5,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "conjurar.sobrecarga": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<div class=\"pyro-chat\"><header class=\"pyro-magia-titulo\"> <h3>Brasa Projétil</h3> <span class=\"pyro-magia-meta\">Círculo 1 · 37 de mana · 2 ações · 37 de estamina</span> </header><ul class=\"pyro-runas-usadas\"><li><strong>Brasa</strong> <span class=\"pyro-runa-meta\">Elemento · Intenção 8 · 36 Mana</span></li><li><strong>Projétil</strong> <span class=\"pyro-runa-meta\">Gesto · Intenção 1 · 1 Mana</span></li></ul><p class=\"pyro-dt\">Resistir: ND 14</p><div class=\"pyro-sobrecarga pendente\"> <p>Sobrecarga 2: falhar causa 2 de Exaustão (ND 19).</p> <button type=\"button\" class=\"pyro-teste-sobrecarga\" data-ator-uuid=\"Actor.id00000000000001\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000003\" data-atributo=\"sab\" data-nd=\"19\" data-exaustao=\"2\" data-bonus-atributo=\"0\"> <i class=\"fa-solid fa-dice-d20\"></i> Teste de Sobrecarga </button> </div><p class=\"pyro-forma\"><strong>Alcance (metros)</strong> — Projétil: 6</p><div class=\"pyro-mira pendente\"> <p>Tiro além de 4m: falta o teste de mira.</p> <button type=\"button\" class=\"pyro-teste-mira\" data-ator-uuid=\"Actor.id00000000000001\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000003\" data-distancia=\"\" data-limite=\"4\" data-alcance=\"6\" data-mirado=\"0\" data-corpo=\"0\" data-divisor=\"1\"> <i class=\"fa-solid fa-crosshairs\"></i> Teste de Mira </button> </div><p class=\"pyro-efeito\">Para cada 6 rolado, aumente o Queimando do alvo em 1 por intenção da runa. Se a duração de Queimando for menor que 2, ela se torna 2.</p></div>",
+        "rolls": [],
+        "flags": {
+          "pyro": {
+            "danos": [],
+            "cura": 0,
+            "variaveis": {
+              "intencao": 9,
+              "intencaoMax": 8,
+              "circulo": 1,
+              "mana": 37,
+              "estamina": 37,
+              "reforco": 0,
+              "acoes": 2,
+              "danoTotal": 0,
+              "cura": 0,
+              "runas": {
+                "brasa": {
+                  "intencao": 8
+                },
+                "projetil": {
+                  "intencao": 1,
+                  "alcance": 6
+                }
+              },
+              "alcance": 6
+            },
+            "efeitosRegra": [],
+            "resistencia": {
+              "nd": 14,
+              "opcoes": []
+            },
+            "recursoMental": "mana",
+            "classeRolagem": null,
+            "usoDe": "Actor.id00000000000001.Item.id00000000000003"
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "recursos": {
+        "pv": 60,
+        "estamina": 43,
+        "mana": 163,
+        "energia": 40,
+        "vontade": 5,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "conjurar.subjulgar": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<div class=\"pyro-chat\"><header class=\"pyro-magia-titulo\"> <h3>Lâmina Toque</h3> <span class=\"pyro-magia-meta\">Círculo 1 · 4 de mana · 2 ações · 4 de estamina</span> </header><ul class=\"pyro-runas-usadas\"><li><strong>Lâmina</strong> <span class=\"pyro-runa-meta\">Elemento · Intenção 2 · 3 Mana</span></li><li><strong>Toque</strong> <span class=\"pyro-runa-meta\">Gesto · Intenção 1 · 1 Mana</span></li></ul><p class=\"pyro-dt\">Resistir: ND 14</p><p class=\"pyro-forma\"><strong>Intenção extra</strong> — Toque: 1</p><p class=\"pyro-efeito\">Não causa dano direto: o resultado é comparado com a vida máxima do alvo (ver Subjulgar).</p><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000005\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div></div>",
+        "rolls": [],
+        "flags": {
+          "pyro": {
+            "danos": [],
+            "cura": 0,
+            "variaveis": {
+              "intencao": 3,
+              "intencaoMax": 2,
+              "circulo": 1,
+              "mana": 4,
+              "estamina": 4,
+              "reforco": 0,
+              "acoes": 2,
+              "danoTotal": 0,
+              "cura": 0,
+              "runas": {
+                "lamina": {
+                  "intencao": 3
+                },
+                "toque": {
+                  "intencao": 1,
+                  "intencaoExtra": 1
+                }
+              },
+              "intencaoExtra": 1
+            },
+            "efeitosRegra": [],
+            "resistencia": {
+              "nd": 14,
+              "opcoes": []
+            },
+            "recursoMental": "mana",
+            "classeRolagem": "rotineira",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000005"
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "recursos": {
+        "pv": 60,
+        "estamina": 76,
+        "mana": 196,
+        "energia": 40,
+        "vontade": 5,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "consumivel": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<div class=\"pyro-chat\"> <header class=\"pyro-item-topo\"> <img src=\"icons/svg/item-bag.svg\" alt=\"\" /> <div> <h3>Poção</h3> <span class=\"pyro-item-meta\">1 ação</span> </div> </header> <div class=\"dice-roll\" data-formula=\"2d4+2\">10</div> </div>",
+        "rolls": [
+          {
+            "formula": "2d4+2",
+            "total": 10
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "danos": [],
+            "cura": 10
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "recursos": {
+        "pv": 50,
+        "estamina": 80,
+        "mana": 8,
+        "energia": 40,
+        "vontade": 3,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "consumivel.acabou": {
+    "retorno": "$undefined",
+    "janelas": [],
+    "mensagens": [],
+    "ficha": {
+      "recursos": {
+        "pv": 50,
+        "estamina": 80,
+        "mana": 8,
+        "energia": 40,
+        "vontade": 3,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "feitico": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<div class=\"pyro-chat\"> <header class=\"pyro-item-topo\"> <img src=\"icons/svg/item-bag.svg\" alt=\"\" /> <div> <h3>Toque Sombrio</h3> <span class=\"pyro-item-meta\">2 ações</span> </div> </header> <div class=\"dice-roll\" data-formula=\"3d6\">18</div> </div>",
+        "rolls": [
+          {
+            "formula": "3d6",
+            "total": 18
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "danos": [
+              {
+                "tipo": "",
+                "total": 18
+              }
+            ],
+            "cura": 18
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "recursos": {
+        "pv": 50,
+        "estamina": 80,
+        "mana": 8,
+        "energia": 40,
+        "vontade": 3,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "habilidade.ativavel": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<div class=\"pyro-chat pyro-item-card\"><header class=\"pyro-item-topo\"> <img src=\"icons/svg/item-bag.svg\" alt=\"\" /> <div> <h3>Fúria</h3> <span class=\"pyro-item-meta\">1 ação · Gastou 5 de estamina.</span> </div> </header><p class=\"pyro-total-unidade\" title=\"1d6 + @for &#x3D; 21\"> 21</p><p class=\"pyro-nota\">Sem descrição.</p></div>",
+        "rolls": [
+          {
+            "formula": "1d6 + @for",
+            "total": 21
+          }
+        ],
+        "flags": null
+      }
+    ],
+    "ficha": {
+      "recursos": {
+        "pv": 50,
+        "estamina": 75,
+        "mana": 8,
+        "energia": 40,
+        "vontade": 3,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "habilidade.passiva": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<div class=\"pyro-chat pyro-item-card\"><header class=\"pyro-item-topo\"> <img src=\"icons/svg/item-bag.svg\" alt=\"\" /> <div> <h3>Pele Dura</h3> </div> </header><p class=\"pyro-total-unidade\" title=\"2 &#x3D; 2\"> 2</p><p class=\"pyro-nota\">Sem descrição.</p></div>",
+        "rolls": [
+          {
+            "formula": "2",
+            "total": 2
+          }
+        ],
+        "flags": null
+      }
+    ],
+    "ficha": {
+      "recursos": {
+        "pv": 50,
+        "estamina": 80,
+        "mana": 8,
+        "energia": 40,
+        "vontade": 3,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "habilidade.semRecurso": {
+    "retorno": "$undefined",
+    "janelas": [],
+    "mensagens": [],
+    "ficha": {
+      "recursos": {
+        "pv": 50,
+        "estamina": 80,
+        "mana": 8,
+        "energia": 40,
+        "vontade": 3,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "itens.duasRunas": [
+    "Brasa",
+    "Choque"
+  ],
+  "itens.intensa": [
+    "Brasa"
+  ],
+  "itens.modificada": [
+    "Choque"
+  ],
+  "itens.semForma": [
+    "Brasa"
+  ],
+  "itens.simples": [
+    "Brasa"
+  ],
+  "itens.subjulgar": [
+    "Lâmina"
+  ],
+  "mostrarNoChat": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<div class=\"pyro-chat pyro-item-card\"> <header class=\"pyro-item-topo\"> <img src=\"icons/svg/item-bag.svg\" alt=\"\" /> <div> <h3>Capa</h3> <span class=\"pyro-item-tipo\">Equipamento</span> </div> </header> <p>Uma capa.</p> </div>",
+        "rolls": [],
+        "flags": null
+      }
+    ],
+    "ficha": {
+      "recursos": {
+        "pv": 50,
+        "estamina": 80,
+        "mana": 8,
+        "energia": 40,
+        "vontade": 3,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "resumo.duasRunas": {
+    "danos": [],
+    "numeros": [
+      {
+        "nome": "Comprimento (metros)",
+        "valor": 6,
+        "origens": [
+          "Linha"
+        ]
+      }
+    ],
+    "subjulgares": [],
+    "efeitos": [
+      "Para cada 6 rolado, aumente o Queimando do alvo em 1 por intenção da runa. Se a duração de Queimando for menor que 2, ela se torna 2.",
+      "A partir da Intenção 2, pode afetar alvos próximos ao alvo principal."
+    ],
+    "publicados": [],
+    "regras": []
+  },
+  "resumo.intensa": {
+    "danos": [],
+    "numeros": [
+      {
+        "nome": "Alcance (metros)",
+        "valor": 10,
+        "origens": [
+          "Projétil"
+        ]
+      }
+    ],
+    "subjulgares": [],
+    "efeitos": [
+      "Para cada 6 rolado, aumente o Queimando do alvo em 1 por intenção da runa. Se a duração de Queimando for menor que 2, ela se torna 2."
+    ],
+    "publicados": [],
+    "regras": []
+  },
+  "resumo.modificada": {
+    "danos": [],
+    "numeros": [
+      {
+        "nome": "Alcance (metros)",
+        "valor": 6,
+        "origens": [
+          "Projétil"
+        ]
+      },
+      {
+        "nome": "Raio em volta do alvo (metros)",
+        "valor": 1,
+        "origens": [
+          "Projétil"
+        ]
+      },
+      {
+        "nome": "Alvos",
+        "valor": 3,
+        "origens": [
+          "Projétil"
+        ]
+      }
+    ],
+    "subjulgares": [],
+    "efeitos": [
+      "A partir da Intenção 2, pode afetar alvos próximos ao alvo principal."
+    ],
+    "publicados": [],
+    "regras": []
+  },
+  "resumo.semForma": {
+    "danos": [],
+    "numeros": [],
+    "subjulgares": [],
+    "efeitos": [
+      "Para cada 6 rolado, aumente o Queimando do alvo em 1 por intenção da runa. Se a duração de Queimando for menor que 2, ela se torna 2."
+    ],
+    "publicados": [],
+    "regras": []
+  },
+  "resumo.simples": {
+    "danos": [],
+    "numeros": [
+      {
+        "nome": "Alcance (metros)",
+        "valor": 6,
+        "origens": [
+          "Projétil"
+        ]
+      }
+    ],
+    "subjulgares": [],
+    "efeitos": [
+      "Para cada 6 rolado, aumente o Queimando do alvo em 1 por intenção da runa. Se a duração de Queimando for menor que 2, ela se torna 2."
+    ],
+    "publicados": [],
+    "regras": []
+  },
+  "resumo.subjulgar": {
+    "danos": [],
+    "numeros": [
+      {
+        "nome": "Intenção extra",
+        "valor": 1,
+        "origens": [
+          "Toque"
+        ]
+      }
+    ],
+    "subjulgares": [],
+    "efeitos": [
+      "Não causa dano direto: o resultado é comparado com a vida máxima do alvo (ver Subjulgar)."
+    ],
+    "publicados": [],
+    "regras": []
+  },
+  "tecnica.ataque": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<div class=\"pyro-chat pyro-tecnica\"><header class=\"pyro-item-topo\"> <img src=\"icons/svg/item-bag.svg\" alt=\"\" /> <div><h3>Golpe Pesado</h3><span class=\"pyro-item-meta\">2 ações · Atacar · Gastou 2 de estamina. · Espada</span></div> </header><ul class=\"pyro-tracos\"><li> <strong>Potência</strong> <span class=\"pyro-traco-meta\">Grau 1 · Esforço 1 · 2 de estamina</span> <span class=\"pyro-traco-valor\">1,25 x dano total</span> </li></ul><p class=\"pyro-linha-dano dano-cortante\">Cortante</p><div class=\"dice-roll\" data-formula=\"2d8\">16</div><p class=\"pyro-nota\">Potência ×1,25: dano 16 → 20.</p><p class=\"pyro-nota pyro-local-golpe\">Local do golpe: Perna esquerda (1d10: 10).</p><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000007\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div></div>",
+        "rolls": [
+          {
+            "formula": "2d8",
+            "total": 16
+          },
+          {
+            "formula": "1d10",
+            "total": 10
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "danos": [
+              {
+                "tipo": "cortante",
+                "total": 20,
+                "formula": "2d8"
+              }
+            ],
+            "cura": 0,
+            "efeitosRegra": [],
+            "variaveis": {
+              "esforco": 1,
+              "estamina": 2,
+              "acoes": 2,
+              "danoTotal": 20,
+              "potencia": 0.25
+            },
+            "recursoMental": "mana",
+            "classeRolagem": "rotineira",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000007"
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "recursos": {
+        "pv": 50,
+        "estamina": 78,
+        "mana": 8,
+        "energia": 40,
+        "vontade": 3,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "tecnica.ataque.distancia": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<div class=\"pyro-chat pyro-tecnica\"><header class=\"pyro-item-topo\"> <img src=\"icons/svg/item-bag.svg\" alt=\"\" /> <div><h3>Tiro</h3><span class=\"pyro-item-meta\">2 ações · Atacar · Arco · 10/40m</span></div> </header><p class=\"pyro-linha-dano dano-perfurante\">Perfurante</p><div class=\"dice-roll\" data-formula=\"1d10\">10</div><div class=\"pyro-mira pendente\"> <p>Tiro além de 4m: falta o teste de mira.</p> <button type=\"button\" class=\"pyro-teste-mira\" data-ator-uuid=\"Actor.id00000000000001\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000007\" data-distancia=\"\" data-limite=\"4\" data-alcance=\"10\" data-mirado=\"0\" data-corpo=\"0\" data-divisor=\"1\"> <i class=\"fa-solid fa-crosshairs\"></i> Teste de Mira </button> </div><p class=\"pyro-nota pyro-local-golpe\">Local do golpe: Perna esquerda (1d10: 10).</p><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000007\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div></div>",
+        "rolls": [
+          {
+            "formula": "1d10",
+            "total": 10
+          },
+          {
+            "formula": "1d10",
+            "total": 10
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "danos": [
+              {
+                "tipo": "perfurante",
+                "total": 10,
+                "formula": "1d10"
+              }
+            ],
+            "cura": 0,
+            "efeitosRegra": [],
+            "variaveis": {
+              "esforco": 0,
+              "estamina": 0,
+              "acoes": 2,
+              "danoTotal": 10
+            },
+            "recursoMental": "mana",
+            "classeRolagem": "rotineira",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000007"
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "recursos": {
+        "pv": 50,
+        "estamina": 80,
+        "mana": 8,
+        "energia": 40,
+        "vontade": 3,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "tecnica.esquiva": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<div class=\"pyro-chat pyro-tecnica\"><header class=\"pyro-item-topo\"> <img src=\"icons/svg/item-bag.svg\" alt=\"\" /> <div><h3>Rolamento</h3><span class=\"pyro-item-meta\">2 reações · Esquivar</span></div> </header><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000007\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div></div>",
+        "rolls": [],
+        "flags": {
+          "pyro": {
+            "danos": [],
+            "cura": 0,
+            "efeitosRegra": [],
+            "variaveis": {
+              "esforco": 0,
+              "estamina": 0,
+              "acoes": 2,
+              "danoTotal": 0
+            },
+            "classeRolagem": "rotineira",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000007"
+          }
+        }
+      },
+      {
+        "flavor": "Esquivar (2d12 + bônus) (ND 10) · Rolamento",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d12\">36</div><p class=\"pyro-nota pyro-conta-dano\">Cortante 10 · ND 10</p><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "3d12",
+            "total": 36
+          }
+        ],
+        "flags": null
+      }
+    ],
+    "ficha": {
+      "recursos": {
+        "pv": 50,
+        "estamina": 80,
+        "mana": 8,
+        "energia": 40,
+        "vontade": 3,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "tecnica.esquiva.semDano": {
+    "retorno": "$undefined",
+    "janelas": [],
+    "mensagens": [],
+    "ficha": {
+      "recursos": {
+        "pv": 50,
+        "estamina": 80,
+        "mana": 8,
+        "energia": 40,
+        "vontade": 3,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "tecnica.mover": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<div class=\"pyro-chat pyro-tecnica\"><header class=\"pyro-item-topo\"> <img src=\"icons/svg/item-bag.svg\" alt=\"\" /> <div><h3>Avanço</h3><span class=\"pyro-item-meta\">2 ações · Mover-se</span></div> </header><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000007\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div></div>",
+        "rolls": [],
+        "flags": {
+          "pyro": {
+            "danos": [],
+            "cura": 0,
+            "efeitosRegra": [],
+            "variaveis": {
+              "esforco": 0,
+              "estamina": 0,
+              "acoes": 2,
+              "danoTotal": 0
+            },
+            "classeRolagem": "rotineira",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000007"
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "recursos": {
+        "pv": 50,
+        "estamina": 80,
+        "mana": 8,
+        "energia": 40,
+        "vontade": 3,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  }
+}
