@@ -80,6 +80,22 @@
       {{/each}}
     </div>
 
+    {{#if cultivo}}
+    <div class="cultivo" title="{{localize 'PYRO.Cultivo.BarraDica'}}">
+      <span class="rotulo">{{cultivo.rotulo}} <strong class="numero">{{cultivo.nivel}}</strong></span>
+      <div class="barra" role="img" aria-label="{{cultivo.rotulo}} {{cultivo.acumulada}}/{{cultivo.necessaria}}">
+        <div class="barra-preenchida" style="width: {{cultivo.pct}}%"></div>
+        <div class="barra-texto numero">{{cultivo.acumulada}}
+          <span class="barra-max">/ {{#if cultivo.necessaria}}{{cultivo.necessaria}}{{else}}—{{/if}}</span></div>
+      </div>
+      <button type="button" data-action="cultivar" title="{{localize 'PYRO.Cultivo.CultivarBotaoDica'}}">
+        <i class="fa-solid fa-yin-yang"></i> {{localize "PYRO.Cultivo.Cultivar"}}</button>
+      <button type="button" data-action="romperNivel" title="{{cultivo.dicaRomper}}" {{#unless cultivo.podeRomper}}disabled{{/unless}}>
+        <i class="fa-solid fa-arrow-up"></i> {{localize "PYRO.Cultivo.Romper"}}</button>
+      {{#if cultivo.pendente}}<i class="fa-solid fa-triangle-exclamation" title="{{localize 'PYRO.Cultivo.AtributoPendente'}}"></i>{{/if}}
+    </div>
+    {{/if}}
+
     {{#if alertas.length}}
     <div class="alertas">
       {{#each alertas as |a|}}

@@ -6,6 +6,7 @@ import { pesoTotal, capacidadeCarga, equipado, maosDisponiveis } from '../invent
  */
 import { PYRO } from "../config.mjs";
 import { formulaPool, juntarDados, calcularFormula, multiplicarDados } from "../dados.mjs";
+import { resumoDoCultivo } from "../cultivo-regras.mjs";
 import { rotuloCurtoDoCaminho, configDoRecurso, nivelDoRecurso, afinidadesPermitidas } from "./item-data.mjs";
 import { sentidosDoAtor } from "../percepcao.mjs";
 import { num, dec, str } from "./campos.mjs";
@@ -255,6 +256,8 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
    * vestido soma nas duas).
    */
   prepareDerivedData() {
+    // O cultivo vem primeiro: ele soma em atributo, vida, estamina e energia.
+    this.cultivo = resumoDoCultivo(this.parent);
     this._prepararAtributos();
     const caminhos = this._prepararTamanho();
     const doRecurso = this._prepararRecursos(caminhos);
@@ -267,8 +270,10 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
 
   /** Atributos: base mais o que os efeitos somaram. */
   _prepararAtributos() {
-    for (const attr of Object.values(this.atributos)) {
-      attr.bonusTotal = attr.bonus ?? 0;
+    for (const [chave, attr] of Object.entries(this.atributos)) {
+      // O que o cultivo deu a este atributo entra junto do que os efeitos somam.
+      const doCultivo = this.cultivo?.atributos[chave] ?? 0;
+      attr.bonusTotal = (attr.bonus ?? 0) + doCultivo;
       // Piso 1: um efeito negativo forte não derruba o atributo abaixo da
       // primeira linha da Tabela de Dados.
       attr.total = Math.max(1, attr.valor + attr.bonusTotal);
@@ -276,7 +281,8 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       attr.bonusNegativo = attr.bonusTotal < 0;
       attr.bonusDica = [
         game.i18n.format("PYRO.BonusOrigem.base", { valor: attr.valor }),
-        attr.bonusTotal ? game.i18n.format("PYRO.BonusOrigem.efeitos", { valor: comSinal(attr.bonusTotal) }) : null
+        attr.bonus ? game.i18n.format("PYRO.BonusOrigem.efeitos", { valor: comSinal(attr.bonus) }) : null,
+        doCultivo ? game.i18n.format("PYRO.BonusOrigem.cultivo", { valor: comSinal(doCultivo) }) : null
       ].filter(Boolean).join(" · ");
 
       /*
@@ -394,12 +400,21 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
         Math.floor(calcularFormula(recuperacao, { ...dados, max: rec.max })));
     };
     const doSistema = PYRO.recursosBase ?? {};
-    prepararRecurso("pv", null, { recuperacao: doSistema.pv?.recuperacao, porVig: this.pvPorVigBonus });
-    prepararRecurso("estamina", null, { recuperacao: doSistema.estamina?.recuperacao, porVig: this.estaminaPorVigBonus });
+    // O cultivo fortalece o corpo: +1 de vida ou de estamina por VIG a cada bônus.
+    prepararRecurso("pv", null, { recuperacao: doSistema.pv?.recuperacao,
+      porVig: this.pvPorVigBonus + (this.cultivo?.bonusVida ?? 0) });
+    prepararRecurso("estamina", null, { recuperacao: doSistema.estamina?.recuperacao,
+      porVig: this.estaminaPorVigBonus + (this.cultivo?.bonusEstamina ?? 0) });
     prepararRecurso("mana", caminhos.find(c => c.system.usaMagia) ?? null,
       { recuperacao: doSistema.mana?.recuperacao });
     prepararRecurso("energia", caminhos.find(c => c.system.usaFeiticaria) ?? null,
       { recuperacao: doSistema.energia?.recuperacao });
+    /*
+     * A energia do feiticeiro não sai de fórmula: é 1 por nível de
+     * condensação, vezes o que os pilares dão (ver cultivo-regras.mjs). A
+     * recuperação continua a da fórmula do mundo.
+     */
+    if (this.cultivo) recursos.energia.max = this.cultivo.energiaMax + recursos.energia.bonus;
     prepararRecurso("vontade", null, { recuperacao: doSistema.vontade?.recuperacao });
 
     /*
@@ -434,7 +449,6 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
   /** Caminhos: magia, feitiçaria, sentidos, afinidades e a aba própria. */
   _prepararCaminhos(caminhos, { daFormula, habilidades, daHabilidade }) {
     const magicos = caminhos.filter(i => i.system.usaMagia);
-    const feiticeiros = caminhos.filter(i => i.system.usaFeiticaria);
 
     /*
      * Abas condicionais, com fallback pra itens já existentes na ficha. Uma
@@ -443,8 +457,10 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
      */
     this.temMagia = magicos.length > 0 || daHabilidade("mana")
       || this.parent.items.some(i => i.type === "runa");
-    this.temFeiticos = feiticeiros.length > 0 || daHabilidade("energia")
-      || this.parent.items.some(i => i.type === "feitico");
+    // Com Caminho de feitiçaria, quem decide é o cultivo: no nível 0 ele
+    // ainda não é feiticeiro, e não tem energia, aba nem tema.
+    this.temFeiticos = this.cultivo ? this.cultivo.feiticeiro
+      : (daHabilidade("energia") || this.parent.items.some(i => i.type === "feitico"));
     this.temTecnicas = this.parent.items.some(i =>
       i.type === "tecnica" || (i.type === "habilidade" && i.system.ehPostura)
     );

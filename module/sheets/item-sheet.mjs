@@ -29,6 +29,7 @@ import {
   acoesBaseDaArma, tracosDaTecnica, calcularEsforco, acoesVariam
 } from "../tecnica.mjs";
 import { adicionarNaLista, removerDaLista, acoesDeEfeito } from "./acoes.mjs";
+import { talentoEfetivo, energiaDaCondensacao, pilaresDoCultivo } from "../cultivo-regras.mjs";
 
 /**
  * Opções de tipo de dano de um elemento. A primeira herda o tipo do próprio
@@ -112,6 +113,9 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       editarAjuste: PyroItemSheet.#editarAjuste,
       adicionarAfinidade: adicionarNaLista("afinidades", () => ({ tipo: "fogo", outro: "" })),
       removerAfinidade: removerDaLista("afinidades"),
+      // Pilar novo nasce sem falhas (1 rachadura); o mestre acerta depois.
+      adicionarPilar: adicionarNaLista("cultivo.pilares", () => ({ rachaduras: 1 })),
+      removerPilar: removerDaLista("cultivo.pilares"),
       // Um traço que a ação base aceita e a técnica ainda não tem; sem
       // nenhum livre, nada muda.
       adicionarTraco: adicionarNaLista("tracos", function (lista) {
@@ -462,6 +466,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       ajustesDaRuna: ehElemento && actor ? ajustesDaRuna(actor, item) : [],
       rotuloPalavra: ehElemento || item.type !== "runa" ? "PYRO.Item.Palavra" : "PYRO.Item.Gesto",
       ...this.#afinidadesDoCaminho(),
+      cultivoDoCaminho: this.#cultivoDoCaminho(),
       // A segunda afinidade só chega no nível 5 da habilidade base (SRD 3.3).
       podeAdicionarAfinidade: (sys.afinidades?.length ?? 0) < afinidadesPermitidas(item.actor, item),
       rotuloAbaCaminho,
@@ -987,6 +992,33 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     return { afinidadesLinhas: linhas };
   }
 
+  /**
+   * O cultivo do Caminho de feitiçaria, para a ficha dele: os atributos de
+   * cada nível que dá um, e os pilares com o que cada um vale.
+   */
+  #cultivoDoCaminho() {
+    if (this.item.type !== "caminho" || !this.item.system.usaFeiticaria) return null;
+    const dados = this.item.system.cultivo ?? {};
+    const nivel = Number(dados.nivel) || 0;
+    const fisicos = Object.fromEntries([["", "—"],
+      ...PYRO.ATRIBUTOS_FISICOS.map(k => [k, loc(PYRO.atributos[k])])]);
+    return {
+      niveisMax: PYRO.cultivo.niveis.length,
+      talentoMax: PYRO.cultivo.talentoMaximo,
+      talentoEfetivo: talentoEfetivo(dados.talento),
+      energiaBase: energiaDaCondensacao(nivel),
+      atributos: PYRO.cultivo.niveis.slice(0, nivel)
+        .map((cfg, i) => (cfg.atributo ? { nivel: i + 1, escolhido: dados.atributos?.[i + 1] ?? "" } : null))
+        .filter(Boolean),
+      fisicos,
+      pilares: pilaresDoCultivo(dados).map((p, i) => ({
+        ...p, i, numero: i + 1,
+        estado: loc(`PYRO.Cultivo.Pilar.${Math.min(p.rachaduras, 3)}`)
+      })),
+      podeTerPilar: nivel >= PYRO.cultivo.pilares.nivelMinimo
+    };
+  }
+
   /** Coluna estreita ao lado da descrição: o que se consulta sem editar. */
   #valoresRapidos() {
     const sys = this.item.system;
@@ -1158,6 +1190,11 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         if (!enviado || Array.isArray(enviado)) continue;
         sys.escala[campo] = linhasPorCima(enviado, guardada[campo]);
       }
+    }
+
+    // Os pilares do cultivo chegam indexados, como toda lista do formulário.
+    if (this.item.type === "caminho" && sys.cultivo?.pilares && !Array.isArray(sys.cultivo.pilares)) {
+      sys.cultivo.pilares = linhasPorCima(sys.cultivo.pilares, this.item.system.toObject().cultivo?.pilares);
     }
 
     // As formas da área chegam indexadas; a guardada é a base de cada linha.

@@ -15,4 +15,5 @@ import "./config/caminhos.mjs";
 import "./config/progressao.mjs";
 import "./config/tempo-e-mente.mjs";
 import "./config/tecnicas.mjs";
+import "./config/cultivo.mjs";
 

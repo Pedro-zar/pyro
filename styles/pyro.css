@@ -2124,3 +2124,24 @@ button.selo-poder:hover { opacity: 1; border-color: var(--cor-selo); }
 .pyro .config-numero { align-items: end; }
 .pyro .linha-afinidade.nao-vale select { opacity: 0.6; text-decoration: line-through; }
 .pyro .linha-afinidade.nao-vale > i { color: var(--pyro-sangue, #b33); }
+
+/* Cultivo do feiticeiro: a barra de Condensação de QI no cabeçalho da ficha. */
+/*
+ * O rótulo em cima, como nas barras de recurso; embaixo, numa linha só, a
+ * barra (que estica) e os dois botões lado a lado.
+ */
+.pyro .cultivo {
+  display: flex; flex-flow: row wrap; align-items: center; gap: 2px var(--pyro-e-2);
+  margin-top: var(--pyro-e-2);
+  --cor: var(--pyro-acento-ficha);
+}
+.pyro .cultivo > .rotulo { flex: 0 0 100%; color: var(--cor); font-weight: 600; }
+.pyro .cultivo > .barra { flex: 1 1 auto; min-width: 4rem; }
+.pyro .cultivo > button {
+  flex: 0 0 auto; width: auto; height: 1.45rem; line-height: 1;
+  padding: 0 var(--pyro-e-2); margin: 0; white-space: nowrap;
+}
+.pyro .config-tabela { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.pyro .config-tabela th, .pyro .config-tabela td { padding: 0.15rem 0.35rem; text-align: left; vertical-align: middle; }
+.pyro .config-tabela input { width: 5rem; }
+.pyro .config-beneficio { font-size: 0.72rem; }

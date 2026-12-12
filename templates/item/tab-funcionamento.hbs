@@ -781,5 +781,44 @@
     </div>
 
   </div>
+
+  {{#if cultivoDoCaminho}}
+  <div class="bloco">
+    <h4 class="titulo-secao">{{localize "PYRO.Cultivo.Titulo"}}</h4>
+    <div class="grade-campos">
+      <label class="campo"><span class="rotulo">{{localize "PYRO.Cultivo.Nivel"}}</span>
+        <input type="number" name="system.cultivo.nivel" value="{{system.cultivo.nivel}}" min="0" max="{{cultivoDoCaminho.niveisMax}}" /></label>
+      <label class="campo"><span class="rotulo">{{localize "PYRO.Cultivo.AcumuladaCampo"}}</span>
+        <input type="number" name="system.cultivo.acumulada" value="{{system.cultivo.acumulada}}" min="0" /></label>
+      <label class="campo"><span class="rotulo">{{localize "PYRO.Cultivo.Talento"}}</span>
+        <input type="number" name="system.cultivo.talento" value="{{system.cultivo.talento}}" min="0" max="{{cultivoDoCaminho.talentoMax}}" /></label>
+    </div>
+    <p class="pyro-nota">{{localize "PYRO.Cultivo.TalentoDica" efetivo=cultivoDoCaminho.talentoEfetivo energia=cultivoDoCaminho.energiaBase}}</p>
+
+    {{#each cultivoDoCaminho.atributos as |a|}}
+    <label class="campo"><span class="rotulo">{{localize "PYRO.Cultivo.AtributoNoNivel" nivel=a.nivel}}</span>
+      <select name="system.cultivo.atributos.{{a.nivel}}">{{selectOptions @root.cultivoDoCaminho.fisicos selected=a.escolhido}}</select></label>
+    {{/each}}
+
+    <div class="afinidades-lista">
+      <span class="rotulo">{{localize "PYRO.Cultivo.Pilares"}}
+        <button type="button" class="icone" data-action="adicionarPilar"
+                title="{{localize 'PYRO.Criar'}}"><i class="fa-solid fa-plus"></i></button>
+      </span>
+      <p class="pyro-nota">{{localize "PYRO.Cultivo.PilaresDica"}}</p>
+      {{#each cultivoDoCaminho.pilares as |p|}}
+      <div class="linha-afinidade {{#unless p.vale}}nao-vale{{/unless}}"
+           {{#unless p.vale}}title="{{localize 'PYRO.Cultivo.PilarNaoVale'}}"{{/unless}}>
+        <span>{{localize "PYRO.Cultivo.PilarN" n=p.numero}}</span>
+        <label>{{localize "PYRO.Cultivo.Rachaduras"}}
+          <input type="number" name="system.cultivo.pilares.{{p.i}}.rachaduras" value="{{p.rachaduras}}" min="0" /></label>
+        <span>{{p.estado}} (+{{p.valor}})</span>
+        <button type="button" class="icone perigo" data-action="removerPilar" data-index="{{p.i}}"
+                title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+  {{/if}}
 {{/if}}
 </section>

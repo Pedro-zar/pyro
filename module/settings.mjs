@@ -1,6 +1,7 @@
 import { PYRO } from "./config.mjs";
 import { ConfigElementosApp } from "./apps/config-magia.mjs";
 import { ConfigFormasApp } from "./apps/config-formas.mjs";
+import { ConfigCultivoApp } from "./apps/config-cultivo.mjs";
 import { ConfigCaminhosApp } from "./apps/config-caminhos.mjs";
 import { ConfigProgressaoApp } from "./apps/config-progressao.mjs";
 import { ConfigRegrasApp } from "./apps/config-regras.mjs";
@@ -33,6 +34,16 @@ export function registrarSettings() {
   });
 
   game.settings.register(SYSTEM_ID, "combinacoes", {
+    scope: "world",
+    config: false,
+    type: Object,
+    default: {},
+    requiresReload: true
+  });
+
+  // Cultivo do feiticeiro: energia e ND de cada nível, pilares e a
+  // habilidade que libera os níveis perdidos (ver config/cultivo.mjs).
+  game.settings.register(SYSTEM_ID, "cultivo", {
     scope: "world",
     config: false,
     type: Object,
@@ -171,6 +182,15 @@ export function registrarSettings() {
     restricted: true
   });
 
+  game.settings.registerMenu(SYSTEM_ID, "configCultivo", {
+    name: "PYRO.ConfigCultivo.Nome",
+    label: "PYRO.ConfigCultivo.Botao",
+    hint: "PYRO.ConfigCultivo.Dica",
+    icon: "fa-solid fa-yin-yang",
+    type: ConfigCultivoApp,
+    restricted: true
+  });
+
   game.settings.registerMenu(SYSTEM_ID, "configFormas", {
     name: "PYRO.ConfigFormas.Nome",
     label: "PYRO.ConfigFormas.Botao",
@@ -297,6 +317,7 @@ export function aplicarSettings() {
     ...foundry.utils.deepClone(game.settings.get(SYSTEM_ID, "combinacoes") ?? {})
   };
   PYRO.construirCombinacoes();
+  PYRO.cultivo = PYRO.montarCultivo(game.settings.get(SYSTEM_ID, "cultivo") ?? {});
   /*
    * Formas: as do sistema nunca somem (um gesto ou uma magia guardada pode
    * apontar para elas), o que o mestre editou entra por cima, e as criadas

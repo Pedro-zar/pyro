@@ -1935,6 +1935,7 @@
     "itemNaCategoria",
     "miraLivre",
     "miraLivreDoAlcance",
+    "montarCultivo",
     "multiplicadorSubjulgar",
     "nomeDaRaca",
     "normalizarTexto",
@@ -4133,7 +4134,7 @@
         "recuperacao": "[INT] / 2"
       },
       "energia": {
-        "formula": "[PRE] * (4 + [DET])",
+        "formula": "0",
         "recuperacao": "[INT] / 2"
       },
       "vontade": {
@@ -4155,7 +4156,7 @@
         "recuperacao": "[INT] / 2"
       },
       "energia": {
-        "formula": "[PRE] * (4 + [DET])",
+        "formula": "0",
         "recuperacao": "[INT] / 2"
       },
       "vontade": {
@@ -6060,6 +6061,388 @@
       "ajudar": {
         "acoes": 1,
         "tipo": "reacao"
+      }
+    },
+    "NOME_PERICIA_CULTIVO": "cultivo",
+    "ATRIBUTO_DO_CULTIVO": "sab",
+    "ATRIBUTOS_FISICOS": [
+      "for",
+      "vig",
+      "des",
+      "agi"
+    ],
+    "niveisDeSucesso": [
+      {
+        "chave": "catastrofica",
+        "de": "$-Infinity",
+        "passou": false,
+        "label": "PYRO.Sucesso.catastrofica"
+      },
+      {
+        "chave": "falha",
+        "de": -9,
+        "passou": false,
+        "label": "PYRO.Sucesso.falha"
+      },
+      {
+        "chave": "quase",
+        "de": -2,
+        "passou": false,
+        "label": "PYRO.Sucesso.quase"
+      },
+      {
+        "chave": "sucesso",
+        "de": 0,
+        "passou": true,
+        "label": "PYRO.Sucesso.sucesso"
+      },
+      {
+        "chave": "bom",
+        "de": 5,
+        "passou": true,
+        "label": "PYRO.Sucesso.bom"
+      },
+      {
+        "chave": "extraordinario",
+        "de": 10,
+        "passou": true,
+        "label": "PYRO.Sucesso.extraordinario"
+      }
+    ],
+    "cultivoPadrao": {
+      "habilidadePerdida": "",
+      "ganho": {
+        "catastrofica": 0,
+        "falha": 1,
+        "quase": 1,
+        "sucesso": 2,
+        "bom": 3,
+        "extraordinario": 4
+      },
+      "talentoMaximo": 54,
+      "estagios": {
+        "condensacao": {
+          "label": "PYRO.Cultivo.Estagio.condensacao",
+          "ndCultivar": 12
+        },
+        "fundacao": {
+          "label": "PYRO.Cultivo.Estagio.fundacao",
+          "ndCultivar": 0
+        }
+      },
+      "niveis": [
+        {
+          "energia": 60,
+          "nd": 15,
+          "gargalo": false,
+          "perdido": false,
+          "atributo": false,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 330,
+          "nd": 17,
+          "gargalo": false,
+          "perdido": false,
+          "atributo": false,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 700,
+          "nd": 19,
+          "gargalo": false,
+          "perdido": false,
+          "atributo": true,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 21,
+          "gargalo": false,
+          "perdido": false,
+          "atributo": true,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 26,
+          "gargalo": true,
+          "perdido": false,
+          "atributo": false,
+          "vida": 1,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 28,
+          "gargalo": false,
+          "perdido": false,
+          "atributo": true,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 33,
+          "gargalo": true,
+          "perdido": false,
+          "atributo": false,
+          "vida": 0,
+          "estamina": 1,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 35,
+          "gargalo": false,
+          "perdido": false,
+          "atributo": true,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 40,
+          "gargalo": true,
+          "perdido": false,
+          "atributo": false,
+          "vida": 1,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 42,
+          "gargalo": false,
+          "perdido": true,
+          "atributo": false,
+          "vida": 1,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 44,
+          "gargalo": false,
+          "perdido": true,
+          "atributo": false,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": true
+        },
+        {
+          "energia": 0,
+          "nd": 46,
+          "gargalo": false,
+          "perdido": true,
+          "atributo": false,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 51,
+          "gargalo": false,
+          "perdido": true,
+          "atributo": false,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        }
+      ],
+      "pilares": {
+        "nivelMinimo": 9,
+        "maximo": 9,
+        "valores": [
+          2,
+          1.5,
+          1.25,
+          1.1
+        ],
+        "decimo": {
+          "nivel": 10,
+          "vida": 1
+        }
+      }
+    },
+    "cultivo": {
+      "habilidadePerdida": "",
+      "ganho": {
+        "catastrofica": 0,
+        "falha": 1,
+        "quase": 1,
+        "sucesso": 2,
+        "bom": 3,
+        "extraordinario": 4
+      },
+      "talentoMaximo": 54,
+      "estagios": {
+        "condensacao": {
+          "label": "PYRO.Cultivo.Estagio.condensacao",
+          "ndCultivar": 12
+        },
+        "fundacao": {
+          "label": "PYRO.Cultivo.Estagio.fundacao",
+          "ndCultivar": 0
+        }
+      },
+      "niveis": [
+        {
+          "energia": 60,
+          "nd": 15,
+          "gargalo": false,
+          "perdido": false,
+          "atributo": false,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 330,
+          "nd": 17,
+          "gargalo": false,
+          "perdido": false,
+          "atributo": false,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 700,
+          "nd": 19,
+          "gargalo": false,
+          "perdido": false,
+          "atributo": true,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 21,
+          "gargalo": false,
+          "perdido": false,
+          "atributo": true,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 26,
+          "gargalo": true,
+          "perdido": false,
+          "atributo": false,
+          "vida": 1,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 28,
+          "gargalo": false,
+          "perdido": false,
+          "atributo": true,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 33,
+          "gargalo": true,
+          "perdido": false,
+          "atributo": false,
+          "vida": 0,
+          "estamina": 1,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 35,
+          "gargalo": false,
+          "perdido": false,
+          "atributo": true,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 40,
+          "gargalo": true,
+          "perdido": false,
+          "atributo": false,
+          "vida": 1,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 42,
+          "gargalo": false,
+          "perdido": true,
+          "atributo": false,
+          "vida": 1,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 44,
+          "gargalo": false,
+          "perdido": true,
+          "atributo": false,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": true
+        },
+        {
+          "energia": 0,
+          "nd": 46,
+          "gargalo": false,
+          "perdido": true,
+          "atributo": false,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        },
+        {
+          "energia": 0,
+          "nd": 51,
+          "gargalo": false,
+          "perdido": true,
+          "atributo": false,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        }
+      ],
+      "pilares": {
+        "nivelMinimo": 9,
+        "maximo": 9,
+        "valores": [
+          2,
+          1.5,
+          1.25,
+          1.1
+        ],
+        "decimo": {
+          "nivel": 10,
+          "vida": 1
+        }
       }
     }
   },

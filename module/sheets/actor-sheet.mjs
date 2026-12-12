@@ -35,6 +35,7 @@ import {
   linhaFeitico, linhaPericia, linhaRuna, linhaCaminho
 } from "./linhas.mjs";
 import { acoesDeEfeito } from "./acoes.mjs";
+import { cultivar, romperNivel } from "../cultivo.mjs";
 import { ehBasica } from "../tecnicas-basicas.mjs";
 
 /**
@@ -119,6 +120,8 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       alternarFavorito: PyroActorSheet.#alternarFavorito,
       escolherVocacao: PyroActorSheet.#escolherVocacao,
       escolherCorElemento: PyroActorSheet.#escolherCorElemento,
+      cultivar: PyroActorSheet.#cultivar,
+      romperNivel: PyroActorSheet.#romperNivel,
       criarEfeito: PyroActorSheet.#criarEfeito,
       // A lista mistura efeitos do ator e dos itens dele: a linha diz o uuid.
       ...acoesDeEfeito((ficha, alvo) => {
@@ -326,6 +329,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       ].filter(Boolean).join(","),
       efeitos: this.#categoriasEfeitos(),
       exaustao: nivelExaustao(actor),
+      cultivo: this.#cultivo(),
       // A DET só chega a 0 onde a mesa ligou a regra do prólogo.
       detMin: PYRO.regraAtiva("det0") ? 0 : 1,
       economia: this.#economia(),
@@ -1082,6 +1086,35 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       else cats.passivos.push(view);
     }
     return cats;
+  }
+
+  /**
+   * A barra de Condensação de QI: a energia acumulada contra a que o próximo
+   * nível pede. Aparece para quem tem Caminho de feitiçaria, inclusive no
+   * nível 0, que é quando ela é a única coisa que ele tem de feiticeiro.
+   */
+  #cultivo() {
+    const c = this.actor.system.cultivo;
+    if (!c) return null;
+    const necessaria = c.proximo?.energia ?? 0;
+    return {
+      ...c,
+      rotulo: loc(PYRO.cultivo.estagios[c.estagio].label),
+      necessaria,
+      pct: necessaria > 0 ? Math.clamp(Math.round((c.acumulada / necessaria) * 100), 0, 100) : 0,
+      dicaRomper: !c.proximo ? loc("PYRO.Cultivo.SemProximo")
+        : !necessaria ? loc("PYRO.Cultivo.NivelIndefinido")
+          : loc("PYRO.Cultivo.RomperBotaoDica", { nivel: c.proximo.nivel, nd: c.proximo.nd, energia: necessaria }),
+      pendente: c.pendentes.length > 0
+    };
+  }
+
+  static async #cultivar() {
+    await cultivar(this.actor);
+  }
+
+  static async #romperNivel() {
+    await romperNivel(this.actor);
   }
 
   static #criarEfeito(event, target) {

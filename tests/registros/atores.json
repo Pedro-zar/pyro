@@ -185,7 +185,7 @@
         },
         "energia": {
           "value": 40,
-          "max": 40,
+          "max": 0,
           "bonus": 0,
           "recuperacao": 4
         },
@@ -412,6 +412,7 @@
           "texto": "$undefined"
         }
       },
+      "cultivo": null,
       "raca": "humano",
       "primeiroRacialId": null,
       "escalaTamanho": 1,
@@ -646,7 +647,7 @@
         },
         "energia": {
           "value": 40,
-          "max": 70,
+          "max": 0,
           "bonus": 0,
           "recuperacao": 7
         },
@@ -873,6 +874,7 @@
           "texto": "$undefined"
         }
       },
+      "cultivo": null,
       "raca": "elfo",
       "primeiroRacialId": "id00000000000011",
       "escalaTamanho": 1,
@@ -952,6 +954,13 @@
           "racaDetalhe": "Corvo",
           "usaMagia": true,
           "usaFeiticaria": false,
+          "cultivo": {
+            "nivel": 0,
+            "acumulada": 0,
+            "talento": 10,
+            "atributos": "$undefined",
+            "pilares": []
+          },
           "recursos": [
             "energiaNatural"
           ],
@@ -983,6 +992,13 @@
             "racaDetalhe": "Corvo",
             "usaMagia": true,
             "usaFeiticaria": false,
+            "cultivo": {
+              "nivel": 0,
+              "acumulada": 0,
+              "talento": 10,
+              "atributos": "$undefined",
+              "pilares": []
+            },
             "recursos": [],
             "recursosConfig": [],
             "afinidades": [
@@ -1445,7 +1461,7 @@
         },
         "energia": {
           "value": 40,
-          "max": 128,
+          "max": 0,
           "bonus": 0,
           "recuperacao": 4
         },
@@ -1674,6 +1690,39 @@
         },
         "notas": "$undefined"
       },
+      "cultivo": {
+        "caminhoId": "id00000000000020",
+        "nivel": 0,
+        "acumulada": 0,
+        "talento": 10,
+        "talentoEfetivo": 10,
+        "feiticeiro": false,
+        "perdidas": false,
+        "niveisAbertos": 9,
+        "estagio": "condensacao",
+        "ndCultivar": 12,
+        "proximo": {
+          "nivel": 1,
+          "energia": 60,
+          "nd": 15,
+          "gargalo": false,
+          "perdido": false,
+          "atributo": false,
+          "vida": 0,
+          "estamina": 0,
+          "dobra": false
+        },
+        "podeRomper": false,
+        "energiaBase": 0,
+        "multiplicador": 1,
+        "energiaMax": 0,
+        "bonusVida": 0,
+        "bonusEstamina": 0,
+        "atributos": {},
+        "pendentes": [],
+        "pilares": [],
+        "podeErguerPilar": false
+      },
       "raca": "humano",
       "primeiroRacialId": null,
       "escalaTamanho": 2,
@@ -1687,7 +1736,7 @@
       "machucado": false,
       "caido": false,
       "temMagia": false,
-      "temFeiticos": true,
+      "temFeiticos": false,
       "temTecnicas": true,
       "vocacaoFisica": true,
       "sentidos": {},
@@ -1742,6 +1791,13 @@
           "racaDetalhe": "",
           "usaMagia": false,
           "usaFeiticaria": true,
+          "cultivo": {
+            "nivel": 0,
+            "acumulada": 0,
+            "talento": 10,
+            "atributos": "$undefined",
+            "pilares": []
+          },
           "recursos": [],
           "recursosConfig": [],
           "afinidades": [],
@@ -1766,6 +1822,13 @@
             "racaDetalhe": "",
             "usaMagia": false,
             "usaFeiticaria": true,
+            "cultivo": {
+              "nivel": 0,
+              "acumulada": 0,
+              "talento": 10,
+              "atributos": "$undefined",
+              "pilares": []
+            },
             "recursos": [],
             "recursosConfig": [],
             "afinidades": [],
@@ -2111,7 +2174,7 @@
         },
         "energia": {
           "value": 40,
-          "max": 40,
+          "max": 0,
           "bonus": 0,
           "recuperacao": 4
         },
@@ -2338,6 +2401,7 @@
           "texto": "$undefined"
         }
       },
+      "cultivo": null,
       "raca": "demiHumano",
       "primeiroRacialId": "id00000000000016",
       "escalaTamanho": 2,
@@ -2406,6 +2470,13 @@
           "racaDetalhe": "Gigante",
           "usaMagia": false,
           "usaFeiticaria": false,
+          "cultivo": {
+            "nivel": 0,
+            "acumulada": 0,
+            "talento": 10,
+            "atributos": "$undefined",
+            "pilares": []
+          },
           "recursos": [],
           "recursosConfig": [],
           "afinidades": [],
@@ -2430,6 +2501,13 @@
             "racaDetalhe": "Gigante",
             "usaMagia": false,
             "usaFeiticaria": false,
+            "cultivo": {
+              "nivel": 0,
+              "acumulada": 0,
+              "talento": 10,
+              "atributos": "$undefined",
+              "pilares": []
+            },
             "recursos": [],
             "recursosConfig": [],
             "afinidades": [],
@@ -2929,7 +3007,7 @@
         },
         "energia": {
           "value": 40,
-          "max": 48,
+          "max": 0,
           "bonus": 0,
           "recuperacao": 4
         },
@@ -3156,6 +3234,7 @@
           "texto": "$undefined"
         }
       },
+      "cultivo": null,
       "raca": "humano",
       "primeiroRacialId": "id00000000000003",
       "escalaTamanho": 1,
@@ -3224,6 +3303,13 @@
           "racaDetalhe": "",
           "usaMagia": false,
           "usaFeiticaria": false,
+          "cultivo": {
+            "nivel": 0,
+            "acumulada": 0,
+            "talento": 10,
+            "atributos": "$undefined",
+            "pilares": []
+          },
           "recursos": [],
           "recursosConfig": [],
           "afinidades": [],
@@ -3248,6 +3334,13 @@
             "racaDetalhe": "",
             "usaMagia": false,
             "usaFeiticaria": false,
+            "cultivo": {
+              "nivel": 0,
+              "acumulada": 0,
+              "talento": 10,
+              "atributos": "$undefined",
+              "pilares": []
+            },
             "recursos": [],
             "recursosConfig": [],
             "afinidades": [],
@@ -3323,6 +3416,13 @@
           "racaDetalhe": "",
           "usaMagia": false,
           "usaFeiticaria": false,
+          "cultivo": {
+            "nivel": 0,
+            "acumulada": 0,
+            "talento": 10,
+            "atributos": "$undefined",
+            "pilares": []
+          },
           "recursos": [],
           "recursosConfig": [],
           "afinidades": [],
@@ -3347,6 +3447,13 @@
             "racaDetalhe": "",
             "usaMagia": false,
             "usaFeiticaria": false,
+            "cultivo": {
+              "nivel": 0,
+              "acumulada": 0,
+              "talento": 10,
+              "atributos": "$undefined",
+              "pilares": []
+            },
             "recursos": [],
             "recursosConfig": [],
             "afinidades": [],
@@ -4117,7 +4224,7 @@
       },
       "energia": {
         "value": 40,
-        "max": 48,
+        "max": 0,
         "bonus": 0,
         "recuperacao": 4
       },
@@ -5190,6 +5297,7 @@
         }
       }
     },
+    "cultivo": null,
     "raca": "humano",
     "primeiroRacialId": "id00000000000027",
     "escalaTamanho": 1,
@@ -5439,7 +5547,7 @@
         },
         "energia": {
           "value": 40,
-          "max": 48,
+          "max": 0,
           "bonus": 0,
           "recuperacao": 4
         },
@@ -6512,6 +6620,7 @@
           }
         }
       },
+      "cultivo": null,
       "raca": "humano",
       "primeiroRacialId": "id00000000000027",
       "escalaTamanho": 1,
@@ -6760,7 +6869,7 @@
         },
         "energia": {
           "value": 40,
-          "max": 48,
+          "max": 0,
           "bonus": 0,
           "recuperacao": 4
         },
@@ -7833,6 +7942,7 @@
           }
         }
       },
+      "cultivo": null,
       "raca": "humano",
       "primeiroRacialId": "id00000000000027",
       "escalaTamanho": 1,
@@ -8081,7 +8191,7 @@
         },
         "energia": {
           "value": 40,
-          "max": 48,
+          "max": 0,
           "bonus": 0,
           "recuperacao": 4
         },
@@ -9154,6 +9264,7 @@
           }
         }
       },
+      "cultivo": null,
       "raca": "humano",
       "primeiroRacialId": "id00000000000027",
       "escalaTamanho": 1,
@@ -9402,7 +9513,7 @@
         },
         "energia": {
           "value": 40,
-          "max": 48,
+          "max": 0,
           "bonus": 0,
           "recuperacao": 4
         },
@@ -10475,6 +10586,7 @@
           }
         }
       },
+      "cultivo": null,
       "raca": "humano",
       "primeiroRacialId": "id00000000000027",
       "escalaTamanho": 1,
@@ -10723,7 +10835,7 @@
         },
         "energia": {
           "value": 40,
-          "max": 48,
+          "max": 0,
           "bonus": 0,
           "recuperacao": 4
         },
@@ -11796,6 +11908,7 @@
           }
         }
       },
+      "cultivo": null,
       "raca": "humano",
       "primeiroRacialId": "id00000000000027",
       "escalaTamanho": 1,
@@ -12044,7 +12157,7 @@
         },
         "energia": {
           "value": 40,
-          "max": 48,
+          "max": 0,
           "bonus": 0,
           "recuperacao": 4
         },
@@ -13117,6 +13230,7 @@
           }
         }
       },
+      "cultivo": null,
       "raca": "humano",
       "primeiroRacialId": "id00000000000027",
       "escalaTamanho": 1,
@@ -13365,7 +13479,7 @@
         },
         "energia": {
           "value": 40,
-          "max": 48,
+          "max": 0,
           "bonus": 0,
           "recuperacao": 4
         },
@@ -14438,6 +14552,7 @@
           }
         }
       },
+      "cultivo": null,
       "raca": "humano",
       "primeiroRacialId": "id00000000000027",
       "escalaTamanho": 1,
@@ -14688,7 +14803,7 @@
         },
         "energia": {
           "value": 40,
-          "max": 40,
+          "max": 0,
           "bonus": 0,
           "recuperacao": 4
         },
@@ -14915,6 +15030,7 @@
           "texto": "$undefined"
         }
       },
+      "cultivo": null,
       "raca": "humano",
       "primeiroRacialId": null,
       "escalaTamanho": 1,

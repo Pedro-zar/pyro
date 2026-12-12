@@ -297,6 +297,7 @@
     "podeAjustar": false,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -497,6 +498,7 @@
     "podeAjustar": false,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -1643,13 +1645,51 @@
       }
     },
     "isNpc": false,
-    "tiposPoderes": "runa,feitico",
+    "tiposPoderes": "runa",
     "efeitos": {
       "temporarios": [],
       "passivos": [],
       "inativos": []
     },
     "exaustao": 0,
+    "cultivo": {
+      "caminhoId": "id00000000000002",
+      "nivel": 0,
+      "acumulada": 0,
+      "talento": 10,
+      "talentoEfetivo": 10,
+      "feiticeiro": false,
+      "perdidas": false,
+      "niveisAbertos": 9,
+      "estagio": "condensacao",
+      "ndCultivar": 12,
+      "proximo": {
+        "nivel": 1,
+        "energia": 60,
+        "nd": 15,
+        "gargalo": false,
+        "perdido": false,
+        "atributo": false,
+        "vida": 0,
+        "estamina": 0,
+        "dobra": false
+      },
+      "podeRomper": false,
+      "energiaBase": 0,
+      "multiplicador": 1,
+      "energiaMax": 0,
+      "bonusVida": 0,
+      "bonusEstamina": 0,
+      "atributos": {},
+      "pendentes": [],
+      "pilares": [],
+      "podeErguerPilar": false,
+      "rotulo": "Condensação de QI",
+      "necessaria": 60,
+      "pct": 0,
+      "dicaRomper": "Tentar o nível 1: teste de Cultivo ND 15. Gasta 60 de energia se passar.",
+      "pendente": false
+    },
     "detMin": 1,
     "economia": {
       "rastreia": false,
@@ -1686,14 +1726,6 @@
         "label": "Mana"
       },
       {
-        "chave": "energia",
-        "value": 40,
-        "max": 60,
-        "pct": 67,
-        "nota": "+6/cena",
-        "label": "Energia"
-      },
-      {
         "chave": "vontade",
         "value": 0,
         "max": 10,
@@ -1702,7 +1734,7 @@
         "label": "Vontade"
       }
     ],
-    "recursosCols": 3,
+    "recursosCols": 4,
     "selosPoder": [
       {
         "chave": "mago",
@@ -1711,13 +1743,6 @@
         "temCores": false,
         "ativo": true,
         "dica": "Usar o tema de Mago na ficha"
-      },
-      {
-        "chave": "feiticeiro",
-        "cor": "var(--pyro-sangue)",
-        "label": "Feiticeiro",
-        "ativo": false,
-        "dica": "Usar o tema de Feiticeiro na ficha"
       },
       {
         "chave": "fisico",
@@ -1954,6 +1979,7 @@
       "inativos": []
     },
     "exaustao": 0,
+    "cultivo": null,
     "detMin": 1,
     "economia": {
       "rastreia": false,
@@ -2186,6 +2212,22 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "afinidadesLinhas": [],
+    "cultivoDoCaminho": {
+      "niveisMax": 13,
+      "talentoMax": 54,
+      "talentoEfetivo": 10,
+      "energiaBase": 0,
+      "atributos": [],
+      "fisicos": {
+        "": "—",
+        "for": "FOR",
+        "vig": "VIG",
+        "des": "DES",
+        "agi": "AGI"
+      },
+      "pilares": [],
+      "podeTerPilar": false
+    },
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": true,
@@ -2266,14 +2308,14 @@
         "chave": "energia",
         "nome": "Energia",
         "formula": "",
-        "padrao": "[PRE] * (4 + [DET])",
+        "padrao": "0",
         "habilidadeId": "",
         "semHabilidade": "Nenhuma ([NVL] vale 0)",
         "caminhoManda": false,
         "temHabilidades": true,
         "habilidades": {},
         "temValor": true,
-        "valor": 60
+        "valor": 0
       }
     ],
     "escalaAtiva": false,
@@ -2402,6 +2444,22 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "afinidadesLinhas": [],
+    "cultivoDoCaminho": {
+      "niveisMax": 13,
+      "talentoMax": 54,
+      "talentoEfetivo": 10,
+      "energiaBase": 0,
+      "atributos": [],
+      "fisicos": {
+        "": "—",
+        "for": "FOR",
+        "vig": "VIG",
+        "des": "DES",
+        "agi": "AGI"
+      },
+      "pilares": [],
+      "podeTerPilar": false
+    },
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": true,
@@ -2482,7 +2540,7 @@
         "chave": "energia",
         "nome": "Energia",
         "formula": "",
-        "padrao": "[PRE] * (4 + [DET])",
+        "padrao": "0",
         "habilidadeId": "",
         "semHabilidade": "Nenhuma ([NVL] vale 0)",
         "caminhoManda": false,
@@ -2617,6 +2675,7 @@
     "podeAjustar": false,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -2813,6 +2872,7 @@
     "podeAjustar": false,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -3258,6 +3318,7 @@
       "inativos": []
     },
     "exaustao": 0,
+    "cultivo": null,
     "detMin": 1,
     "economia": {
       "rastreia": false,
@@ -3538,6 +3599,7 @@
     "podeAjustar": false,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -3734,6 +3796,7 @@
     "podeAjustar": false,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -4054,13 +4117,51 @@
       }
     },
     "isNpc": true,
-    "tiposPoderes": "feitico",
+    "tiposPoderes": "",
     "efeitos": {
       "temporarios": [],
       "passivos": [],
       "inativos": []
     },
     "exaustao": 0,
+    "cultivo": {
+      "caminhoId": "id00000000000002",
+      "nivel": 0,
+      "acumulada": 0,
+      "talento": 10,
+      "talentoEfetivo": 10,
+      "feiticeiro": false,
+      "perdidas": false,
+      "niveisAbertos": 9,
+      "estagio": "condensacao",
+      "ndCultivar": 12,
+      "proximo": {
+        "nivel": 1,
+        "energia": 60,
+        "nd": 15,
+        "gargalo": false,
+        "perdido": false,
+        "atributo": false,
+        "vida": 0,
+        "estamina": 0,
+        "dobra": false
+      },
+      "podeRomper": false,
+      "energiaBase": 0,
+      "multiplicador": 1,
+      "energiaMax": 0,
+      "bonusVida": 0,
+      "bonusEstamina": 0,
+      "atributos": {},
+      "pendentes": [],
+      "pilares": [],
+      "podeErguerPilar": false,
+      "rotulo": "Condensação de QI",
+      "necessaria": 60,
+      "pct": 0,
+      "dicaRomper": "Tentar o nível 1: teste de Cultivo ND 15. Gasta 60 de energia se passar.",
+      "pendente": false
+    },
     "detMin": 1,
     "economia": {
       "rastreia": false,
@@ -4089,14 +4190,6 @@
         "label": "Estamina"
       },
       {
-        "chave": "energia",
-        "value": 40,
-        "max": 128,
-        "pct": 31,
-        "nota": "+4/cena",
-        "label": "Energia"
-      },
-      {
         "chave": "vontade",
         "value": 0,
         "max": 20,
@@ -4105,29 +4198,22 @@
         "label": "Vontade"
       }
     ],
-    "recursosCols": 4,
+    "recursosCols": 3,
     "selosPoder": [
-      {
-        "chave": "feiticeiro",
-        "cor": "var(--pyro-sangue)",
-        "label": "Feiticeiro",
-        "ativo": true,
-        "dica": "Usar o tema de Feiticeiro na ficha"
-      },
       {
         "chave": "fisico",
         "cor": "var(--pyro-vontade)",
         "label": "Técnicas",
-        "ativo": false,
+        "ativo": true,
         "dica": "Usar o tema de Técnicas na ficha"
       }
     ],
     "seloPrincipal": {
-      "chave": "feiticeiro",
-      "cor": "var(--pyro-sangue)",
-      "label": "Feiticeiro",
+      "chave": "fisico",
+      "cor": "var(--pyro-vontade)",
+      "label": "Técnicas",
       "ativo": true,
-      "dica": "Usar o tema de Feiticeiro na ficha"
+      "dica": "Usar o tema de Técnicas na ficha"
     },
     "coresElemento": [],
     "podeTrocarTema": true,
@@ -4315,6 +4401,7 @@
     "podeAjustar": false,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -4494,6 +4581,7 @@
     "podeAjustar": false,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -4933,6 +5021,7 @@
       "inativos": []
     },
     "exaustao": 0,
+    "cultivo": null,
     "detMin": 1,
     "economia": {
       "rastreia": false,
@@ -5171,6 +5260,7 @@
     "podeAjustar": false,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -5218,11 +5308,6 @@
         "name": "system.custoMana",
         "label": "Mana",
         "valor": 1
-      },
-      {
-        "name": "system.custoEnergia",
-        "label": "Energia",
-        "valor": 0
       },
       {
         "name": "system.custoVontade",
@@ -5396,6 +5481,7 @@
     "podeAjustar": false,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -5856,6 +5942,7 @@
       "inativos": []
     },
     "exaustao": 0,
+    "cultivo": null,
     "detMin": 1,
     "economia": {
       "rastreia": false,
@@ -6089,6 +6176,7 @@
     "podeAjustar": false,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -6307,6 +6395,7 @@
     "podeAjustar": false,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -6550,6 +6639,7 @@
     "podeAjustar": true,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -6765,6 +6855,7 @@
     "podeAjustar": false,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -6955,6 +7046,7 @@
     "podeAjustar": false,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -7211,6 +7303,7 @@
     "podeAjustar": false,
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
+    "cultivoDoCaminho": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
     "mostrarChecksRecursos": false,
@@ -7489,6 +7582,7 @@
       "inativos": []
     },
     "exaustao": 0,
+    "cultivo": null,
     "detMin": 1,
     "economia": {
       "rastreia": false,

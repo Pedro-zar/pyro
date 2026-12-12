@@ -1,0 +1,64 @@
+<div class="config-corpo">
+  <section>
+    <header class="lista-cabecalho"><h3>{{localize "PYRO.ConfigCultivo.Niveis"}}</h3></header>
+    <p class="pyro-nota">{{localize "PYRO.ConfigCultivo.NiveisDica"}}</p>
+    <table class="config-tabela">
+      <thead><tr>
+        <th>{{localize "PYRO.Cultivo.Nivel"}}</th>
+        <th>{{localize "PYRO.ConfigCultivo.EnergiaTotal"}}</th>
+        <th>{{localize "PYRO.ConfigCultivo.EnergiaNecessaria"}}</th>
+        <th>{{localize "PYRO.Teste.ND"}}</th>
+        <th>{{localize "PYRO.ConfigCultivo.Beneficio"}}</th>
+      </tr></thead>
+      <tbody>
+        {{#each niveis as |n|}}
+        <tr>
+          <td>{{n.nivel}}{{#if n.gargalo}} <span class="pyro-nota">{{localize "PYRO.ConfigCultivo.Gargalo"}}</span>{{/if}}{{#if n.perdido}} <span class="pyro-nota">{{localize "PYRO.ConfigCultivo.Perdido"}}</span>{{/if}}</td>
+          <td class="numero">{{n.energiaTotal}}</td>
+          <td><input type="number" name="niveis.{{n.i}}.energia" value="{{n.energia}}" min="0" /></td>
+          <td><input type="number" name="niveis.{{n.i}}.nd" value="{{n.nd}}" min="0" /></td>
+          <td class="config-beneficio">{{n.beneficio}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <header class="lista-cabecalho"><h3>{{localize "PYRO.ConfigCultivo.Cultivar"}}</h3></header>
+    <p class="pyro-nota">{{localize "PYRO.ConfigCultivo.CultivarDica"}}</p>
+    <div class="config-el-campos">
+      {{#each estagios as |e|}}
+      <label><span>{{e.label}}</span>
+        <input type="number" name="estagios.{{e.chave}}.ndCultivar" value="{{e.ndCultivar}}" min="0" /></label>
+      {{/each}}
+    </div>
+  </section>
+
+  <section>
+    <header class="lista-cabecalho"><h3>{{localize "PYRO.Cultivo.Pilares"}}</h3></header>
+    <p class="pyro-nota">{{localize "PYRO.ConfigCultivo.PilaresDica"}}</p>
+    <div class="config-el-campos">
+      {{#each pilares as |p|}}
+      <label><span>{{p.label}}</span>
+        <input type="number" step="any" name="pilares.valores.{{p.i}}" value="{{p.valor}}" min="0" /></label>
+      {{/each}}
+    </div>
+  </section>
+
+  <section>
+    <header class="lista-cabecalho"><h3>{{localize "PYRO.ConfigCultivo.Perdidos"}}</h3></header>
+    <p class="pyro-nota">{{localize "PYRO.ConfigCultivo.PerdidosDica"}}</p>
+    <input type="text" name="habilidadePerdida" value="{{habilidadePerdida}}"
+           placeholder="{{localize 'PYRO.ConfigCultivo.PerdidosPlaceholder'}}" />
+  </section>
+
+  <footer class="config-rodape">
+    <button type="button" data-action="restaurar">
+      <i class="fa-solid fa-rotate-left"></i> {{localize "PYRO.Config.Restaurar"}}
+    </button>
+    <button type="submit" class="destaque">
+      <i class="fa-solid fa-floppy-disk"></i> {{localize "PYRO.Config.Salvar"}}
+    </button>
+  </footer>
+</div>
