@@ -19,7 +19,8 @@ import { loc } from "./ui.mjs";
 export function selosDePoder(actor) {
   const sys = actor.system;
   const selos = [];
-  const elementos = sys.afinidadesElementos ?? [];
+  // Só os elementos de afinidade têm cor própria: as combinações ficam de fora.
+  const elementos = (sys.afinidadesElementos ?? []).filter(chave => !PYRO.elementos[chave]?.componentes);
 
   if (sys.temMagia) {
     // Cor escolhida à mão, quando ainda é uma afinidade válida. Senão a

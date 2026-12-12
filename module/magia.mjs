@@ -606,7 +606,15 @@ export function formasDisponiveis(actor) {
   }
   for (const item of actor?.items ?? []) {
     if (item.type !== "runa" || item.system.tipoRuna !== "forma") continue;
-    const base = formas[item.system.forma];
+    /*
+     * Gesto sem forma escolhida mas com o nome de uma do sistema (o Apertar
+     * do compêndio, de antes de a forma entrar na tabela) personaliza essa
+     * forma, em vez de aparecer como uma segunda de mesmo nome.
+     */
+    const peloNome = PYRO.normalizarTexto(item.system.palavra || item.name);
+    const base = formas[item.system.forma] ?? (item.system.forma ? null
+      : Object.values(formas).find(f => !f.item
+        && (f.chave === peloNome || PYRO.normalizarTexto(f.label) === peloNome)) ?? null);
     const chave = base ? base.chave : `item-${item.id}`;
     formas[chave] = {
       ...(base ?? {}),
@@ -805,13 +813,15 @@ export function calcular(actor, frase, { reforco = false } = {}) {
   let tipoSobreposto = "";
   for (const m of mods) {
     const alvo = entradasDeForma.find(pr => pr.forma.chave === m.forma) ?? entradasDeForma[0];
-    if (alvo) alvo.mods[m.chave] = (alvo.mods[m.chave] ?? 0) + m.usos;
-    // Os de efeito na magia inteira: dados, mira e DT.
-    if (m.chave === "potente") for (const pr of porRuna) if (!pr.ehForma) pr.dadosExtra += m.usos;
-    if (m.chave === "preciso") divisorMira *= 2 ** m.usos;
-    if (m.chave === "aprimorado") aprimorado += m.usos;
+    // O que o modificador faz é a regra dele: o nome e a chave são da mesa.
     const cfgMod = PYRO.modificadoresMagia[m.chave];
-    if (cfgMod?.regra === "trocaTipo") tipoSobreposto ||= cfgMod.tipo || m.tipo || "";
+    const regra = cfgMod?.regra || m.chave;
+    if (alvo) alvo.mods[regra] = (alvo.mods[regra] ?? 0) + m.usos;
+    // Os de efeito na magia inteira: dados, mira e DT.
+    if (regra === "potente") for (const pr of porRuna) if (!pr.ehForma) pr.dadosExtra += m.usos;
+    if (regra === "preciso") divisorMira *= 2 ** m.usos;
+    if (regra === "aprimorado") aprimorado += m.usos;
+    if (regra === "trocaTipo") tipoSobreposto ||= cfgMod.tipo || m.tipo || "";
   }
   for (const pr of porRuna) pr.tipoSobreposto = tipoSobreposto;
 

@@ -98,11 +98,11 @@ const FORMAS = [
     desc: "Círculo 2. Imbui o alvo com o efeito da magia por 30 segundos, +30 segundos por Intenção." },
   { chave: "muro", forma: "muro", nome: "Muro", scalings: [escala("Comprimento (metros)", 3, 2), escala("Alcance (metros)", 6, 0)],
     desc: "Círculo 2. Linha reta de 3 metros a até 6 metros, +2 metros por Intenção." },
-  { chave: "apertar", circulo: 2, nome: "Apertar", scalings: [escala("Tamanho (metros)", 1, 1), escala("Alcance (metros)", 6, 0)],
+  { chave: "apertar", forma: "apertar", circulo: 2, nome: "Apertar", scalings: [escala("Tamanho (metros)", 1, 1), escala("Alcance (metros)", 6, 0)],
     desc: "Condensa o efeito em uma área designada." },
-  { chave: "manifestar", circulo: 2, nome: "Manifestar", scalings: [escala("Duração (minutos)", 1, 1)],
+  { chave: "manifestar", forma: "manifestar", circulo: 2, nome: "Manifestar", scalings: [escala("Duração (minutos)", 1, 1)],
     desc: "Manifesta o efeito junto de quem conjura, como uma esfera de chamas na mão. Dura 1 minuto, +1 por Intenção." },
-  { chave: "barreira", circulo: 2, nome: "Barreira", scalings: [escala("Duração (golpes)", 1, 1)],
+  { chave: "barreira", forma: "barreira", circulo: 2, nome: "Barreira", scalings: [escala("Duração (golpes)", 1, 1)],
     desc: "Envolve quem conjura numa barreira que aguenta 1 golpe, +1 golpe por Intenção." }
 ];
 

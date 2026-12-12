@@ -1,5 +1,6 @@
 import { PYRO } from "./config.mjs";
 import { ConfigElementosApp } from "./apps/config-magia.mjs";
+import { ConfigFormasApp } from "./apps/config-formas.mjs";
 import { ConfigCaminhosApp } from "./apps/config-caminhos.mjs";
 import { ConfigProgressaoApp } from "./apps/config-progressao.mjs";
 import { ConfigRegrasApp } from "./apps/config-regras.mjs";
@@ -19,6 +20,40 @@ export function registrarSettings() {
     config: false,
     type: Object,
     default: foundry.utils.deepClone(PYRO.elementosPadrao),
+    requiresReload: true
+  });
+
+  // Os conjuntos de elementos e as combinações entre eles (ver config/magia.mjs).
+  game.settings.register(SYSTEM_ID, "conjuntos", {
+    scope: "world",
+    config: false,
+    type: Object,
+    default: foundry.utils.deepClone(PYRO.conjuntosPadrao),
+    requiresReload: true
+  });
+
+  game.settings.register(SYSTEM_ID, "combinacoes", {
+    scope: "world",
+    config: false,
+    type: Object,
+    default: {},
+    requiresReload: true
+  });
+
+  // Formas e modificadores da magia: só o que o mestre mudou ou criou.
+  game.settings.register(SYSTEM_ID, "formasMagia", {
+    scope: "world",
+    config: false,
+    type: Object,
+    default: {},
+    requiresReload: true
+  });
+
+  game.settings.register(SYSTEM_ID, "modificadoresMagia", {
+    scope: "world",
+    config: false,
+    type: Object,
+    default: {},
     requiresReload: true
   });
 
@@ -136,6 +171,15 @@ export function registrarSettings() {
     restricted: true
   });
 
+  game.settings.registerMenu(SYSTEM_ID, "configFormas", {
+    name: "PYRO.ConfigFormas.Nome",
+    label: "PYRO.ConfigFormas.Botao",
+    hint: "PYRO.ConfigFormas.Dica",
+    icon: "fa-solid fa-shapes",
+    type: ConfigFormasApp,
+    restricted: true
+  });
+
   game.settings.registerMenu(SYSTEM_ID, "configCaminhos", {
     name: "PYRO.ConfigCaminhos.Nome",
     label: "PYRO.ConfigCaminhos.Botao",
@@ -242,6 +286,28 @@ function recursosDoSistema(salvo) {
 /** Aplica o que estiver salvo por cima das tabelas padrão. */
 export function aplicarSettings() {
   PYRO.elementos = mesclar(PYRO.elementosPadrao, game.settings.get(SYSTEM_ID, "elementos"));
+  // Sem nenhum conjunto salvo valem os do sistema; salvos, valem só eles.
+  const conjuntos = game.settings.get(SYSTEM_ID, "conjuntos") ?? {};
+  PYRO.conjuntos = foundry.utils.deepClone(
+    Object.keys(conjuntos).length ? conjuntos : PYRO.conjuntosPadrao);
+  // O que o mestre escreveu entra por cima das combinações que já têm nome:
+  // uma delas salva em branco continua em branco.
+  PYRO.combinacoes = {
+    ...foundry.utils.deepClone(PYRO.combinacoesPadrao),
+    ...foundry.utils.deepClone(game.settings.get(SYSTEM_ID, "combinacoes") ?? {})
+  };
+  PYRO.construirCombinacoes();
+  /*
+   * Formas: as do sistema nunca somem (um gesto ou uma magia guardada pode
+   * apontar para elas), o que o mestre editou entra por cima, e as criadas
+   * por ele vêm depois. Modificadores: a lista salva vale inteira, porque
+   * tirar um modificador é uma escolha da mesa.
+   */
+  const formas = game.settings.get(SYSTEM_ID, "formasMagia") ?? {};
+  PYRO.formasMagia = foundry.utils.mergeObject(
+    foundry.utils.deepClone(PYRO.formasMagiaPadrao), foundry.utils.deepClone(formas), { inplace: false });
+  PYRO.modificadoresMagia = mesclar(
+    PYRO.modificadoresMagiaPadrao, game.settings.get(SYSTEM_ID, "modificadoresMagia"));
   PYRO.racas = mesclar(PYRO.racasPadrao, game.settings.get(SYSTEM_ID, "racas"));
   PYRO.recursosCustom = comFormula(
     mesclar(PYRO.recursosCustomPadrao, game.settings.get(SYSTEM_ID, "recursosCustom")));

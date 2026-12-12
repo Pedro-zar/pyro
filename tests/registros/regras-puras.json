@@ -1789,14 +1789,22 @@
     "alcanceTamanho",
     "arDoRecurso",
     "chaveDaClasse",
+    "chaveDaCombinacao",
     "cobraCustoDeUso",
+    "combinacaoVazia",
+    "combinacoesDosConjuntos",
+    "componentesDaCombinacao",
     "construirAfinidades",
+    "construirCombinacoes",
     "custoDoCaminhoNovo",
     "custoDoEsforco",
     "custoDoGrau",
     "custoDoRanque",
     "custoIntencao",
     "dadosArmaTamanho",
+    "elementoDaCombinacao",
+    "elementosBase",
+    "elementosLiberados",
     "escalaTamanho",
     "faixaTamanho",
     "icone",
@@ -2564,6 +2572,9 @@
     "elementosPadrao": {
       "fogo": {
         "label": "PYRO.Elementos.fogo",
+        "conjuntos": [
+          "basico"
+        ],
         "grupo": "fogo",
         "tipoDano": "calor",
         "base": 3,
@@ -2573,6 +2584,9 @@
       },
       "agua": {
         "label": "PYRO.Elementos.agua",
+        "conjuntos": [
+          "basico"
+        ],
         "grupo": "aguaGelo",
         "tipoDano": "impacto",
         "base": 4,
@@ -2590,6 +2604,9 @@
       },
       "gelo": {
         "label": "PYRO.Elementos.gelo",
+        "conjuntos": [
+          "basico"
+        ],
         "grupo": "aguaGelo",
         "tipoDano": "frio",
         "base": 4,
@@ -2607,6 +2624,9 @@
       },
       "vento": {
         "label": "PYRO.Elementos.vento",
+        "conjuntos": [
+          "basico"
+        ],
         "grupo": "arVento",
         "tipoDano": "impacto",
         "base": 4,
@@ -2624,6 +2644,9 @@
       },
       "terra": {
         "label": "PYRO.Elementos.terra",
+        "conjuntos": [
+          "basico"
+        ],
         "grupo": "pedraTerra",
         "tipoDano": "impacto",
         "base": 3,
@@ -2641,6 +2664,9 @@
       },
       "raio": {
         "label": "PYRO.Elementos.raio",
+        "conjuntos": [
+          "basico"
+        ],
         "grupo": "raio",
         "tipoDano": "energia",
         "base": 2,
@@ -2658,6 +2684,10 @@
       },
       "vida": {
         "label": "PYRO.Elementos.vida",
+        "conjuntos": [
+          "yang",
+          "yinYang"
+        ],
         "grupo": "vida",
         "tipoDano": "cura",
         "base": 2,
@@ -2667,6 +2697,10 @@
       },
       "mente": {
         "label": "PYRO.Elementos.mente",
+        "conjuntos": [
+          "yin",
+          "yinYang"
+        ],
         "grupo": "mente",
         "tipoDano": "mental",
         "base": 1,
@@ -2684,6 +2718,10 @@
       },
       "morte": {
         "label": "PYRO.Elementos.morte",
+        "conjuntos": [
+          "yin",
+          "yinYang"
+        ],
         "grupo": "morte",
         "tipoDano": "indefinido",
         "base": 2,
@@ -2694,6 +2732,7 @@
       },
       "espaco": {
         "label": "PYRO.Elementos.espaco",
+        "conjuntos": [],
         "grupo": "espaco",
         "tipoDano": "",
         "base": 0,
@@ -2705,6 +2744,9 @@
     "elementos": {
       "fogo": {
         "label": "PYRO.Elementos.fogo",
+        "conjuntos": [
+          "basico"
+        ],
         "grupo": "fogo",
         "tipoDano": "calor",
         "base": 3,
@@ -2714,6 +2756,9 @@
       },
       "agua": {
         "label": "PYRO.Elementos.agua",
+        "conjuntos": [
+          "basico"
+        ],
         "grupo": "aguaGelo",
         "tipoDano": "impacto",
         "base": 4,
@@ -2731,6 +2776,9 @@
       },
       "gelo": {
         "label": "PYRO.Elementos.gelo",
+        "conjuntos": [
+          "basico"
+        ],
         "grupo": "aguaGelo",
         "tipoDano": "frio",
         "base": 4,
@@ -2748,6 +2796,9 @@
       },
       "vento": {
         "label": "PYRO.Elementos.vento",
+        "conjuntos": [
+          "basico"
+        ],
         "grupo": "arVento",
         "tipoDano": "impacto",
         "base": 4,
@@ -2765,6 +2816,9 @@
       },
       "terra": {
         "label": "PYRO.Elementos.terra",
+        "conjuntos": [
+          "basico"
+        ],
         "grupo": "pedraTerra",
         "tipoDano": "impacto",
         "base": 3,
@@ -2782,6 +2836,9 @@
       },
       "raio": {
         "label": "PYRO.Elementos.raio",
+        "conjuntos": [
+          "basico"
+        ],
         "grupo": "raio",
         "tipoDano": "energia",
         "base": 2,
@@ -2799,6 +2856,10 @@
       },
       "vida": {
         "label": "PYRO.Elementos.vida",
+        "conjuntos": [
+          "yang",
+          "yinYang"
+        ],
         "grupo": "vida",
         "tipoDano": "cura",
         "base": 2,
@@ -2808,6 +2869,10 @@
       },
       "mente": {
         "label": "PYRO.Elementos.mente",
+        "conjuntos": [
+          "yin",
+          "yinYang"
+        ],
         "grupo": "mente",
         "tipoDano": "mental",
         "base": 1,
@@ -2825,6 +2890,10 @@
       },
       "morte": {
         "label": "PYRO.Elementos.morte",
+        "conjuntos": [
+          "yin",
+          "yinYang"
+        ],
         "grupo": "morte",
         "tipoDano": "indefinido",
         "base": 2,
@@ -2835,12 +2904,304 @@
       },
       "espaco": {
         "label": "PYRO.Elementos.espaco",
+        "conjuntos": [],
         "grupo": "espaco",
         "tipoDano": "",
         "base": 0,
         "porIntencao": 0,
         "faces": 0,
         "efeito": "PYRO.Elementos.Efeito.espaco"
+      },
+      "agua_fogo": {
+        "label": "PYRO.Combinacoes.vapor",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "",
+        "componentes": [
+          "agua",
+          "fogo"
+        ]
+      },
+      "agua_raio": {
+        "label": "PYRO.Combinacoes.tempestade",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "",
+        "componentes": [
+          "agua",
+          "raio"
+        ]
+      },
+      "agua_terra": {
+        "label": "PYRO.Combinacoes.madeira",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "",
+        "componentes": [
+          "agua",
+          "terra"
+        ]
+      },
+      "fogo_vento": {
+        "label": "PYRO.Combinacoes.calor",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "",
+        "componentes": [
+          "fogo",
+          "vento"
+        ]
+      },
+      "fogo_raio": {
+        "label": "PYRO.Combinacoes.plasma",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "",
+        "componentes": [
+          "fogo",
+          "raio"
+        ]
+      },
+      "fogo_terra": {
+        "label": "PYRO.Combinacoes.magma",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "",
+        "componentes": [
+          "fogo",
+          "terra"
+        ]
+      },
+      "raio_vento": {
+        "label": "PYRO.Combinacoes.vendaval",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "",
+        "componentes": [
+          "raio",
+          "vento"
+        ]
+      },
+      "terra_vento": {
+        "label": "PYRO.Combinacoes.magnetismo",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "",
+        "componentes": [
+          "terra",
+          "vento"
+        ]
+      },
+      "raio_terra": {
+        "label": "PYRO.Combinacoes.explosao",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "",
+        "componentes": [
+          "raio",
+          "terra"
+        ]
+      },
+      "agua_fogo_vento": {
+        "label": "PYRO.Combinacoes.arcoIris",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "",
+        "componentes": [
+          "agua",
+          "fogo",
+          "vento"
+        ]
+      },
+      "agua_terra_vento": {
+        "label": "PYRO.Combinacoes.acido",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "",
+        "componentes": [
+          "agua",
+          "terra",
+          "vento"
+        ]
+      },
+      "fogo_terra_vento": {
+        "label": "PYRO.Combinacoes.poeira",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "",
+        "componentes": [
+          "fogo",
+          "terra",
+          "vento"
+        ]
+      },
+      "agua_fogo_raio_terra_vento": {
+        "label": "PYRO.Combinacoes.tempo",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "",
+        "componentes": [
+          "agua",
+          "fogo",
+          "raio",
+          "terra",
+          "vento"
+        ]
+      },
+      "mente_morte_vida": {
+        "label": "PYRO.Combinacoes.sagrado",
+        "tipoDano": "",
+        "base": 0,
+        "porIntencao": 0,
+        "faces": 0,
+        "efeito": "",
+        "componentes": [
+          "mente",
+          "morte",
+          "vida"
+        ]
+      }
+    },
+    "conjuntosPadrao": {
+      "basico": {
+        "label": "PYRO.Conjuntos.basico"
+      },
+      "yin": {
+        "label": "PYRO.Conjuntos.yin"
+      },
+      "yang": {
+        "label": "PYRO.Conjuntos.yang"
+      },
+      "yinYang": {
+        "label": "PYRO.Conjuntos.yinYang"
+      }
+    },
+    "conjuntos": {
+      "basico": {
+        "label": "PYRO.Conjuntos.basico"
+      },
+      "yin": {
+        "label": "PYRO.Conjuntos.yin"
+      },
+      "yang": {
+        "label": "PYRO.Conjuntos.yang"
+      },
+      "yinYang": {
+        "label": "PYRO.Conjuntos.yinYang"
+      }
+    },
+    "combinacoesPadrao": {
+      "agua+fogo": {
+        "label": "PYRO.Combinacoes.vapor"
+      },
+      "agua+raio": {
+        "label": "PYRO.Combinacoes.tempestade"
+      },
+      "agua+terra": {
+        "label": "PYRO.Combinacoes.madeira"
+      },
+      "fogo+vento": {
+        "label": "PYRO.Combinacoes.calor"
+      },
+      "fogo+raio": {
+        "label": "PYRO.Combinacoes.plasma"
+      },
+      "fogo+terra": {
+        "label": "PYRO.Combinacoes.magma"
+      },
+      "raio+vento": {
+        "label": "PYRO.Combinacoes.vendaval"
+      },
+      "terra+vento": {
+        "label": "PYRO.Combinacoes.magnetismo"
+      },
+      "raio+terra": {
+        "label": "PYRO.Combinacoes.explosao"
+      },
+      "agua+fogo+vento": {
+        "label": "PYRO.Combinacoes.arcoIris"
+      },
+      "agua+terra+vento": {
+        "label": "PYRO.Combinacoes.acido"
+      },
+      "fogo+terra+vento": {
+        "label": "PYRO.Combinacoes.poeira"
+      },
+      "agua+fogo+raio+terra+vento": {
+        "label": "PYRO.Combinacoes.tempo"
+      },
+      "mente+morte+vida": {
+        "label": "PYRO.Combinacoes.sagrado"
+      }
+    },
+    "combinacoes": {
+      "agua+fogo": {
+        "label": "PYRO.Combinacoes.vapor"
+      },
+      "agua+raio": {
+        "label": "PYRO.Combinacoes.tempestade"
+      },
+      "agua+terra": {
+        "label": "PYRO.Combinacoes.madeira"
+      },
+      "fogo+vento": {
+        "label": "PYRO.Combinacoes.calor"
+      },
+      "fogo+raio": {
+        "label": "PYRO.Combinacoes.plasma"
+      },
+      "fogo+terra": {
+        "label": "PYRO.Combinacoes.magma"
+      },
+      "raio+vento": {
+        "label": "PYRO.Combinacoes.vendaval"
+      },
+      "terra+vento": {
+        "label": "PYRO.Combinacoes.magnetismo"
+      },
+      "raio+terra": {
+        "label": "PYRO.Combinacoes.explosao"
+      },
+      "agua+fogo+vento": {
+        "label": "PYRO.Combinacoes.arcoIris"
+      },
+      "agua+terra+vento": {
+        "label": "PYRO.Combinacoes.acido"
+      },
+      "fogo+terra+vento": {
+        "label": "PYRO.Combinacoes.poeira"
+      },
+      "agua+fogo+raio+terra+vento": {
+        "label": "PYRO.Combinacoes.tempo"
+      },
+      "mente+morte+vida": {
+        "label": "PYRO.Combinacoes.sagrado"
       }
     },
     "afinidades": {
@@ -2902,6 +3263,216 @@
       "outro": {
         "label": "Outro",
         "elementos": []
+      }
+    },
+    "formasMagiaPadrao": {
+      "projetil": {
+        "label": "PYRO.Formas.projetil",
+        "circulo": 1,
+        "amplo": "raioAlvo",
+        "dividir": "alvos",
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.Alcance",
+            "base": 6,
+            "porIntencao": 4,
+            "faces": 0
+          }
+        ]
+      },
+      "toque": {
+        "label": "PYRO.Formas.toque",
+        "circulo": 1,
+        "amplo": "raioAlvo",
+        "dividir": "alvos",
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.IntencaoExtra",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "linha": {
+        "label": "PYRO.Formas.linha",
+        "circulo": 2,
+        "amplo": "grossura",
+        "dividir": "area",
+        "area": {
+          "tipo": "linha",
+          "medida": "comprimento"
+        },
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.Comprimento",
+            "base": 6,
+            "porIntencao": 4,
+            "faces": 0
+          }
+        ]
+      },
+      "anel": {
+        "label": "PYRO.Formas.anel",
+        "circulo": 2,
+        "dividir": "area",
+        "area": {
+          "tipo": "circulo",
+          "medida": "raioInterno",
+          "soma": "grossura"
+        },
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.RaioInterno",
+            "base": 0.5,
+            "porIntencao": 1,
+            "faces": 0,
+            "fracionado": true
+          },
+          {
+            "nome": "PYRO.Scaling.Grossura",
+            "base": 1,
+            "porIntencao": 0,
+            "faces": 0
+          }
+        ]
+      },
+      "cone": {
+        "label": "PYRO.Formas.cone",
+        "circulo": 3,
+        "amplo": "abertura",
+        "dividir": "area",
+        "area": {
+          "tipo": "cone",
+          "medida": "comprimento"
+        },
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.Comprimento",
+            "base": 2,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "aura": {
+        "label": "PYRO.Formas.aura",
+        "circulo": 3,
+        "amplo": "raio",
+        "area": {
+          "tipo": "circulo",
+          "medida": "raio",
+          "presa": true
+        },
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.Raio",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "esfera": {
+        "label": "PYRO.Formas.esfera",
+        "circulo": 4,
+        "amplo": "raio",
+        "dividir": "area",
+        "area": {
+          "tipo": "circulo",
+          "medida": "raio"
+        },
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.Raio",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          },
+          {
+            "nome": "PYRO.Scaling.Alcance",
+            "base": 6,
+            "porIntencao": 2,
+            "faces": 0
+          }
+        ]
+      },
+      "imbuir": {
+        "label": "PYRO.Formas.imbuir",
+        "circulo": 2,
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.DuracaoSegundos",
+            "base": 30,
+            "porIntencao": 30,
+            "faces": 0
+          }
+        ]
+      },
+      "muro": {
+        "label": "PYRO.Formas.muro",
+        "circulo": 2,
+        "dividir": "area",
+        "area": {
+          "tipo": "linha",
+          "medida": "comprimento"
+        },
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.Comprimento",
+            "base": 3,
+            "porIntencao": 2,
+            "faces": 0
+          },
+          {
+            "nome": "PYRO.Scaling.Alcance",
+            "base": 6,
+            "porIntencao": 0,
+            "faces": 0
+          }
+        ]
+      },
+      "apertar": {
+        "label": "PYRO.Formas.apertar",
+        "circulo": 2,
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.Tamanho",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          },
+          {
+            "nome": "PYRO.Scaling.Alcance",
+            "base": 6,
+            "porIntencao": 0,
+            "faces": 0
+          }
+        ]
+      },
+      "manifestar": {
+        "label": "PYRO.Formas.manifestar",
+        "circulo": 2,
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.DuracaoMinutos",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "barreira": {
+        "label": "PYRO.Formas.barreira",
+        "circulo": 2,
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.DuracaoGolpes",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
       }
     },
     "formasMagia": {
@@ -3070,34 +3641,83 @@
             "faces": 0
           }
         ]
+      },
+      "apertar": {
+        "label": "PYRO.Formas.apertar",
+        "circulo": 2,
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.Tamanho",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          },
+          {
+            "nome": "PYRO.Scaling.Alcance",
+            "base": 6,
+            "porIntencao": 0,
+            "faces": 0
+          }
+        ]
+      },
+      "manifestar": {
+        "label": "PYRO.Formas.manifestar",
+        "circulo": 2,
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.DuracaoMinutos",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
+      },
+      "barreira": {
+        "label": "PYRO.Formas.barreira",
+        "circulo": 2,
+        "scalings": [
+          {
+            "nome": "PYRO.Scaling.DuracaoGolpes",
+            "base": 1,
+            "porIntencao": 1,
+            "faces": 0
+          }
+        ]
       }
     },
-    "modificadoresMagia": {
+    "modificadoresMagiaPadrao": {
       "dividir": {
+        "regra": "dividir",
         "label": "PYRO.Modificadores.dividir",
         "dica": "PYRO.Modificadores.Dica.dividir"
       },
       "amplo": {
+        "regra": "amplo",
         "label": "PYRO.Modificadores.amplo",
         "dica": "PYRO.Modificadores.Dica.amplo"
       },
       "persistente": {
+        "regra": "persistente",
         "label": "PYRO.Modificadores.persistente",
         "dica": "PYRO.Modificadores.Dica.persistente"
       },
       "potente": {
+        "regra": "potente",
         "label": "PYRO.Modificadores.potente",
         "dica": "PYRO.Modificadores.Dica.potente"
       },
       "longo": {
+        "regra": "longo",
         "label": "PYRO.Modificadores.longo",
         "dica": "PYRO.Modificadores.Dica.longo"
       },
       "preciso": {
+        "regra": "preciso",
         "label": "PYRO.Modificadores.preciso",
         "dica": "PYRO.Modificadores.Dica.preciso"
       },
       "aprimorado": {
+        "regra": "aprimorado",
         "label": "PYRO.Modificadores.aprimorado",
         "dica": "PYRO.Modificadores.Dica.aprimorado"
       },
@@ -3119,6 +3739,71 @@
         "regra": "trocaTipo",
         "tipo": "impacto"
       }
+    },
+    "modificadoresMagia": {
+      "dividir": {
+        "regra": "dividir",
+        "label": "PYRO.Modificadores.dividir",
+        "dica": "PYRO.Modificadores.Dica.dividir"
+      },
+      "amplo": {
+        "regra": "amplo",
+        "label": "PYRO.Modificadores.amplo",
+        "dica": "PYRO.Modificadores.Dica.amplo"
+      },
+      "persistente": {
+        "regra": "persistente",
+        "label": "PYRO.Modificadores.persistente",
+        "dica": "PYRO.Modificadores.Dica.persistente"
+      },
+      "potente": {
+        "regra": "potente",
+        "label": "PYRO.Modificadores.potente",
+        "dica": "PYRO.Modificadores.Dica.potente"
+      },
+      "longo": {
+        "regra": "longo",
+        "label": "PYRO.Modificadores.longo",
+        "dica": "PYRO.Modificadores.Dica.longo"
+      },
+      "preciso": {
+        "regra": "preciso",
+        "label": "PYRO.Modificadores.preciso",
+        "dica": "PYRO.Modificadores.Dica.preciso"
+      },
+      "aprimorado": {
+        "regra": "aprimorado",
+        "label": "PYRO.Modificadores.aprimorado",
+        "dica": "PYRO.Modificadores.Dica.aprimorado"
+      },
+      "lamina": {
+        "label": "PYRO.Modificadores.lamina",
+        "dica": "PYRO.Modificadores.Dica.lamina",
+        "regra": "trocaTipo",
+        "tipo": "cortante"
+      },
+      "lanca": {
+        "label": "PYRO.Modificadores.lanca",
+        "dica": "PYRO.Modificadores.Dica.lanca",
+        "regra": "trocaTipo",
+        "tipo": "perfurante"
+      },
+      "martelo": {
+        "label": "PYRO.Modificadores.martelo",
+        "dica": "PYRO.Modificadores.Dica.martelo",
+        "regra": "trocaTipo",
+        "tipo": "impacto"
+      }
+    },
+    "regrasDeModificador": {
+      "dividir": "PYRO.Modificadores.dividir",
+      "amplo": "PYRO.Modificadores.amplo",
+      "persistente": "PYRO.Modificadores.persistente",
+      "potente": "PYRO.Modificadores.potente",
+      "longo": "PYRO.Modificadores.longo",
+      "preciso": "PYRO.Modificadores.preciso",
+      "aprimorado": "PYRO.Modificadores.aprimorado",
+      "trocaTipo": "PYRO.Modificadores.trocaTipo"
     },
     "CIRCULO_MAX": 9,
     "NIVEIS_POR_CIRCULO": 5,

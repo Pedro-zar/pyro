@@ -18,27 +18,144 @@ import { caminho } from "../sistema.mjs";
  * multiplicador por Intenção (por 0.5); raio 2d10 um quarto (por 0.25).
  * faces 0 = elemento sem dano padrão (Espaço).
  * grupo = afinidade que libera este elemento (Água e Gelo compartilham).
+ * conjuntos = os conjuntos a que o elemento pertence: dentro de cada um, os
+ * elementos se combinam entre si (ver PYRO.combinacoes). Espaço não entra
+ * em nenhum.
  */
 PYRO.elementosPadrao = {
-  fogo:   { label: "PYRO.Elementos.fogo",   grupo: "fogo",       tipoDano: "calor",   base: 3, porIntencao: 1,    faces: 6,  efeito: "PYRO.Elementos.Efeito.fogo" },
-  agua:   { label: "PYRO.Elementos.agua",   grupo: "aguaGelo",   tipoDano: "impacto", base: 4, porIntencao: 1,    faces: 4,  efeito: "PYRO.Elementos.Efeito.agua",
+  fogo:   { label: "PYRO.Elementos.fogo",   conjuntos: ["basico"], grupo: "fogo",       tipoDano: "calor",   base: 3, porIntencao: 1,    faces: 6,  efeito: "PYRO.Elementos.Efeito.fogo" },
+  agua:   { label: "PYRO.Elementos.agua",   conjuntos: ["basico"], grupo: "aguaGelo",   tipoDano: "impacto", base: 4, porIntencao: 1,    faces: 4,  efeito: "PYRO.Elementos.Efeito.agua",
             extras: [{ nome: "PYRO.Scaling.Molhado", base: 1, porIntencao: 1, faces: 0 }] },
-  gelo:   { label: "PYRO.Elementos.gelo",   grupo: "aguaGelo",   tipoDano: "frio",    base: 4, porIntencao: 0.5,  faces: 8,  efeito: "PYRO.Elementos.Efeito.gelo",
+  gelo:   { label: "PYRO.Elementos.gelo",   conjuntos: ["basico"], grupo: "aguaGelo",   tipoDano: "frio",    base: 4, porIntencao: 0.5,  faces: 8,  efeito: "PYRO.Elementos.Efeito.gelo",
             extras: [{ nome: "PYRO.Scaling.Friagem", base: 1, porIntencao: 1, faces: 0 }] },
-  vento:  { label: "PYRO.Elementos.vento",  grupo: "arVento",    tipoDano: "impacto", base: 4, porIntencao: 1,    faces: 4,  efeito: "PYRO.Elementos.Efeito.vento",
+  vento:  { label: "PYRO.Elementos.vento",  conjuntos: ["basico"], grupo: "arVento",    tipoDano: "impacto", base: 4, porIntencao: 1,    faces: 4,  efeito: "PYRO.Elementos.Efeito.vento",
             extras: [{ nome: "PYRO.Scaling.Empurrado", base: 1, porIntencao: 1, faces: 0 }] },
-  terra:  { label: "PYRO.Elementos.terra",  grupo: "pedraTerra", tipoDano: "impacto", base: 3, porIntencao: 0.5,  faces: 12, efeito: "PYRO.Elementos.Efeito.terra",
+  terra:  { label: "PYRO.Elementos.terra",  conjuntos: ["basico"], grupo: "pedraTerra", tipoDano: "impacto", base: 3, porIntencao: 0.5,  faces: 12, efeito: "PYRO.Elementos.Efeito.terra",
             extras: [{ nome: "PYRO.Scaling.DefesaFisica", base: 1, porIntencao: 1, faces: 0 }] },
-  raio:   { label: "PYRO.Elementos.raio",   grupo: "raio",       tipoDano: "energia", base: 2, porIntencao: 0.25, faces: 10, efeito: "PYRO.Elementos.Efeito.raio",
+  raio:   { label: "PYRO.Elementos.raio",   conjuntos: ["basico"], grupo: "raio",       tipoDano: "energia", base: 2, porIntencao: 0.25, faces: 10, efeito: "PYRO.Elementos.Efeito.raio",
             extras: [{ nome: "PYRO.Scaling.Corrente", base: 0.5, porIntencao: 0.5, faces: 0 }] },
-  vida:   { label: "PYRO.Elementos.vida",   grupo: "vida",       tipoDano: "cura",    base: 2, porIntencao: 1,    faces: 8,  efeito: "PYRO.Elementos.Efeito.vida" },
-  mente:  { label: "PYRO.Elementos.mente",  grupo: "mente",      tipoDano: "mental",  base: 1, porIntencao: 1,    faces: 6,  efeito: "PYRO.Elementos.Efeito.mente",
+  vida:   { label: "PYRO.Elementos.vida",   conjuntos: ["yang", "yinYang"], grupo: "vida",       tipoDano: "cura",    base: 2, porIntencao: 1,    faces: 8,  efeito: "PYRO.Elementos.Efeito.vida" },
+  mente:  { label: "PYRO.Elementos.mente",  conjuntos: ["yin", "yinYang"], grupo: "mente",      tipoDano: "mental",  base: 1, porIntencao: 1,    faces: 6,  efeito: "PYRO.Elementos.Efeito.mente",
             extras: [{ nome: "PYRO.Scaling.CondicoesMentais", base: 0, porIntencao: 1, faces: 0 }] },
-  morte:  { label: "PYRO.Elementos.morte",  grupo: "morte",      tipoDano: "indefinido", base: 2, porIntencao: 1, faces: 12, efeito: "PYRO.Elementos.Efeito.morte", subjulgar: true },
-  espaco: { label: "PYRO.Elementos.espaco", grupo: "espaco",     tipoDano: "",        base: 0, porIntencao: 0,   faces: 0,  efeito: "PYRO.Elementos.Efeito.espaco" }
+  morte:  { label: "PYRO.Elementos.morte",  conjuntos: ["yin", "yinYang"], grupo: "morte",      tipoDano: "indefinido", base: 2, porIntencao: 1, faces: 12, efeito: "PYRO.Elementos.Efeito.morte", subjulgar: true },
+  espaco: { label: "PYRO.Elementos.espaco", conjuntos: [], grupo: "espaco",     tipoDano: "",        base: 0, porIntencao: 0,   faces: 0,  efeito: "PYRO.Elementos.Efeito.espaco" }
 };
 
 PYRO.elementos = foundry.utils.deepClone(PYRO.elementosPadrao);
+
+/**
+ * Conjuntos de elementos. Um elemento pode estar em mais de um, e combina
+ * com os colegas de cada conjunto em que está.
+ */
+PYRO.conjuntosPadrao = {
+  basico:  { label: "PYRO.Conjuntos.basico" },
+  yin:     { label: "PYRO.Conjuntos.yin" },
+  yang:    { label: "PYRO.Conjuntos.yang" },
+  yinYang: { label: "PYRO.Conjuntos.yinYang" }
+};
+
+PYRO.conjuntos = foundry.utils.deepClone(PYRO.conjuntosPadrao);
+
+/** A chave de uma combinação: os elementos dela em ordem, "agua+fogo". */
+PYRO.chaveDaCombinacao = componentes => [...new Set(componentes)].sort().join("+");
+
+/** Os elementos de uma combinação, a partir da chave dela. */
+PYRO.componentesDaCombinacao = chave => String(chave ?? "").split("+").filter(Boolean);
+
+/**
+ * Combinações de elementos. Uma combinação é um elemento próprio, com os
+ * dados, o tipo de dano e o efeito dela: quem tem afinidade com Fogo e com
+ * Vento pode aprender Calor, mas uma magia de Fogo + Vento continua sendo
+ * duas runas, e não uma magia de Calor.
+ *
+ * A tabela das configurações mostra todas as combinações de 2 e de 3
+ * elementos de cada conjunto (ver combinacoesDosConjuntos), mesmo as que
+ * ainda não têm nome. Só as com nome viram elemento. As de 4 ou mais
+ * elementos são criadas à mão; aqui ficam as que já nascem com nome.
+ */
+PYRO.combinacoesPadrao = {
+  "agua+fogo":       { label: "PYRO.Combinacoes.vapor" },
+  "agua+raio":       { label: "PYRO.Combinacoes.tempestade" },
+  "agua+terra":      { label: "PYRO.Combinacoes.madeira" },
+  "fogo+vento":      { label: "PYRO.Combinacoes.calor" },
+  "fogo+raio":       { label: "PYRO.Combinacoes.plasma" },
+  "fogo+terra":      { label: "PYRO.Combinacoes.magma" },
+  "raio+vento":      { label: "PYRO.Combinacoes.vendaval" },
+  "terra+vento":     { label: "PYRO.Combinacoes.magnetismo" },
+  "raio+terra":      { label: "PYRO.Combinacoes.explosao" },
+  "agua+fogo+vento": { label: "PYRO.Combinacoes.arcoIris" },
+  "agua+terra+vento": { label: "PYRO.Combinacoes.acido" },
+  "fogo+terra+vento": { label: "PYRO.Combinacoes.poeira" },
+  "agua+fogo+raio+terra+vento": { label: "PYRO.Combinacoes.tempo" },
+  "mente+morte+vida": { label: "PYRO.Combinacoes.sagrado" }
+};
+
+PYRO.combinacoes = foundry.utils.deepClone(PYRO.combinacoesPadrao);
+
+/** Os campos de uma combinação que ainda não foi escrita. */
+PYRO.combinacaoVazia = () => ({ label: "", tipoDano: "", base: 0, porIntencao: 0, faces: 0, efeito: "" });
+
+/** Os elementos que não são combinação: os que a mesa escreve à mão. */
+PYRO.elementosBase = (elementos = PYRO.elementos) =>
+  Object.fromEntries(Object.entries(elementos).filter(([, cfg]) => !cfg.componentes));
+
+/**
+ * As chaves de todas as combinações de 2 e de 3 elementos dentro de cada
+ * conjunto, sem repetir a que dois conjuntos geram (Morte + Mente sai do Yin
+ * e do Yin Yang, e é uma só).
+ */
+PYRO.combinacoesDosConjuntos = (elementos = PYRO.elementosBase(), conjuntos = PYRO.conjuntos) => {
+  const chaves = new Set();
+  for (const conjunto of Object.keys(conjuntos)) {
+    const membros = Object.entries(elementos)
+      .filter(([, cfg]) => (cfg.conjuntos ?? []).includes(conjunto)).map(([chave]) => chave).sort();
+    for (let a = 0; a < membros.length; a++) {
+      for (let b = a + 1; b < membros.length; b++) {
+        chaves.add(PYRO.chaveDaCombinacao([membros[a], membros[b]]));
+        for (let c = b + 1; c < membros.length; c++) {
+          chaves.add(PYRO.chaveDaCombinacao([membros[a], membros[b], membros[c]]));
+        }
+      }
+    }
+  }
+  // Pares antes dos trios, e cada grupo em ordem alfabética.
+  return [...chaves].sort((x, y) =>
+    (x.split("+").length - y.split("+").length) || x.localeCompare(y));
+};
+
+/** A chave de elemento de uma combinação: "agua+fogo" vira "agua_fogo". */
+PYRO.elementoDaCombinacao = chave => String(chave).replaceAll("+", "_");
+
+/**
+ * Põe em PYRO.elementos as combinações que têm nome e cujos elementos
+ * existem. Elas levam `componentes`, que é o que as separa dos elementos
+ * escritos à mão: não criam afinidade (ver construirAfinidades) e são
+ * liberadas pela afinidade com todos os componentes.
+ */
+PYRO.construirCombinacoes = () => {
+  const base = PYRO.elementosBase();
+  const saida = { ...base };
+  for (const [chave, cfg] of Object.entries(PYRO.combinacoes ?? {})) {
+    const componentes = PYRO.componentesDaCombinacao(chave);
+    if (componentes.length < 2 || !componentes.every(c => base[c])) continue;
+    if (!String(cfg?.label ?? "").trim()) continue;
+    saida[PYRO.elementoDaCombinacao(chave)] = { ...PYRO.combinacaoVazia(), ...cfg, componentes };
+  }
+  PYRO.elementos = saida;
+  return saida;
+};
+
+/**
+ * Os elementos que um conjunto de afinidades libera: os próprios, mais as
+ * combinações cujos componentes estão todos entre eles.
+ */
+PYRO.elementosLiberados = afinidades => {
+  const tem = new Set(afinidades);
+  const combinados = Object.entries(PYRO.elementos)
+    .filter(([, cfg]) => cfg.componentes?.length && cfg.componentes.every(c => tem.has(c)))
+    .map(([chave]) => chave);
+  return [...tem, ...combinados];
+};
 
 /**
  * Afinidades: derivadas dos elementos pelo campo grupo. Um grupo com mais de
@@ -47,7 +164,8 @@ PYRO.elementos = foundry.utils.deepClone(PYRO.elementosPadrao);
  */
 PYRO.construirAfinidades = () => {
   const grupos = {};
-  for (const [chave, cfg] of Object.entries(PYRO.elementos)) {
+  // Combinação não é afinidade: quem a libera são os elementos dela.
+  for (const [chave, cfg] of Object.entries(PYRO.elementosBase())) {
     const g = cfg.grupo || chave;
     grupos[g] ??= { rotulos: [], elementos: [] };
     grupos[g].rotulos.push(game.i18n.localize(cfg.label));
@@ -79,7 +197,7 @@ PYRO.afinidades = {};
  *   dividir    "alvos" soma alvos com dano cheio, "area" reparte a área em
  *              pedaços menores. Sem a chave a forma não se divide (a Aura).
  */
-PYRO.formasMagia = {
+PYRO.formasMagiaPadrao = {
   projetil: {
     label: "PYRO.Formas.projetil", circulo: 1, amplo: "raioAlvo", dividir: "alvos",
     scalings: [{ nome: "PYRO.Scaling.Alcance", base: 6, porIntencao: 4, faces: 0 }]
@@ -130,31 +248,67 @@ PYRO.formasMagia = {
       { nome: "PYRO.Scaling.Comprimento", base: 3, porIntencao: 2, faces: 0 },
       { nome: "PYRO.Scaling.Alcance", base: 6, porIntencao: 0, faces: 0 }
     ]
+  },
+  // Fora do SRD: os círculos são provisórios, e a mesa acerta nas configurações.
+  apertar: {
+    label: "PYRO.Formas.apertar", circulo: 2,
+    scalings: [
+      { nome: "PYRO.Scaling.Tamanho", base: 1, porIntencao: 1, faces: 0 },
+      { nome: "PYRO.Scaling.Alcance", base: 6, porIntencao: 0, faces: 0 }
+    ]
+  },
+  manifestar: {
+    label: "PYRO.Formas.manifestar", circulo: 2,
+    scalings: [{ nome: "PYRO.Scaling.DuracaoMinutos", base: 1, porIntencao: 1, faces: 0 }]
+  },
+  barreira: {
+    label: "PYRO.Formas.barreira", circulo: 2,
+    scalings: [{ nome: "PYRO.Scaling.DuracaoGolpes", base: 1, porIntencao: 1, faces: 0 }]
   }
 };
+
+/** As formas valendo: as do sistema com o que o mestre editou, mais as dele. */
+PYRO.formasMagia = foundry.utils.deepClone(PYRO.formasMagiaPadrao);
 
 /**
  * Gestos modificadores (SRD 8.8). Não têm Intenção nem custo próprio: cada
  * uso soma 1 ao círculo da magia, e cada um afeta uma forma escolhida. A
- * regra de cada um mora em calcular (magia.mjs), pela chave.
+ * regra de cada um mora em calcular (magia.mjs), pelo campo `regra`.
  *
- * A lista é o padrão do sistema. Modificadores próprios do mestre entram
- * depois, pelas configurações. A regra "trocaTipo" troca o dano físico da
+ * A lista é o padrão do sistema; a mesa edita, tira e cria nas
+ * configurações. A regra "trocaTipo" troca o dano físico da
  * magia por outro físico (SRD 8.6): o `tipo` escrito no modificador, ou,
  * sem ele, o escolhido na conjuração.
  */
-PYRO.modificadoresMagia = {
-  dividir:     { label: "PYRO.Modificadores.dividir",     dica: "PYRO.Modificadores.Dica.dividir" },
-  amplo:       { label: "PYRO.Modificadores.amplo",       dica: "PYRO.Modificadores.Dica.amplo" },
-  persistente: { label: "PYRO.Modificadores.persistente", dica: "PYRO.Modificadores.Dica.persistente" },
-  potente:     { label: "PYRO.Modificadores.potente",     dica: "PYRO.Modificadores.Dica.potente" },
-  longo:       { label: "PYRO.Modificadores.longo",       dica: "PYRO.Modificadores.Dica.longo" },
-  preciso:     { label: "PYRO.Modificadores.preciso",     dica: "PYRO.Modificadores.Dica.preciso" },
-  aprimorado:  { label: "PYRO.Modificadores.aprimorado",  dica: "PYRO.Modificadores.Dica.aprimorado" },
+PYRO.modificadoresMagiaPadrao = {
+  dividir:     { regra: "dividir", label: "PYRO.Modificadores.dividir",     dica: "PYRO.Modificadores.Dica.dividir" },
+  amplo:       { regra: "amplo", label: "PYRO.Modificadores.amplo",       dica: "PYRO.Modificadores.Dica.amplo" },
+  persistente: { regra: "persistente", label: "PYRO.Modificadores.persistente", dica: "PYRO.Modificadores.Dica.persistente" },
+  potente:     { regra: "potente", label: "PYRO.Modificadores.potente",     dica: "PYRO.Modificadores.Dica.potente" },
+  longo:       { regra: "longo", label: "PYRO.Modificadores.longo",       dica: "PYRO.Modificadores.Dica.longo" },
+  preciso:     { regra: "preciso", label: "PYRO.Modificadores.preciso",     dica: "PYRO.Modificadores.Dica.preciso" },
+  aprimorado:  { regra: "aprimorado", label: "PYRO.Modificadores.aprimorado",  dica: "PYRO.Modificadores.Dica.aprimorado" },
   // Trocam o dano físico da magia pelo tipo de cada um (SRD 8.6).
   lamina:      { label: "PYRO.Modificadores.lamina",      dica: "PYRO.Modificadores.Dica.lamina",  regra: "trocaTipo", tipo: "cortante" },
   lanca:       { label: "PYRO.Modificadores.lanca",       dica: "PYRO.Modificadores.Dica.lanca",   regra: "trocaTipo", tipo: "perfurante" },
   martelo:     { label: "PYRO.Modificadores.martelo",     dica: "PYRO.Modificadores.Dica.martelo", regra: "trocaTipo", tipo: "impacto" }
+};
+
+PYRO.modificadoresMagia = foundry.utils.deepClone(PYRO.modificadoresMagiaPadrao);
+
+/**
+ * O que um modificador pode fazer. A conta de cada regra mora em calcular
+ * (magia.mjs); um modificador criado pela mesa escolhe uma destas.
+ */
+PYRO.regrasDeModificador = {
+  dividir: "PYRO.Modificadores.dividir",
+  amplo: "PYRO.Modificadores.amplo",
+  persistente: "PYRO.Modificadores.persistente",
+  potente: "PYRO.Modificadores.potente",
+  longo: "PYRO.Modificadores.longo",
+  preciso: "PYRO.Modificadores.preciso",
+  aprimorado: "PYRO.Modificadores.aprimorado",
+  trocaTipo: "PYRO.Modificadores.trocaTipo"
 };
 
 /** O maior círculo de magia que existe (SRD 8.4). */

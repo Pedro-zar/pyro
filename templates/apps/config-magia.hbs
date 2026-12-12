@@ -1,6 +1,25 @@
 <div class="config-corpo">
   <section>
     <header class="lista-cabecalho">
+      <h3>{{localize "PYRO.Config.Conjuntos"}}</h3>
+      <button type="button" class="icone" data-action="adicionarConjunto"
+              title="{{localize 'PYRO.Criar'}}"><i class="fa-solid fa-plus"></i></button>
+    </header>
+    <p class="pyro-nota">{{localize "PYRO.Config.ConjuntosDica"}}</p>
+    <div class="config-conjuntos">
+      {{#each conjuntos as |c|}}
+      <div class="config-el-cab">
+        <code>{{c.chave}}</code>
+        <input type="text" name="conjunto.{{c.chave}}.label" value="{{c.label}}" />
+        <button type="button" class="icone perigo" data-action="removerConjunto" data-chave="{{c.chave}}"
+                title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      {{/each}}
+    </div>
+  </section>
+
+  <section>
+    <header class="lista-cabecalho">
       <h3>{{localize "PYRO.Config.Elementos"}}</h3>
       <button type="button" class="icone" data-action="adicionarElemento"
               title="{{localize 'PYRO.Criar'}}"><i class="fa-solid fa-plus"></i></button>
@@ -31,9 +50,58 @@
       <div class="campos-check">
         <label class="check-linha"><input type="checkbox" name="elemento.{{e.chave}}.subjulgar" {{checked e.subjulgar}} />
           <span>{{localize "PYRO.Config.Subjulgar"}}</span></label>
+        {{#each e.conjuntos as |c|}}
+        <label class="check-linha"><input type="checkbox" name="elemento.{{e.chave}}.conjuntos.{{c.chave}}" {{checked c.marcado}} />
+          <span>{{c.label}}</span></label>
+        {{/each}}
       </div>
     </div>
     {{/each}}
+  </section>
+
+  <section>
+    <header class="lista-cabecalho">
+      <h3>{{localize "PYRO.Config.Combinacoes"}}</h3>
+    </header>
+    <p class="pyro-nota">{{localize "PYRO.Config.CombinacoesDica"}}</p>
+    {{#each combinacoes as |c|}}
+    <div class="config-elemento config-combinacao">
+      <div class="config-el-cab">
+        <span class="config-componentes">{{c.componentes}}</span>
+        <input type="text" name="combinacao.{{c.chave}}.label" value="{{c.label}}"
+               placeholder="{{localize 'PYRO.Config.CombinacaoSemNome'}}" />
+        {{#unless c.automatica}}
+        <button type="button" class="icone perigo" data-action="removerCombinacao" data-chave="{{c.chave}}"
+                title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
+        {{/unless}}
+      </div>
+      <div class="config-el-campos">
+        <label><span>{{localize "PYRO.Item.TipoDano"}}</span>
+          <select name="combinacao.{{c.chave}}.tipoDano">{{selectOptions @root.tiposDano selected=c.tipoDano}}</select></label>
+        <label><span>{{localize "PYRO.Item.Base"}}</span>
+          <input type="number" step="any" name="combinacao.{{c.chave}}.base" value="{{c.base}}" /></label>
+        <label><span>{{localize "PYRO.Item.PorIntencao"}}</span>
+          <input type="number" step="any" name="combinacao.{{c.chave}}.porIntencao" value="{{c.porIntencao}}" /></label>
+        <label><span>{{localize "PYRO.Item.Faces"}}</span>
+          <input type="number" name="combinacao.{{c.chave}}.faces" value="{{c.faces}}" min="0" /></label>
+        <label class="largo"><span>{{localize "PYRO.Config.EfeitoTexto"}}</span>
+          <input type="text" name="combinacao.{{c.chave}}.efeito" value="{{c.efeito}}" /></label>
+      </div>
+    </div>
+    {{/each}}
+
+    <div class="config-elemento">
+      <p class="pyro-nota">{{localize "PYRO.Config.NovaCombinacaoDica"}}</p>
+      <div class="campos-check">
+        {{#each elementos as |e|}}
+        <label class="check-linha"><input type="checkbox" data-nova-combinacao value="{{e.chave}}" />
+          <span>{{e.label}}</span></label>
+        {{/each}}
+      </div>
+      <button type="button" data-action="adicionarCombinacao">
+        <i class="fa-solid fa-plus"></i> {{localize "PYRO.Config.NovaCombinacao"}}
+      </button>
+    </div>
   </section>
 
   <footer class="config-rodape">

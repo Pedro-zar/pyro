@@ -2113,3 +2113,12 @@ button.selo-poder:hover { opacity: 1; border-color: var(--cor-selo); }
 }
 .pyro-chat.pyro-oposto .pyro-oposto-lado.vencedor { border-left-color: var(--pyro-acento-ficha); }
 .pyro-chat.pyro-oposto .pyro-oposto-nome { margin: 0 0 0.2rem; }
+
+/* Configuração da magia: conjuntos, combinações, formas e modificadores. */
+.pyro .config-conjuntos { display: flex; flex-direction: column; gap: 0.25rem; }
+.pyro .config-componentes { flex: 0 0 13rem; font-size: 0.8rem; color: var(--pyro-texto-suave, inherit); }
+.pyro .config-combinacao { padding-block: 0.25rem; }
+.pyro .config-circulo { display: flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; }
+.pyro .config-el-cab .config-circulo input { flex: 0 0 3.2rem; width: 3.2rem; }
+.pyro .config-el-campos label.largo-2 { grid-column: span 2; }
+.pyro .config-numero { align-items: end; }

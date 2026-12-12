@@ -518,7 +518,8 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
         ? game.i18n.localize(PYRO.recursosCustom[[...concedidos][0]].label)
         : game.i18n.localize("PYRO.Tabs.caminhoProprio");
 
-    this.afinidadesElementos = [...els];
+    // As combinações entram junto: Fogo e Vento liberam a runa de Calor.
+    this.afinidadesElementos = PYRO.elementosLiberados(els);
     this.afinidadesTexto = rotulos.join(", ");
     this.semAfinidade = this.temMagia && magicos.length > 0 && !rotulos.length;
   }
