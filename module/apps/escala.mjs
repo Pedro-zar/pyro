@@ -57,7 +57,9 @@ export class EscalaApp extends HandlebarsApplicationMixin(ApplicationV2) {
     return Object.entries(calc.custos).map(([chave, custo]) => {
       const atual = Number(recursos[chave]?.value) || 0;
       const max = Number(recursos[chave]?.max) || 0;
-      const falta = chave === "estamina" ? custo > atual + pv : custo > atual;
+      // A energia que falta na barra sai da acumulada do cultivo (ver pagarCustos).
+      const reserva = chave === "energia" ? (Number(this.actor.system.cultivo?.acumulada) || 0) : 0;
+      const falta = chave === "estamina" ? custo > atual + pv : custo > atual + reserva;
       return {
         chave,
         // A cor do recurso na ficha; os de raça dividem uma cor só.

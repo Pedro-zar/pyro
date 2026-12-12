@@ -476,6 +476,8 @@ export class PyroItem extends Item {
       if (pago.dosPv) custos.push(game.i18n.format("PYRO.Chat.CustoPv", { valor: pago.dosPv }));
       if (pago.mana) custos.push(game.i18n.format("PYRO.Chat.CustoManaHab", { valor: pago.mana }));
       if (pago.energia) custos.push(game.i18n.format("PYRO.Chat.CustoEnergia", { valor: pago.energia }));
+      // Faltou energia na barra: o resto saiu do que ele juntou para o cultivo.
+      if (pago.daCondensacao) custos.push(game.i18n.format("PYRO.Chat.CustoCondensacao", { valor: pago.daCondensacao }));
       if (pago.vontade) custos.push(game.i18n.format("PYRO.Chat.CustoVontade", { valor: pago.vontade }));
       for (const chave of Object.keys(PYRO.recursosCustom ?? {})) {
         if (!pago[chave]) continue;

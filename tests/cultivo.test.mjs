@@ -236,3 +236,28 @@ test("Cultivo no nível 0 é perícia sem treino: o ND 12 de cultivar vira 14", 
   assert.equal(await comDado(3, respostas({ bonus: 12 - dados * 3 }), () => cultivar(ator)), 10);
   assert.match(mensagens.lista[0].flavor, /ND 12 → 14/);
 });
+
+test("energia que falta na barra sai da energia acumulada do cultivo", async () => {
+  const novo = () => {
+    const ator = cultivador({ nivel: 3, acumulada: 50 });
+    ator._dadosSystem.recursos.energia.value = 2;
+    ator.preparar();
+    return ator;
+  };
+  // Cabe na barra: a acumulada não é tocada.
+  const cabe = novo();
+  assert.deepEqual(await cabe.pagarCustos({ energia: 2 }), { daEstamina: 0, dosPv: 0, energia: 2 });
+  assert.deepEqual([cabe.system.recursos.energia.value, cultivoDe(cabe).acumulada], [0, 50]);
+  // Passa da barra: a barra zera e o resto sai da acumulada.
+  const passa = novo();
+  assert.deepEqual(await passa.pagarCustos({ energia: 12 }), { daEstamina: 0, dosPv: 0, energia: 2, daCondensacao: 10 });
+  assert.deepEqual([passa.system.recursos.energia.value, cultivoDe(passa).acumulada], [0, 40]);
+  // Nem as duas juntas pagam: nada é cobrado.
+  const falta = novo();
+  assert.equal(await falta.pagarCustos({ energia: 53 }), null);
+  assert.deepEqual([falta.system.recursos.energia.value, cultivoDe(falta).acumulada], [2, 50]);
+  // Só a energia tem essa reserva.
+  assert.equal(await novo().pagarCustos({ mana: 500 }), null);
+  // Quem não cultiva continua sem transbordo.
+  assert.equal(await criarAtor({}).pagarCustos({ energia: 9999 }), null);
+});

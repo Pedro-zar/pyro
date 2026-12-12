@@ -162,6 +162,7 @@ export function textosDoPagamento(pago) {
     if (!(valor > 0)) continue;
     if (chave === "daEstamina") frases.push(game.i18n.format("PYRO.Chat.CustoEstamina", { valor }));
     else if (chave === "dosPv") frases.push(game.i18n.format("PYRO.Chat.CustoPv", { valor }));
+    else if (chave === "daCondensacao") frases.push(game.i18n.format("PYRO.Chat.CustoCondensacao", { valor }));
     else frases.push(game.i18n.format("PYRO.Chat.CustoRecurso", { valor, recurso: nomeDoRecurso(chave) }));
   }
   return frases;

@@ -847,9 +847,14 @@ export class PyroActor extends Actor {
    */
   /**
    * Cobra custos em recursos: { estamina, mana, energia, energiaNatural... }.
-   * Estamina é a única que transborda para PV quando falta (SRD Recursos);
-   * qualquer outro recurso precisa existir na ficha e bastar, senão nada é
-   * cobrado. Devolve o que saiu de cada um, ou null quando faltou.
+   * Estamina transborda para PV quando falta (SRD Recursos). A energia do
+   * feiticeiro transborda para a energia acumulada do cultivo: ele pode
+   * gastar o que juntou para a Condensação de QI como uma barra a mais, ao
+   * preço de demorar a subir. Qualquer outro recurso precisa existir na
+   * ficha e bastar, senão nada é cobrado.
+   *
+   * Devolve o que saiu de cada um (`daCondensacao` é o que veio da energia
+   * acumulada), ou null quando faltou.
    */
   async pagarCustos(cobra = {}) {
     const recursos = this.system.recursos;
@@ -860,16 +865,20 @@ export class PyroActor extends Actor {
     for (const [chave, valor] of Object.entries(resto)) {
       if (!(valor > 0)) continue;
       const atual = recursos[chave]?.value ?? 0;
-      if (valor > atual) {
+      // A barra vem primeiro; só o que faltar sai da energia acumulada.
+      const reserva = chave === "energia" ? Math.max(0, Number(this.system.cultivo?.acumulada) || 0) : 0;
+      if (valor > atual + reserva) {
         ui.notifications.warn(game.i18n.format("PYRO.Avisos.SemRecurso", {
           recurso: game.i18n.localize(
             PYRO.recursosCustom?.[chave]?.label ?? `PYRO.Recursos.${chave}`),
-          custo: valor, atual
+          custo: valor, atual: atual + reserva
         }));
         return null;
       }
-      pagos[chave] = valor;
-      update[`system.recursos.${chave}.value`] = atual - valor;
+      const daBarra = Math.min(atual, valor);
+      pagos[chave] = daBarra;
+      if (valor > daBarra) pagos.daCondensacao = valor - daBarra;
+      update[`system.recursos.${chave}.value`] = atual - daBarra;
     }
 
     const daEstamina = Math.min(recursos.estamina.value, estamina);
@@ -877,6 +886,12 @@ export class PyroActor extends Actor {
     update["system.recursos.estamina.value"] = recursos.estamina.value - daEstamina;
     update["system.recursos.pv.value"] = Math.max(0, recursos.pv.value - dosPv);
     await this.update(update);
+    if (pagos.daCondensacao) {
+      const cultivo = this.system.cultivo;
+      await this.items.get(cultivo.caminhoId)?.update({
+        "system.cultivo.acumulada": Math.max(0, cultivo.acumulada - pagos.daCondensacao)
+      });
+    }
     return { daEstamina, dosPv, ...pagos };
   }
 
