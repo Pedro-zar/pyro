@@ -139,9 +139,9 @@ PYRO.formasMagia = {
  * regra de cada um mora em calcular (magia.mjs), pela chave.
  *
  * A lista é o padrão do sistema. Modificadores próprios do mestre entram
- * depois, pelas configurações. A regra "trocaTipo" já é entendida pelo
- * cálculo: um modificador com ela troca o dano físico da magia por outro
- * físico escolhido na conjuração (SRD 8.6).
+ * depois, pelas configurações. A regra "trocaTipo" troca o dano físico da
+ * magia por outro físico (SRD 8.6): o `tipo` escrito no modificador, ou,
+ * sem ele, o escolhido na conjuração.
  */
 PYRO.modificadoresMagia = {
   dividir:     { label: "PYRO.Modificadores.dividir",     dica: "PYRO.Modificadores.Dica.dividir" },
@@ -150,7 +150,11 @@ PYRO.modificadoresMagia = {
   potente:     { label: "PYRO.Modificadores.potente",     dica: "PYRO.Modificadores.Dica.potente" },
   longo:       { label: "PYRO.Modificadores.longo",       dica: "PYRO.Modificadores.Dica.longo" },
   preciso:     { label: "PYRO.Modificadores.preciso",     dica: "PYRO.Modificadores.Dica.preciso" },
-  aprimorado:  { label: "PYRO.Modificadores.aprimorado",  dica: "PYRO.Modificadores.Dica.aprimorado" }
+  aprimorado:  { label: "PYRO.Modificadores.aprimorado",  dica: "PYRO.Modificadores.Dica.aprimorado" },
+  // Trocam o dano físico da magia pelo tipo de cada um (SRD 8.6).
+  lamina:      { label: "PYRO.Modificadores.lamina",      dica: "PYRO.Modificadores.Dica.lamina",  regra: "trocaTipo", tipo: "cortante" },
+  lanca:       { label: "PYRO.Modificadores.lanca",       dica: "PYRO.Modificadores.Dica.lanca",   regra: "trocaTipo", tipo: "perfurante" },
+  martelo:     { label: "PYRO.Modificadores.martelo",     dica: "PYRO.Modificadores.Dica.martelo", regra: "trocaTipo", tipo: "impacto" }
 };
 
 /** O maior círculo de magia que existe (SRD 8.4). */

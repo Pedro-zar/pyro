@@ -343,6 +343,7 @@
     "nomeAutomatico": false,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -551,6 +552,7 @@
     "nomeAutomatico": false,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -978,6 +980,7 @@
             "favorito": true,
             "descricaoHTML": "",
             "equipavel": true,
+            "espacoEquipar": false,
             "equipado": false,
             "resumo": [
               {
@@ -1058,9 +1061,9 @@
             "name": "Amuleto",
             "detalhes": [
               {
-                "texto": "Peitoral, peso 0.1 kg/un.",
+                "texto": "peso 0.1 kg/un.",
                 "classe": "col-detalhes",
-                "dica": "Peitoral, peso 0.1 kg/un."
+                "dica": "peso 0.1 kg/un."
               }
             ],
             "cauda": [],
@@ -1068,25 +1071,10 @@
             "favoritavel": true,
             "favorito": true,
             "descricaoHTML": "",
-            "equipavel": true,
+            "equipavel": false,
+            "espacoEquipar": true,
             "equipado": false,
             "resumo": [
-              {
-                "label": "Parte do corpo",
-                "valor": "Peitoral"
-              },
-              {
-                "label": "Defesas",
-                "valor": "—"
-              },
-              {
-                "label": "Bloquear",
-                "valor": "—"
-              },
-              {
-                "label": "Esquivar",
-                "valor": "—"
-              },
               {
                 "label": "Peso",
                 "valor": 0.1
@@ -1118,6 +1106,7 @@
             "favorito": true,
             "descricaoHTML": "",
             "equipavel": true,
+            "espacoEquipar": false,
             "equipado": false,
             "resumo": [
               {
@@ -1171,6 +1160,7 @@
             "favorito": true,
             "descricaoHTML": "",
             "equipavel": true,
+            "espacoEquipar": false,
             "equipado": false,
             "resumo": [
               {
@@ -2259,6 +2249,7 @@
     "nomeAutomatico": true,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -2482,6 +2473,7 @@
     "nomeAutomatico": true,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -2705,6 +2697,7 @@
     "nomeAutomatico": false,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -2909,6 +2902,7 @@
     "nomeAutomatico": false,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -3642,6 +3636,7 @@
     "nomeAutomatico": false,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": true,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -3846,6 +3841,7 @@
     "nomeAutomatico": false,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": true,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -4435,6 +4431,7 @@
     "nomeAutomatico": false,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -4622,6 +4619,7 @@
     "nomeAutomatico": false,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -5344,6 +5342,7 @@
     "nomeAutomatico": false,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -5582,6 +5581,7 @@
     "nomeAutomatico": false,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -6241,6 +6241,7 @@
     "nomeAutomatico": false,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -6467,6 +6468,7 @@
     "nomeAutomatico": false,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -6704,6 +6706,7 @@
     "nomeAutomatico": true,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -6913,6 +6916,7 @@
     "nomeAutomatico": true,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -7111,6 +7115,7 @@
     "nomeAutomatico": false,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",
@@ -7375,6 +7380,7 @@
     "nomeAutomatico": false,
     "ehMochila": false,
     "ehArcano": false,
+    "ehArtefato": false,
     "mostrarPilha": false,
     "parteMunicaoOpts": {
       "costas": "PYRO.Partes.costas",

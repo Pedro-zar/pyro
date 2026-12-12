@@ -85,9 +85,13 @@ export function linhaArma(actor, item) {
   };
 }
 
-/** Equipamento (e artefato, item arcano, mochila): parte do corpo, defesas, peso. */
+/**
+ * Equipamento (e artefato, item arcano, mochila): parte do corpo, defesas,
+ * peso. O artefato não se veste: não tem parte, defesa nem botão de equipar.
+ */
 export function linhaEquipamento(actor, item) {
   const sys = item.system;
+  const artefato = sys.categoria === "artefato";
   const defesas = [];
   for (const [cat, val] of Object.entries(sys.defesas.categorias)) {
     if (val) defesas.push(`${loc(PYRO.categoriasDano[cat])} +${val}`);
@@ -103,21 +107,25 @@ export function linhaEquipamento(actor, item) {
   }
   // "Costas, carga extra +54, peso 1"
   const detalheTexto = [
-    loc(PYRO.partesCorpo[sys.parte] ?? "") || null,
+    artefato ? null : (loc(PYRO.partesCorpo[sys.parte] ?? "") || null),
     ...extra.map(e => `${loc(e.chave).toLocaleLowerCase()} ${e.texto}`),
     `${loc("PYRO.PesoAbrev")} ${sys.peso} kg/un.`
   ].filter(Boolean).join(", ");
   return {
-    equipavel: true,
-    equipado: equipado(item, [...actor.items]),
+    equipavel: !artefato,
+    // Sem botão de equipar, reserva o espaço dele: as linhas alinham igual.
+    espacoEquipar: artefato,
+    equipado: !artefato && equipado(item, [...actor.items]),
     detalhes: detalheUnico(detalheTexto),
     cauda: [],
     resumo: [
-      { label: loc("PYRO.Item.Parte"), valor: loc(PYRO.partesCorpo[sys.parte] ?? "") },
+      ...(artefato ? [] : [{ label: loc("PYRO.Item.Parte"), valor: loc(PYRO.partesCorpo[sys.parte] ?? "") }]),
       ...extra.map(e => ({ label: loc(e.chave), valor: e.texto })),
-      { label: loc("PYRO.Defesas"), valor: defesas.join(" · ") || "—" },
-      { label: loc("PYRO.Bloquear"), valor: sys.bloqueio || "—" },
-      { label: loc("PYRO.Esquivar"), valor: sys.esquiva || "—" },
+      ...(artefato ? [] : [
+        { label: loc("PYRO.Defesas"), valor: defesas.join(" · ") || "—" },
+        { label: loc("PYRO.Bloquear"), valor: sys.bloqueio || "—" },
+        { label: loc("PYRO.Esquivar"), valor: sys.esquiva || "—" }
+      ]),
       { label: loc("PYRO.Peso"), valor: sys.peso },
       { label: loc("PYRO.Item.Custo"), valor: sys.custo },
       { label: loc("PYRO.Quantidade"), valor: sys.quantidade }

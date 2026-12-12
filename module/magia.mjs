@@ -810,7 +810,8 @@ export function calcular(actor, frase, { reforco = false } = {}) {
     if (m.chave === "potente") for (const pr of porRuna) if (!pr.ehForma) pr.dadosExtra += m.usos;
     if (m.chave === "preciso") divisorMira *= 2 ** m.usos;
     if (m.chave === "aprimorado") aprimorado += m.usos;
-    if (PYRO.modificadoresMagia[m.chave]?.regra === "trocaTipo" && m.tipo) tipoSobreposto ||= m.tipo;
+    const cfgMod = PYRO.modificadoresMagia[m.chave];
+    if (cfgMod?.regra === "trocaTipo") tipoSobreposto ||= cfgMod.tipo || m.tipo || "";
   }
   for (const pr of porRuna) pr.tipoSobreposto = tipoSobreposto;
 

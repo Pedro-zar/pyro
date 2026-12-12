@@ -3100,6 +3100,24 @@
       "aprimorado": {
         "label": "PYRO.Modificadores.aprimorado",
         "dica": "PYRO.Modificadores.Dica.aprimorado"
+      },
+      "lamina": {
+        "label": "PYRO.Modificadores.lamina",
+        "dica": "PYRO.Modificadores.Dica.lamina",
+        "regra": "trocaTipo",
+        "tipo": "cortante"
+      },
+      "lanca": {
+        "label": "PYRO.Modificadores.lanca",
+        "dica": "PYRO.Modificadores.Dica.lanca",
+        "regra": "trocaTipo",
+        "tipo": "perfurante"
+      },
+      "martelo": {
+        "label": "PYRO.Modificadores.martelo",
+        "dica": "PYRO.Modificadores.Dica.martelo",
+        "regra": "trocaTipo",
+        "tipo": "impacto"
       }
     },
     "CIRCULO_MAX": 9,

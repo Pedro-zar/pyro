@@ -14,6 +14,7 @@ import { SYSTEM_ID, flagsDe, naFila } from "./sistema.mjs";
 import { SEM_PRAZO, dadosDePrazo, updateDePrazo, rotuloDePrazo } from "./duracao.mjs";
 import { formulaPool } from "./dados.mjs";
 import { loc } from "./ui.mjs";
+import { estadoDosTurnos } from "./equipes.mjs";
 
 
 export { SEM_PRAZO };
@@ -249,6 +250,12 @@ export function aplicarSangramento(actor, pilhas, turnos = TURNOS_SANGRAMENTO) {
  */
 export function aplicarAtordoado(actor) {
   if (!actor) return null;
+  /*
+   * O turno em que o golpe chegou fica marcado: o atordoado recebido no
+   * último turno da rodada não some na virada dela (ver vencerPrazos em
+   * tempo.mjs), senão ele acabaria antes de custar um turno a alguém.
+   */
+  const turnoRecebido = game.combat?.started ? estadoDosTurnos(game.combat).numero : null;
   return naFila(actor, async () => {
     const existente = efeitoDaCondicao(actor, "atordoado");
     if (existente) {
@@ -257,13 +264,15 @@ export function aplicarAtordoado(actor) {
         name: nomeDaCondicao("atordoado", nivel),
         ...updateDePrazo(1, "rodadas"),
         [`flags.${SYSTEM_ID}.condicao`]: "atordoado",
-        [`flags.${SYSTEM_ID}.pilhas`]: nivel
+        [`flags.${SYSTEM_ID}.pilhas`]: nivel,
+        [`flags.${SYSTEM_ID}.turnoRecebido`]: turnoRecebido,
+        [`flags.${SYSTEM_ID}.poupado`]: false
       });
       await actor.zerarEconomia?.({ reacoes: true, acoes: nivel >= 2 });
       return { pilhas: nivel, novo: false };
     }
     await ActiveEffect.implementation.create(foundry.utils.mergeObject(
-      dadosDePrazo(1, "rodadas", { condicao: "atordoado", pilhas: 1 }),
+      dadosDePrazo(1, "rodadas", { condicao: "atordoado", pilhas: 1, turnoRecebido }),
       {
         name: nomeDaCondicao("atordoado", 1),
         img: PYRO.condicoes.atordoado.img,

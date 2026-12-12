@@ -17,10 +17,11 @@ import {
   classificarRolagem, poolDoTeste, htmlClasseDaRolagem, flagsDaClasse, ndAjustado
 } from "./progressao.mjs";
 import { formularioDoAtor, esc, loc } from "./ui.mjs";
-import { dicaMental, dicaMentais } from "./condicoes.mjs";
+import { dicaMental, dicaMentais, pilhasDe } from "./condicoes.mjs";
 import {
   campoCheckbox, campoSelect, camposDeTeste, aplicarExaustaoNoTeste, formulaComVontade,
-  htmlVontadeGasta, textoDoND, periciaPorNome, ajudaDaPericia, garantirPericia
+  htmlVontadeGasta, textoDoND, periciaPorNome, ajudaDaPericia, garantirPericia,
+  efeitosDaPericia, aplicarEfeitosDePericia
 } from "./teste.mjs";
 import { htmlFalhaAutomatica, htmlResultadoND } from "./chat.mjs";
 import { flagsDoSistema } from "./sistema.mjs";
@@ -105,7 +106,11 @@ export async function rolarResistencia(actor, {
     const nome = o.pericia?.trim() ?? "";
     const daPericia = ajudaDaPericia(
       nome ? periciaPorNome(actor, PYRO.normalizarTexto(nome)) : null);
-    return { ...daPericia, nome, atributo: PYRO.atributos[o.atributo] ? o.atributo : "sab" };
+    return {
+      ...daPericia, nome, atributo: PYRO.atributos[o.atributo] ? o.atributo : "sab",
+      // O que os efeitos dão a esta perícia; sem ela na ficha, valem pelo nome.
+      dosEfeitos: nome ? efeitosDaPericia(actor, daPericia.pericia ?? nome) : null
+    };
   });
 
   /*
@@ -115,7 +120,10 @@ export async function rolarResistencia(actor, {
    */
   const linhaDaOpcao = a => {
     // O nome vem da ficha da magia, escrito pela mesa: vai escapado.
-    const dela = a.dica || (a.nome ? loc("PYRO.Resistencia.SemPericia", { nome: esc(a.nome) }) : "");
+    const dela = [
+      a.dica || (a.nome ? loc("PYRO.Resistencia.SemPericia", { nome: esc(a.nome) }) : ""),
+      a.dosEfeitos?.dica
+    ].filter(Boolean).join(" ");
     if (!escolher) return dela;
     return `${esc(textoDaResistencia({ pericia: a.nome, atributo: a.atributo }))}: ${dela}`;
   };
@@ -164,6 +172,13 @@ export async function rolarResistencia(actor, {
   aplicarExaustaoNoTeste(actor, opts, chave);
   opts.bonus += daPericia.bonus;
   opts.vantagem += daPericia.vantagens;
+  // Os efeitos entram antes da medida de classe, como no teste de perícia.
+  if (daPericia.dosEfeitos) aplicarEfeitosDePericia(opts, daPericia.dosEfeitos);
+  // Invisível se esconde melhor (SRD 6.3): +1 vantagem em Furtividade.
+  if (pilhasDe(actor, "invisivel") > 0 && nome
+    && PYRO.normalizarTexto(nome) === PYRO.normalizarTexto(PYRO.NOME_PERICIA_FURTIVIDADE)) {
+    opts.vantagem += 1;
+  }
 
   /*
    * A classe da rolagem é medida antes da Força de Vontade entrar (SRD 3b):

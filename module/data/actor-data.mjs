@@ -548,7 +548,9 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
 
     for (const item of this.parent.items) {
       const sys = item.system;
-      if (item.type === "equipamento" && equipado(item, [...this.parent.items])) {
+      // O artefato não se veste: não soma defesa nem dado de reação.
+      if (item.type === "equipamento" && sys.categoria !== "artefato"
+        && equipado(item, [...this.parent.items])) {
         for (const cat of Object.keys(equipBonus)) {
           equipBonus[cat] += sys.defesas?.categorias?.[cat] ?? 0;
         }

@@ -61,14 +61,17 @@
       <label class="campo"><span class="rotulo">{{localize "PYRO.Item.ReducaoMana"}}</span>
         <input type="number" name="system.reducaoMana" value="{{system.reducaoMana}}" min="0" /></label>
       {{/if}}
+      {{#unless ehArtefato}}
       <label class="campo"><span class="rotulo">{{localize "PYRO.Bloquear"}} +</span>
         <input type="text" name="system.bloqueio" value="{{system.bloqueio}}" placeholder="1d4" /></label>
       <label class="campo"><span class="rotulo">{{localize "PYRO.Esquivar"}} +</span>
         <input type="text" name="system.esquiva" value="{{system.esquiva}}" placeholder="1d12" /></label>
+      {{/unless}}
     </div>
     {{#if ehArcano}}<p class="pyro-nota">{{localize "PYRO.Item.ReducaoManaDica"}}</p>{{/if}}
   </div>
 
+  {{#unless ehArtefato}}
   <div class="bloco">
     <h4 class="titulo-secao">{{localize "PYRO.Item.DefesasCategorias"}}</h4>
     <div class="grade-def-equip">
@@ -90,6 +93,7 @@
       {{/each}}
     </div>
   </div>
+  {{/unless}}
 {{/if}}
 
 {{#if isConsumivel}}

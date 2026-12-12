@@ -11,7 +11,7 @@
 import { PYRO } from "../config.mjs";
 import {
   calcular, conjurar, previaRuna, emprestaIntencao, temDanoMental, resumoDaFrase, fatorPtBR,
-  podeReforcar, rotuloDoReforco, formasDisponiveis, montarFrase, circuloMaximo, itensDaFrase
+  podeReforcar, rotuloDoReforco, formasDisponiveis, montarFrase, circuloMaximo, itensDaFrase, tipoDanoDaRuna
 } from "../magia.mjs";
 import { bonusDeDano, operacoesDeAlcance } from "../efeitos.mjs";
 import { juntarDados } from "../dados.mjs";
@@ -205,8 +205,8 @@ export class ConjuradorApp extends HandlebarsApplicationMixin(ApplicationV2) {
         dica: cfg?.dica ? loc(cfg.dica) : "",
         usos: m.usos,
         formas: formasNaFrase.map(f => ({ ...f, ativo: f.chave === (m.forma || formasNaFrase[0]?.chave) })),
-        // Base do modificador que troca o tipo do dano (SRD 8.6).
-        trocaTipo: cfg?.regra === "trocaTipo",
+        // Só pergunta o tipo quando o modificador não traz o dele.
+        trocaTipo: cfg?.regra === "trocaTipo" && !cfg.tipo,
         tipos: Object.entries(tiposFisicos).map(([k, v]) => ({ chave: k, nome: v, ativo: k === m.tipo }))
       };
     });
@@ -237,7 +237,21 @@ export class ConjuradorApp extends HandlebarsApplicationMixin(ApplicationV2) {
         alta: calc.circulo + f.circulo > max,
         semMaos: calc.maos + (f.maos ?? 1) > maosDisponiveis
       }));
-    const listaDeModificadores = Object.entries(PYRO.modificadoresMagia).map(([chave, cfg]) => ({
+    /*
+     * Modificador de troca de tipo só aparece quando troca alguma coisa: a
+     * magia precisa ter um elemento de dano físico diferente do tipo dele, e
+     * nenhuma outra troca já posta (só a primeira vale). Oferecer Lâmina
+     * numa magia de fogo seria cobrar um círculo por nada.
+     */
+    const fisicos = calc.porRuna.filter(pr => !pr.ehForma)
+      .map(pr => tipoDanoDaRuna({ ...pr, tipoSobreposto: "" }))
+      .filter(tipo => PYRO.tiposDano[tipo]?.categoria === "fisico");
+    const jaTroca = this.estado.modificadores
+      .some(m => PYRO.modificadoresMagia[m.chave]?.regra === "trocaTipo");
+    const trocaAlgo = cfg => cfg.regra !== "trocaTipo"
+      || (!jaTroca && (cfg.tipo ? fisicos.some(t => t !== cfg.tipo) : fisicos.length > 0));
+    const listaDeModificadores = Object.entries(PYRO.modificadoresMagia)
+      .filter(([, cfg]) => trocaAlgo(cfg)).map(([chave, cfg]) => ({
       chave,
       nome: loc(cfg.label),
       dica: cfg.dica ? loc(cfg.dica) : "",

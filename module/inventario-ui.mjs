@@ -52,7 +52,7 @@ function seletorMaos(actor, item, roupa) {
 }
 let fecharMenuInventario = null;
 function destinosEquipar(actor, item) {
-  if (escudo(item) || localDe(item).tipo === 'equipado') return [];
+  if (escudo(item) || localDe(item).tipo === 'equipado' || item.system?.categoria === 'artefato') return [];
   const itens = [...actor.items], cfg = invDe(item);
   return (cfg.pontos ?? []).flatMap(ponto => {
     let maos = [];

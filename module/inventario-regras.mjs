@@ -181,7 +181,7 @@ export function presetItem(item) {
   const forma = formas.find(([n]) => nome.includes(n));
   if (forma) { cfg.linhas = forma[1]; cfg.colunas = forma[2]; }
   if (nome.includes('flecha')) cfg.limitePilha = 40;
-  if (item.system?.parte && ['equipamento', 'consumivel'].includes(item.type)) cfg.pontos = [item.system.parte];
+  if (item.system?.parte && ['equipamento', 'consumivel'].includes(item.type) && item.system?.categoria !== 'artefato') cfg.pontos = [item.system.parte];
   if (item.type === 'equipamento' && item.system?.categoria === 'mochila') Object.assign(cfg, { recipiente: true, internasLinhas: 4, internasColunas: 5, pontos: ['costas'] });
   if (nome.includes('aljava')) Object.assign(cfg, { recipiente: true, forneceMunicao: true, internasLinhas: 4, internasColunas: 2, pontos: ['cintura', 'costas'] });
   if (escudo(item)) Object.assign(cfg, { escudo: true, pontos: [] });

@@ -504,6 +504,8 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       // equipamento não têm o que mostrar além do que já é comum a todos.
       ehMochila: item.type === "equipamento" && sys.categoria === "mochila",
       ehArcano: item.type === "equipamento" && sys.categoria === "arcano",
+      // Artefato não se veste: sem parte do corpo, defesa, bloqueio ou esquiva.
+      ehArtefato: item.type === "equipamento" && sys.categoria === "artefato",
       /*
        * Pilha (peso uma vez só) é de equipamento e de consumível. A munição
        * fica de fora porque nela a regra já vale sozinha, com peso fixo 1 —
@@ -870,6 +872,8 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         if (sys.categoria && sys.categoria !== "equipamento") {
           partes.push(loc(PYRO.categoriasEquipamento[sys.categoria] ?? ""));
         }
+        // O artefato não se veste: o cabeçalho para no nome da categoria.
+        if (sys.categoria === "artefato") break;
         partes.push(loc(PYRO.partesCorpo[sys.parte] ?? ""));
         if (sys.categoria === "arcano" && sys.reducaoMana) {
           partes.push(`${loc("PYRO.Item.ReducaoMana")} -${sys.reducaoMana}`);
@@ -970,7 +974,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       add("PYRO.Peso", `${sys.peso} kg/un.`);
     }
     if ("custo" in sys) add("PYRO.Item.Custo", sys.custo);
-    if ("equipado" in sys) {
+    if ("equipado" in sys && sys.categoria !== "artefato") {
       add("PYRO.Item.Equipado", loc(equipado(this.item, [...(this.item.actor?.items ?? [])]) ? "PYRO.Sim" : "PYRO.Nao"));
     }
     if (this.item.type === "arma") {

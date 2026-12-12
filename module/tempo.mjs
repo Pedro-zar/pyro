@@ -109,13 +109,13 @@ async function regenerar(actor, relatos) {
  * o Molhado, que entra na fila deste mesmo ator — enfileirar aqui faria a
  * chamada de dentro esperar a de fora e o turno travaria sem erro nenhum.
  */
-async function passarTurnoDoAtor(actor, relatos, rolagens, ehSeuTurno, virouRodada) {
+async function passarTurnoDoAtor(actor, relatos, rolagens, ehSeuTurno, virouRodada, turnoQueAcabou = null) {
   await queimar(actor, relatos, rolagens);
   await sangrar(actor, relatos);
   await regenerar(actor, relatos);
   const { relatos: manutencao, caidas } = await actor.manterTransformacoes(1);
   relatos.push(...manutencao);
-  await naFila(actor, () => vencerPrazos(actor, relatos, ehSeuTurno, virouRodada));
+  await naFila(actor, () => vencerPrazos(actor, relatos, ehSeuTurno, virouRodada, turnoQueAcabou));
   await derrubarFormas(actor, caidas);
 }
 
@@ -143,7 +143,7 @@ function nomeDoEfeito(efeito, flags) {
  * régua) anda a cada turno; rodada anda só quando a rodada vira, já que ela
  * cresce com a quantidade de gente em cena.
  */
-async function vencerPrazos(actor, relatos, ehSeuTurno, virouRodada) {
+async function vencerPrazos(actor, relatos, ehSeuTurno, virouRodada, turnoQueAcabou = null) {
   for (const efeito of [...(actor.effects ?? [])]) {
     const flags = flagsDe(efeito);
     if (!flags) continue;
@@ -156,6 +156,17 @@ async function vencerPrazos(actor, relatos, ehSeuTurno, virouRodada) {
     // Efeito que dura "até o fim do próximo turno da sua equipe" só conta os
     // turnos da equipe de quem o carrega. Nos da outra ele não anda.
     if (emTurnos && flags.porTurnoProprio && !ehSeuTurno) continue;
+
+    /*
+     * Atordoado recebido no último turno da rodada atravessa a virada dela:
+     * sem isso ele sumiria antes de tirar um turno de quem o recebeu. Passa
+     * uma vez só, e acaba na virada seguinte.
+     */
+    if (emRodadas && flags.condicao === "atordoado" && !flags.poupado
+      && turnoQueAcabou !== null && Number(flags.turnoRecebido) === turnoQueAcabou) {
+      await efeito.update({ [`flags.${SYSTEM_ID}.poupado`]: true });
+      continue;
+    }
 
     const campo = emTurnos ? "turnos" : "rodadas";
     const restam = (Number(flags[campo]) || 0) - 1;
@@ -280,10 +291,13 @@ async function vencerTempoCorrido(actor, turnos, relatos) {
 export async function passarTurno(combate, equipeDoTurno = null, virouRodada = false) {
   const relatos = [];
   const rolagens = [];
+  // O contador já é o do turno que começa: o que acabou é o anterior.
+  const turnoQueAcabou = estadoDosTurnos(combate).numero - 1;
   for (const actor of atoresDoCombate(combate)) {
     if (!actor.isOwner) continue;
     await passarTurnoDoAtor(
-      actor, relatos, rolagens, equipeDoAtor(combate, actor) === equipeDoTurno, virouRodada
+      actor, relatos, rolagens, equipeDoAtor(combate, actor) === equipeDoTurno, virouRodada,
+      turnoQueAcabou
     );
   }
   await marcarAtordoados(combate);

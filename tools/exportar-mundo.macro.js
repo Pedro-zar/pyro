@@ -12,7 +12,7 @@
  * padrão do tipo: sem eles não daria para saber o que foi escrito de
  * propósito e o que é só o campo vazio de sempre.
  */
-const TIPOS = ["caminho", "habilidade", "tecnica", "feitico", "magia", "pericia"];
+const TIPOS = ["caminho", "habilidade", "tecnica", "feitico", "pericia"];
 
 const itens = game.items.filter(i => TIPOS.includes(i.type));
 const pastas = game.folders.filter(f => f.type === "Item");

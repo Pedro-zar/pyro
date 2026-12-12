@@ -240,8 +240,7 @@ function limparSistema(item, limpo) {
 
 /*
  * Runa que o compêndio de runas não conhece leva o elemento escrito na
- * referência da magia, tirado da exportação: é o que decide a pasta da magia
- * (ver pastas-de-magia.mjs).
+ * referência, tirado da exportação.
  */
 const DA_EXPORTACAO = new Map(Object.entries(exportado.runas ?? {}).map(([nome, v]) => [nome, v]));
 function comElemento(ref) {
