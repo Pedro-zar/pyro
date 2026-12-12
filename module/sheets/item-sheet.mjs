@@ -461,7 +461,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       podeAjustar: ehElemento && !!actor,
       ajustesDaRuna: ehElemento && actor ? ajustesDaRuna(actor, item) : [],
       rotuloPalavra: ehElemento || item.type !== "runa" ? "PYRO.Item.Palavra" : "PYRO.Item.Gesto",
-      afinidadeOpts: Object.fromEntries(Object.entries(PYRO.afinidades).map(([k, v]) => [k, v.label])),
+      ...this.#afinidadesDoCaminho(),
       // A segunda afinidade só chega no nível 5 da habilidade base (SRD 3.3).
       podeAdicionarAfinidade: (sys.afinidades?.length ?? 0) < afinidadesPermitidas(item.actor, item),
       rotuloAbaCaminho,
@@ -961,6 +961,30 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       }
     }
     return partes.filter(Boolean).join(" · ");
+  }
+
+  /**
+   * As linhas de afinidade do Caminho, cada uma com as opções que cabem
+   * naquela vaga: os elementos de afinidade (o Espaço não na primeira) e as
+   * combinações dos elementos escolhidos nas vagas de antes. O valor já
+   * escrito aparece sempre, para uma linha que deixou de valer não sumir.
+   */
+  #afinidadesDoCaminho() {
+    if (this.item.type !== "caminho") return {};
+    const escritas = this.item.system.afinidades ?? [];
+    const valem = PYRO.afinidadesValidas(escritas, afinidadesPermitidas(this.item.actor, this.item));
+    const tem = new Set();
+    const linhas = escritas.map((af, i) => {
+      const opcoes = Object.entries(PYRO.afinidades).filter(([chave, cfg]) => {
+        if (chave === af.tipo || chave === "outro") return true;
+        if (cfg.componentes) return cfg.componentes.every(c => tem.has(c));
+        return !(i === 0 && cfg.elementos.every(e => PYRO.elementos[e]?.naoInicial));
+      });
+      const cfg = PYRO.afinidades[af.tipo];
+      if (valem[i] && cfg && !cfg.componentes) cfg.elementos.forEach(e => tem.add(e));
+      return { opcoes: Object.fromEntries(opcoes.map(([k, v]) => [k, v.label])), naoVale: !valem[i] };
+    });
+    return { afinidadesLinhas: linhas };
   }
 
   /** Coluna estreita ao lado da descrição: o que se consulta sem editar. */

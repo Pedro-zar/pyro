@@ -114,14 +114,15 @@ export function habilidadeBase(actor, caminho) {
 }
 
 /**
- * Quantas afinidades o Caminho mágico tem (SRD 3.3): uma, e a segunda no
- * nível 5 da habilidade base. Fora de uma ficha não há nível para ler, e a
- * lista fica livre.
+ * Quantas afinidades o Caminho mágico tem (SRD 3.3): uma, e mais uma nos
+ * níveis 5, 10 e 15 da habilidade base. Cada vaga é um elemento novo ou uma
+ * combinação dos que o mago já tem (ver PYRO.afinidadesValidas). Fora de uma
+ * ficha não há nível para ler, e a lista fica livre.
  */
 export function afinidadesPermitidas(actor, caminho) {
   if (!actor) return Infinity;
   const nivel = Number(habilidadeBase(actor, caminho)?.system?.nivel) || 0;
-  return nivel >= 5 ? 2 : 1;
+  return 1 + Math.floor(Math.min(15, Math.max(0, nivel)) / 5);
 }
 
 /**

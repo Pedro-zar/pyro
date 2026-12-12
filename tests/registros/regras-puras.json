@@ -55,6 +55,129 @@
         "espaco"
       ]
     },
+    "agua_fogo": {
+      "label": "Vapor",
+      "elementos": [
+        "agua_fogo"
+      ],
+      "componentes": [
+        "agua",
+        "fogo"
+      ]
+    },
+    "agua_raio": {
+      "label": "Tempestade",
+      "elementos": [
+        "agua_raio"
+      ],
+      "componentes": [
+        "agua",
+        "raio"
+      ]
+    },
+    "agua_terra": {
+      "label": "Madeira",
+      "elementos": [
+        "agua_terra"
+      ],
+      "componentes": [
+        "agua",
+        "terra"
+      ]
+    },
+    "fogo_vento": {
+      "label": "Calor",
+      "elementos": [
+        "fogo_vento"
+      ],
+      "componentes": [
+        "fogo",
+        "vento"
+      ]
+    },
+    "fogo_raio": {
+      "label": "Plasma",
+      "elementos": [
+        "fogo_raio"
+      ],
+      "componentes": [
+        "fogo",
+        "raio"
+      ]
+    },
+    "fogo_terra": {
+      "label": "Magma",
+      "elementos": [
+        "fogo_terra"
+      ],
+      "componentes": [
+        "fogo",
+        "terra"
+      ]
+    },
+    "raio_vento": {
+      "label": "Vendaval",
+      "elementos": [
+        "raio_vento"
+      ],
+      "componentes": [
+        "raio",
+        "vento"
+      ]
+    },
+    "terra_vento": {
+      "label": "Magnetismo",
+      "elementos": [
+        "terra_vento"
+      ],
+      "componentes": [
+        "terra",
+        "vento"
+      ]
+    },
+    "raio_terra": {
+      "label": "Explosão",
+      "elementos": [
+        "raio_terra"
+      ],
+      "componentes": [
+        "raio",
+        "terra"
+      ]
+    },
+    "agua_fogo_vento": {
+      "label": "Arco-Íris",
+      "elementos": [
+        "agua_fogo_vento"
+      ],
+      "componentes": [
+        "agua",
+        "fogo",
+        "vento"
+      ]
+    },
+    "agua_terra_vento": {
+      "label": "Ácido",
+      "elementos": [
+        "agua_terra_vento"
+      ],
+      "componentes": [
+        "agua",
+        "terra",
+        "vento"
+      ]
+    },
+    "fogo_terra_vento": {
+      "label": "Poeira",
+      "elementos": [
+        "fogo_terra_vento"
+      ],
+      "componentes": [
+        "fogo",
+        "terra",
+        "vento"
+      ]
+    },
     "outro": {
       "label": "Outro",
       "elementos": []
@@ -1786,6 +1909,7 @@
     "[2.6,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "1d4x - 2"
   },
   "funcoesDoPYRO": [
+    "afinidadesValidas",
     "alcanceTamanho",
     "arDoRecurso",
     "chaveDaClasse",
@@ -1804,7 +1928,6 @@
     "dadosArmaTamanho",
     "elementoDaCombinacao",
     "elementosBase",
-    "elementosLiberados",
     "escalaTamanho",
     "faixaTamanho",
     "icone",
@@ -2732,6 +2855,7 @@
       },
       "espaco": {
         "label": "PYRO.Elementos.espaco",
+        "naoInicial": true,
         "conjuntos": [],
         "grupo": "espaco",
         "tipoDano": "",
@@ -2904,6 +3028,7 @@
       },
       "espaco": {
         "label": "PYRO.Elementos.espaco",
+        "naoInicial": true,
         "conjuntos": [],
         "grupo": "espaco",
         "tipoDano": "",
@@ -2919,6 +3044,7 @@
         "porIntencao": 0,
         "faces": 0,
         "efeito": "",
+        "restrita": false,
         "componentes": [
           "agua",
           "fogo"
@@ -2931,6 +3057,7 @@
         "porIntencao": 0,
         "faces": 0,
         "efeito": "",
+        "restrita": false,
         "componentes": [
           "agua",
           "raio"
@@ -2943,6 +3070,7 @@
         "porIntencao": 0,
         "faces": 0,
         "efeito": "",
+        "restrita": false,
         "componentes": [
           "agua",
           "terra"
@@ -2955,6 +3083,7 @@
         "porIntencao": 0,
         "faces": 0,
         "efeito": "",
+        "restrita": false,
         "componentes": [
           "fogo",
           "vento"
@@ -2967,6 +3096,7 @@
         "porIntencao": 0,
         "faces": 0,
         "efeito": "",
+        "restrita": false,
         "componentes": [
           "fogo",
           "raio"
@@ -2979,6 +3109,7 @@
         "porIntencao": 0,
         "faces": 0,
         "efeito": "",
+        "restrita": false,
         "componentes": [
           "fogo",
           "terra"
@@ -2991,6 +3122,7 @@
         "porIntencao": 0,
         "faces": 0,
         "efeito": "",
+        "restrita": false,
         "componentes": [
           "raio",
           "vento"
@@ -3003,6 +3135,7 @@
         "porIntencao": 0,
         "faces": 0,
         "efeito": "",
+        "restrita": false,
         "componentes": [
           "terra",
           "vento"
@@ -3015,6 +3148,7 @@
         "porIntencao": 0,
         "faces": 0,
         "efeito": "",
+        "restrita": false,
         "componentes": [
           "raio",
           "terra"
@@ -3027,6 +3161,7 @@
         "porIntencao": 0,
         "faces": 0,
         "efeito": "",
+        "restrita": false,
         "componentes": [
           "agua",
           "fogo",
@@ -3040,6 +3175,7 @@
         "porIntencao": 0,
         "faces": 0,
         "efeito": "",
+        "restrita": false,
         "componentes": [
           "agua",
           "terra",
@@ -3053,6 +3189,7 @@
         "porIntencao": 0,
         "faces": 0,
         "efeito": "",
+        "restrita": false,
         "componentes": [
           "fogo",
           "terra",
@@ -3066,6 +3203,7 @@
         "porIntencao": 0,
         "faces": 0,
         "efeito": "",
+        "restrita": true,
         "componentes": [
           "agua",
           "fogo",
@@ -3081,6 +3219,7 @@
         "porIntencao": 0,
         "faces": 0,
         "efeito": "",
+        "restrita": true,
         "componentes": [
           "mente",
           "morte",
@@ -3154,10 +3293,12 @@
         "label": "PYRO.Combinacoes.poeira"
       },
       "agua+fogo+raio+terra+vento": {
-        "label": "PYRO.Combinacoes.tempo"
+        "label": "PYRO.Combinacoes.tempo",
+        "restrita": true
       },
       "mente+morte+vida": {
-        "label": "PYRO.Combinacoes.sagrado"
+        "label": "PYRO.Combinacoes.sagrado",
+        "restrita": true
       }
     },
     "combinacoes": {
@@ -3198,10 +3339,12 @@
         "label": "PYRO.Combinacoes.poeira"
       },
       "agua+fogo+raio+terra+vento": {
-        "label": "PYRO.Combinacoes.tempo"
+        "label": "PYRO.Combinacoes.tempo",
+        "restrita": true
       },
       "mente+morte+vida": {
-        "label": "PYRO.Combinacoes.sagrado"
+        "label": "PYRO.Combinacoes.sagrado",
+        "restrita": true
       }
     },
     "afinidades": {
@@ -3258,6 +3401,129 @@
         "label": "Espaço",
         "elementos": [
           "espaco"
+        ]
+      },
+      "agua_fogo": {
+        "label": "Vapor",
+        "elementos": [
+          "agua_fogo"
+        ],
+        "componentes": [
+          "agua",
+          "fogo"
+        ]
+      },
+      "agua_raio": {
+        "label": "Tempestade",
+        "elementos": [
+          "agua_raio"
+        ],
+        "componentes": [
+          "agua",
+          "raio"
+        ]
+      },
+      "agua_terra": {
+        "label": "Madeira",
+        "elementos": [
+          "agua_terra"
+        ],
+        "componentes": [
+          "agua",
+          "terra"
+        ]
+      },
+      "fogo_vento": {
+        "label": "Calor",
+        "elementos": [
+          "fogo_vento"
+        ],
+        "componentes": [
+          "fogo",
+          "vento"
+        ]
+      },
+      "fogo_raio": {
+        "label": "Plasma",
+        "elementos": [
+          "fogo_raio"
+        ],
+        "componentes": [
+          "fogo",
+          "raio"
+        ]
+      },
+      "fogo_terra": {
+        "label": "Magma",
+        "elementos": [
+          "fogo_terra"
+        ],
+        "componentes": [
+          "fogo",
+          "terra"
+        ]
+      },
+      "raio_vento": {
+        "label": "Vendaval",
+        "elementos": [
+          "raio_vento"
+        ],
+        "componentes": [
+          "raio",
+          "vento"
+        ]
+      },
+      "terra_vento": {
+        "label": "Magnetismo",
+        "elementos": [
+          "terra_vento"
+        ],
+        "componentes": [
+          "terra",
+          "vento"
+        ]
+      },
+      "raio_terra": {
+        "label": "Explosão",
+        "elementos": [
+          "raio_terra"
+        ],
+        "componentes": [
+          "raio",
+          "terra"
+        ]
+      },
+      "agua_fogo_vento": {
+        "label": "Arco-Íris",
+        "elementos": [
+          "agua_fogo_vento"
+        ],
+        "componentes": [
+          "agua",
+          "fogo",
+          "vento"
+        ]
+      },
+      "agua_terra_vento": {
+        "label": "Ácido",
+        "elementos": [
+          "agua_terra_vento"
+        ],
+        "componentes": [
+          "agua",
+          "terra",
+          "vento"
+        ]
+      },
+      "fogo_terra_vento": {
+        "label": "Poeira",
+        "elementos": [
+          "fogo_terra_vento"
+        ],
+        "componentes": [
+          "fogo",
+          "terra",
+          "vento"
         ]
       },
       "outro": {

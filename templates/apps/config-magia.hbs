@@ -50,6 +50,8 @@
       <div class="campos-check">
         <label class="check-linha"><input type="checkbox" name="elemento.{{e.chave}}.subjulgar" {{checked e.subjulgar}} />
           <span>{{localize "PYRO.Config.Subjulgar"}}</span></label>
+        <label class="check-linha"><input type="checkbox" name="elemento.{{e.chave}}.naoInicial" {{checked e.naoInicial}} />
+          <span>{{localize "PYRO.Config.NaoInicial"}}</span></label>
         {{#each e.conjuntos as |c|}}
         <label class="check-linha"><input type="checkbox" name="elemento.{{e.chave}}.conjuntos.{{c.chave}}" {{checked c.marcado}} />
           <span>{{c.label}}</span></label>
@@ -86,6 +88,10 @@
           <input type="number" name="combinacao.{{c.chave}}.faces" value="{{c.faces}}" min="0" /></label>
         <label class="largo"><span>{{localize "PYRO.Config.EfeitoTexto"}}</span>
           <input type="text" name="combinacao.{{c.chave}}.efeito" value="{{c.efeito}}" /></label>
+      </div>
+      <div class="campos-check">
+        <label class="check-linha"><input type="checkbox" name="combinacao.{{c.chave}}.restrita" {{checked c.restrita}} />
+          <span>{{localize "PYRO.Config.Restrita"}}</span></label>
       </div>
     </div>
     {{/each}}

@@ -29,19 +29,21 @@ test("combinações que os conjuntos geram", () => {
   const chaves = PYRO.combinacoesDosConjuntos(PYRO.elementosBase(PYRO.elementosPadrao), PYRO.conjuntosPadrao);
   const pares = chaves.filter(c => c.split("+").length === 2);
   const trios = chaves.filter(c => c.split("+").length === 3);
-  // Básico tem 6 elementos: 15 pares e 20 trios. Yin dá Mente + Morte, e o
-  // Yin Yang os outros dois pares e o trio.
-  assert.equal(pares.length, 15 + 3);
-  assert.equal(trios.length, 20 + 1);
+  // Básico tem 5 afinidades (Água e Gelo contam como uma): 10 pares e 10
+  // trios. Yin dá Mente + Morte, e o Yin Yang os outros dois pares e o trio.
+  assert.equal(pares.length, 10 + 3);
+  assert.equal(trios.length, 10 + 1);
   assert.ok(chaves.includes("fogo+vento"));
+  assert.ok(chaves.includes("agua+vento"));
   assert.ok(chaves.includes("mente+morte+vida"));
+  assert.ok(!chaves.some(c => c.includes("gelo")), "quem tem Água tem Gelo: ele não combina à parte");
   assert.ok(!chaves.some(c => c.includes("espaco")), "Espaço não é de nenhum conjunto");
   assert.ok(!chaves.includes("fogo+vida"), "conjuntos diferentes não se combinam");
   assert.equal(new Set(chaves).size, chaves.length, "sem repetir a que dois conjuntos geram");
   assert.equal(chaves.indexOf("agua+fogo") < chaves.indexOf("agua+fogo+vento"), true);
 });
 
-test("só combinação com nome vira elemento, e não cria afinidade", () => {
+test("só combinação com nome vira elemento, e as restritas não viram afinidade", () => {
   assert.equal(game.i18n.localize(PYRO.elementos.fogo_vento.label), "Calor");
   assert.deepEqual(PYRO.elementos.fogo_vento.componentes, ["fogo", "vento"]);
   assert.equal(game.i18n.localize(PYRO.elementos.agua_fogo_raio_terra_vento.label), "Tempo");
@@ -50,17 +52,49 @@ test("só combinação com nome vira elemento, e não cria afinidade", () => {
   assert.equal(PYRO.elementos.agua_vento, undefined);
   assert.equal(PYRO.elementos.morte_vida, undefined);
   PYRO.construirAfinidades();
-  assert.ok(!Object.values(PYRO.afinidades).some(a => a.elementos.some(e => e.includes("_"))));
+  assert.deepEqual(PYRO.afinidades.fogo_vento, { label: "Calor", elementos: ["fogo_vento"], componentes: ["fogo", "vento"] });
+  // Tempo e Sagrado são de magos específicos: não entram na escolha.
+  assert.equal(PYRO.afinidades.agua_fogo_raio_terra_vento, undefined);
+  assert.equal(PYRO.afinidades.mente_morte_vida, undefined);
 });
 
-test("afinidade com todos os componentes libera a combinação", () => {
+test("cada vaga é um elemento novo ou uma combinação dos que o mago já tem", () => {
+  const valem = (tipos, vagas) => PYRO.afinidadesValidas(tipos.map(tipo => ({ tipo, outro: "" })), vagas);
+  // A combinação só vale depois dos elementos dela.
+  assert.deepEqual(valem(["fogo", "arVento", "fogo_vento"], 3), [true, true, true]);
+  assert.deepEqual(valem(["fogo", "fogo_vento", "arVento"], 3), [true, false, true]);
+  // Fogo e Morte não combinam em nada: a terceira vaga é outro elemento.
+  assert.deepEqual(valem(["fogo", "morte", "fogo_vento"], 3), [true, true, false]);
+  assert.deepEqual(valem(["fogo", "morte", "raio", "fogo_raio"], 4), [true, true, true, true]);
+  // Trio: precisa dos três.
+  assert.deepEqual(valem(["aguaGelo", "fogo", "arVento", "agua_fogo_vento"], 4), [true, true, true, true]);
+  assert.deepEqual(valem(["aguaGelo", "fogo", "agua_fogo_vento"], 4), [true, true, false]);
+  // Passou das vagas do nível.
+  assert.deepEqual(valem(["fogo", "arVento", "fogo_vento"], 2), [true, true, false]);
+  // Espaço não é elemento inicial, mas vale do nível 5 em diante.
+  assert.deepEqual(valem(["espaco", "fogo"], 2), [false, true]);
+  assert.deepEqual(valem(["fogo", "espaco"], 2), [true, true]);
+  // Texto livre da mesa vale sempre; restrita e desconhecida, nunca.
+  assert.deepEqual(valem(["outro", "mente_morte_vida", "nada"], 9), [true, false, false]);
+});
+
+test("vagas pelo nível da conjuração, e o que a ficha libera", () => {
   reiniciarIds();
-  const doisElementos = mago(["fogo", "arVento"]);
-  assert.deepEqual([...doisElementos.system.afinidadesElementos].sort(), ["fogo", "fogo_vento", "vento"]);
-  const um = mago(["fogo"]);
-  assert.deepEqual(um.system.afinidadesElementos, ["fogo"]);
-  assert.deepEqual(PYRO.elementosLiberados(["vida", "morte", "mente"]).sort(),
-    ["mente", "mente_morte_vida", "morte", "vida"]);
+  const noNivel = (nivel, afinidades) => {
+    const ator = mago(afinidades);
+    ator.items.find(i => i.name === "Base")._dadosSystem.nivel = nivel;
+    ator.preparar();
+    return [...ator.system.afinidadesElementos].sort();
+  };
+  const lista = ["fogo", "arVento", "fogo_vento", "raio"];
+  assert.deepEqual(noNivel(0, lista), ["fogo"]);
+  assert.deepEqual(noNivel(5, lista), ["fogo", "vento"]);
+  // Ter Fogo e Vento não dá Calor de graça: ele é a afinidade do nível 10.
+  assert.deepEqual(noNivel(10, lista), ["fogo", "fogo_vento", "vento"]);
+  assert.deepEqual(noNivel(15, lista), ["fogo", "fogo_vento", "raio", "vento"]);
+  assert.deepEqual(noNivel(20, [...lista, "pedraTerra"]), ["fogo", "fogo_vento", "raio", "vento"]);
+  assert.deepEqual(noNivel(5, ["espaco", "fogo"]), ["fogo"]);
+  assert.deepEqual(noNivel(5, ["aguaGelo"]), ["agua", "gelo"]);
 });
 
 test("magia de Fogo + Vento continua sendo duas runas", () => {
@@ -120,8 +154,10 @@ test("as telas de configuração montam o contexto", async () => {
   const elementos = await new ConfigElementosApp()._prepareContext({});
   assert.equal(elementos.conjuntos.length, 4);
   assert.equal(elementos.elementos.length, 10, "só os elementos escritos à mão");
-  // 18 pares + 21 trios gerados, mais o Tempo criado à mão.
-  assert.equal(elementos.combinacoes.length, 40);
+  // 13 pares + 11 trios gerados, mais o Tempo criado à mão.
+  assert.equal(elementos.combinacoes.length, 25);
+  assert.deepEqual(elementos.combinacoes.filter(c => c.restrita).map(c => c.label).sort(), ["Sagrado", "Tempo"]);
+  assert.equal(elementos.elementos.find(e => e.chave === "espaco").naoInicial, true);
   const linha = chave => elementos.combinacoes.find(c => c.chave === chave);
   assert.deepEqual([linha("fogo+vento").label, linha("fogo+vento").componentes, linha("fogo+vento").automatica],
     ["Calor", "Fogo + Ar/Vento", true]);

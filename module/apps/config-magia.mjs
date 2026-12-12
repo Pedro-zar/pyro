@@ -119,6 +119,7 @@ export class ConfigElementosApp extends HandlebarsApplicationMixin(ApplicationV2
       elemento.faces = numero(`${p}.faces`, elemento.faces);
       elemento.efeito = lido[`${p}.efeito`] ?? elemento.efeito;
       elemento.subjulgar = !!lido[`${p}.subjulgar`];
+      elemento.naoInicial = !!lido[`${p}.naoInicial`];
       elemento.conjuntos = Object.keys(dados.conjuntos).filter(c => !!lido[`${p}.conjuntos.${c}`]);
     }
     // Só as linhas que estavam na tela: as outras ficam como estavam.
@@ -132,7 +133,8 @@ export class ConfigElementosApp extends HandlebarsApplicationMixin(ApplicationV2
         base: numero(`${p}.base`, atual.base),
         porIntencao: numero(`${p}.porIntencao`, atual.porIntencao),
         faces: numero(`${p}.faces`, atual.faces),
-        efeito: lido[`${p}.efeito`] ?? atual.efeito
+        efeito: lido[`${p}.efeito`] ?? atual.efeito,
+        restrita: !!lido[`${p}.restrita`]
       };
     }
     return dados;
@@ -216,7 +218,7 @@ export class ConfigElementosApp extends HandlebarsApplicationMixin(ApplicationV2
      * já traz com nome — estas mesmo em branco, senão o nome apagado
      * voltaria no próximo carregamento.
      */
-    const escrita = c => !!(c.label || c.tipoDano || c.base || c.porIntencao || c.faces || c.efeito);
+    const escrita = c => !!(c.label || c.tipoDano || c.base || c.porIntencao || c.faces || c.efeito || c.restrita);
     const combinacoes = Object.fromEntries(linhas
       .filter(l => escrita(l) || !l.automatica || PYRO.combinacoesPadrao[l.chave])
       .map(({ chave, automatica, ...campos }) => [chave, campos]));

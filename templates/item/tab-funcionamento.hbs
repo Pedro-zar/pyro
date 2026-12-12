@@ -700,13 +700,17 @@
       </span>
       <p class="pyro-nota">{{localize "PYRO.Item.AfinidadesLimite"}}</p>
       {{#each system.afinidades as |af ai|}}
-      <div class="linha-afinidade">
-        <select name="system.afinidades.{{ai}}.tipo">{{selectOptions @root.afinidadeOpts selected=af.tipo}}</select>
+      {{#with (lookup @root.afinidadesLinhas ai) as |linha|}}
+      <div class="linha-afinidade {{#if linha.naoVale}}nao-vale{{/if}}"
+           {{#if linha.naoVale}}title="{{localize 'PYRO.Item.AfinidadeNaoVale'}}"{{/if}}>
+        <select name="system.afinidades.{{ai}}.tipo">{{selectOptions linha.opcoes selected=af.tipo}}</select>
         <input type="text" name="system.afinidades.{{ai}}.outro" value="{{af.outro}}"
                placeholder="{{localize 'PYRO.AfinidadesPlaceholder'}}" {{#unless (pyroEhOutro af.tipo)}}hidden{{/unless}} />
         <button type="button" class="icone perigo" data-action="removerAfinidade" data-index="{{ai}}"
                 title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
+        {{#if linha.naoVale}}<i class="fa-solid fa-triangle-exclamation" inert></i>{{/if}}
       </div>
+      {{/with}}
       {{else}}
       <p class="pyro-aviso">{{localize "PYRO.Item.PrecisaAfinidade"}}</p>
       {{/each}}

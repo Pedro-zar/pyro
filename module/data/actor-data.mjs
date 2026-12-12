@@ -466,9 +466,11 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     const rotulos = [];
     const listaAfinidades = [];
     for (const c of magicos) {
-      // As que passam do limite do Caminho ficam escritas mas não valem.
-      const permitidas = afinidadesPermitidas(this.parent, c);
-      for (const af of (c.system.afinidades ?? []).slice(0, permitidas)) {
+      // As que passam das vagas do Caminho, ou que ele ainda não pode ter
+      // (uma combinação sem os elementos dela), ficam escritas mas não valem.
+      const escritas = c.system.afinidades ?? [];
+      const valem = PYRO.afinidadesValidas(escritas, afinidadesPermitidas(this.parent, c));
+      for (const af of escritas.filter((af, i) => valem[i])) {
         const cfg = PYRO.afinidades[af.tipo];
         if (af.tipo === "outro") {
           if (af.outro && !rotulos.includes(af.outro)) {
@@ -481,7 +483,8 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
         cfg.elementos.forEach(e => els.add(e));
         if (!rotulos.includes(cfg.label)) {
           rotulos.push(cfg.label);
-          listaAfinidades.push({ label: cfg.label, cor: cfg.elementos[0] ?? null });
+          // A combinação ainda não tem cor própria.
+          listaAfinidades.push({ label: cfg.label, cor: cfg.componentes ? null : (cfg.elementos[0] ?? null) });
         }
       }
     }
@@ -518,8 +521,7 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
         ? game.i18n.localize(PYRO.recursosCustom[[...concedidos][0]].label)
         : game.i18n.localize("PYRO.Tabs.caminhoProprio");
 
-    // As combinações entram junto: Fogo e Vento liberam a runa de Calor.
-    this.afinidadesElementos = PYRO.elementosLiberados(els);
+    this.afinidadesElementos = [...els];
     this.afinidadesTexto = rotulos.join(", ");
     this.semAfinidade = this.temMagia && magicos.length > 0 && !rotulos.length;
   }

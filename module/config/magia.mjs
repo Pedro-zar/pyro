@@ -21,6 +21,8 @@ import { caminho } from "../sistema.mjs";
  * conjuntos = os conjuntos a que o elemento pertence: dentro de cada um, os
  * elementos se combinam entre si (ver PYRO.combinacoes). Espaço não entra
  * em nenhum.
+ * naoInicial = não pode ser a primeira afinidade do mago: o Espaço só se
+ * aprende do nível 5 da conjuração em diante.
  */
 PYRO.elementosPadrao = {
   fogo:   { label: "PYRO.Elementos.fogo",   conjuntos: ["basico"], grupo: "fogo",       tipoDano: "calor",   base: 3, porIntencao: 1,    faces: 6,  efeito: "PYRO.Elementos.Efeito.fogo" },
@@ -38,7 +40,7 @@ PYRO.elementosPadrao = {
   mente:  { label: "PYRO.Elementos.mente",  conjuntos: ["yin", "yinYang"], grupo: "mente",      tipoDano: "mental",  base: 1, porIntencao: 1,    faces: 6,  efeito: "PYRO.Elementos.Efeito.mente",
             extras: [{ nome: "PYRO.Scaling.CondicoesMentais", base: 0, porIntencao: 1, faces: 0 }] },
   morte:  { label: "PYRO.Elementos.morte",  conjuntos: ["yin", "yinYang"], grupo: "morte",      tipoDano: "indefinido", base: 2, porIntencao: 1, faces: 12, efeito: "PYRO.Elementos.Efeito.morte", subjulgar: true },
-  espaco: { label: "PYRO.Elementos.espaco", conjuntos: [], grupo: "espaco",     tipoDano: "",        base: 0, porIntencao: 0,   faces: 0,  efeito: "PYRO.Elementos.Efeito.espaco" }
+  espaco: { label: "PYRO.Elementos.espaco", naoInicial: true, conjuntos: [], grupo: "espaco",     tipoDano: "",        base: 0, porIntencao: 0,   faces: 0,  efeito: "PYRO.Elementos.Efeito.espaco" }
 };
 
 PYRO.elementos = foundry.utils.deepClone(PYRO.elementosPadrao);
@@ -64,9 +66,13 @@ PYRO.componentesDaCombinacao = chave => String(chave ?? "").split("+").filter(Bo
 
 /**
  * Combinações de elementos. Uma combinação é um elemento próprio, com os
- * dados, o tipo de dano e o efeito dela: quem tem afinidade com Fogo e com
- * Vento pode aprender Calor, mas uma magia de Fogo + Vento continua sendo
- * duas runas, e não uma magia de Calor.
+ * dados, o tipo de dano e o efeito dela, e é aprendida como afinidade: quem
+ * tem Fogo e Vento pode gastar uma afinidade nova em Calor (ver
+ * PYRO.afinidadesValidas). Uma magia de Fogo + Vento continua sendo duas
+ * runas, e não uma magia de Calor.
+ *
+ * `restrita` tira a combinação dessa escolha: Tempo e Sagrado são de magos
+ * específicos, e ainda não há como aprendê-los.
  *
  * A tabela das configurações mostra todas as combinações de 2 e de 3
  * elementos de cada conjunto (ver combinacoesDosConjuntos), mesmo as que
@@ -86,14 +92,16 @@ PYRO.combinacoesPadrao = {
   "agua+fogo+vento": { label: "PYRO.Combinacoes.arcoIris" },
   "agua+terra+vento": { label: "PYRO.Combinacoes.acido" },
   "fogo+terra+vento": { label: "PYRO.Combinacoes.poeira" },
-  "agua+fogo+raio+terra+vento": { label: "PYRO.Combinacoes.tempo" },
-  "mente+morte+vida": { label: "PYRO.Combinacoes.sagrado" }
+  "agua+fogo+raio+terra+vento": { label: "PYRO.Combinacoes.tempo", restrita: true },
+  "mente+morte+vida": { label: "PYRO.Combinacoes.sagrado", restrita: true }
 };
 
 PYRO.combinacoes = foundry.utils.deepClone(PYRO.combinacoesPadrao);
 
 /** Os campos de uma combinação que ainda não foi escrita. */
-PYRO.combinacaoVazia = () => ({ label: "", tipoDano: "", base: 0, porIntencao: 0, faces: 0, efeito: "" });
+PYRO.combinacaoVazia = () => ({
+  label: "", tipoDano: "", base: 0, porIntencao: 0, faces: 0, efeito: "", restrita: false
+});
 
 /** Os elementos que não são combinação: os que a mesa escreve à mão. */
 PYRO.elementosBase = (elementos = PYRO.elementos) =>
@@ -103,12 +111,22 @@ PYRO.elementosBase = (elementos = PYRO.elementos) =>
  * As chaves de todas as combinações de 2 e de 3 elementos dentro de cada
  * conjunto, sem repetir a que dois conjuntos geram (Morte + Mente sai do Yin
  * e do Yin Yang, e é uma só).
+ *
+ * Elementos da mesma afinidade (o mesmo `grupo`) contam como um só, o
+ * primeiro da tabela: quem tem Água tem Gelo, então Gelo + Vento não existe
+ * separado de Água + Vento.
  */
 PYRO.combinacoesDosConjuntos = (elementos = PYRO.elementosBase(), conjuntos = PYRO.conjuntos) => {
   const chaves = new Set();
   for (const conjunto of Object.keys(conjuntos)) {
+    const grupos = new Set();
     const membros = Object.entries(elementos)
-      .filter(([, cfg]) => (cfg.conjuntos ?? []).includes(conjunto)).map(([chave]) => chave).sort();
+      .filter(([, cfg]) => (cfg.conjuntos ?? []).includes(conjunto))
+      .filter(([chave, cfg]) => {
+        const grupo = cfg.grupo || chave;
+        return grupos.has(grupo) ? false : !!grupos.add(grupo);
+      })
+      .map(([chave]) => chave).sort();
     for (let a = 0; a < membros.length; a++) {
       for (let b = a + 1; b < membros.length; b++) {
         chaves.add(PYRO.chaveDaCombinacao([membros[a], membros[b]]));
@@ -129,8 +147,7 @@ PYRO.elementoDaCombinacao = chave => String(chave).replaceAll("+", "_");
 /**
  * Põe em PYRO.elementos as combinações que têm nome e cujos elementos
  * existem. Elas levam `componentes`, que é o que as separa dos elementos
- * escritos à mão: não criam afinidade (ver construirAfinidades) e são
- * liberadas pela afinidade com todos os componentes.
+ * escritos à mão.
  */
 PYRO.construirCombinacoes = () => {
   const base = PYRO.elementosBase();
@@ -146,15 +163,32 @@ PYRO.construirCombinacoes = () => {
 };
 
 /**
- * Os elementos que um conjunto de afinidades libera: os próprios, mais as
- * combinações cujos componentes estão todos entre eles.
+ * As afinidades que valem, de uma lista escrita na ordem em que o mago as
+ * aprendeu (SRD 3.3). Cada vaga é um elemento novo, e a regra é a mesma em
+ * todas: um elemento de afinidade, ou uma combinação dos que ele já tem.
+ *
+ *   - passou do número de vagas: não vale;
+ *   - elemento `naoInicial` (Espaço) na primeira vaga: não vale;
+ *   - combinação cujos elementos não vieram todos antes dela: não vale
+ *     (Fogo e depois Morte não combinam em nada);
+ *   - combinação restrita ou sem nome: não vale.
+ *
+ * @param {object[]} lista as afinidades do Caminho: [{ tipo, outro }].
+ * @param {number} [vagas] quantas o nível libera (ver afinidadesPermitidas).
+ * @returns {boolean[]} para cada linha da lista, se ela vale.
  */
-PYRO.elementosLiberados = afinidades => {
-  const tem = new Set(afinidades);
-  const combinados = Object.entries(PYRO.elementos)
-    .filter(([, cfg]) => cfg.componentes?.length && cfg.componentes.every(c => tem.has(c)))
-    .map(([chave]) => chave);
-  return [...tem, ...combinados];
+PYRO.afinidadesValidas = (lista, vagas = Infinity) => {
+  const tem = new Set();
+  return (lista ?? []).map((af, i) => {
+    if (i >= vagas) return false;
+    if (af?.tipo === "outro") return true;
+    const cfg = PYRO.afinidades[af?.tipo];
+    if (!cfg) return false;
+    if (cfg.componentes) return cfg.componentes.every(c => tem.has(c));
+    if (i === 0 && cfg.elementos.every(e => PYRO.elementos[e]?.naoInicial)) return false;
+    cfg.elementos.forEach(e => tem.add(e));
+    return true;
+  });
 };
 
 /**
@@ -164,7 +198,6 @@ PYRO.elementosLiberados = afinidades => {
  */
 PYRO.construirAfinidades = () => {
   const grupos = {};
-  // Combinação não é afinidade: quem a libera são os elementos dela.
   for (const [chave, cfg] of Object.entries(PYRO.elementosBase())) {
     const g = cfg.grupo || chave;
     grupos[g] ??= { rotulos: [], elementos: [] };
@@ -174,6 +207,14 @@ PYRO.construirAfinidades = () => {
   const out = {};
   for (const [g, dados] of Object.entries(grupos)) {
     out[g] = { label: dados.rotulos.join("/"), elementos: dados.elementos };
+  }
+  /*
+   * Cada combinação que se pode aprender é uma afinidade própria, de um
+   * elemento só. `componentes` diz o que o mago precisa ter antes.
+   */
+  for (const [chave, cfg] of Object.entries(PYRO.elementos)) {
+    if (!cfg.componentes || cfg.restrita) continue;
+    out[chave] = { label: game.i18n.localize(cfg.label), elementos: [chave], componentes: [...cfg.componentes] };
   }
   out.outro = { label: game.i18n.localize("PYRO.Afinidade.outro"), elementos: [] };
   PYRO.afinidades = out;

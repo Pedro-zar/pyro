@@ -2122,3 +2122,5 @@ button.selo-poder:hover { opacity: 1; border-color: var(--cor-selo); }
 .pyro .config-el-cab .config-circulo input { flex: 0 0 3.2rem; width: 3.2rem; }
 .pyro .config-el-campos label.largo-2 { grid-column: span 2; }
 .pyro .config-numero { align-items: end; }
+.pyro .linha-afinidade.nao-vale select { opacity: 0.6; text-decoration: line-through; }
+.pyro .linha-afinidade.nao-vale > i { color: var(--pyro-sangue, #b33); }
