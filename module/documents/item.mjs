@@ -71,7 +71,16 @@ export class PyroItem extends Item {
      * tudo que nasce, e uma lista de vinte itens com o mesmo desenho não diz
      * nada. Item vindo de compêndio ou duplicado já traz o seu e passa direto.
      */
-    const padraoDoTipo = PYRO.iconePorTipo[this.type];
+    // Feitiço criado pela ficha já nasce com o custo e o rótulo dele.
+    if (this.type === "habilidade" && this.system.ehFeitico) {
+      const fonte = {};
+      if (!PYRO.CATEGORIAS_DE_FEITICO.includes(this.system.categoria)) fonte["system.categoria"] = PYRO.CATEGORIAS_DE_FEITICO[0];
+      if (!(this.system.escala?.custos ?? []).length) fonte["system.escala.custos"] = PYRO.custosDoFeitico();
+      if (!this.system.escala?.rotulo) fonte["system.escala.rotulo"] = game.i18n.localize("PYRO.Feitico.Intencao");
+      if (!foundry.utils.isEmpty(fonte)) this.updateSource(fonte);
+    }
+    const padraoDoTipo = this.type === "habilidade" && this.system.ehFeitico
+      ? PYRO.iconePorTipo.feitico : PYRO.iconePorTipo[this.type];
     if (padraoDoTipo && (!data.img || data.img === this.constructor.DEFAULT_ICON)) {
       this.updateSource({ img: PYRO.icone(padraoDoTipo) });
     }
@@ -146,10 +155,30 @@ export class PyroItem extends Item {
     const etapa = {
       runa: this.#antesDeGravarRuna,
       arma: this.#antesDeGravarArma,
+      habilidade: this.#antesDeGravarHabilidade,
       tecnica: this.#antesDeGravarTecnica,
       caminho: this.#antesDeGravarCaminho
     }[this.type];
     etapa?.call(this, changed, sys);
+  }
+
+  /**
+   * Habilidade que é feitiço: nunca passiva nem postura, e ao virar feitiço
+   * ganha o custo padrão (energia e estamina por Intenção) se ainda não tem
+   * custo nenhum escrito na escala.
+   */
+  #antesDeGravarHabilidade(changed, sys) {
+    const ehFeitico = sys.ehFeitico ?? this.system.ehFeitico;
+    if (!ehFeitico) return;
+    const categoria = sys.categoria ?? this.system.categoria;
+    if (!PYRO.CATEGORIAS_DE_FEITICO.includes(categoria)) sys.categoria = PYRO.CATEGORIAS_DE_FEITICO[0];
+    const virou = sys.ehFeitico === true && !this.system.ehFeitico;
+    const custos = sys.escala?.custos ?? this.system.escala?.custos ?? [];
+    if (virou && !custos.length) {
+      sys.escala = { ...(sys.escala ?? {}), custos: PYRO.custosDoFeitico() };
+      if (!this.system.escala?.rotulo && !sys.escala.rotulo) sys.escala.rotulo = game.i18n.localize("PYRO.Feitico.Intencao");
+    }
+    changed.system = sys;
   }
 
   /** Runa: o nome acompanha a palavra, o elemento ou a forma. */
@@ -384,7 +413,6 @@ export class PyroItem extends Item {
         return this.#usarHabilidade();
       case "tecnica": return executarTecnica(this.actor, this);
       case "pericia": return this.actor?.rolarPericia(this);
-      case "feitico": return this.#usarFeitico();
       // A magia começa pela runa: o Conjurador abre com ela já escolhida.
       case "runa": return this.system.tipoRuna === "forma"
         ? abrirConjurador(this.actor, { formaChave: this.system.forma || `item-${this.id}` })
@@ -539,42 +567,6 @@ export class PyroItem extends Item {
       content: `<div class="pyro-chat pyro-item-card">${partes.join("")}</div>`,
       rolls,
       sound: rolls.length ? CONFIG.sounds.dice : undefined
-    });
-  }
-
-  async #usarFeitico() {
-    if (this.actor && !this.actor.podeAgir()) return;
-    const sys = this.system;
-    const speaker = ChatMessage.getSpeaker({ actor: this.actor });
-    const acoes = custoAjustado(sys.custoAcoes, ajustesDeCusto(this.actor, this).acoes);
-    const gasto = this.actor
-      ? await this.actor.gastarAcoes(acoes)
-      : { ok: true, texto: acoes ? game.i18n.format("PYRO.Chat.CustoAcoes", { acoes }) : "" };
-    if (!gasto.ok) return;
-    const cab = gasto.texto;
-
-    if (sys.formula) {
-      const dados = this.getRollData();
-      const roll = await rolarFormula(sys.formula, dados);
-      return ChatMessage.create({
-        speaker,
-        content: `<div class="pyro-chat">
-          ${this.#topoHTML(cab)}
-          ${await roll.render()}
-          ${htmlEfeitosDeUso(this)}
-        </div>`,
-        rolls: [roll],
-        flags: flagsDoSistema({ danos: [{ tipo: "", total: roll.total }], cura: roll.total }),
-        sound: CONFIG.sounds.dice
-      });
-    }
-    return ChatMessage.create({
-      speaker,
-      content: `<div class="pyro-chat">
-        ${this.#topoHTML(cab)}
-        ${sys.descricao ?? ""}
-        ${htmlEfeitosDeUso(this)}
-      </div>`
     });
   }
 

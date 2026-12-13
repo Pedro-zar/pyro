@@ -32,7 +32,7 @@ import { transformacoesDoAtor, marcadorDeForma } from "../transformacao.mjs";
 import { posturasDoAtor } from "../tecnica.mjs";
 import {
   linhasDaLista, linhaArma, linhaEquipamento, linhaConsumivel, linhaHabilidade, linhaTecnica,
-  linhaFeitico, linhaPericia, linhaRuna, linhaCaminho
+  linhaPericia, linhaRuna, linhaCaminho
 } from "./linhas.mjs";
 import { acoesDeEfeito } from "./acoes.mjs";
 import { cultivar, romperNivel } from "../cultivo.mjs";
@@ -172,7 +172,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** Sem magia, feitiçaria nem caminho próprio, a aba Poderes não existe. */
   #abasOcultas() {
     const sys = this.actor.system;
-    const temPoderes = sys.temMagia || sys.temFeiticos || sys.temAbaCaminho;
+    const temPoderes = sys.temMagia || sys.temListaDeFeiticos || sys.temAbaCaminho;
     return temPoderes ? [] : ["poderes"];
   }
 
@@ -210,7 +210,9 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       ordenado(actor.items.filter(i => PYRO.itemNaCategoria(i, chave)));
     const linhas = (itens, montar) => linhasDaLista(itens, item => montar(actor, item));
 
-    const todasHabilidades = porTipo("habilidade");
+    // O feitiço é uma habilidade, mas mora na lista dele, na aba Poderes.
+    const feiticosDoAtor = porTipo("habilidade").filter(i => i.system.ehFeitico);
+    const todasHabilidades = porTipo("habilidade").filter(i => !i.system.ehFeitico);
     // Agrupada por caminho para a lista; a versão plana (habilidades) serve
     // à contagem e aos favoritos.
     const gruposHab = gruposDeHabilidades(porTipo("caminho"),
@@ -226,7 +228,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const tecnicas = await linhas(porTipo("tecnica"), linhaTecnica);
     const habilidadesCaminho = await linhas(
       todasHabilidades.filter(i => i.system.abaCaminho), linhaHabilidade);
-    const feiticos = await linhas(porTipo("feitico"), (a, i) => linhaFeitico(i));
+    const feiticos = await linhas(feiticosDoAtor, linhaHabilidade);
     const pericias = await linhas(porTipo("pericia"), linhaPericia);
     const runas = await linhas(porTipo("runa"), (a, i) => linhaRuna(i));
     const caminhos = await linhas(porTipo("caminho"), (a, i) => linhaCaminho(i));
@@ -239,7 +241,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
      * dele só se montam as linhas dos favoritos, balde por balde, na ordem
      * em que a seção sempre os mostrou.
      */
-    const favoritaveis = ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "feitico", "runa", "pericia"];
+    const favoritaveis = ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "runa", "pericia"];
     const favIds = new Set(actor.items
       .filter(i => favoritaveis.includes(i.type) && i.getFlag(SYSTEM_ID, "favorito"))
       .map(i => i.id));
@@ -286,12 +288,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         titulo: actor.system.abaCaminhoLabel || loc("PYRO.Secao.caminhoProprio"),
         ...colsHabilidade
       }),
-      feiticos: secao("feiticos", feiticos, {
-        colNome: loc("PYRO.Col.feitico"),
-        colunas: [col("formula", "")],
-        cauda: [col("acoes", "col-curto")],
-        legIcones: "leg-icones-1"
-      }),
+      feiticos: secao("feiticos", feiticos, colsHabilidade),
       runas: secao("runas", runas, { semLegenda: true }),
       pericias: secao("pericias", pericias, { semLegenda: true }),
       caminhos: secao("caminhos", caminhos, {
@@ -325,7 +322,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       // Botão único de criar na aba Poderes: oferece só o que o personagem usa.
       tiposPoderes: [
         actor.system.temMagia ? "runa" : null,
-        actor.system.temFeiticos ? "feitico" : null
+        actor.system.temListaDeFeiticos ? "feitico" : null
       ].filter(Boolean).join(","),
       efeitos: this.#categoriasEfeitos(),
       exaustao: nivelExaustao(actor),
@@ -531,6 +528,10 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
    * marcar uma caixa depois.
    */
   static #receitaDeItem(chave) {
+    // O feitiço é uma habilidade marcada como feitiço.
+    if (chave === "feitico") {
+      return { tipo: "habilidade", nome: game.i18n.localize("PYRO.Feitico.Novo"), system: { ehFeitico: true } };
+    }
     const cfg = PYRO.categoriasItem[chave];
     if (!cfg) {
       return { tipo: chave, nome: game.i18n.localize(`TYPES.Item.${chave}`), system: {} };
@@ -908,7 +909,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       {
         name: "PYRO.Menu.Usar",
         icon: '<i class="fa-solid fa-dice-d20"></i>',
-        condition: li => ["arma", "consumivel", "habilidade", "feitico", "runa", "pericia"]
+        condition: li => ["arma", "consumivel", "habilidade", "runa", "pericia"]
           .includes(item(li)?.type),
         callback: li => item(li)?.usar()
       },

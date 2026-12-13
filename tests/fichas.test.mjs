@@ -33,7 +33,9 @@ const ARSENAL = {
     { type: "habilidade", name: "Fôlego", system: { categoria: "ativavel", custoEstamina: 2, custoMana: 1, custoAcoes: 1, formula: "1d6" }, ...favorito },
     { type: "habilidade", name: "Trilha Própria", system: { categoria: "passiva", abaCaminho: true }, ...favorito },
     { type: "tecnica", name: "Tiro Duplo", system: { acaoBase: "atacar", ranque: 2 }, ...favorito },
-    { type: "feitico", name: "Maldição", system: { formula: "2d6", custoAcoes: 1 }, ...favorito },
+    { type: "habilidade", name: "Maldição", system: { ehFeitico: true, tipoFeitico: "emissao", custoAcoes: 2,
+        escala: { rotulo: "Intenção", custos: [{ recurso: "energia", base: 1 }, { recurso: "estamina", base: 1 }],
+          escalamentos: [{ nome: "Dano", base: 3, porPonto: 1, faces: 6, tipoDano: "energia" }] } }, ...favorito },
     { type: "runa", name: "Brasa", system: { tipoRuna: "elemento", subtipo: "fogo", palavra: "Brasa" }, ...favorito },
     { type: "pericia", name: "Furtividade", system: { atributos: ["agi"], exigeFerramentas: true, contaSoSucesso: true }, ...favorito }
   ]
@@ -60,7 +62,7 @@ test("contexto da ficha de ator", async () => {
 });
 
 test("contexto da ficha de item", async () => {
-  const tipos = ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "runa", "caminho", "feitico", "pericia"];
+  const tipos = ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "runa", "caminho", "pericia"];
   for (const tipo of tipos) {
     for (const [onde, comAtor] of [["solto", false], ["noAtor", true]]) {
       reiniciarIds();
@@ -113,7 +115,7 @@ test("ficha de item: formulário", () => {
     "tecnica.variacoes": ["tecnica", { "system.variacoes.abc.texto": "x", "system.variacoes.abc": "Mais forte", "system.variacoes.def": "  " }],
     "tecnica.especificidade": ["tecnica", { "system.especificidade": "alcance" }],
     "tecnica.area": ["tecnica", { "system.area.formas.1.raio": "3", "system.area.formas.0.tipo": "cone" }],
-    "feitico.nada": ["feitico", { "system.formula": "1d4" }]
+    "habilidade.feitico": ["habilidade", { "system.feitico.resistencias.0.pericia": "Vontade", "system.area.formas.0.tipo": "cone" }]
   };
   for (const [nome, [tipo, campos]] of Object.entries(casos)) {
     const { ficha } = itemComRegistro(tipo);

@@ -1909,6 +1909,7 @@
     "[2.6,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "1d4x - 2"
   },
   "funcoesDoPYRO": [
+    "afinidadesDeFeitico",
     "afinidadesValidas",
     "alcanceTamanho",
     "arDoRecurso",
@@ -1925,6 +1926,7 @@
     "custoDoGrau",
     "custoDoRanque",
     "custoIntencao",
+    "custosDoFeitico",
     "dadosArmaTamanho",
     "elementoDaCombinacao",
     "elementosBase",
@@ -6078,6 +6080,25 @@
       "agi",
       "pre"
     ],
+    "tiposDeFeitico": {
+      "emissao": "PYRO.Feitico.Tipo.emissao",
+      "fortificacao": "PYRO.Feitico.Tipo.fortificacao",
+      "transmutacao": "PYRO.Feitico.Tipo.transmutacao",
+      "conjuracao": "PYRO.Feitico.Tipo.conjuracao",
+      "especializacao": "PYRO.Feitico.Tipo.especializacao",
+      "manipulacao": "PYRO.Feitico.Tipo.manipulacao"
+    },
+    "CATEGORIAS_DE_FEITICO": [
+      "ativavel",
+      "transformacao"
+    ],
+    "TIPO_ESPECIALISTA": "especializacao",
+    "AFINIDADE_POR_DISTANCIA": [
+      100,
+      80,
+      60,
+      40
+    ],
     "niveisDeSucesso": [
       {
         "chave": "catastrofica",
@@ -6126,6 +6147,7 @@
         "bom": 3,
         "extraordinario": 4
       },
+      "nivelDosFeiticos": 2,
       "talentoMaximo": 54,
       "estagios": {
         "condensacao": {
@@ -6365,6 +6387,7 @@
         "bom": 3,
         "extraordinario": 4
       },
+      "nivelDosFeiticos": 2,
       "talentoMaximo": 54,
       "estagios": {
         "condensacao": {

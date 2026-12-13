@@ -32,7 +32,7 @@ const detalheUnico = texto =>
  * detalhes (colunas), linha2, resumo (pares label/valor) e flags de equipar.
  */
 export async function linhasDaLista(itens, montar) {
-  const usaveis = ["arma", "consumivel", "habilidade", "tecnica", "feitico", "runa", "pericia"];
+  const usaveis = ["arma", "consumivel", "habilidade", "tecnica", "runa", "pericia"];
   return Promise.all(itens.map(async item => ({
     id: item.id,
     img: item.img,
@@ -43,7 +43,7 @@ export async function linhasDaLista(itens, montar) {
     usavel: usaveis.includes(item.type),
     // Favoritável = o que se usa ou equipa em combate. A runa entra porque
     // é por ela que a magia começa; o caminho não.
-    favoritavel: ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "feitico", "runa", "pericia"]
+    favoritavel: ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "runa", "pericia"]
       .includes(item.type),
     favorito: !!item.getFlag(SYSTEM_ID, "favorito"),
     descricaoHTML: await enriquecer(item.system.descricao, item),
@@ -220,6 +220,8 @@ export function linhaHabilidade(actor, item, agrupada = false) {
     : null;
   const detalheTexto = [
     agrupada ? null : caminhoNome,
+    // O tipo do feitiço, que é o que a afinidade do feiticeiro olha.
+    sys.ehFeitico && PYRO.tiposDeFeitico[sys.tipoFeitico] ? loc(PYRO.tiposDeFeitico[sys.tipoFeitico]) : null,
     sys.adormecidaAtiva ? loc("PYRO.Despertar.Tag") : null,
     loc(PYRO.categoriasHabilidade[sys.categoria] ?? ""),
     sentido,
@@ -300,22 +302,6 @@ export function linhaTecnica(actor, item) {
         label: requisito.noMaximo ? "" : game.i18n.format("PYRO.Uso.ParaONivel", { nivel: requisito.nivel }),
         valor: requisito.texto
       }] : [])
-    ]
-  };
-}
-
-/** Feitiço: fórmula e ações. */
-export function linhaFeitico(item) {
-  const sys = item.system;
-  return {
-    detalhes: [{ texto: sys.formula, classe: "" }],
-    cauda: [{
-      texto: sys.custoAcoes || "",
-      classe: "col-curto"
-    }],
-    resumo: [
-      { label: loc("PYRO.Acoes"), valor: sys.custoAcoes },
-      { label: loc("PYRO.Item.Formula"), valor: sys.formula || "—" }
     ]
   };
 }

@@ -460,7 +460,10 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     // Com Caminho de feitiçaria, quem decide é o cultivo: no nível 0 ele
     // ainda não é feiticeiro, e não tem energia, aba nem tema.
     this.temFeiticos = this.cultivo ? this.cultivo.feiticeiro
-      : (daHabilidade("energia") || this.parent.items.some(i => i.type === "feitico"));
+      : daHabilidade("energia");
+    // A lista de feitiços abre depois da energia: o feiticeiro de nível 1 tem
+    // a barra e o tema, mas ainda não aprende feitiço nenhum.
+    this.temListaDeFeiticos = this.cultivo ? this.cultivo.aprendeFeiticos : this.temFeiticos;
     this.temTecnicas = this.parent.items.some(i =>
       i.type === "tecnica" || (i.type === "habilidade" && i.system.ehPostura)
     );

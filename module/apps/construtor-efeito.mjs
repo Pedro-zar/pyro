@@ -32,10 +32,10 @@ const mudancaPadrao = () => ({
 });
 
 /** Itens cujo efeito quase sempre é para o alvo, não para quem carrega. */
-const TIPOS_DE_USO = ["runa", "feitico", "consumivel"];
+const TIPOS_DE_USO = ["runa", "consumivel"];
 
 /** Tipos que podem receber um efeito preso ("só vale com a katana"). */
-const TIPOS_RESTRINGIVEIS = ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "feitico", "runa"];
+const TIPOS_RESTRINGIVEIS = ["arma", "equipamento", "consumivel", "habilidade", "tecnica", "runa"];
 
 /**
  * Categorias que não viram change de Active Effect: o que elas descrevem não

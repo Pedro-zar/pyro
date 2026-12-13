@@ -128,8 +128,26 @@
       {{/if}}
       <label class="campo largo" title="{{#if system.ehPostura}}{{localize 'PYRO.Postura.Dica'}}{{/if}}">
         <span class="rotulo">{{localize "PYRO.Item.Categoria"}}</span>
-        <select name="system.categoria">{{selectOptions config.categoriasHabilidade selected=system.categoria localize=true}}</select></label>
+        <select name="system.categoria">{{selectOptions categoriaOpts selected=system.categoria localize=true}}</select></label>
       {{#if system.ehPostura}}<p class="pyro-nota">{{localize "PYRO.Postura.Dica"}}</p>{{/if}}
+      <label class="check-linha campo largo">
+        <input type="checkbox" name="system.ehFeitico" {{checked system.ehFeitico}} />
+        <span>{{localize "PYRO.Feitico.EhFeitico"}}</span></label>
+      {{#if system.ehFeitico}}
+      <label class="campo largo"><span class="rotulo">{{localize "PYRO.Feitico.TipoCampo"}}</span>
+        <select name="system.tipoFeitico">{{selectOptions tipoFeiticoOpts selected=system.tipoFeitico}}</select></label>
+      {{#if system.usaEscala}}
+      <label class="check-linha campo largo">
+        <input type="checkbox" name="system.feitico.usaMira" {{checked system.feitico.usaMira}} />
+        <span>{{localize "PYRO.Feitico.UsaMira"}}</span></label>
+      <label class="check-linha campo largo">
+        <input type="checkbox" name="system.feitico.usaDt" {{checked system.feitico.usaDt}} />
+        <span>{{localize "PYRO.Feitico.UsaDt"}}</span></label>
+      <label class="check-linha campo largo">
+        <input type="checkbox" name="system.area.ativa" {{checked system.area.ativa}} />
+        <span>{{localize "PYRO.Area.Ativa"}}</span></label>
+      {{/if}}
+      {{/if}}
       {{!-- Escala: a habilidade passa a usar pontos como magia e técnica, e o
             custo em recursos sai da aba Escala. --}}
       {{#if podeEscalar}}
@@ -152,6 +170,25 @@
       <div class="campo"><span class="rotulo">{{localize "PYRO.Item.CustoXp"}}</span>
         <span class="valor-texto numero">{{#if system.ehBase}}{{localize "PYRO.Item.BaseTag"}}{{else}}{{system.custoXp}}{{/if}}</span></div>
     </div>
+    {{!-- Com o que o alvo resiste ao feitiço. Mais de uma linha é escolha de
+          quem resiste. --}}
+    {{#if system.ehFeitico}}{{#if system.feitico.usaDt}}
+    <h4 class="titulo-secao">{{localize "PYRO.Magia.PericiaResistencia"}}
+      <button type="button" class="icone" data-action="adicionarResistenciaDoFeitico"
+              title="{{localize 'PYRO.Magia.AdicionarResistencia'}}"><i class="fa-solid fa-plus"></i></button>
+    </h4>
+    {{#each system.feitico.resistencias as |r idx|}}
+    <div class="linha-dano">
+      <input type="text" name="system.feitico.resistencias.{{idx}}.pericia"
+             value="{{r.pericia}}" placeholder="{{localize 'PYRO.Magia.PericiaExemplo'}}" />
+      <select name="system.feitico.resistencias.{{idx}}.atributo">
+        {{selectOptions @root.atributosDoFeitico selected=r.atributo localize=true}}
+      </select>
+      <button type="button" class="icone perigo" data-action="removerResistenciaDoFeitico" data-index="{{idx}}"
+              title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    {{/each}}
+    {{/if}}{{/if}}
     {{!-- Barras que a habilidade dá a quem a tem. O [NVL] da fórmula do
           recurso passa a ser o nível desta habilidade, salvo quando um
           Caminho também concede a mesma barra. --}}
@@ -483,18 +520,6 @@
   </div>
 {{/if}}
 
-{{#if isFeitico}}
-  <div class="bloco">
-    <h4 class="titulo-secao">{{localize "PYRO.Bloco.Uso"}}</h4>
-    <div class="grade-campos">
-      <label class="campo"><span class="rotulo">{{localize "PYRO.Acoes"}}</span>
-        <input type="number" name="system.custoAcoes" value="{{system.custoAcoes}}" min="0" /></label>
-      <label class="campo largo"><span class="rotulo">{{localize "PYRO.Item.Formula"}}</span>
-        <input type="text" name="system.formula" value="{{system.formula}}" placeholder="3d6" /></label>
-    </div>
-  </div>
-{{/if}}
-
 {{#if isRuna}}
   <div class="bloco">
     <h4 class="titulo-secao">{{localize "PYRO.Bloco.Identificacao"}}</h4>
@@ -794,6 +819,11 @@
         <input type="number" name="system.cultivo.talento" value="{{system.cultivo.talento}}" min="0" max="{{cultivoDoCaminho.talentoMax}}" /></label>
     </div>
     <p class="pyro-nota">{{localize "PYRO.Cultivo.TalentoDica" efetivo=cultivoDoCaminho.talentoEfetivo energia=cultivoDoCaminho.energiaBase}}</p>
+    <label class="campo largo"><span class="rotulo">{{localize "PYRO.Feitico.Afinidade"}}</span>
+      <select name="system.cultivo.afinidade">{{selectOptions cultivoDoCaminho.tiposDeFeitico selected=system.cultivo.afinidade}}</select></label>
+    {{#if cultivoDoCaminho.afinidades.length}}
+    <p class="pyro-nota">{{#each cultivoDoCaminho.afinidades as |a|}}{{a.nome}} {{a.pct}}%{{#unless @last}} · {{/unless}}{{/each}}</p>
+    {{/if}}
 
     {{#each cultivoDoCaminho.atributos as |a|}}
     <label class="campo"><span class="rotulo">{{localize "PYRO.Cultivo.AtributoNoNivel" nivel=a.nivel}}</span>

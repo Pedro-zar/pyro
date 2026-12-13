@@ -26,7 +26,8 @@ export const COMPENDIOS = {
   caminhos: { tipo: "caminho", rotulo: "Caminhos" },
   habilidades: { tipo: "habilidade", rotulo: "Habilidades" },
   tecnicas: { tipo: "tecnica", rotulo: "Técnicas" },
-  feiticos: { tipo: "feitico", rotulo: "Feitiços" },
+  // Feitiço é uma habilidade marcada como feitiço (system.ehFeitico).
+  feiticos: { tipo: "habilidade", rotulo: "Feitiços" },
   pericias: { tipo: "pericia", rotulo: "Perícias" }
 };
 

@@ -19,7 +19,7 @@ import { calcularFormula } from "../dados.mjs";
 import { opcoesDeUnidade } from "../duracao.mjs";
 import { descreverRequisito } from "../progressao.mjs";
 import {
-  custoDaLinha, textosDoCustoDaEscala, limiteDaEscala
+  custoDaLinha, textosDoCustoDaEscala, limiteDaEscala, calcularEscala, variaveisDaEscala
 } from "../escala.mjs";
 import { nomeDoRecurso } from "../transformacao.mjs";
 import { rotuloCurtoDoCaminho, configDoRecurso, nivelDoRecurso, afinidadesPermitidas } from "../data/item-data.mjs";
@@ -113,6 +113,8 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       editarAjuste: PyroItemSheet.#editarAjuste,
       adicionarAfinidade: adicionarNaLista("afinidades", () => ({ tipo: "fogo", outro: "" })),
       removerAfinidade: removerDaLista("afinidades"),
+      adicionarResistenciaDoFeitico: adicionarNaLista("feitico.resistencias", () => ({ pericia: "", atributo: "sab" })),
+      removerResistenciaDoFeitico: removerDaLista("feitico.resistencias"),
       // Pilar novo nasce sem falhas (1 rachadura); o mestre acerta depois.
       adicionarPilar: adicionarNaLista("cultivo.pilares", () => ({ rachaduras: 1 })),
       removerPilar: removerDaLista("cultivo.pilares"),
@@ -555,7 +557,9 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       recursosDoItem: this.#recursosDoItem(),
       escalaAtiva: this.#temEscala(),
       // Só a habilidade ativável é usada, e é nela que a escala faz sentido.
-      podeEscalar: item.type === "habilidade" && sys.categoria === "ativavel",
+      // No feitiço a Intenção vem sempre ligada: a caixa não tem o que decidir.
+      podeEscalar: item.type === "habilidade" && sys.categoria === "ativavel" && !sys.ehFeitico,
+      ...this.#feiticoDaHabilidade(),
       escala: this.#contextoDaEscala(),
       area: this.#contextoDaArea(),
       sentidoTipoOpts: Object.fromEntries(
@@ -943,11 +947,6 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         if (!sys.aprendida) partes.push(loc("PYRO.Pericia.SemTreinoTag"));
         break;
       }
-      case "feitico": {
-        if (sys.custoAcoes) partes.push(`${sys.custoAcoes} ${loc("PYRO.AcoesAbrev")}`);
-        if (sys.formula) partes.push(sys.formula);
-        break;
-      }
       case "runa": {
         partes.push(loc(PYRO.tiposRuna[sys.tipoRuna] ?? ""));
         if (sys.tipoRuna === "elemento") {
@@ -993,6 +992,23 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
+   * O que a ficha da habilidade precisa para o feitiço: as categorias que
+   * ele pode ter (nada de passiva nem postura) e os tipos.
+   */
+  #feiticoDaHabilidade() {
+    if (this.item.type !== "habilidade") return {};
+    const ehFeitico = !!this.item.system.ehFeitico;
+    const categorias = Object.entries(PYRO.categoriasHabilidade)
+      .filter(([chave]) => !ehFeitico || PYRO.CATEGORIAS_DE_FEITICO.includes(chave));
+    return {
+      categoriaOpts: Object.fromEntries(categorias),
+      tipoFeiticoOpts: Object.fromEntries([["", "—"],
+        ...Object.entries(PYRO.tiposDeFeitico).map(([k, v]) => [k, loc(v)])]),
+      atributosDoFeitico: PYRO.atributos
+    };
+  }
+
+  /**
    * O cultivo do Caminho de feitiçaria, para a ficha dele: os atributos de
    * cada nível que dá um, e os pilares com o que cada um vale.
    */
@@ -1004,6 +1020,11 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       ...PYRO.ATRIBUTOS_FISICOS.map(k => [k, loc(PYRO.atributos[k])])]);
     return {
       niveisMax: PYRO.cultivo.niveis.length,
+      tiposDeFeitico: Object.fromEntries([["", "—"],
+        ...Object.entries(PYRO.tiposDeFeitico).map(([k, v]) => [k, loc(v)])]),
+      // A afinidade com cada tipo, em %, para quem já escolheu a dele.
+      afinidades: dados.afinidade ? Object.entries(PYRO.afinidadesDeFeitico(dados.afinidade))
+        .map(([k, pct]) => ({ nome: loc(PYRO.tiposDeFeitico[k]), pct })) : [],
       talentoMax: PYRO.cultivo.talentoMaximo,
       talentoEfetivo: talentoEfetivo(dados.talento),
       energiaBase: energiaDaCondensacao(nivel),
@@ -1202,13 +1223,19 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       }
     }
 
+    if (this.item.type === "habilidade" && sys.feitico?.resistencias && !Array.isArray(sys.feitico.resistencias)) {
+      sys.feitico.resistencias = Object.values(sys.feitico.resistencias).map(r => ({
+        pericia: r.pericia ?? "", atributo: r.atributo ?? "sab"
+      }));
+    }
+
     // Os pilares do cultivo chegam indexados, como toda lista do formulário.
     if (this.item.type === "caminho" && sys.cultivo?.pilares && !Array.isArray(sys.cultivo.pilares)) {
       sys.cultivo.pilares = linhasPorCima(sys.cultivo.pilares, this.item.system.toObject().cultivo?.pilares);
     }
 
     // As formas da área chegam indexadas; a guardada é a base de cada linha.
-    if (this.item.type === "tecnica" && sys.area?.formas
+    if (["tecnica", "habilidade"].includes(this.item.type) && sys.area?.formas
         && !Array.isArray(sys.area.formas)) {
       sys.area.formas = linhasPorCima(sys.area.formas,
         this.item.system.toObject().area?.formas, formaNova);
@@ -1257,7 +1284,21 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
    * área dela sai das formas usadas (ver areaDaFrase em magia.mjs).
    */
   #temArea() {
-    return this.item.type === "tecnica" && this.item.system.area?.ativa === true;
+    const sys = this.item.system;
+    if (sys.area?.ativa !== true) return false;
+    return this.item.type === "tecnica" || this.#ehFeiticoComIntencao();
+  }
+
+  /** O feitiço ativável: o que se usa com Intenção, e pode mirar e cobrir área. */
+  #ehFeiticoComIntencao() {
+    return this.item.type === "habilidade" && this.item.system.ehFeitico === true && this.item.system.usaEscala;
+  }
+
+  /** As variáveis próprias do item que as medidas da área podem ler. */
+  #chavesDaArea(vars) {
+    if (this.item.type === "tecnica") return ["esforco", ...tracosDaTecnica(this.item.system).map(t => t.chave)];
+    const doItem = new Set(Object.keys(this.item.getRollData()));
+    return Object.keys(vars).filter(chave => !doItem.has(chave));
   }
 
   /**
@@ -1269,6 +1310,11 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const actor = item.actor;
     const n = this.#previaArea;
     const vars = { ...item.getRollData() };
+    // No feitiço as variáveis são os efeitos dele, com a Intenção da prévia em cada um.
+    if (item.type === "habilidade") {
+      const pontos = Object.fromEntries((item.system.escala?.escalamentos ?? []).map((e, i) => [i, n]));
+      return { ...vars, ...variaveisDaEscala(calcularEscala(item, pontos), chaveVariavel, new Set(Object.keys(vars))) };
+    }
     const usados = tracosDaTecnica(item.system).map(t => ({ ...t, esforco: n }));
     const calc = calcularEsforco(actor, usados, [item]);
     vars.esforco = calc.somaEsforcos;
@@ -1288,7 +1334,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const numero = n => Number(n).toLocaleString("pt-BR", { maximumFractionDigits: 2 });
 
     const variaveis = [];
-    const soltas = ["esforco", ...tracosDaTecnica(this.item.system).map(t => t.chave)];
+    const soltas = this.#chavesDaArea(vars);
     for (const chave of [...soltas, "nvl"]) {
       if (typeof vars[chave] === "number") variaveis.push({ nome: chave, valor: numero(vars[chave]) });
     }
@@ -1314,7 +1360,9 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
           ? game.i18n.format("PYRO.Area.Faltando", { nomes: duracao.faltando.map(n => `@${n}`).join(", ") })
           : ""
       },
-      rotuloPrevia: loc("PYRO.Area.PreviaEsforco"),
+      rotuloPrevia: loc(this.item.type === "tecnica" ? "PYRO.Area.PreviaEsforco" : "PYRO.Area.PreviaIntencao"),
+      // Só a técnica tem traços de onde sugerir as formas.
+      podeSugerir: this.item.type === "tecnica",
       previa: this.#previaArea,
       tipoOpts: opcoesDeTipo(),
       svg: resolvidas.length ? svgDaArea(resolvidas) : "",
@@ -1346,6 +1394,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
    * Alvos vira os alvos da área.
    */
   static async #sugerirArea() {
+    if (this.item.type !== "tecnica") return;
     const chaves = tracosDaTecnica(this.item.system).map(t => t.chave);
     const novas = sugestaoDosTracos(chaves);
     const alvos = alvosSugeridos({ tracos: chaves });

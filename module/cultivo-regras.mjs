@@ -139,6 +139,10 @@ export function resumoDoCultivo(actor) {
     talento: Number(dados.talento) || 0,
     talentoEfetivo: talentoEfetivo(dados.talento),
     feiticeiro: nivel >= 1,
+    // Energia ele tem do nível 1; feitiços, só do nível em que os aprende.
+    aprendeFeiticos: nivel >= tabela.nivelDosFeiticos,
+    afinidade: PYRO.tiposDeFeitico[dados.afinidade] ? dados.afinidade : "",
+    afinidades: PYRO.afinidadesDeFeitico(dados.afinidade),
     perdidas,
     niveisAbertos,
     estagio,

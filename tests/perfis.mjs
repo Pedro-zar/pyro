@@ -45,7 +45,9 @@ export const PERFIS = {
     system: { det: 4, atributos: atrib({ pre: 16, int: 9 }), tamanhoMod: 1 },
     items: [
       { type: "caminho", name: "Caminho do Pacto", system: { nomeCaminho: "Pacto", usaFeiticaria: true } },
-      { type: "feitico", name: "Toque Sombrio", system: { formula: "3d6", custoAcoes: 2 } },
+      { type: "habilidade", name: "Toque Sombrio", system: { ehFeitico: true, tipoFeitico: "emissao", custoAcoes: 2,
+        escala: { rotulo: "Intenção", custos: [{ recurso: "energia", base: 1 }, { recurso: "estamina", base: 1 }],
+          escalamentos: [{ nome: "Dano", base: 3, porPonto: 1, faces: 6, tipoDano: "energia" }] } } },
       { type: "tecnica", name: "Investida", system: { acaoBase: "ataque", ranque: 2 } }
     ]
   },

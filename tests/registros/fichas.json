@@ -833,28 +833,45 @@
             "name": "Maldição",
             "detalhes": [
               {
-                "texto": "2d6",
-                "classe": ""
+                "texto": "Caminho removido, Emissão, Ativável, energia 1, 3, 6…, estamina 1, 3, 6…, 2 ações, ranque 1, nv. 0",
+                "classe": "col-detalhes",
+                "dica": "Caminho removido, Emissão, Ativável, energia 1, 3, 6…, estamina 1, 3, 6…, 2 ações, ranque 1, nv. 0"
               }
             ],
-            "cauda": [
-              {
-                "texto": 1,
-                "classe": "col-curto"
-              }
-            ],
+            "cauda": [],
             "usavel": true,
             "favoritavel": true,
             "favorito": true,
             "descricaoHTML": "",
+            "adormecida": false,
             "resumo": [
               {
-                "label": "Ações",
+                "label": "Caminho",
+                "valor": "Caminho removido"
+              },
+              {
+                "label": "Tipo de habilidade",
+                "valor": "Ativável"
+              },
+              {
+                "label": "Ranque",
                 "valor": 1
               },
               {
+                "label": "Custo (XP)",
+                "valor": 4
+              },
+              {
+                "label": "Nível",
+                "valor": "0 / 15"
+              },
+              {
+                "label": "Custos",
+                "valor": "energia 1, 3, 6…, estamina 1, 3, 6…, 2 ações"
+              },
+              {
                 "label": "Fórmula",
-                "valor": "2d6"
+                "valor": "—"
               }
             ]
           },
@@ -1451,46 +1468,50 @@
             "name": "Maldição",
             "detalhes": [
               {
-                "texto": "2d6",
-                "classe": ""
+                "texto": "Caminho removido, Emissão, Ativável, energia 1, 3, 6…, estamina 1, 3, 6…, 2 ações, ranque 1, nv. 0",
+                "classe": "col-detalhes",
+                "dica": "Caminho removido, Emissão, Ativável, energia 1, 3, 6…, estamina 1, 3, 6…, 2 ações, ranque 1, nv. 0"
               }
             ],
-            "cauda": [
-              {
-                "texto": 1,
-                "classe": "col-curto"
-              }
-            ],
+            "cauda": [],
             "usavel": true,
             "favoritavel": true,
             "favorito": true,
             "descricaoHTML": "",
+            "adormecida": false,
             "resumo": [
               {
-                "label": "Ações",
+                "label": "Caminho",
+                "valor": "Caminho removido"
+              },
+              {
+                "label": "Tipo de habilidade",
+                "valor": "Ativável"
+              },
+              {
+                "label": "Ranque",
                 "valor": 1
               },
               {
+                "label": "Custo (XP)",
+                "valor": 4
+              },
+              {
+                "label": "Nível",
+                "valor": "0 / 15"
+              },
+              {
+                "label": "Custos",
+                "valor": "energia 1, 3, 6…, estamina 1, 3, 6…, 2 ações"
+              },
+              {
                 "label": "Fórmula",
-                "valor": "2d6"
+                "valor": "—"
               }
             ]
           }
         ],
-        "colNome": "Feitiço",
-        "colunas": [
-          {
-            "texto": "Fórmula",
-            "classe": ""
-          }
-        ],
-        "cauda": [
-          {
-            "texto": "Ações",
-            "classe": "col-curto"
-          }
-        ],
-        "legIcones": "leg-icones-1"
+        "semLegenda": true
       },
       "runas": {
         "chave": "runas",
@@ -1659,6 +1680,16 @@
       "talento": 10,
       "talentoEfetivo": 10,
       "feiticeiro": false,
+      "aprendeFeiticos": false,
+      "afinidade": "",
+      "afinidades": {
+        "emissao": 0,
+        "fortificacao": 0,
+        "transmutacao": 0,
+        "conjuracao": 0,
+        "especializacao": 0,
+        "manipulacao": 0
+      },
       "perdidas": false,
       "niveisAbertos": 9,
       "estagio": "condensacao",
@@ -1928,20 +1959,7 @@
         "titulo": "Feitiços",
         "vazio": "Nenhum feitiço registrado.",
         "itens": [],
-        "colNome": "Feitiço",
-        "colunas": [
-          {
-            "texto": "Fórmula",
-            "classe": ""
-          }
-        ],
-        "cauda": [
-          {
-            "texto": "Ações",
-            "classe": "col-curto"
-          }
-        ],
-        "legIcones": "leg-icones-1"
+        "semLegenda": true
       },
       "runas": {
         "chave": "runas",
@@ -2218,6 +2236,16 @@
     "afinidadesLinhas": [],
     "cultivoDoCaminho": {
       "niveisMax": 13,
+      "tiposDeFeitico": {
+        "": "—",
+        "emissao": "Emissão",
+        "fortificacao": "Fortificação",
+        "transmutacao": "Transmutação",
+        "conjuracao": "Conjuração",
+        "especializacao": "Especialização",
+        "manipulacao": "Manipulação"
+      },
+      "afinidades": [],
       "talentoMax": 54,
       "talentoEfetivo": 10,
       "energiaBase": 0,
@@ -2458,6 +2486,16 @@
     "afinidadesLinhas": [],
     "cultivoDoCaminho": {
       "niveisMax": 13,
+      "tiposDeFeitico": {
+        "": "—",
+        "emissao": "Emissão",
+        "fortificacao": "Fortificação",
+        "transmutacao": "Transmutação",
+        "conjuracao": "Conjuração",
+        "especializacao": "Especialização",
+        "manipulacao": "Manipulação"
+      },
+      "afinidades": [],
       "talentoMax": 54,
       "talentoEfetivo": 10,
       "energiaBase": 0,
@@ -3175,20 +3213,7 @@
         "titulo": "Feitiços",
         "vazio": "Nenhum feitiço registrado.",
         "itens": [],
-        "colNome": "Feitiço",
-        "colunas": [
-          {
-            "texto": "Fórmula",
-            "classe": ""
-          }
-        ],
-        "cauda": [
-          {
-            "texto": "Ações",
-            "classe": "col-curto"
-          }
-        ],
-        "legIcones": "leg-icones-1"
+        "semLegenda": true
       },
       "runas": {
         "chave": "runas",
@@ -4034,46 +4059,50 @@
             "name": "Toque Sombrio",
             "detalhes": [
               {
-                "texto": "3d6",
-                "classe": ""
+                "texto": "Caminho removido, Emissão, Ativável, energia 1, 3, 6…, estamina 1, 3, 6…, 2 ações, ranque 1, nv. 0",
+                "classe": "col-detalhes",
+                "dica": "Caminho removido, Emissão, Ativável, energia 1, 3, 6…, estamina 1, 3, 6…, 2 ações, ranque 1, nv. 0"
               }
             ],
-            "cauda": [
-              {
-                "texto": 2,
-                "classe": "col-curto"
-              }
-            ],
+            "cauda": [],
             "usavel": true,
             "favoritavel": true,
             "favorito": false,
             "descricaoHTML": "",
+            "adormecida": false,
             "resumo": [
               {
-                "label": "Ações",
-                "valor": 2
+                "label": "Caminho",
+                "valor": "Caminho removido"
+              },
+              {
+                "label": "Tipo de habilidade",
+                "valor": "Ativável"
+              },
+              {
+                "label": "Ranque",
+                "valor": 1
+              },
+              {
+                "label": "Custo (XP)",
+                "valor": 4
+              },
+              {
+                "label": "Nível",
+                "valor": "0 / 15"
+              },
+              {
+                "label": "Custos",
+                "valor": "energia 1, 3, 6…, estamina 1, 3, 6…, 2 ações"
               },
               {
                 "label": "Fórmula",
-                "valor": "3d6"
+                "valor": "—"
               }
             ]
           }
         ],
-        "colNome": "Feitiço",
-        "colunas": [
-          {
-            "texto": "Fórmula",
-            "classe": ""
-          }
-        ],
-        "cauda": [
-          {
-            "texto": "Ações",
-            "classe": "col-curto"
-          }
-        ],
-        "legIcones": "leg-icones-1"
+        "semLegenda": true
       },
       "runas": {
         "chave": "runas",
@@ -4151,6 +4180,16 @@
       "talento": 10,
       "talentoEfetivo": 10,
       "feiticeiro": false,
+      "aprendeFeiticos": false,
+      "afinidade": "",
+      "afinidades": {
+        "emissao": 0,
+        "fortificacao": 0,
+        "transmutacao": 0,
+        "conjuracao": 0,
+        "especializacao": 0,
+        "manipulacao": 0
+      },
       "perdidas": false,
       "niveisAbertos": 9,
       "estagio": "condensacao",
@@ -4344,366 +4383,6 @@
     },
     "notasHTML": ""
   },
-  "feitico.noAtor": {
-    "subtipos": null,
-    "caminhoOpts": null,
-    "tiposDano": {
-      "impacto": "PYRO.Dano.impacto",
-      "cortante": "PYRO.Dano.cortante",
-      "perfurante": "PYRO.Dano.perfurante",
-      "calor": "PYRO.Dano.calor",
-      "frio": "PYRO.Dano.frio",
-      "energia": "PYRO.Dano.energia",
-      "mental": "PYRO.Dano.mentalTipo"
-    },
-    "racaOpts": {
-      "humano": "Humano",
-      "elfo": "Elfo",
-      "demiHumano": "Demi-Humano"
-    },
-    "mostrarChecksMagia": false,
-    "classeArmaOpts": {
-      "": "Sem classe",
-      "espadas": "Espadas",
-      "adagas": "Adagas",
-      "machados": "Machados",
-      "lancas": "Lanças",
-      "macas": "Maças e martelos",
-      "haste": "Armas de haste",
-      "arcos": "Arcos",
-      "bestas": "Bestas",
-      "chicotes": "Chicotes",
-      "escudos": "Escudos"
-    },
-    "tamanhoOpts": {
-      "minusculo": "PYRO.Tamanhos.minusculo",
-      "pequenino": "PYRO.Tamanhos.pequenino",
-      "pequeno": "PYRO.Tamanhos.pequeno",
-      "medio": "PYRO.Tamanhos.medio",
-      "grande": "PYRO.Tamanhos.grande",
-      "gigante": "PYRO.Tamanhos.gigante",
-      "massivo": "PYRO.Tamanhos.massivo",
-      "colossal": "PYRO.Tamanhos.colossal"
-    },
-    "ehRacial": false,
-    "ehPrimeiroRacial": false,
-    "ehElemento": false,
-    "pedeTamanhoExato": false,
-    "tamanhoExatoMin": 0,
-    "tamanhoExatoMax": null,
-    "dadosArmaDica": null,
-    "podeRestaurarScalings": false,
-    "mostrarSubjulgar": false,
-    "mostrarTipoDano": false,
-    "tipoDanoSelecionado": "",
-    "tipoDanoOpts": {
-      "nenhum": "Não causa dano",
-      "impacto": "Impacto",
-      "cortante": "Cortante",
-      "perfurante": "Perfurante",
-      "calor": "Calor",
-      "frio": "Frio",
-      "energia": "Energia",
-      "mental": "Mental",
-      "cura": "Cura"
-    },
-    "formaOpts": {
-      "": "Forma nova",
-      "projetil": "Projétil (1)",
-      "toque": "Toque (1)",
-      "linha": "Linha (2)",
-      "anel": "Anel (2)",
-      "cone": "Cone (3)",
-      "aura": "Aura (3)",
-      "esfera": "Esfera/Cubo (4)",
-      "imbuir": "Imbuir (2)",
-      "muro": "Muro (2)",
-      "apertar": "Apertar (2)",
-      "manifestar": "Manifestar (2)",
-      "barreira": "Barreira (2)"
-    },
-    "podeAjustar": false,
-    "ajustesDaRuna": [],
-    "rotuloPalavra": "PYRO.Item.Palavra",
-    "cultivoDoCaminho": null,
-    "podeAdicionarAfinidade": true,
-    "rotuloAbaCaminho": null,
-    "mostrarChecksRecursos": false,
-    "recursosOpts": [
-      {
-        "chave": "energiaNatural",
-        "label": "Energia Natural",
-        "marcado": false
-      }
-    ],
-    "recursosHabilidadeOpts": [],
-    "tipoCustoOpts": {
-      "acao": "PYRO.Item.Acao",
-      "reacao": "PYRO.Item.Reacao"
-    },
-    "unidadesDuracao": {
-      "turnos": "Turnos",
-      "segundos": "Segundos",
-      "rodadas": "Rodadas"
-    },
-    "temCustos": false,
-    "camposDeCusto": [],
-    "ranqueOpts": {
-      "1": "1 — Aumenta a força base do usuário",
-      "2": "2 — Suficiente para vencer uma pessoa",
-      "3": "3 — Suficiente para vencer um pequeno grupo de inimigos",
-      "4": "4 — Suficiente para vencer um exército",
-      "5": "5 — Suficiente para vencer um Reino",
-      "6": "6 — Suficiente para vencer um País",
-      "7": "7 — Suficiente para partir os céus ao meio",
-      "8": "8 — Quase divino, criando cataclismos ou milagres",
-      "9": "9 — Lendário, redefinindo a existência e rivalizando os Deuses da Criação"
-    },
-    "mostrarAdormecida": false,
-    "nomeAutomatico": false,
-    "ehMochila": false,
-    "ehArcano": false,
-    "ehArtefato": false,
-    "mostrarPilha": false,
-    "parteMunicaoOpts": {
-      "costas": "PYRO.Partes.costas",
-      "cintura": "PYRO.Partes.cintura"
-    },
-    "efeitos": [],
-    "efeitosDeUso": [],
-    "ehTransformacao": false,
-    "efeitosAoAcabar": [],
-    "camposDoFim": [],
-    "camposDaManutencao": [],
-    "previaToken": "",
-    "unidadesManutencao": {
-      "turnos": "PYRO.Duracao.Turnos",
-      "minutos": "PYRO.Duracao.Minutos",
-      "horas": "PYRO.Duracao.Horas"
-    },
-    "modosDeGasto": {
-      "gastar": "PYRO.Transformacao.Fim.gastar",
-      "zerar": "PYRO.Transformacao.Fim.zerar"
-    },
-    "subtitulo": "1 ações · 2d6",
-    "atributosPericia": null,
-    "atributosResistencia": null,
-    "recursosDoItem": [],
-    "escalaAtiva": false,
-    "podeEscalar": false,
-    "escala": null,
-    "area": null,
-    "sentidoTipoOpts": {
-      "mana": "PYRO.Sentidos.mana",
-      "energia": "PYRO.Sentidos.energia"
-    },
-    "mostrarSentido": false,
-    "temSentidoAlcance": false,
-    "sentidoAlcance": 0,
-    "requisito": null,
-    "valoresRapidos": [],
-    "temPropriedadesFisicas": false,
-    "mostrarPropriedades": true,
-    "mostrarRecursoMental": false,
-    "recursosMentaisOpts": {
-      "mana": "Mana",
-      "estamina": "Estamina",
-      "energia": "Energia",
-      "energiaNatural": "Energia Natural"
-    },
-    "previaIntencoes": [
-      1,
-      2,
-      3,
-      4,
-      5
-    ],
-    "previaScalings": [],
-    "tipoLabel": "Feitiço",
-    "pedeDetalhe": false,
-    "isFeitico": true,
-    "descricaoHTML": ""
-  },
-  "feitico.solto": {
-    "subtipos": null,
-    "caminhoOpts": null,
-    "tiposDano": {
-      "impacto": "PYRO.Dano.impacto",
-      "cortante": "PYRO.Dano.cortante",
-      "perfurante": "PYRO.Dano.perfurante",
-      "calor": "PYRO.Dano.calor",
-      "frio": "PYRO.Dano.frio",
-      "energia": "PYRO.Dano.energia",
-      "mental": "PYRO.Dano.mentalTipo"
-    },
-    "racaOpts": {
-      "humano": "Humano",
-      "elfo": "Elfo",
-      "demiHumano": "Demi-Humano"
-    },
-    "mostrarChecksMagia": false,
-    "classeArmaOpts": {
-      "": "Sem classe",
-      "espadas": "Espadas",
-      "adagas": "Adagas",
-      "machados": "Machados",
-      "lancas": "Lanças",
-      "macas": "Maças e martelos",
-      "haste": "Armas de haste",
-      "arcos": "Arcos",
-      "bestas": "Bestas",
-      "chicotes": "Chicotes",
-      "escudos": "Escudos"
-    },
-    "tamanhoOpts": {
-      "minusculo": "PYRO.Tamanhos.minusculo",
-      "pequenino": "PYRO.Tamanhos.pequenino",
-      "pequeno": "PYRO.Tamanhos.pequeno",
-      "medio": "PYRO.Tamanhos.medio",
-      "grande": "PYRO.Tamanhos.grande",
-      "gigante": "PYRO.Tamanhos.gigante",
-      "massivo": "PYRO.Tamanhos.massivo",
-      "colossal": "PYRO.Tamanhos.colossal"
-    },
-    "ehRacial": false,
-    "ehPrimeiroRacial": false,
-    "ehElemento": false,
-    "pedeTamanhoExato": false,
-    "tamanhoExatoMin": 0,
-    "tamanhoExatoMax": null,
-    "dadosArmaDica": null,
-    "podeRestaurarScalings": false,
-    "mostrarSubjulgar": false,
-    "mostrarTipoDano": false,
-    "tipoDanoSelecionado": "",
-    "tipoDanoOpts": {
-      "nenhum": "Não causa dano",
-      "impacto": "Impacto",
-      "cortante": "Cortante",
-      "perfurante": "Perfurante",
-      "calor": "Calor",
-      "frio": "Frio",
-      "energia": "Energia",
-      "mental": "Mental",
-      "cura": "Cura"
-    },
-    "formaOpts": {
-      "": "Forma nova",
-      "projetil": "Projétil (1)",
-      "toque": "Toque (1)",
-      "linha": "Linha (2)",
-      "anel": "Anel (2)",
-      "cone": "Cone (3)",
-      "aura": "Aura (3)",
-      "esfera": "Esfera/Cubo (4)",
-      "imbuir": "Imbuir (2)",
-      "muro": "Muro (2)",
-      "apertar": "Apertar (2)",
-      "manifestar": "Manifestar (2)",
-      "barreira": "Barreira (2)"
-    },
-    "podeAjustar": false,
-    "ajustesDaRuna": [],
-    "rotuloPalavra": "PYRO.Item.Palavra",
-    "cultivoDoCaminho": null,
-    "podeAdicionarAfinidade": true,
-    "rotuloAbaCaminho": null,
-    "mostrarChecksRecursos": false,
-    "recursosOpts": [
-      {
-        "chave": "energiaNatural",
-        "label": "Energia Natural",
-        "marcado": false
-      }
-    ],
-    "recursosHabilidadeOpts": [],
-    "tipoCustoOpts": {
-      "acao": "PYRO.Item.Acao",
-      "reacao": "PYRO.Item.Reacao"
-    },
-    "unidadesDuracao": {
-      "turnos": "Turnos",
-      "segundos": "Segundos",
-      "rodadas": "Rodadas"
-    },
-    "temCustos": false,
-    "camposDeCusto": [],
-    "ranqueOpts": {
-      "1": "1 — Aumenta a força base do usuário",
-      "2": "2 — Suficiente para vencer uma pessoa",
-      "3": "3 — Suficiente para vencer um pequeno grupo de inimigos",
-      "4": "4 — Suficiente para vencer um exército",
-      "5": "5 — Suficiente para vencer um Reino",
-      "6": "6 — Suficiente para vencer um País",
-      "7": "7 — Suficiente para partir os céus ao meio",
-      "8": "8 — Quase divino, criando cataclismos ou milagres",
-      "9": "9 — Lendário, redefinindo a existência e rivalizando os Deuses da Criação"
-    },
-    "mostrarAdormecida": false,
-    "nomeAutomatico": false,
-    "ehMochila": false,
-    "ehArcano": false,
-    "ehArtefato": false,
-    "mostrarPilha": false,
-    "parteMunicaoOpts": {
-      "costas": "PYRO.Partes.costas",
-      "cintura": "PYRO.Partes.cintura"
-    },
-    "efeitos": [],
-    "efeitosDeUso": [],
-    "ehTransformacao": false,
-    "efeitosAoAcabar": [],
-    "camposDoFim": [],
-    "camposDaManutencao": [],
-    "previaToken": "",
-    "unidadesManutencao": {
-      "turnos": "PYRO.Duracao.Turnos",
-      "minutos": "PYRO.Duracao.Minutos",
-      "horas": "PYRO.Duracao.Horas"
-    },
-    "modosDeGasto": {
-      "gastar": "PYRO.Transformacao.Fim.gastar",
-      "zerar": "PYRO.Transformacao.Fim.zerar"
-    },
-    "subtitulo": "1 ações · 2d6",
-    "atributosPericia": null,
-    "atributosResistencia": null,
-    "recursosDoItem": [],
-    "escalaAtiva": false,
-    "podeEscalar": false,
-    "escala": null,
-    "area": null,
-    "sentidoTipoOpts": {
-      "mana": "PYRO.Sentidos.mana",
-      "energia": "PYRO.Sentidos.energia"
-    },
-    "mostrarSentido": false,
-    "temSentidoAlcance": false,
-    "sentidoAlcance": 0,
-    "requisito": null,
-    "valoresRapidos": [],
-    "temPropriedadesFisicas": false,
-    "mostrarPropriedades": true,
-    "mostrarRecursoMental": false,
-    "recursosMentaisOpts": {
-      "mana": "Mana",
-      "estamina": "Estamina",
-      "energia": "Energia",
-      "energiaNatural": "Energia Natural"
-    },
-    "previaIntencoes": [
-      1,
-      2,
-      3,
-      4,
-      5
-    ],
-    "previaScalings": [],
-    "tipoLabel": "Feitiço",
-    "pedeDetalhe": false,
-    "isFeitico": true,
-    "descricaoHTML": ""
-  },
   "formulario.arma.danos": {
     "system": {
       "danos": [
@@ -4751,11 +4430,6 @@
       ]
     }
   },
-  "formulario.feitico.nada": {
-    "system": {
-      "formula": "1d4"
-    }
-  },
   "formulario.habilidade.escala": {
     "system": {
       "escala": {
@@ -4770,6 +4444,33 @@
         "escalamentos": [
           {
             "nome": "Dano"
+          }
+        ]
+      }
+    }
+  },
+  "formulario.habilidade.feitico": {
+    "system": {
+      "feitico": {
+        "resistencias": [
+          {
+            "pericia": "Vontade",
+            "atributo": "sab"
+          }
+        ]
+      },
+      "area": {
+        "formas": [
+          {
+            "tipo": "cone",
+            "raio": "1",
+            "comprimento": "6",
+            "largura": "1",
+            "angulo": "60",
+            "divisoes": "1",
+            "x": 0,
+            "y": 0,
+            "rotacao": 0
           }
         ]
       }
@@ -4957,20 +4658,7 @@
         "titulo": "Feitiços",
         "vazio": "Nenhum feitiço registrado.",
         "itens": [],
-        "colNome": "Feitiço",
-        "colunas": [
-          {
-            "texto": "Fórmula",
-            "classe": ""
-          }
-        ],
-        "cauda": [
-          {
-            "texto": "Ações",
-            "classe": "col-curto"
-          }
-        ],
-        "legIcones": "leg-icones-1"
+        "semLegenda": true
       },
       "runas": {
         "chave": "runas",
@@ -5382,6 +5070,30 @@
     "recursosDoItem": [],
     "escalaAtiva": false,
     "podeEscalar": true,
+    "categoriaOpts": {
+      "passiva": "PYRO.Item.Cat.passiva",
+      "ativavel": "PYRO.Item.Cat.ativavel",
+      "postura": "PYRO.Item.Cat.postura",
+      "transformacao": "PYRO.Item.Cat.transformacao"
+    },
+    "tipoFeiticoOpts": {
+      "": "—",
+      "emissao": "Emissão",
+      "fortificacao": "Fortificação",
+      "transmutacao": "Transmutação",
+      "conjuracao": "Conjuração",
+      "especializacao": "Especialização",
+      "manipulacao": "Manipulação"
+    },
+    "atributosDoFeitico": {
+      "for": "PYRO.Atributos.for",
+      "vig": "PYRO.Atributos.vig",
+      "des": "PYRO.Atributos.des",
+      "agi": "PYRO.Atributos.agi",
+      "int": "PYRO.Atributos.int",
+      "sab": "PYRO.Atributos.sab",
+      "pre": "PYRO.Atributos.pre"
+    },
     "escala": null,
     "area": null,
     "sentidoTipoOpts": {
@@ -5613,6 +5325,30 @@
     "recursosDoItem": [],
     "escalaAtiva": false,
     "podeEscalar": true,
+    "categoriaOpts": {
+      "passiva": "PYRO.Item.Cat.passiva",
+      "ativavel": "PYRO.Item.Cat.ativavel",
+      "postura": "PYRO.Item.Cat.postura",
+      "transformacao": "PYRO.Item.Cat.transformacao"
+    },
+    "tipoFeiticoOpts": {
+      "": "—",
+      "emissao": "Emissão",
+      "fortificacao": "Fortificação",
+      "transmutacao": "Transmutação",
+      "conjuracao": "Conjuração",
+      "especializacao": "Especialização",
+      "manipulacao": "Manipulação"
+    },
+    "atributosDoFeitico": {
+      "for": "PYRO.Atributos.for",
+      "vig": "PYRO.Atributos.vig",
+      "des": "PYRO.Atributos.des",
+      "agi": "PYRO.Atributos.agi",
+      "int": "PYRO.Atributos.int",
+      "sab": "PYRO.Atributos.sab",
+      "pre": "PYRO.Atributos.pre"
+    },
     "escala": null,
     "area": null,
     "sentidoTipoOpts": {
@@ -5806,20 +5542,7 @@
         "titulo": "Feitiços",
         "vazio": "Nenhum feitiço registrado.",
         "itens": [],
-        "colNome": "Feitiço",
-        "colunas": [
-          {
-            "texto": "Fórmula",
-            "classe": ""
-          }
-        ],
-        "cauda": [
-          {
-            "texto": "Ações",
-            "classe": "col-curto"
-          }
-        ],
-        "legIcones": "leg-icones-1"
+        "semLegenda": true
       },
       "runas": {
         "chave": "runas",
@@ -7551,20 +7274,7 @@
         "titulo": "Feitiços",
         "vazio": "Nenhum feitiço registrado.",
         "itens": [],
-        "colNome": "Feitiço",
-        "colunas": [
-          {
-            "texto": "Fórmula",
-            "classe": ""
-          }
-        ],
-        "cauda": [
-          {
-            "texto": "Ações",
-            "classe": "col-curto"
-          }
-        ],
-        "legIcones": "leg-icones-1"
+        "semLegenda": true
       },
       "runas": {
         "chave": "runas",

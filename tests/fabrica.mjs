@@ -13,7 +13,7 @@ import { PersonagemData, NpcData, GrupoData } from "../module/data/actor-data.mj
 import { RecipienteData } from "../module/data/inventario-data.mjs";
 import {
   ArmaData, EquipamentoData, ConsumivelData, HabilidadeData, TecnicaData,
-  FeiticoData, PericiaData, RunaData, CaminhoData
+  PericiaData, RunaData, CaminhoData
 } from "../module/data/item-data.mjs";
 import { PyroActor } from "../module/documents/actor.mjs";
 import { PyroItem } from "../module/documents/item.mjs";
@@ -21,7 +21,7 @@ import { PyroItem } from "../module/documents/item.mjs";
 const modelosAtor = { personagem: PersonagemData, npc: NpcData, grupo: GrupoData, recipiente: RecipienteData };
 const modelosItem = {
   arma: ArmaData, equipamento: EquipamentoData, consumivel: ConsumivelData,
-  habilidade: HabilidadeData, tecnica: TecnicaData, feitico: FeiticoData,
+  habilidade: HabilidadeData, tecnica: TecnicaData,
   pericia: PericiaData, runa: RunaData, caminho: CaminhoData
 };
 

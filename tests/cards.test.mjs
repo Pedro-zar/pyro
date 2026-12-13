@@ -11,6 +11,7 @@ import { criarAtor, darItem, reiniciarIds } from "./fabrica.mjs";
 import { calcular, montarFrase, resumoDaFrase, conjurar, itensDaFrase } from "../module/magia.mjs";
 import { usarTecnica } from "../module/tecnica.mjs";
 import { completarBasicas } from "../module/tecnicas-basicas.mjs";
+import { usarEscala } from "../module/escala.mjs";
 
 const confere = registro(nomeDoTeste(import.meta.url));
 const atrib = (v = {}) => Object.fromEntries(
@@ -196,10 +197,41 @@ test("uso de itens", async () => {
     const h = darItem(ator, "habilidade", { name: "Pele Dura", system: { categoria: "passiva", formula: "2" } });
     return { ator, rodar: () => h.usar() };
   });
-  await cenario("feitico", {}, () => {
-    const ator = lutador();
-    const f = darItem(ator, "feitico", { name: "Toque Sombrio", system: { formula: "3d6", custoAcoes: 2 } });
-    return { ator, rodar: () => f.usar() };
+  // O feitiço é uma habilidade usada com Intenção: energia e estamina na curva da mana.
+  const feiticeiro = () => {
+    const ator = criarAtor({
+      name: "Feiticeira",
+      system: { det: 2, atributos: atrib({ sab: 13, vig: 12 }), recursos: { energia: { value: 3 }, estamina: { value: 40 }, pv: { value: 30 } } },
+      items: [{ type: "caminho", name: "Caminho do Cultivo", system: { usaFeiticaria: true, cultivo: { nivel: 3, acumulada: 100 } } }]
+    });
+    const feitico = darItem(ator, "habilidade", { name: "Lança de Energia", system: {
+      ehFeitico: true, tipoFeitico: "emissao", custoAcoes: 1,
+      feitico: { usaMira: true, usaDt: true, resistencias: [{ pericia: "Vontade", atributo: "sab" }] },
+      area: { ativa: true, formas: [{ tipo: "circulo", raio: "@raio" }] },
+      escala: { rotulo: "Intenção", custos: [{ recurso: "energia", base: 1 }, { recurso: "estamina", base: 1 }],
+        escalamentos: [
+          { nome: "Dano", base: 2, porPonto: 1, faces: 8, tipoDano: "energia" },
+          { nome: "Alcance (metros)", base: 6, porPonto: 3, faces: 0, tipoDano: "" },
+          { nome: "Raio (metros)", base: 1, porPonto: 1, faces: 0, tipoDano: "" }
+        ] } } });
+    return { ator, feitico };
+  };
+  await cenario("feitico.intencao1", {}, () => {
+    const { ator, feitico } = feiticeiro();
+    return { ator, rodar: () => usarEscala(ator, feitico, {}) };
+  });
+  await cenario("feitico.semEnergia", {}, () => {
+    const { ator, feitico } = feiticeiro();
+    ator._dadosSystem.recursos.energia.value = 0;
+    ator.items.find(i => i.type === "caminho")._dadosSystem.cultivo.acumulada = 0;
+    ator.preparar();
+    return { ator, rodar: () => usarEscala(ator, feitico, {}) };
+  });
+  await cenario("feitico.sobrecarga", {}, () => {
+    const { ator, feitico } = feiticeiro();
+    ator._dadosSystem.recursos.energia.value = 30;
+    ator.preparar();
+    return { ator, rodar: () => usarEscala(ator, feitico, { 0: 6 }) };
   });
   await cenario("mostrarNoChat", {}, () => {
     const ator = lutador();

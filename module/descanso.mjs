@@ -80,7 +80,7 @@ export function recursosMeditaveis(actor) {
  * editado à mão, porque não há contador para o uso cair.
  */
 export function praticaveis(actor) {
-  const ordem = ["pericia", "tecnica", "runa", "feitico"];
+  const ordem = ["pericia", "tecnica", "runa"];
   return actor.items.filter(i => progridePorUso(i) && ordem.includes(i.type))
     .sort((a, b) => ordem.indexOf(a.type) - ordem.indexOf(b.type) || a.name.localeCompare(b.name))
     .map(i => ({ id: i.id, nome: `${i.name} (${loc(`TYPES.Item.${i.type}`)})` }));

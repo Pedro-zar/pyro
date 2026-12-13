@@ -15,6 +15,50 @@ PYRO.ATRIBUTOS_FISICOS = ["for", "vig", "des", "agi"];
 PYRO.ATRIBUTOS_DO_PILAR = [...PYRO.ATRIBUTOS_FISICOS, "pre"];
 
 /**
+ * Os tipos de feitiço, em círculo: cada um é vizinho do anterior e do
+ * seguinte, e o último do primeiro. O feiticeiro tem afinidade com um deles
+ * (ver PYRO.afinidadesDeFeitico).
+ */
+PYRO.tiposDeFeitico = {
+  emissao: "PYRO.Feitico.Tipo.emissao",
+  fortificacao: "PYRO.Feitico.Tipo.fortificacao",
+  transmutacao: "PYRO.Feitico.Tipo.transmutacao",
+  conjuracao: "PYRO.Feitico.Tipo.conjuracao",
+  especializacao: "PYRO.Feitico.Tipo.especializacao",
+  manipulacao: "PYRO.Feitico.Tipo.manipulacao"
+};
+
+/** As categorias de habilidade que um feitiço pode ter: sempre algo ativo. */
+PYRO.CATEGORIAS_DE_FEITICO = ["ativavel", "transformacao"];
+
+/** O custo de um feitiço por Intenção: energia e estamina, na curva da mana (1, 3, 6, 10…). */
+PYRO.custosDoFeitico = () => [{ recurso: "energia", base: 1 }, { recurso: "estamina", base: 1 }];
+
+/** O tipo que só o especialista alcança: para os outros vale sempre 0. */
+PYRO.TIPO_ESPECIALISTA = "especializacao";
+
+/** A afinidade pela distância no círculo: o próprio tipo, o vizinho, o seguinte e o oposto. */
+PYRO.AFINIDADE_POR_DISTANCIA = [100, 80, 60, 40];
+
+/**
+ * Quanto o feiticeiro tem de afinidade com cada tipo de feitiço, em %, pela
+ * distância até o tipo dele no círculo. Especialização é 0 para todos menos
+ * o especialista, que a tem em 100.
+ * @param {string} tipo a afinidade do feiticeiro; sem ela, tudo é 0.
+ * @returns {Record<string, number>}
+ */
+PYRO.afinidadesDeFeitico = tipo => {
+  const circulo = Object.keys(PYRO.tiposDeFeitico);
+  const meu = circulo.indexOf(tipo);
+  return Object.fromEntries(circulo.map((chave, i) => {
+    if (meu < 0) return [chave, 0];
+    if (chave === PYRO.TIPO_ESPECIALISTA && tipo !== PYRO.TIPO_ESPECIALISTA) return [chave, 0];
+    const passos = Math.abs(i - meu);
+    return [chave, PYRO.AFINIDADE_POR_DISTANCIA[Math.min(passos, circulo.length - passos)] ?? 0];
+  }));
+};
+
+/**
  * Níveis de sucesso, pela margem do teste (total - ND). A lista vai do pior
  * para o melhor, e cada nível vale da margem `de` para cima. É uma tabela do
  * sistema inteiro: o cultivo é só o primeiro a usá-la (ver sucesso.mjs).
@@ -66,6 +110,9 @@ PYRO.cultivoPadrao = {
   habilidadePerdida: "",
   // Quantas vezes o talento inato entra na energia ganha, por nível de sucesso.
   ganho: { catastrofica: 0, falha: 1, quase: 1, sucesso: 2, bom: 3, extraordinario: 4 },
+  // A partir de que nível de condensação se aprendem feitiços: é o que abre
+  // a lista deles na ficha. Antes disso há energia, mas não o que fazer com ela.
+  nivelDosFeiticos: 2,
   // O talento vai até aqui, e o último ponto vale o dobro do anterior (54 = 106).
   talentoMaximo: 54,
   estagios: {

@@ -1298,39 +1298,191 @@
       "efeitos": []
     }
   },
-  "feitico": {
+  "feitico.intencao1": {
     "retorno": "[objeto]",
     "janelas": [],
     "mensagens": [
       {
         "flavor": "",
-        "content": "<div class=\"pyro-chat\"> <header class=\"pyro-item-topo\"> <img src=\"icons/svg/item-bag.svg\" alt=\"\" /> <div> <h3>Toque Sombrio</h3> <span class=\"pyro-item-meta\">2 ações</span> </div> </header> <div class=\"dice-roll\" data-formula=\"3d6\">18</div> </div>",
+        "content": "<div class=\"pyro-chat pyro-item-card\"><header class=\"pyro-item-topo\"> <img src=\"icons/svg/item-bag.svg\" alt=\"\" /> <div><h3>Lança de Energia</h3><span class=\"pyro-item-meta\">1 ação · Gastou 3 de estamina. · Gastou 3 de Energia.</span></div> </header><ul class=\"pyro-tracos\"><li> <strong>Dano</strong> <span class=\"pyro-traco-meta\">Intenção 1</span> <span class=\"pyro-traco-valor\">2d8 Energia</span> </li><li> <strong>Alcance (metros)</strong> <span class=\"pyro-traco-meta\">Intenção 1</span> <span class=\"pyro-traco-valor\">6</span> </li><li> <strong>Raio (metros)</strong> <span class=\"pyro-traco-meta\">Intenção 1</span> <span class=\"pyro-traco-valor\">1</span> </li></ul><p class=\"pyro-linha-dano dano-energia\">Dano — Energia</p><div class=\"dice-roll\" data-formula=\"2d8\">16</div><div class=\"pyro-mira pendente\"> <p>Tiro além de 4m: falta o teste de mira.</p> <button type=\"button\" class=\"pyro-teste-mira\" data-ator-uuid=\"Actor.id00000000000001\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000003\" data-distancia=\"\" data-limite=\"4\" data-alcance=\"6\" data-mirado=\"0\" data-corpo=\"0\" data-divisor=\"1\"> <i class=\"fa-solid fa-crosshairs\"></i> Teste de Mira </button> </div><div class=\"pyro-resistencia\"> <p class=\"pyro-dt\">Resistir: ND 13</p> <button type=\"button\" class=\"pyro-rolar-resistencia\"> <i class=\"fa-solid fa-shield-halved\"></i> Resistir — Vontade (SAB) </button> </div><div class=\"pyro-area-card\"> <button type=\"button\" class=\"pyro-posicionar-area\"> <i class=\"fa-solid fa-draw-polygon\"></i> Posicionar área</button> <span class=\"pyro-nota\">Círculo raio 1 m · dura 1 turno</span> </div></div>",
         "rolls": [
           {
-            "formula": "3d6",
-            "total": 18
+            "formula": "2d8",
+            "total": 16
           }
         ],
         "flags": {
           "pyro": {
+            "variaveis": {
+              "intencao": 3,
+              "esforco": 3,
+              "dano": 2,
+              "alcance": 6,
+              "raio": 1
+            },
             "danos": [
               {
-                "tipo": "",
-                "total": 18
+                "tipo": "energia",
+                "total": 16,
+                "formula": "2d8"
               }
             ],
-            "cura": 18
+            "resistencia": {
+              "nd": 13,
+              "opcoes": [
+                {
+                  "pericia": "Vontade",
+                  "atributo": "sab"
+                }
+              ]
+            },
+            "area": {
+              "nome": "Lança de Energia",
+              "formas": [
+                {
+                  "tipo": "circulo",
+                  "raio": 1,
+                  "x": 0,
+                  "y": 0,
+                  "rotacao": 0
+                }
+              ],
+              "duracao": {
+                "valor": 1,
+                "unidade": "turnos",
+                "turnos": 1
+              },
+              "presa": false,
+              "alvos": 1
+            }
           }
         }
       }
     ],
     "ficha": {
       "recursos": {
-        "pv": 50,
-        "estamina": 80,
+        "pv": 30,
+        "estamina": 37,
         "mana": 8,
-        "energia": 40,
-        "vontade": 3,
+        "energia": 0,
+        "vontade": 0,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "feitico.semEnergia": {
+    "retorno": false,
+    "janelas": [],
+    "mensagens": [],
+    "ficha": {
+      "recursos": {
+        "pv": 30,
+        "estamina": 40,
+        "mana": 8,
+        "energia": 0,
+        "vontade": 0,
+        "energiaNatural": 0
+      },
+      "economia": {
+        "acoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "reacoes": {
+          "gastas": 0,
+          "marca": ""
+        },
+        "turno": {
+          "gastas": 0,
+          "marca": ""
+        }
+      },
+      "efeitos": []
+    }
+  },
+  "feitico.sobrecarga": {
+    "retorno": "[objeto]",
+    "janelas": [],
+    "mensagens": [
+      {
+        "flavor": "",
+        "content": "<div class=\"pyro-chat pyro-item-card\"><header class=\"pyro-item-topo\"> <img src=\"icons/svg/item-bag.svg\" alt=\"\" /> <div><h3>Lança de Energia</h3><span class=\"pyro-item-meta\">1 ação · Gastou 23 de estamina. · Gastou 23 de Energia.</span></div> </header><ul class=\"pyro-tracos\"><li class=\"alem-limite\"> <strong>Dano</strong> <span class=\"pyro-traco-meta\">Intenção 6</span> <span class=\"pyro-traco-valor\">7d8 Energia</span> </li><li> <strong>Alcance (metros)</strong> <span class=\"pyro-traco-meta\">Intenção 1</span> <span class=\"pyro-traco-valor\">6</span> </li><li> <strong>Raio (metros)</strong> <span class=\"pyro-traco-meta\">Intenção 1</span> <span class=\"pyro-traco-valor\">1</span> </li></ul><p class=\"pyro-linha-dano dano-energia\">Dano — Energia</p><div class=\"dice-roll\" data-formula=\"7d8\">56</div><div class=\"pyro-mira pendente\"> <p>Tiro além de 4m: falta o teste de mira.</p> <button type=\"button\" class=\"pyro-teste-mira\" data-ator-uuid=\"Actor.id00000000000001\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000003\" data-distancia=\"\" data-limite=\"4\" data-alcance=\"6\" data-mirado=\"0\" data-corpo=\"0\" data-divisor=\"1\"> <i class=\"fa-solid fa-crosshairs\"></i> Teste de Mira </button> </div><div class=\"pyro-resistencia\"> <p class=\"pyro-dt\">Resistir: ND 13</p> <button type=\"button\" class=\"pyro-rolar-resistencia\"> <i class=\"fa-solid fa-shield-halved\"></i> Resistir — Vontade (SAB) </button> </div><div class=\"pyro-area-card\"> <button type=\"button\" class=\"pyro-posicionar-area\"> <i class=\"fa-solid fa-draw-polygon\"></i> Posicionar área</button> <span class=\"pyro-nota\">Círculo raio 1 m · dura 1 turno</span> </div><div class=\"pyro-sobrecarga pendente\"> <p>2 ponto(s) além do limite seguro: teste de sobrecarga com ND 18.</p> <button type=\"button\" class=\"pyro-teste-sobrecarga\" data-ator-uuid=\"Actor.id00000000000001\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000003\" data-atributo=\"sab\" data-nd=\"18\" data-exaustao=\"2\" data-bonus-atributo=\"0\"> <i class=\"fa-solid fa-dice-d20\"></i> Teste de Sobrecarga </button> </div></div>",
+        "rolls": [
+          {
+            "formula": "7d8",
+            "total": 56
+          }
+        ],
+        "flags": {
+          "pyro": {
+            "variaveis": {
+              "intencao": 8,
+              "esforco": 8,
+              "dano": 7,
+              "alcance": 6,
+              "raio": 1
+            },
+            "danos": [
+              {
+                "tipo": "energia",
+                "total": 56,
+                "formula": "7d8"
+              }
+            ],
+            "resistencia": {
+              "nd": 13,
+              "opcoes": [
+                {
+                  "pericia": "Vontade",
+                  "atributo": "sab"
+                }
+              ]
+            },
+            "area": {
+              "nome": "Lança de Energia",
+              "formas": [
+                {
+                  "tipo": "circulo",
+                  "raio": 1,
+                  "x": 0,
+                  "y": 0,
+                  "rotacao": 0
+                }
+              ],
+              "duracao": {
+                "valor": 1,
+                "unidade": "turnos",
+                "turnos": 1
+              },
+              "presa": false,
+              "alvos": 1
+            }
+          }
+        }
+      }
+    ],
+    "ficha": {
+      "recursos": {
+        "pv": 30,
+        "estamina": 17,
+        "mana": 8,
+        "energia": 7,
+        "vontade": 0,
         "energiaNatural": 0
       },
       "economia": {

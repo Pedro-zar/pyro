@@ -312,6 +312,21 @@ export class HabilidadeData extends BaseItemData {
       // e, nas duas últimas, decide quando os efeitos da habilidade valem.
       categoria: str("ativavel", { choices: Object.keys(PYRO.categoriasHabilidade) }),
       /*
+       * Feitiço: uma habilidade do feiticeiro, sempre ativa (ativável ou
+       * transformação, nunca passiva). O ativável é usado com Intenção, pela
+       * aba Escala, e custa energia e estamina. Mira, DT e área são de cada
+       * feitiço: uns miram, outros são de toque, outros cobrem o chão.
+       */
+      ehFeitico: new fields.BooleanField({ initial: false }),
+      // O tipo do feitiço (PYRO.tiposDeFeitico); a afinidade do feiticeiro é com um deles.
+      tipoFeitico: str(""),
+      feitico: new fields.SchemaField({
+        usaMira: new fields.BooleanField({ initial: false }),
+        usaDt: new fields.BooleanField({ initial: false }),
+        resistencias: campoDeResistencias()
+      }),
+      area: campoDeArea(),
+      /*
        * Quanto tempo a transformação dura. O valor é texto porque aceita
        * fórmula ("@nvl", "@nvl * 2"): a forma costuma esticar conforme a
        * habilidade sobe, e um número fixo obrigaria a reescrever a cada nível.
@@ -455,7 +470,8 @@ export class HabilidadeData extends BaseItemData {
 
   /** A habilidade usa a janela de pontos, e não o uso simples? */
   get usaEscala() {
-    return this.escala?.ativa === true && this.categoria === "ativavel";
+    // O feitiço ativável sai sempre com Intenção: não há o que ligar.
+    return (this.escala?.ativa === true || this.ehFeitico === true) && this.categoria === "ativavel";
   }
 
   prepareDerivedData() {
@@ -617,19 +633,6 @@ export class PericiaData extends BaseItemData {
   }
 }
 
-/* ---------------------------- Feitiço --------------------------------------- */
-
-/** Magia demoníaca (Humano Feiticeiro). Sem regra no SRD ainda; só custo e fórmula até lá. */
-export class FeiticoData extends BaseItemData {
-  static defineSchema() {
-    return {
-      ...super.defineSchema(),
-      custoAcoes: num(0, { min: 0 }),
-      formula: str("")
-    };
-  }
-}
-
 /* ---------------------------- Runa ------------------------------------------ */
 
 /**
@@ -755,6 +758,8 @@ export class CaminhoData extends BaseItemData {
         nivel: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
         // Energia acumulada para romper o próximo nível (ou erguer um pilar).
         acumulada: new fields.NumberField({ required: true, nullable: false, min: 0, initial: 0 }),
+        // O tipo de feitiço com que ele tem afinidade (PYRO.tiposDeFeitico).
+        afinidade: str(""),
         // Talento inato: quanto cada cultivo rende. Sai da criação do personagem.
         talento: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 10 }),
         // O atributo físico escolhido em cada nível que dá um: { "3": "for" }.

@@ -16,7 +16,9 @@ import {
   htmlEfeitosDeUso, ajustesDeAtributo, ajustesDeCusto, custoAjustado
 } from "./efeitos.mjs";
 import { esc, enriquecer, loc } from "./ui.mjs";
-import { htmlBotaoSobrecarga } from "./teste.mjs";
+import { htmlBotaoSobrecarga, htmlBotaoMira, conferirMira, motivoDaMira } from "./teste.mjs";
+import { htmlLinhaDeDT } from "./resistencia.mjs";
+import { dadosDaAreaNoCard, htmlBotaoArea } from "./area.mjs";
 import { flagsDoSistema } from "./sistema.mjs";
 import { nomeDoRecurso, textosDoPagamento } from "./transformacao.mjs";
 
@@ -227,6 +229,27 @@ export async function usarEscala(actor, item, pontos = {}) {
       ${esc(`${roll.total}${sys.unidadeFormula ?? ""}`)}</p>`);
   }
 
+  /*
+   * Feitiço: mira, DT e área são de cada um. A mira sai do alcance que o
+   * feitiço rendeu (o efeito chamado Alcance); a DT é a Sabedoria de quem
+   * conjura, como na magia; a área é a desenhada na aba dela.
+   */
+  const feitico = sys.ehFeitico ? (sys.feitico ?? {}) : null;
+  if (feitico?.usaMira) {
+    const alcance = Number(variaveis.alcance) || 0;
+    const mira = conferirMira(actor, alcance);
+    if (mira.pede) {
+      partes.push(htmlBotaoMira({
+        atorUuid: actor.uuid, itemUuid: item.uuid, distancia: mira.distancia ?? "",
+        limite: mira.limite, alcance, motivo: motivoDaMira(mira)
+      }));
+    }
+  }
+  const dt = feitico?.usaDt ? actor.system.atributos.sab.total : 0;
+  if (dt) partes.push(htmlLinhaDeDT(dt, feitico.resistencias ?? []));
+  const area = feitico ? dadosDaAreaNoCard(item, dados) : null;
+  if (area) partes.push(htmlBotaoArea(area));
+
   // Ponto além do limite cobra o teste de sobrecarga, rolado no botão.
   if (calc.excesso > 0) {
     const atributo = sys.escala?.atributo || "sab";
@@ -250,7 +273,12 @@ export async function usarEscala(actor, item, pontos = {}) {
     content: `<div class="pyro-chat pyro-item-card">${partes.join("")}</div>`,
     rolls,
     // Sem dano rolado o card não ganha os botões de aplicar: não há o que aplicar.
-    flags: flagsDoSistema({ variaveis, ...(danos.length ? { danos } : {}) }),
+    flags: flagsDoSistema({
+      variaveis, ...(danos.length ? { danos } : {}),
+      // Com o que o alvo resiste, para o botão do card saber o que rolar.
+      ...(dt ? { resistencia: { nd: dt, opcoes: feitico.resistencias ?? [] } } : {}),
+      ...(area ? { area } : {})
+    }),
     ...(rolls.length ? { sound: CONFIG.sounds.dice } : {})
   });
 }

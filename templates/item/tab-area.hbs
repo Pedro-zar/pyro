@@ -50,8 +50,10 @@
     <h4 class="titulo-secao">{{localize "PYRO.Area.Formas"}}
       <button type="button" class="icone" data-action="adicionarFormaArea"
               title="{{localize 'PYRO.Area.Adicionar'}}"><i class="fa-solid fa-plus"></i></button>
+      {{#if area.podeSugerir}}
       <button type="button" class="icone" data-action="sugerirArea"
               title="{{localize 'PYRO.Area.Sugerir'}}"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+      {{/if}}
     </h4>
     {{#each area.formas as |f|}}
     <div class="pyro-area-forma">

@@ -9,6 +9,9 @@ import { nivelDeSucesso } from "../module/sucesso.mjs";
 import { resumoDoCultivo, talentoEfetivo, energiaDaCondensacao } from "../module/cultivo-regras.mjs";
 import { cultivar, romperNivel } from "../module/cultivo.mjs";
 import { bonusPorNivel } from "../module/progressao.mjs";
+import { darItem } from "./fabrica.mjs";
+import { PyroActorSheet } from "../module/sheets/actor-sheet.mjs";
+import { PyroItemSheet } from "../module/sheets/item-sheet.mjs";
 
 const atrib = (v = {}) => Object.fromEntries(
   ["for", "vig", "des", "agi", "int", "sab", "pre"].map(k => [k, { valor: v[k] ?? 10 }]));
@@ -301,4 +304,72 @@ test("benefícios dos pilares: recurso no 1, 4 e 7, atributo no 3, 6, 8 e 9", ()
   // Pilar que não vale não dá nada.
   const cedo = cultivador({ nivel: 8, pilares: [{ rachaduras: 1 }] }).system.cultivo;
   assert.deepEqual([cedo.bonusEstamina, cedo.fundacao], [1, null]);
+});
+
+test("afinidade de feitiço: 100 no tipo, 80 nos vizinhos, 60 nos seguintes, 40 no oposto", () => {
+  assert.deepEqual(PYRO.afinidadesDeFeitico("emissao"),
+    { emissao: 100, fortificacao: 80, transmutacao: 60, conjuracao: 40, especializacao: 0, manipulacao: 80 });
+  assert.deepEqual(PYRO.afinidadesDeFeitico("transmutacao"),
+    { emissao: 60, fortificacao: 80, transmutacao: 100, conjuracao: 80, especializacao: 0, manipulacao: 40 });
+  // Só o especialista tem Especialização, e os outros tipos seguem o círculo.
+  assert.deepEqual(PYRO.afinidadesDeFeitico("especializacao"),
+    { emissao: 60, fortificacao: 40, transmutacao: 60, conjuracao: 80, especializacao: 100, manipulacao: 80 });
+  assert.deepEqual(Object.values(PYRO.afinidadesDeFeitico("")), [0, 0, 0, 0, 0, 0]);
+  assert.equal(cultivador({ nivel: 2, afinidade: "conjuracao" }).system.cultivo.afinidades.manipulacao, 60);
+});
+
+test("a lista de feitiços só abre na condensação 2", () => {
+  const um = cultivador({ nivel: 1 }).system;
+  assert.deepEqual([um.temFeiticos, um.temListaDeFeiticos, um.recursos.energia.max], [true, false, 1]);
+  assert.equal(cultivador({ nivel: 2 }).system.temListaDeFeiticos, true);
+  assert.equal(cultivador({ nivel: 0 }).system.temListaDeFeiticos, false);
+});
+
+test("feitiço é uma habilidade marcada: sempre ativa, com Intenção, energia e estamina", async () => {
+  const ator = cultivador({ nivel: 2 });
+  const hab = darItem(ator, "habilidade", { name: "Chama", system: { categoria: "passiva" } });
+  assert.equal(hab.system.usaEscala, false);
+
+  // Ao virar feitiço: deixa de ser passiva e ganha o custo padrão.
+  const virou = { system: { ehFeitico: true } };
+  await hab._preUpdate(virou, {}, game.user);
+  assert.equal(virou.system.categoria, "ativavel");
+  assert.deepEqual(virou.system.escala.custos, [{ recurso: "energia", base: 1 }, { recurso: "estamina", base: 1 }]);
+  assert.equal(virou.system.escala.rotulo, "Intenção");
+  await hab.update(virou);
+  assert.equal(hab.system.usaEscala, true, "sem precisar ligar a escala");
+
+  // Feitiço não volta a ser passiva nem vira postura; transformação pode.
+  for (const [pedida, fica] of [["passiva", "ativavel"], ["postura", "ativavel"], ["transformacao", "transformacao"]]) {
+    const mudanca = { system: { categoria: pedida } };
+    await hab._preUpdate(mudanca, {}, game.user);
+    assert.equal(mudanca.system.categoria, fica);
+  }
+  // Custo que a mesa já escreveu não é trocado pelo padrão.
+  const proprio = darItem(ator, "habilidade", { name: "Outro", system: { escala: { custos: [{ recurso: "energia", base: 2 }] } } });
+  const m = { system: { ehFeitico: true } };
+  await proprio._preUpdate(m, {}, game.user);
+  assert.equal(m.system.escala, undefined);
+  // Habilidade comum não é tocada.
+  const comum = { system: { categoria: "passiva" } };
+  await darItem(ator, "habilidade", { name: "Comum", system: {} })._preUpdate(comum, {}, game.user);
+  assert.deepEqual(comum, { system: { categoria: "passiva" } });
+});
+
+test("feitiços ficam na lista deles, fora das habilidades; a ficha do feitiço não oferece passiva", async () => {
+  const ator = cultivador({ nivel: 2 }, { itens: [
+    { type: "habilidade", name: "Chama", system: { ehFeitico: true, tipoFeitico: "emissao" } },
+    { type: "habilidade", name: "Fôlego", system: { categoria: "passiva" } }] });
+  const ctx = await new PyroActorSheet({ document: ator })._prepareContext({});
+  assert.deepEqual(ctx.secoes.feiticos.itens.map(i => i.name), ["Chama"]);
+  assert.deepEqual(ctx.secoes.habilidades.itens.map(i => i.name), ["Fôlego"]);
+  assert.match(ctx.secoes.feiticos.itens[0].detalhes[0].texto, /Emissão/);
+  assert.equal(ctx.tiposPoderes, "feitico");
+
+  const feitico = ator.items.find(i => i.name === "Chama");
+  const ficha = await new PyroItemSheet({ document: feitico })._prepareContext({});
+  assert.deepEqual(Object.keys(ficha.categoriaOpts), ["ativavel", "transformacao"]);
+  assert.equal(ficha.podeEscalar, false);
+  const comum = await new PyroItemSheet({ document: ator.items.find(i => i.name === "Fôlego") })._prepareContext({});
+  assert.deepEqual(Object.keys(comum.categoriaOpts), ["passiva", "ativavel", "postura", "transformacao"]);
 });
