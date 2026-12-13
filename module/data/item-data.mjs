@@ -371,7 +371,8 @@ export class HabilidadeData extends BaseItemData {
        * intervalo inteiro.
        */
       manutencao: new fields.SchemaField({
-        intervalo: num(1, { min: 1 }),
+        // Texto porque aceita fórmula ("@nvl"): número guardado antes vira "3".
+        intervalo: str("1"),
         unidade: str("minutos", { choices: Object.keys(PYRO.unidadesDeManutencao) }),
         custos: new fields.ArrayField(new fields.SchemaField({
           recurso: str(""),
@@ -393,6 +394,12 @@ export class HabilidadeData extends BaseItemData {
        */
       nivel: num(0, { min: 0 }),
       nivelMax: num(15, { min: 1 }),
+      // Só o feitiço usa: os usos contados desde a última subida (ver progresso).
+      contadores: new fields.SchemaField({
+        rotineiras: num(0, { min: 0 }),
+        dificeis: num(0, { min: 0 }),
+        muitoDificeis: num(0, { min: 0 })
+      }),
       escalaPorNivel: str(""),
       /*
        * Despertar (regra opcional, SRD §3): comprada mas ainda não recebida.
@@ -457,6 +464,12 @@ export class HabilidadeData extends BaseItemData {
           recurso: str("mana"),
           base: dec(1)
         })),
+        // Transformação com Intenção: o que a forma cobra a cada intervalo,
+        // na mesma curva do custo, pelos pontos com que ela começou.
+        manutencao: new fields.ArrayField(new fields.SchemaField({
+          recurso: str("mana"),
+          base: dec(1)
+        })),
         escalamentos: new fields.ArrayField(new fields.SchemaField({
           nome: str(""),
           base: dec(1),
@@ -472,6 +485,40 @@ export class HabilidadeData extends BaseItemData {
   get usaEscala() {
     // O feitiço ativável sai sempre com Intenção: não há o que ligar.
     return (this.escala?.ativa === true || this.ehFeitico === true) && this.categoria === "ativavel";
+  }
+
+  /**
+   * O feitiço sobe de nível pelo uso, na mesma tabela das magias e técnicas.
+   * A habilidade comum continua com o nível editado à mão, e por isso não
+   * tem trilha (ver tabelaDoItem).
+   */
+  get trilhaDeAvanco() {
+    return this.ehFeitico === true ? "magiaTecnica" : null;
+  }
+
+  /**
+   * O progresso do feitiço no formato dos outros itens que sobem pelo uso.
+   * O nível continua sendo o da habilidade (system.nivel), que é o que o
+   * resto do sistema já lê; aqui ele só ganha os contadores ao lado. Fora do
+   * feitiço não existe, e quem lê "progresso?.nivel ?? nivel" cai no nível.
+   */
+  get progresso() {
+    if (this.ehFeitico !== true) return undefined;
+    return { nivel: this.nivel, nivelMax: this.nivelMax, contadores: this.contadores };
+  }
+
+  /**
+   * Transformação que recebe pontos ao entrar na forma: a janela é a mesma da
+   * escalável, e o que cada escalamento rendeu fica guardado enquanto a forma
+   * durar, para os efeitos e a manutenção lerem (@intencao, @ferramentas).
+   */
+  get transformaComIntencao() {
+    return this.escala?.ativa === true && this.categoria === "transformacao";
+  }
+
+  /** O custo em recursos sai da aba Escala, e não dos campos de custo? */
+  get custoPelaEscala() {
+    return this.usaEscala || this.transformaComIntencao;
   }
 
   prepareDerivedData() {

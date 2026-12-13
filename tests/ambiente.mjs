@@ -228,7 +228,7 @@ globalThis.foundry = {
   applications: {
     api: new Proxy({
       HandlebarsApplicationMixin: Base => class extends (Base ?? Object) {},
-      ApplicationV2: class { constructor(opcoes = {}) { this.options = opcoes; } async _prepareContext() { return {}; } },
+      ApplicationV2: class { constructor(opcoes = {}) { this.options = opcoes; } async _prepareContext() { return {}; } async render() { return this; } async close() {} },
       DialogV2: {
         prompt: async cfg => dialogos.proxima(cfg),
         wait: async cfg => dialogos.proxima(cfg),

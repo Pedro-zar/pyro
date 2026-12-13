@@ -10,7 +10,7 @@
 import { PYRO } from "./config.mjs";
 import { esc, formularioDoAtor, loc } from "./ui.mjs";
 import { SYSTEM_ID, flagsDe, flagsDoSistema } from "./sistema.mjs";
-import { registrarUso, progridePorUso } from "./progressao.mjs";
+import { registrarUso, progridePorUso, tipoPraticado } from "./progressao.mjs";
 import { campoSelect, campoCheckbox, garantirPericia } from "./teste.mjs";
 
 
@@ -69,7 +69,7 @@ export async function novoAprendizado(aluno) {
   const itens = {
     "": loc("PYRO.Aprendizado.SemItem"),
     ...Object.fromEntries(aluno.items.filter(progridePorUso)
-      .map(i => [i.id, `${i.name} (${loc(`TYPES.Item.${i.type}`)})`]))
+      .map(i => [i.id, `${i.name} (${tipoPraticado(i)})`]))
   };
   const res = await formularioDoAtor(aluno, {
     titulo: loc("PYRO.Aprendizado.Novo"),

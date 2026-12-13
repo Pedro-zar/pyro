@@ -12,6 +12,12 @@ import { bonusPorNivel } from "../module/progressao.mjs";
 import { darItem } from "./fabrica.mjs";
 import { PyroActorSheet } from "../module/sheets/actor-sheet.mjs";
 import { PyroItemSheet } from "../module/sheets/item-sheet.mjs";
+import { custoDaManutencao, intervaloDaManutencao, textoDaManutencao } from "../module/transformacao.mjs";
+import { variaveisDeEfeito } from "../module/regras-efeito.mjs";
+import { SYSTEM_ID } from "../module/sistema.mjs";
+import { progridePorUso, registrarUso, descreverRequisito } from "../module/progressao.mjs";
+import { praticaveis } from "../module/descanso.mjs";
+import { usarEscala } from "../module/escala.mjs";
 
 const atrib = (v = {}) => Object.fromEntries(
   ["for", "vig", "des", "agi", "int", "sab", "pre"].map(k => [k, { valor: v[k] ?? 10 }]));
@@ -372,4 +378,169 @@ test("feitiços ficam na lista deles, fora das habilidades; a ficha do feitiço 
   assert.equal(ficha.podeEscalar, false);
   const comum = await new PyroItemSheet({ document: ator.items.find(i => i.name === "Fôlego") })._prepareContext({});
   assert.deepEqual(Object.keys(comum.categoriaOpts), ["passiva", "ativavel", "postura", "transformacao"]);
+});
+
+test("transformação com Intenção: os pontos pagam a entrada e valem enquanto a forma durar", async () => {
+  const ator = cultivador({ nivel: 3, acumulada: 0 }, { itens: [
+    { type: "habilidade", name: "Controle de Espadas", system: {
+      ehFeitico: true, tipoFeitico: "manipulacao", categoria: "transformacao",
+      // O custo escrito aqui é o de antes da Intenção: com ela ligada não vale mais.
+      manutencao: { intervalo: 3, unidade: "turnos", custos: [{ recurso: "energia", valor: "9" }] },
+      escala: { ativa: true, rotulo: "Intenção", manutencao: [{ recurso: "energia", base: 1 }],
+        custos: [{ recurso: "energia", base: 1 }, { recurso: "estamina", base: 1 }],
+        escalamentos: [{ nome: "Ferramentas", base: 1, porPonto: 1, faces: 0, tipoDano: "" }] } },
+      effects: [{ name: "Lâminas no ar", changes: [] }] }] });
+  ator._dadosSystem.recursos.energia.value = 20;
+  ator._dadosSystem.recursos.estamina.value = 20;
+  ator.preparar();
+  const forma = ator.items.find(i => i.name === "Controle de Espadas");
+  assert.equal(forma.system.transformaComIntencao, true);
+  assert.equal(forma.system.usaEscala, false, "a janela de uso simples é só da ativável");
+  assert.equal(forma.system.custoPelaEscala, true);
+  // Fora da forma vale um ponto em cada escalamento.
+  assert.equal(forma.getRollData().ferramentas, 1);
+  assert.deepEqual(custoDaManutencao(forma), { energia: 1 });
+
+  // Sem pontos nada é cobrado: o pedido abre a janela.
+  mensagens.lista.length = 0;
+  await ator.alternarTransformacao(forma);
+  assert.equal(ator.emTransformacao(forma.id), false);
+  assert.equal(ator.system.recursos.energia.value, 20);
+  assert.equal(mensagens.lista.length, 0);
+
+  // Intenção 3: 6 de energia e 6 de estamina (1 + 2 + 3), três ferramentas.
+  const saiu = await ator.alternarTransformacao(forma, { pontos: { 0: 3 } });
+  assert.ok(saiu);
+  assert.equal(ator.emTransformacao(forma.id), true);
+  assert.equal(ator.system.recursos.energia.value, 14);
+  assert.equal(ator.system.recursos.estamina.value, 14);
+  const marcador = ator.effects.find(e => e.flags?.[SYSTEM_ID]?.transformacao === forma.id);
+  assert.deepEqual(marcador.flags[SYSTEM_ID].escala, {
+    pontos: { 0: 3 }, variaveis: { intencao: 3, esforco: 3, ferramentas: 3 } });
+  const card = mensagens.lista.at(-1);
+  assert.match(card.content, /Ferramentas/);
+  assert.match(card.content, /Intenção 3/);
+  assert.deepEqual(card.flags[SYSTEM_ID].variaveis, { intencao: 3, esforco: 3, ferramentas: 3 });
+
+  // Enquanto a forma dura, a manutenção e os efeitos leem o que ela rendeu.
+  assert.equal(forma.getRollData().ferramentas, 3);
+  // Intenção 3 na curva de base 1: 1 + 2 + 3.
+  assert.deepEqual(custoDaManutencao(forma), { energia: 6 });
+  assert.equal(variaveisDeEfeito(ator, forma, { naFicha: true }).ferramentas, 3);
+  await ator.manterTransformacoes(3);
+  assert.equal(ator.system.recursos.energia.value, 8);
+
+  // Um segundo pedido vindo da janela não derruba a forma nem cobra de novo.
+  assert.equal(await ator.alternarTransformacao(forma, { pontos: { 0: 1 } }), false);
+  assert.equal(ator.emTransformacao(forma.id), true);
+  assert.equal(ator.system.recursos.energia.value, 8);
+
+  // O clique comum sai da forma, e os valores voltam ao mínimo.
+  await ator.alternarTransformacao(forma);
+  assert.equal(ator.emTransformacao(forma.id), false);
+  assert.equal(forma.getRollData().ferramentas, 1);
+
+  // Sem recurso para os pontos pedidos a forma não começa.
+  ator._dadosSystem.recursos.energia.value = 2;
+  ator.preparar();
+  assert.equal(await ator.alternarTransformacao(forma, { pontos: { 0: 3 } }), false);
+  assert.equal(ator.emTransformacao(forma.id), false);
+  assert.equal(ator.system.recursos.energia.value, 2);
+});
+
+test("a caixa de Intenção aparece na transformação e some no feitiço ativável", async () => {
+  const ator = cultivador({ nivel: 2 }, { itens: [
+    { type: "habilidade", name: "Forma", system: { categoria: "transformacao" } },
+    { type: "habilidade", name: "Forma Feitiço", system: { categoria: "transformacao", ehFeitico: true, escala: { ativa: true } } },
+    { type: "habilidade", name: "Postura", system: { categoria: "postura", escala: { ativa: true } } }] });
+  const ficha = nome => new PyroItemSheet({ document: ator.items.find(i => i.name === nome) })._prepareContext({});
+  const comum = await ficha("Forma");
+  assert.ok(comum.camposDaManutencao.length > 0, "sem Intenção o custo da manutenção fica onde estava");
+  assert.equal(comum.podeEscalar, true);
+  assert.equal(comum.escalaAtiva, false, "caixa desligada: o custo segue nos campos de sempre");
+  const feitico = await ficha("Forma Feitiço");
+  assert.equal(feitico.podeEscalar, true);
+  assert.equal(feitico.escalaAtiva, true);
+  assert.deepEqual(feitico.camposDaManutencao, [], "com Intenção ele vai para a aba Escala");
+  assert.equal(feitico.escala.ehForma, true);
+  const postura = await ficha("Postura");
+  assert.equal(postura.podeEscalar, false);
+  assert.equal(postura.escalaAtiva, false);
+});
+
+test("feitiço sobe de nível pelo uso, na tabela das magias; a habilidade comum não", async () => {
+  const ator = cultivador({ nivel: 3 }, { itens: [
+    { type: "habilidade", name: "Chama", system: { ehFeitico: true, tipoFeitico: "emissao", nivel: 1,
+      escala: { limite: "2", custos: [{ recurso: "energia", base: 1 }],
+        escalamentos: [{ nome: "Dano", base: 1, porPonto: 1, faces: 6, tipoDano: "fogo" }] } } },
+    { type: "habilidade", name: "Forma", system: { ehFeitico: true, categoria: "transformacao", nivel: 1 } },
+    { type: "habilidade", name: "Golpe", system: { categoria: "ativavel", nivel: 1, escala: { ativa: true,
+      escalamentos: [{ nome: "Dano", base: 1, porPonto: 1, faces: 6, tipoDano: "" }] } } }] });
+  ator._dadosSystem.recursos.energia.value = 30;
+  ator.preparar();
+  const chama = ator.items.find(i => i.name === "Chama");
+  const golpe = ator.items.find(i => i.name === "Golpe");
+  assert.equal(progridePorUso(chama), true);
+  assert.equal(progridePorUso(golpe), false);
+  assert.equal(golpe.system.progresso, undefined);
+  assert.deepEqual(praticaveis(ator).map(p => p.nome), ["Cultivo (Perícia)", "Chama (Feitiço)", "Forma (Feitiço)"]);
+  assert.match(descreverRequisito(chama).texto, /2 rotineiras/);
+
+  // O uso comum sai rotineiro, com o botão de contar; a habilidade comum não ganha nada.
+  mensagens.lista.length = 0;
+  await usarEscala(ator, chama, {});
+  let card = mensagens.lista.at(-1);
+  assert.match(card.content, /pyro-contar-uso/);
+  assert.match(card.content, /data-classe="rotineira"/);
+  assert.equal(card.flags[SYSTEM_ID].classeRolagem, "rotineira");
+  assert.equal(card.flags[SYSTEM_ID].usoDe, chama.uuid);
+  await usarEscala(ator, golpe, {});
+  assert.doesNotMatch(mensagens.lista.at(-1).content, /pyro-classe-rolagem/);
+
+  // Além do limite quem mede é o teste de sobrecarga: o card do feitiço não conta.
+  await usarEscala(ator, chama, { 0: 3 });
+  card = mensagens.lista.at(-1);
+  assert.match(card.content, /sobrecarga/i);
+  assert.doesNotMatch(card.content, /pyro-contar-uso/);
+  assert.equal(card.flags[SYSTEM_ID].classeRolagem, null);
+
+  // Entrar na forma de um feitiço também é um uso.
+  await ator.alternarTransformacao(ator.items.find(i => i.name === "Forma"));
+  assert.match(mensagens.lista.at(-1).content, /data-classe="rotineira"/);
+
+  // Nível 2 pede 2 rotineiras e 1 difícil ou muito difícil; a rotineira nunca fecha a conta.
+  await registrarUso(chama, "rotineira");
+  await registrarUso(chama, "rotineira");
+  assert.deepEqual([chama.system.nivel, chama.system.contadores.rotineiras], [1, 2]);
+  const subiu = await registrarUso(chama, "dificil");
+  assert.equal(subiu.subiu, true);
+  assert.equal(chama.system.nivel, 2);
+  assert.deepEqual({ ...chama.system.contadores }, { rotineiras: 0, dificeis: 0, muitoDificeis: 0 });
+  assert.equal(chama.getRollData().nvl, 2);
+  // A habilidade comum não conta uso.
+  assert.equal(await registrarUso(golpe, "dificil"), null);
+  assert.equal(golpe.system.nivel, 1);
+});
+
+test("o intervalo da manutenção aceita fórmula e nunca vale menos que 1", async () => {
+  const ator = cultivador({ nivel: 3 }, { itens: [
+    { type: "habilidade", name: "Forma", system: { categoria: "transformacao", nivel: 0,
+      manutencao: { intervalo: "@nvl", unidade: "turnos", custos: [{ recurso: "estamina", valor: "1" }] } } }] });
+  ator._dadosSystem.recursos.estamina.value = 20;
+  ator.preparar();
+  const forma = ator.items.find(i => i.name === "Forma");
+  const noNivel = nivel => { forma._dadosSystem.nivel = nivel; ator.preparar(); return intervaloDaManutencao(forma); };
+  assert.deepEqual([noNivel(0), noNivel(1), noNivel(2), noNivel(5)], [1, 1, 2, 5]);
+  // Número de antes continua valendo; vazio, zero e fórmula quebrada cobram toda vez.
+  const com = escrito => { forma._dadosSystem.manutencao.intervalo = escrito; ator.preparar(); return intervaloDaManutencao(forma); };
+  assert.deepEqual([com(3), com("3"), com(""), com("0"), com("@nvl - 9"), com("abc")], [3, 3, 1, 1, 1, 1]);
+  assert.equal(com("@nvl * 2"), 10);
+
+  // Nível 2, a cada @nvl turnos: quatro turnos cobram duas vezes.
+  com("@nvl"); noNivel(2);
+  await ator.alternarTransformacao(forma);
+  const antes = ator.system.recursos.estamina.value;
+  await ator.manterTransformacoes(4);
+  assert.equal(ator.system.recursos.estamina.value, antes - 2);
+  assert.match(textoDaManutencao(forma), /2 turnos/);
 });

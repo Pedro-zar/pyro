@@ -8,7 +8,7 @@
  * frases do que foi pago.
  */
 import { PYRO } from "./config.mjs";
-import { calcularFormula } from "./dados.mjs";
+import { calcularFormula, custoDaLinha } from "./dados.mjs";
 import { loc } from "./ui.mjs";
 import { flagsDe } from "./sistema.mjs";
 import { UNIDADE_PADRAO, contaEmTurnos, daUnidade, turnosDe } from "./duracao.mjs";
@@ -29,12 +29,20 @@ export function aparenciaDasFormas(formas) {
   return { retrato: ultima("retrato"), token: ultima("token") };
 }
 
+/**
+ * O "a cada" da manutenção, na unidade escolhida. Aceita fórmula ("@nvl":
+ * todo turno no nível 1, a cada 2 no nível 2), e nunca vale menos que 1:
+ * conta que dá zero, campo vazio ou fórmula que não fecha cobram toda vez.
+ */
+export function vezesDoIntervalo(item) {
+  const escrito = String(item?.system?.manutencao?.intervalo ?? "").trim();
+  return Math.max(1, Math.floor(calcularFormula(escrito, item?.getRollData?.() ?? {})));
+}
+
 /** De quantos em quantos turnos a forma cobra a manutenção. Zero é nunca. */
 export function intervaloDaManutencao(item) {
-  const manutencao = item?.system?.manutencao;
-  const unidade = PYRO.unidadesDeManutencao[manutencao?.unidade];
-  const n = Math.floor(Number(manutencao?.intervalo) || 0);
-  return unidade && n > 0 ? n * unidade.turnos : 0;
+  const unidade = PYRO.unidadesDeManutencao[item?.system?.manutencao?.unidade];
+  return unidade ? vezesDoIntervalo(item) * unidade.turnos : 0;
 }
 
 /**
@@ -45,6 +53,7 @@ export function intervaloDaManutencao(item) {
  * custo (ver pagarCustos).
  */
 export function custoDaManutencao(item) {
+  if (item?.system?.transformaComIntencao) return manutencaoDaEscala(item);
   const dados = item?.getRollData?.() ?? {};
   const cobra = {};
   for (const { recurso, valor: formula } of item?.system?.manutencao?.custos ?? []) {
@@ -99,11 +108,32 @@ export const nomeDoRecurso = chave =>
   loc(PYRO.recursosCustom?.[chave]?.label ?? `PYRO.Recursos.${chave}`);
 
 /**
+ * A manutenção da transformação com Intenção: cada linha da aba Escala cobra
+ * pela mesma curva do custo de entrada (base 1: 1, 3, 6, 10), com os pontos
+ * que cada escalamento recebeu quando a forma começou. Fora da forma vale um
+ * ponto em cada, que é o que a ficha anuncia.
+ */
+function manutencaoDaEscala(item) {
+  const escala = item.system.escala ?? {};
+  const pontos = flagsDe(marcadorDeForma(item.actor, item.id))?.escala?.pontos ?? {};
+  const cobra = {};
+  (escala.escalamentos ?? []).forEach((_, indice) => {
+    const n = Math.max(1, Math.round(Number(pontos[indice]) || 1));
+    for (const linha of escala.manutencao ?? []) {
+      if (!PYRO.recursosDeGasto().includes(linha.recurso)) continue;
+      const valor = custoDaLinha(linha, n);
+      if (valor > 0) cobra[linha.recurso] = (cobra[linha.recurso] ?? 0) + valor;
+    }
+  });
+  return cobra;
+}
+
+/**
  * "1 de estamina a cada 1 minuto". Vazio quando a forma não cobra nada com o
  * tempo, para o card e a ficha não anunciarem uma manutenção que não existe.
  */
 export function textoDaManutencao(item) {
-  const intervalo = Math.floor(Number(item?.system?.manutencao?.intervalo) || 0);
+  const intervalo = vezesDoIntervalo(item);
   const unidade = PYRO.unidadesDeManutencao[item?.system?.manutencao?.unidade];
   const cobra = custoDaManutencao(item);
   if (!intervaloDaManutencao(item) || !Object.keys(cobra).length) return "";
@@ -136,10 +166,13 @@ export function marcadorDeForma(actor, itemId) {
  * Quanto a forma dura, com a fórmula já resolvida no nível atual da
  * habilidade. Null quando a forma não tem prazo — ela fica até o jogador sair.
  */
-export function duracaoDaForma(item) {
+export function duracaoDaForma(item, variaveis = null) {
   const escrito = String(item?.system?.duracao?.valor ?? "").trim();
   if (!escrito) return null;
-  const bruto = Math.floor(calcularFormula(escrito, item.getRollData()));
+  // As variáveis da Intenção chegam por fora: o marcador que as guarda ainda
+  // não existe quando o prazo dele é calculado.
+  const dados = variaveis ? { ...item.getRollData(), ...variaveis } : item.getRollData();
+  const bruto = Math.floor(calcularFormula(escrito, dados));
   if (!(bruto > 0)) return null;
   const unidade = item.system.duracao.unidade || UNIDADE_PADRAO;
   /*

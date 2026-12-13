@@ -10,7 +10,7 @@
  */
 import { PYRO } from "./config.mjs";
 import { esc, loc } from "./ui.mjs";
-import { juntarDados, rolarFormula } from "./dados.mjs";
+import { juntarDados, rolarFormula, chaveVariavel } from "./dados.mjs";
 import {
   htmlEfeitosDeUso, htmlEfeitosDeRegra, bonusDeDano, multiplicadoresDeDano,
   aplicarMultDeDano, ajustesDeAtributo, ajustesDeCusto, custoAjustado,
@@ -211,22 +211,8 @@ export function scalingsPadrao(tipoRuna, chave) {
 /*  Variáveis publicadas para os efeitos                                       */
 /* -------------------------------------------------------------------------- */
 
-/**
- * Chave de variável a partir do nome de um escalonamento:
- * "Alcance (m)" -> alcance, "PV do muro" -> pvDoMuro.
- * O trecho entre parênteses é unidade, não faz parte do nome.
- */
-export function chaveVariavel(nome) {
-  const limpo = String(nome ?? "")
-    .replace(/\(.*?\)/g, " ")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-zA-Z0-9]+/g, " ")
-    .trim();
-  if (!limpo) return "";
-  const [primeira, ...resto] = limpo.split(" ");
-  return primeira.toLowerCase()
-    + resto.map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join("");
-}
+// chaveVariavel mora em dados.mjs: quem lê efeitos também precisa dela.
+export { chaveVariavel };
 
 /** Variáveis que toda conjuração publica, independente das runas usadas. */
 export const VARIAVEIS_CONJURACAO = [

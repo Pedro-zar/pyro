@@ -216,6 +216,22 @@
       <label class="campo cresce"><span class="rotulo">{{localize "PYRO.Item.EscalaPorNivel"}}</span>
         <input type="text" name="system.escalaPorNivel" value="{{system.escalaPorNivel}}"
                placeholder="{{localize 'PYRO.Item.EscalaPorNivelPlaceholder'}}" /></label>
+      {{!-- Feitiço: sobe pelo uso, como a magia. Os contadores ficam editáveis
+            para o mestre corrigir; o avanço normal vem do botão do card. --}}
+      {{#if system.ehFeitico}}
+      <label class="campo"><span class="rotulo">{{localize "PYRO.Rolagem.rotineiras"}}</span>
+        <input type="number" name="system.contadores.rotineiras" value="{{system.contadores.rotineiras}}" min="0" /></label>
+      <label class="campo"><span class="rotulo">{{localize "PYRO.Rolagem.dificeis"}}</span>
+        <input type="number" name="system.contadores.dificeis" value="{{system.contadores.dificeis}}" min="0" /></label>
+      <label class="campo"><span class="rotulo">{{localize "PYRO.Rolagem.muitoDificeis"}}</span>
+        <input type="number" name="system.contadores.muitoDificeis" value="{{system.contadores.muitoDificeis}}" min="0" /></label>
+      {{#if requisito}}
+      <div class="campo requisito-nivel">
+        <span class="rotulo">{{#unless requisito.noMaximo}}{{localize "PYRO.Uso.ParaONivel" nivel=requisito.nivel}}{{/unless}}</span>
+        <span class="valor-texto">{{requisito.texto}}</span>
+      </div>
+      {{/if}}
+      {{/if}}
     </div>
     <p class="pyro-nota">{{localize "PYRO.Item.NivelHabilidadeDica"}}</p>
   </div>
@@ -250,7 +266,7 @@
     <h4 class="titulo-secao">{{localize "PYRO.Transformacao.Manutencao.Titulo"}}</h4>
     <div class="grade-campos">
       <label class="campo"><span class="rotulo">{{localize "PYRO.Transformacao.Manutencao.ACada"}}</span>
-        <input type="number" name="system.manutencao.intervalo" value="{{system.manutencao.intervalo}}" min="1" /></label>
+        <input type="text" name="system.manutencao.intervalo" value="{{system.manutencao.intervalo}}" placeholder="1" /></label>
       <label class="campo"><span class="rotulo">{{localize "PYRO.Efeitos.Unidade"}}</span>
         <select name="system.manutencao.unidade">{{selectOptions unidadesManutencao selected=system.manutencao.unidade localize=true}}</select></label>
       {{#each camposDaManutencao as |c|}}

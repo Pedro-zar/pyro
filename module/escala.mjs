@@ -11,7 +11,7 @@
  * e para habilidades de caminho que crescem com o quanto se põe nelas.
  */
 import { PYRO } from "./config.mjs";
-import { calcularFormula, rolarFormula } from "./dados.mjs";
+import { calcularFormula, rolarFormula, chaveVariavel, custoDaLinha } from "./dados.mjs";
 import {
   htmlEfeitosDeUso, ajustesDeAtributo, ajustesDeCusto, custoAjustado
 } from "./efeitos.mjs";
@@ -20,6 +20,7 @@ import { htmlBotaoSobrecarga, htmlBotaoMira, conferirMira, motivoDaMira } from "
 import { htmlLinhaDeDT } from "./resistencia.mjs";
 import { dadosDaAreaNoCard, htmlBotaoArea } from "./area.mjs";
 import { flagsDoSistema } from "./sistema.mjs";
+import { htmlClasseDaRolagem, flagsDaClasse } from "./progressao.mjs";
 import { nomeDoRecurso, textosDoPagamento } from "./transformacao.mjs";
 
 
@@ -32,16 +33,8 @@ const SEM_TIPO = "";
 /** Número que vem de um campo da ficha: fração vira número, lixo vira zero. */
 const numero = valor => Number(valor) || 0;
 
-/**
- * Custo de uma linha de recurso num escalamento com N pontos: cada ponto
- * custa a base vezes o número dele, somado aos anteriores. É a curva da
- * mana (base 1: 1, 3, 6, 10, 15) e do Esforço (base 2: 2, 6, 12, 20, 30).
- */
-export function custoDaLinha(linha, pontos) {
-  const n = Math.round(numero(pontos));
-  if (n < 1) return 0;
-  return Math.max(0, Math.round(numero(linha?.base) * (n * (n + 1)) / 2));
-}
+// custoDaLinha mora em dados.mjs: a manutenção da forma usa a mesma curva.
+export { custoDaLinha };
 
 /**
  * O tipo de dano do escalamento. Só o escalamento chamado Dano tem um: nos
@@ -162,6 +155,69 @@ export function textosDoCustoDaEscala(sys) {
 }
 
 /**
+ * A classe com que um uso de feitiço conta, igual à da magia: rotineira,
+ * a não ser que ele tenha passado do limite. Aí é null, porque quem mede a
+ * dificuldade é o teste de sobrecarga, e o botão de contar sai no card dele.
+ */
+export const classeDoFeitico = (item, calc = null) =>
+  (item?.system?.ehFeitico !== true || (calc?.excesso ?? 0) > 0 ? null : "rotineira");
+
+/** As linhas do card: cada escalamento com os pontos que recebeu e o que rendeu. */
+export function htmlLinhasDaEscala(calc, rotulo) {
+  return `<ul class="pyro-tracos">${calc.linhas.map(l => `<li${l.alem ? ` class="alem-limite"` : ""}>
+    <strong>${esc(l.nome)}</strong>
+    <span class="pyro-traco-meta">${esc(rotulo)} ${l.pontos}</span>
+    <span class="pyro-traco-valor">${esc(l.texto)}</span>
+  </li>`).join("")}</ul>`;
+}
+
+/** O botão do teste de sobrecarga que os pontos além do limite cobram. */
+export function htmlSobrecargaDaEscala(actor, item, calc) {
+  const atributo = item.system.escala?.atributo || "sab";
+  return htmlBotaoSobrecarga({
+    atorUuid: actor.uuid,
+    itemUuid: item.uuid,
+    atributo,
+    nd: calc.nd,
+    exaustao: calc.excesso,
+    bonusAtributo: ajustesDeAtributo(actor, item)[atributo] ?? 0,
+    motivo: loc("PYRO.Escala.LimitePendente", { excesso: calc.excesso, nd: calc.nd })
+  });
+}
+
+/**
+ * Cobra a entrada numa transformação com Intenção: as ações e o custo que os
+ * pontos escolhidos somam. Nada é rolado aqui; o que cada escalamento rendeu
+ * volta para o ator guardar no marcador da forma.
+ *
+ * @returns {Promise<{calc: object, variaveis: object, texto: string}|null>}
+ *   null quando faltou ação ou recurso e nada foi cobrado.
+ */
+export async function cobrarEscalaDaForma(actor, item, pontos = {}) {
+  if (!actor || !actor.podeAgir()) return null;
+  const sys = item.system;
+  const calc = calcularEscala(item, pontos);
+  if (!calc.linhas.length) {
+    ui.notifications.warn(loc("PYRO.Escala.SemEscalamentos"));
+    return null;
+  }
+  const tipo = sys.tipoCusto === "reacao" ? "reacao" : "acao";
+  const acoes = custoAjustado(sys.custoAcoes, ajustesDeCusto(actor, item).acoes);
+  if (!actor.podeGastarAcoes(acoes, { tipo })) return null;
+  const pago = await actor.pagarCustos(calc.custos);
+  if (!pago) return null;
+  const gasto = await actor.gastarAcoes(acoes, { tipo });
+  // Os dados do item sem as variáveis da forma: com elas dentro, todo
+  // escalamento pareceria um nome já usado e ficaria de fora.
+  const reservadas = new Set(Object.keys(item.getRollData({ semForma: true })));
+  return {
+    calc,
+    variaveis: variaveisDaEscala(calc, chaveVariavel, reservadas),
+    texto: [gasto.texto || null, ...textosDoPagamento(pago)].filter(Boolean).join(" · ")
+  };
+}
+
+/**
  * Usa a habilidade: confere e cobra ações e recursos, rola os escalamentos
  * que têm dados e publica o card.
  *
@@ -186,7 +242,6 @@ export async function usarEscala(actor, item, pontos = {}) {
   if (!pago) return false;
   const gasto = await actor.gastarAcoes(acoes, { tipo });
 
-  const { chaveVariavel } = await import("./magia.mjs");
   const rotulo = rotuloDosPontos(item);
   const dadosDoItem = item.getRollData();
   const variaveis = variaveisDaEscala(calc, chaveVariavel, new Set(Object.keys(dadosDoItem)));
@@ -197,11 +252,7 @@ export async function usarEscala(actor, item, pontos = {}) {
     <div><h3>${esc(item.name)}</h3><span class="pyro-item-meta">${meta}</span></div>
   </header>`];
 
-  partes.push(`<ul class="pyro-tracos">${calc.linhas.map(l => `<li${l.alem ? ` class="alem-limite"` : ""}>
-    <strong>${esc(l.nome)}</strong>
-    <span class="pyro-traco-meta">${esc(rotulo)} ${l.pontos}</span>
-    <span class="pyro-traco-valor">${esc(l.texto)}</span>
-  </li>`).join("")}</ul>`);
+  partes.push(htmlLinhasDaEscala(calc, rotulo));
 
   /* --- Dados: cada escalamento com faces rola o que rendeu ---------------- */
   const rolls = [];
@@ -251,22 +302,14 @@ export async function usarEscala(actor, item, pontos = {}) {
   if (area) partes.push(htmlBotaoArea(area));
 
   // Ponto além do limite cobra o teste de sobrecarga, rolado no botão.
-  if (calc.excesso > 0) {
-    const atributo = sys.escala?.atributo || "sab";
-    partes.push(htmlBotaoSobrecarga({
-      atorUuid: actor.uuid,
-      itemUuid: item.uuid,
-      atributo,
-      nd: calc.nd,
-      exaustao: calc.excesso,
-      bonusAtributo: ajustesDeAtributo(actor, item)[atributo] ?? 0,
-      motivo: loc("PYRO.Escala.LimitePendente", { excesso: calc.excesso, nd: calc.nd })
-    }));
-  }
+  if (calc.excesso > 0) partes.push(htmlSobrecargaDaEscala(actor, item, calc));
 
   const descricao = await enriquecer(sys.descricao, item);
   if (descricao) partes.push(descricao);
   partes.push(htmlEfeitosDeUso(item));
+  // O feitiço sobe de nível pelo uso, como a magia (ver classeDoFeitico).
+  const classe = classeDoFeitico(item, calc);
+  if (sys.ehFeitico) partes.push(htmlClasseDaRolagem(classe, item));
 
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
@@ -277,7 +320,8 @@ export async function usarEscala(actor, item, pontos = {}) {
       variaveis, ...(danos.length ? { danos } : {}),
       // Com o que o alvo resiste, para o botão do card saber o que rolar.
       ...(dt ? { resistencia: { nd: dt, opcoes: feitico.resistencias ?? [] } } : {}),
-      ...(area ? { area } : {})
+      ...(area ? { area } : {}),
+      ...(sys.ehFeitico ? flagsDaClasse(classe, item) : {})
     }),
     ...(rolls.length ? { sound: CONFIG.sounds.dice } : {})
   });

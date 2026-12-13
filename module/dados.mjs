@@ -254,3 +254,31 @@ export function juntarDados(partes) {
     return p.startsWith("-") ? `${texto} - ${p.slice(1)}` : `${texto} + ${p}`;
   }, "");
 }
+
+/**
+ * Chave de variável a partir do nome de um escalonamento:
+ * "Alcance (m)" -> alcance, "PV do muro" -> pvDoMuro.
+ * O trecho entre parênteses é unidade, não faz parte do nome.
+ */
+export function chaveVariavel(nome) {
+  const limpo = String(nome ?? "")
+    .replace(/\(.*?\)/g, " ")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9]+/g, " ")
+    .trim();
+  if (!limpo) return "";
+  const [primeira, ...resto] = limpo.split(" ");
+  return primeira.toLowerCase()
+    + resto.map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join("");
+}
+
+/**
+ * Custo de uma linha de recurso num escalamento com N pontos: cada ponto
+ * custa a base vezes o número dele, somado aos anteriores. É a curva da
+ * mana (base 1: 1, 3, 6, 10, 15) e do Esforço (base 2: 2, 6, 12, 20, 30).
+ */
+export function custoDaLinha(linha, pontos) {
+  const n = Math.round((Number(pontos) || 0));
+  if (n < 1) return 0;
+  return Math.max(0, Math.round((Number(linha?.base) || 0) * (n * (n + 1)) / 2));
+}

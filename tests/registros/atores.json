@@ -1200,7 +1200,7 @@
             "token": ""
           },
           "manutencao": {
-            "intervalo": 1,
+            "intervalo": "1",
             "unidade": "minutos",
             "custos": []
           },
@@ -1209,6 +1209,11 @@
           "ranque": 1,
           "nivel": 0,
           "nivelMax": 15,
+          "contadores": {
+            "rotineiras": 0,
+            "dificeis": 0,
+            "muitoDificeis": 0
+          },
           "escalaPorNivel": "",
           "adormecida": false,
           "custoEstamina": 0,
@@ -1231,6 +1236,7 @@
             "limite": "@det * 2",
             "atributo": "sab",
             "custos": [],
+            "manutencao": [],
             "escalamentos": []
           },
           "_source": {
@@ -1264,7 +1270,7 @@
               "token": ""
             },
             "manutencao": {
-              "intervalo": 1,
+              "intervalo": "1",
               "unidade": "minutos",
               "custos": []
             },
@@ -1273,6 +1279,11 @@
             "ranque": 1,
             "nivel": 0,
             "nivelMax": 15,
+            "contadores": {
+              "rotineiras": 0,
+              "dificeis": 0,
+              "muitoDificeis": 0
+            },
             "escalaPorNivel": "",
             "adormecida": false,
             "custoEstamina": 0,
@@ -1295,6 +1306,7 @@
               "limite": "@det * 2",
               "atributo": "sab",
               "custos": [],
+              "manutencao": [],
               "escalamentos": []
             }
           },
@@ -1967,7 +1979,7 @@
             "token": ""
           },
           "manutencao": {
-            "intervalo": 1,
+            "intervalo": "1",
             "unidade": "minutos",
             "custos": []
           },
@@ -1976,6 +1988,11 @@
           "ranque": 1,
           "nivel": 0,
           "nivelMax": 15,
+          "contadores": {
+            "rotineiras": 0,
+            "dificeis": 0,
+            "muitoDificeis": 0
+          },
           "escalaPorNivel": "",
           "adormecida": false,
           "custoEstamina": 0,
@@ -2007,6 +2024,7 @@
                 "base": 1
               }
             ],
+            "manutencao": [],
             "escalamentos": [
               {
                 "nome": "Dano",
@@ -2048,7 +2066,7 @@
               "token": ""
             },
             "manutencao": {
-              "intervalo": 1,
+              "intervalo": "1",
               "unidade": "minutos",
               "custos": []
             },
@@ -2057,6 +2075,11 @@
             "ranque": 1,
             "nivel": 0,
             "nivelMax": 15,
+            "contadores": {
+              "rotineiras": 0,
+              "dificeis": 0,
+              "muitoDificeis": 0
+            },
             "escalaPorNivel": "",
             "adormecida": false,
             "custoEstamina": 0,
@@ -2088,6 +2111,7 @@
                   "base": 1
                 }
               ],
+              "manutencao": [],
               "escalamentos": [
                 {
                   "nome": "Dano",
@@ -4099,7 +4123,7 @@
             "token": ""
           },
           "manutencao": {
-            "intervalo": 1,
+            "intervalo": "1",
             "unidade": "minutos",
             "custos": []
           },
@@ -4108,6 +4132,11 @@
           "ranque": 1,
           "nivel": 0,
           "nivelMax": 15,
+          "contadores": {
+            "rotineiras": 0,
+            "dificeis": 0,
+            "muitoDificeis": 0
+          },
           "escalaPorNivel": "",
           "adormecida": false,
           "custoEstamina": 3,
@@ -4130,6 +4159,7 @@
             "limite": "@det * 2",
             "atributo": "sab",
             "custos": [],
+            "manutencao": [],
             "escalamentos": []
           },
           "_source": {
@@ -4163,7 +4193,7 @@
               "token": ""
             },
             "manutencao": {
-              "intervalo": 1,
+              "intervalo": "1",
               "unidade": "minutos",
               "custos": []
             },
@@ -4172,6 +4202,11 @@
             "ranque": 1,
             "nivel": 0,
             "nivelMax": 15,
+            "contadores": {
+              "rotineiras": 0,
+              "dificeis": 0,
+              "muitoDificeis": 0
+            },
             "escalaPorNivel": "",
             "adormecida": false,
             "custoEstamina": 3,
@@ -4194,6 +4229,7 @@
               "limite": "@det * 2",
               "atributo": "sab",
               "custos": [],
+              "manutencao": [],
               "escalamentos": []
             }
           },

@@ -165,7 +165,10 @@ export class EscalaApp extends HandlebarsApplicationMixin(ApplicationV2) {
     try {
       // Só fecha se a habilidade saiu: faltando ação ou recurso, os pontos
       // escolhidos ficam na janela.
-      const saiu = await usarEscala(this.actor, this.item, this.pontos);
+      // Na transformação os pontos pagam a entrada na forma, e quem conduz é o ator.
+      const saiu = this.item.system.ehTransformacao
+        ? await this.actor.alternarTransformacao(this.item, { pontos: { ...this.pontos } })
+        : await usarEscala(this.actor, this.item, this.pontos);
       if (saiu) await this.close();
     } finally {
       this._usando = false;

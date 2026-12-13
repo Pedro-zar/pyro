@@ -13,6 +13,7 @@ import {
 } from "../efeitos.mjs";
 import { esc, enriquecer } from "../ui.mjs";
 import { flagsDoSistema } from "../sistema.mjs";
+import { variaveisDaForma } from "../regras-efeito.mjs";
 
 /** Nome automático de um caminho: "Caminho do <raça ou profissão>". */
 export function nomeDoCaminho(sys) {
@@ -362,8 +363,15 @@ export class PyroItem extends Item {
    * aumentos de atributo dos efeitos presos a este item — eles ficam de fora
    * da ficha justamente para valerem só aqui.
    */
-  getRollData() {
+  getRollData({ semForma = false } = {}) {
     const dados = this.actor?.getRollData() ?? {};
+    // Transformação com Intenção: o que os pontos renderam ao entrar na forma
+    // (@intencao e os escalamentos), para a manutenção e a fórmula lerem.
+    if (!semForma) {
+      for (const [chave, valor] of Object.entries(variaveisDaForma(this.actor, this))) {
+        if (dados[chave] === undefined) dados[chave] = valor;
+      }
+    }
     /*
      * [NVL]: o nível deste item. Técnica, perícia e magia guardam o nível em
      * progresso (ele sobe pelo uso); a habilidade tem o dela em system.nivel,
@@ -541,9 +549,9 @@ export class PyroItem extends Item {
    * @param {string} meta linha de contexto no cabeçalho do card.
    * @param {string[]} [sussurro] ids de quem recebe; vazio publica na mesa.
    */
-  async cardDeHabilidade(meta, sussurro = []) {
+  async cardDeHabilidade(meta, sussurro = [], { antes = [], depois = [], flags = null } = {}) {
     const sys = this.system;
-    const partes = [this.#topoHTML(meta)];
+    const partes = [this.#topoHTML(meta), ...antes];
     const rolls = [];
 
     if (sys.formula) {
@@ -559,13 +567,15 @@ export class PyroItem extends Item {
 
     const descricao = await enriquecer(sys.descricao, this);
     partes.push(descricao || `<p class="pyro-nota">${game.i18n.localize("PYRO.SemDescricao")}</p>`);
-    partes.push(htmlEfeitosDeUso(this));
+    partes.push(...depois, htmlEfeitosDeUso(this));
 
     return ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
       whisper: sussurro,
       content: `<div class="pyro-chat pyro-item-card">${partes.join("")}</div>`,
       rolls,
+      // As variáveis da Intenção, para os efeitos de uso, e a classe do uso.
+      ...(flags ? { flags: flagsDoSistema(flags) } : {}),
       sound: rolls.length ? CONFIG.sounds.dice : undefined
     });
   }

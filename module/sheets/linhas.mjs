@@ -180,7 +180,7 @@ export function linhaHabilidade(actor, item, agrupada = false) {
     ?? loc(sys.caminho === "geral" ? "PYRO.CaminhoGeral" : "PYRO.CaminhoRemovido");
   // Só a ativável cobra: mostrar o custo de uma postura seria anunciar
   // uma cobrança que não acontece (ver PYRO.cobraCustoDeUso).
-  const custosPartes = !PYRO.cobraCustoDeUso(sys) ? [] : sys.usaEscala ? [
+  const custosPartes = !PYRO.cobraCustoDeUso(sys) ? [] : sys.custoPelaEscala ? [
     // A escalável cobra pela aba Escala: os campos antigos não valem.
     ...textosDoCustoDaEscala(sys),
     sys.custoAcoes
@@ -229,6 +229,7 @@ export function linhaHabilidade(actor, item, agrupada = false) {
     `${loc("PYRO.Item.Ranque").toLocaleLowerCase()} ${sys.ranque}`,
     `${loc("PYRO.Uso.NivelAbrev")} ${sys.nivel}`
   ].filter(Boolean).join(", ");
+  const requisito = descreverRequisito(item);
   return {
     adormecida: sys.adormecidaAtiva,
     detalhes: detalheUnico(detalheTexto),
@@ -239,6 +240,14 @@ export function linhaHabilidade(actor, item, agrupada = false) {
       { label: loc("PYRO.Item.Ranque"), valor: sys.ranque },
       { label: loc("PYRO.Item.CustoXp"), valor: sys.ehBase ? loc("PYRO.Item.BaseTag") : sys.custoXp },
       { label: loc("PYRO.Uso.Nivel"), valor: `${sys.nivel} / ${sys.nivelMax}` },
+      // O feitiço sobe pelo uso: o que já contou e o que falta para o próximo.
+      ...(requisito ? [
+        { label: loc("PYRO.Pericia.Progresso"), valor: textoDosContadores(sys.contadores) },
+        {
+          label: requisito.noMaximo ? "" : game.i18n.format("PYRO.Uso.ParaONivel", { nivel: requisito.nivel }),
+          valor: requisito.texto
+        }
+      ] : []),
       ...(sys.escalaPorNivel ? [{ label: loc("PYRO.Item.EscalaPorNivel"), valor: sys.escalaPorNivel }] : []),
       { label: loc("PYRO.Item.Custos"), valor: custos || "—" },
       { label: loc("PYRO.Item.Formula"), valor: comUnidade(sys.formula, sys.unidadeFormula) || "—" },
@@ -306,16 +315,18 @@ export function linhaTecnica(actor, item) {
   };
 }
 
+/** "2 rotineiras, 1 difíceis, 0 muito difíceis": os usos contados desde a última subida. */
+const textoDosContadores = c => [
+  `${c?.rotineiras ?? 0} ${loc("PYRO.Rolagem.rotineiras").toLocaleLowerCase()}`,
+  `${c?.dificeis ?? 0} ${loc("PYRO.Rolagem.dificeis").toLocaleLowerCase()}`,
+  `${c?.muitoDificeis ?? 0} ${loc("PYRO.Rolagem.muitoDificeis").toLocaleLowerCase()}`
+].join(", ");
+
 /** Perícia: atributos, marcas, nível e o que falta para o próximo. */
 export function linhaPericia(actor, item) {
   const sys = item.system;
   const atributos = sys.atributos.map(k => loc(PYRO.atributos[k])).join("/");
-  const c = sys.progresso.contadores;
-  const acumulado = [
-    `${c.rotineiras} ${loc("PYRO.Rolagem.rotineiras").toLocaleLowerCase()}`,
-    `${c.dificeis} ${loc("PYRO.Rolagem.dificeis").toLocaleLowerCase()}`,
-    `${c.muitoDificeis} ${loc("PYRO.Rolagem.muitoDificeis").toLocaleLowerCase()}`
-  ].join(", ");
+  const acumulado = textoDosContadores(sys.progresso.contadores);
   const requisito = descreverRequisito(item);
   const marcas = [
     sys.exigeFerramentas ? loc("PYRO.Pericia.FerramentasTag") : null,

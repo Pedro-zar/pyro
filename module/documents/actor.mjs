@@ -35,6 +35,9 @@ import {
 import {
   dadosDePrazo, UNIDADE_PADRAO
 } from "../duracao.mjs";
+import {
+  cobrarEscalaDaForma, htmlLinhasDaEscala, htmlSobrecargaDaEscala, rotuloDosPontos, classeDoFeitico
+} from "../escala.mjs";
 import { donosDe, temDonoJogador, executarTecnica } from "../tecnica.mjs";
 import { basicasQueFaltam, dadosDaBasica, tecnicaBasica, dadosDoDesarmado, temDesarmado, TIPOS_COM_BASICAS } from "../tecnicas-basicas.mjs";
 import { multRecuperacaoDoAtor, comDensidade } from "../regioes.mjs";
@@ -587,12 +590,13 @@ export class PyroActor extends Actor {
     const contaPericia = !pericia?.system?.contaSoSucesso || sucesso;
     html += htmlClasseDaRolagem(classe, [...itens, contaPericia ? pericia : null], {
       /*
-       * A runa ou técnica que passou do limite sobe um degrau (SRD 4.6): o
+       * A runa, técnica ou feitiço que passou do limite sobe um degrau (SRD 4.6): o
        * teste rotineiro conta como difícil, e o difícil ou muito difícil
        * conta como muito difícil. O teste mede a perícia de quem segurou o
        * excesso; o item que forçou a mão foi mais duro que isso.
        */
-      classeDe: alvo => itens.includes(alvo) && ["runa", "tecnica"].includes(alvo?.type)
+      classeDe: alvo => itens.includes(alvo)
+        && (["runa", "tecnica"].includes(alvo?.type) || alvo?.system?.ehFeitico === true)
         ? (!classe ? classe : classe === "rotineira" ? "dificil" : "muitoDificil")
         : classe
     });
@@ -1228,13 +1232,22 @@ export class PyroActor extends Actor {
    * relógio de tempo.mjs que sabe descontar turno, e é a morte dele que acaba
    * a forma, inclusive quando o mestre o apaga à mão.
    */
-  async alternarTransformacao(item) {
-    return naFila(this, () => this.#entrarOuSairDaForma(item));
+  async alternarTransformacao(item, { pontos = null } = {}) {
+    return naFila(this, () => this.#entrarOuSairDaForma(item, pontos));
   }
 
-  async #entrarOuSairDaForma(item) {
+  /**
+   * @param {Record<number, number>|null} pontos os pontos de cada escalamento,
+   *   vindos da janela da transformação com Intenção. Sem eles a janela abre
+   *   antes de qualquer cobrança.
+   * @returns false quando a entrada com pontos não aconteceu, para a janela
+   *   continuar aberta.
+   */
+  async #entrarOuSairDaForma(item, pontos = null) {
     if (!item?.system?.ehTransformacao) return;
-    if (this.emTransformacao(item.id)) return this.#acabarForma(item.id, {});
+    // Com pontos o pedido veio da janela, que só entra: se a forma já está
+    // ligada (dois cliques, duas janelas), nada acontece em vez de ela cair.
+    if (this.emTransformacao(item.id)) return pontos ? false : this.#acabarForma(item.id, {});
     // O botão da ficha entra direto na forma, sem passar por usar(): sem esta
     // linha uma habilidade comprada e ainda não recebida seria cobrada aqui.
     if (item.system.adormecidaAtiva) {
@@ -1242,8 +1255,20 @@ export class PyroActor extends Actor {
         game.i18n.format("PYRO.Despertar.AdormecidaAviso", { nome: item.name }));
     }
 
-    const custos = await item.cobrarUso();
-    if (custos === null) return; // faltou recurso: a forma não começa
+    let custos;
+    let escala = null;
+    if (item.system.transformaComIntencao) {
+      if (!pontos) {
+        const { abrirEscala } = await import("../apps/escala.mjs");
+        return abrirEscala(this, item);
+      }
+      escala = await cobrarEscalaDaForma(this, item, pontos);
+      if (!escala) return false;
+      custos = escala.texto;
+    } else {
+      custos = await item.cobrarUso();
+      if (custos === null) return; // faltou recurso: a forma não começa
+    }
 
     /*
      * Um marcador perdido desta forma (a lista foi limpa à mão) sai antes de
@@ -1253,11 +1278,13 @@ export class PyroActor extends Actor {
     await this.#apagarMarcador(item.id);
     await this.setFlag(SYSTEM_ID, "transformacoes", [...formasAtivas(this), item.id]);
 
-    const prazo = duracaoDaForma(item);
+    const prazo = duracaoDaForma(item, escala?.variaveis);
     await ActiveEffect.implementation.create(foundry.utils.mergeObject(
       dadosDePrazo(prazo?.valor ?? 0, prazo?.unidade ?? UNIDADE_PADRAO, {
         // Turnos passados desde a última cobrança da manutenção.
-        transformacao: item.id, rotulo: item.name, manutencao: 0
+        transformacao: item.id, rotulo: item.name, manutencao: 0,
+        // O que a Intenção rendeu vale enquanto a forma durar (ver variaveisDaForma).
+        ...(escala ? { escala: { pontos: { ...pontos }, variaveis: escala.variaveis } } : {})
       }),
       { name: item.name, img: item.img, origin: item.uuid }
     ), { parent: this });
@@ -1272,7 +1299,22 @@ export class PyroActor extends Actor {
     // NPC transformado não entrega a descrição inteira da forma à mesa, pelo
     // mesmo motivo da postura: o card traz tudo o que ela faz.
     const sussurro = temDonoJogador(this) ? [] : donosDe(this);
-    return item.cardDeHabilidade(meta, sussurro);
+    // Entrar na forma de um feitiço é um uso dele, e conta para o nível.
+    const ehFeitico = item.system.ehFeitico === true;
+    const classe = classeDoFeitico(item, escala?.calc);
+    if (!escala && !ehFeitico) return item.cardDeHabilidade(meta, sussurro);
+    return item.cardDeHabilidade(meta, sussurro, {
+      antes: escala ? [htmlLinhasDaEscala(escala.calc, rotuloDosPontos(item))] : [],
+      depois: [
+        // Ponto além do limite cobra o teste de sobrecarga, rolado no botão.
+        ...(escala?.calc.excesso > 0 ? [htmlSobrecargaDaEscala(this, item, escala.calc)] : []),
+        ...(ehFeitico ? [htmlClasseDaRolagem(classe, item)] : [])
+      ],
+      flags: {
+        ...(escala ? { variaveis: escala.variaveis } : {}),
+        ...(ehFeitico ? flagsDaClasse(classe, item) : {})
+      }
+    });
   }
 
   /**
@@ -1298,6 +1340,9 @@ export class PyroActor extends Actor {
      * A lista muda antes do marcador: apagar o marcador com a forma ainda
      * listada faria o ouvinte de expiração acabar a mesma forma de novo.
      */
+    // Lidas antes de o marcador sumir: o preço da volta e os efeitos de "ao
+    // acabar" ainda contam com a Intenção com que a forma começou.
+    const variaveis = flagsDe(marcadorDeForma(this, itemId))?.escala?.variaveis ?? null;
     await this.setFlag(SYSTEM_ID, "transformacoes",
       formasAtivas(this).filter(id => id !== itemId));
     await this.#apagarMarcador(itemId);
@@ -1305,8 +1350,8 @@ export class PyroActor extends Actor {
 
     // O preço da volta é cobrado depois que a forma cai, e não antes: os
     // efeitos dela não devem valer sobre a própria conta do que ela custou.
-    const notas = await this.#cobrarFimDaForma(item);
-    notas.push(...await this.#aplicarEfeitosDoFim(item));
+    const notas = await this.#cobrarFimDaForma(item, variaveis);
+    notas.push(...await this.#aplicarEfeitosDoFim(item, variaveis));
 
     /*
      * Mesmo com o relógio anunciando o vencimento, o aviso sai quando a forma
@@ -1445,11 +1490,11 @@ export class PyroActor extends Actor {
    * personagem não tem não vira dívida nem cai em PV — a forma já acabou, e
    * cobrar o que não existe mataria por engano.
    */
-  async #cobrarFimDaForma(item) {
+  async #cobrarFimDaForma(item, variaveis = null) {
     const linhas = (item?.system?.fimDaForma ?? []).map(linha => [linha.recurso, linha]);
     if (!linhas.length) return [];
     const recursos = this.system.recursos ?? {};
-    const dados = item.getRollData();
+    const dados = { ...item.getRollData(), ...(variaveis ?? {}) };
     const update = {};
     const notas = [];
     for (const [chave, linha] of linhas) {
@@ -1482,12 +1527,12 @@ export class PyroActor extends Actor {
    * Vão como cópia, pelo mesmo caminho do efeito de uso, para o prazo começar
    * a contar agora e o @nvl congelar no nível de hoje.
    */
-  async #aplicarEfeitosDoFim(item) {
+  async #aplicarEfeitosDoFim(item, variaveis = null) {
     const notas = [];
     for (const efeito of item?.effects ?? []) {
       if (!flagsDe(efeito)?.aoAcabar || efeito.disabled) continue;
       await ActiveEffect.implementation.create(
-        dadosDoEfeitoAplicado(efeito, {}), { parent: this });
+        dadosDoEfeitoAplicado(efeito, variaveis ?? {}), { parent: this });
       notas.push(game.i18n.format("PYRO.Transformacao.Fim.Efeito", { nome: esc(efeito.name) }));
     }
     return notas;

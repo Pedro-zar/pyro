@@ -132,6 +132,11 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         return { recurso: PYRO.recursosDeGasto().find(c => !usados.has(c)) ?? "mana", base: 1 };
       }),
       removerCustoEscala: removerDaLista("escala.custos"),
+      adicionarManutencaoEscala: adicionarNaLista("escala.manutencao", lista => {
+        const usados = new Set(lista.map(l => l.recurso));
+        return { recurso: PYRO.recursosDeGasto().find(c => !usados.has(c)) ?? "mana", base: 1 };
+      }),
+      removerManutencaoEscala: removerDaLista("escala.manutencao"),
       adicionarEscalamento: adicionarNaLista("escala.escalamentos",
         () => ({ nome: "", base: 1, porPonto: 1, faces: 0, tipoDano: "" })),
       removerEscalamento: removerDaLista("escala.escalamentos"),
@@ -558,7 +563,9 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       escalaAtiva: this.#temEscala(),
       // Só a habilidade ativável é usada, e é nela que a escala faz sentido.
       // No feitiço a Intenção vem sempre ligada: a caixa não tem o que decidir.
-      podeEscalar: item.type === "habilidade" && sys.categoria === "ativavel" && !sys.ehFeitico,
+      // O feitiço ativável já sai com Intenção; a transformação liga na caixa.
+      podeEscalar: item.type === "habilidade"
+        && ((sys.categoria === "ativavel" && !sys.ehFeitico) || sys.categoria === "transformacao"),
       ...this.#feiticoDaHabilidade(),
       escala: this.#contextoDaEscala(),
       area: this.#contextoDaArea(),
@@ -852,6 +859,8 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
    */
   #camposDaManutencao() {
     if (!this.item.system?.ehTransformacao) return [];
+    // Com Intenção o custo da manutenção é o da aba Escala, que cresce com os pontos.
+    if (this.item.system.transformaComIntencao) return [];
     const custos = Object.fromEntries(
       (this.item.system.manutencao?.custos ?? []).map(linha => [linha.recurso, linha.valor]));
     return this.#recursosDaHabilidade().map(({ chave, label }) => ({
@@ -915,7 +924,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
             partes.push(`${sys.custoAcoes} ${loc(`PYRO.Item.Abrev.${sys.tipoCusto}`)}`);
           }
           // A escalável cobra pela aba Escala: os campos antigos não valem.
-          if (sys.usaEscala) partes.push(...textosDoCustoDaEscala(sys));
+          if (sys.custoPelaEscala) partes.push(...textosDoCustoDaEscala(sys));
           else {
             if (sys.custoEstamina) partes.push(`${sys.custoEstamina} ${loc("PYRO.Abrev.estamina")}`);
             if (sys.custoMana) partes.push(`${sys.custoMana} ${loc("PYRO.Abrev.mana")}`);
@@ -1203,10 +1212,10 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
           .map(linha => ({ recurso: linha.recurso, valor: String(linha.valor ?? "").trim() }))
           .filter(linha => linha.valor && linha.valor !== "0");
       }
-      // Campo apagado volta a 1: o intervalo é obrigatório, e um vazio
-      // barraria o formulário inteiro na validação.
-      if ("intervalo" in sys.manutencao && !(Number(sys.manutencao.intervalo) >= 1)) {
-        sys.manutencao.intervalo = 1;
+      // Campo apagado volta a 1. Fórmula ("@nvl") fica como foi escrita: o
+      // piso de 1 é aplicado na conta (ver vezesDoIntervalo).
+      if ("intervalo" in sys.manutencao) {
+        sys.manutencao.intervalo = String(sys.manutencao.intervalo ?? "").trim() || "1";
       }
     }
 
@@ -1216,7 +1225,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
      */
     if (this.item.type === "habilidade" && sys.escala) {
       const guardada = this.item.system.toObject().escala ?? {};
-      for (const campo of ["custos", "escalamentos"]) {
+      for (const campo of ["custos", "manutencao", "escalamentos"]) {
         const enviado = sys.escala[campo];
         if (!enviado || Array.isArray(enviado)) continue;
         sys.escala[campo] = linhasPorCima(enviado, guardada[campo]);
@@ -1422,7 +1431,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
 
   /** A habilidade ligou a escala? É o que decide a aba e os campos de custo. */
   #temEscala() {
-    return this.item.type === "habilidade" && this.item.system.usaEscala === true;
+    return this.item.type === "habilidade" && this.item.system.custoPelaEscala === true;
   }
 
   /**
@@ -1438,7 +1447,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
      * mostraria outro e gravaria a troca sozinho no próximo salvamento.
      */
     const recursoOpts = Object.fromEntries(this.#recursosDaHabilidade().map(r => [r.chave, r.label]));
-    for (const linha of escala.custos ?? []) {
+    for (const linha of [...(escala.custos ?? []), ...(escala.manutencao ?? [])]) {
       if (!(linha.recurso in recursoOpts)) recursoOpts[linha.recurso] = nomeDoRecurso(linha.recurso);
     }
     const limite = this.item.actor ? limiteDaEscala(this.item) : undefined;
@@ -1456,6 +1465,11 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       },
       // A curva de cada recurso, para quem escreve a base ver o que ela dá.
       custos: (escala.custos ?? []).map(linha => ({
+        sequencia: [1, 2, 3, 4, 5].map(n => custoDaLinha(linha, n)).join(", ")
+      })),
+      // Só a transformação tem manutenção: o bloco nem aparece na ativável.
+      ehForma: this.item.system.transformaComIntencao === true,
+      manutencao: (escala.manutencao ?? []).map(linha => ({
         sequencia: [1, 2, 3, 4, 5].map(n => custoDaLinha(linha, n)).join(", ")
       }))
     };

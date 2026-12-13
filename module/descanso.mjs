@@ -12,7 +12,7 @@ import { PYRO } from "./config.mjs";
 import { esc, loc } from "./ui.mjs";
 import { flagsDe, flagsDoSistema, SYSTEM_ID } from "./sistema.mjs";
 import { aplicarExaustao, nivelExaustao } from "./efeitos.mjs";
-import { registrarUso, progridePorUso } from "./progressao.mjs";
+import { registrarUso, progridePorUso, tipoPraticado } from "./progressao.mjs";
 import { aprendizadosDe, avancarAprendizado } from "./aprendizado.mjs";
 
 
@@ -76,14 +76,15 @@ export function recursosMeditaveis(actor) {
 
 /**
  * O que dá para praticar: tudo que sobe de nível pelo uso (perícia, runa,
- * técnica, feitiço). Habilidade fica de fora enquanto o nível dela for
- * editado à mão, porque não há contador para o uso cair.
+ * técnica, feitiço). A habilidade comum fica de fora enquanto o nível dela
+ * for editado à mão, porque não há contador para o uso cair; a que é
+ * feitiço tem (ver progridePorUso).
  */
 export function praticaveis(actor) {
-  const ordem = ["pericia", "tecnica", "runa"];
+  const ordem = ["pericia", "tecnica", "runa", "habilidade"];
   return actor.items.filter(i => progridePorUso(i) && ordem.includes(i.type))
     .sort((a, b) => ordem.indexOf(a.type) - ordem.indexOf(b.type) || a.name.localeCompare(b.name))
-    .map(i => ({ id: i.id, nome: `${i.name} (${loc(`TYPES.Item.${i.type}`)})` }));
+    .map(i => ({ id: i.id, nome: `${i.name} (${tipoPraticado(i)})` }));
 }
 
 /** O que cada ação deixa escolher nesta ficha: [{ id, nome }] por tipo. */

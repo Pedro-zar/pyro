@@ -1304,7 +1304,7 @@
     "mensagens": [
       {
         "flavor": "",
-        "content": "<div class=\"pyro-chat pyro-item-card\"><header class=\"pyro-item-topo\"> <img src=\"icons/svg/item-bag.svg\" alt=\"\" /> <div><h3>Lança de Energia</h3><span class=\"pyro-item-meta\">1 ação · Gastou 3 de estamina. · Gastou 3 de Energia.</span></div> </header><ul class=\"pyro-tracos\"><li> <strong>Dano</strong> <span class=\"pyro-traco-meta\">Intenção 1</span> <span class=\"pyro-traco-valor\">2d8 Energia</span> </li><li> <strong>Alcance (metros)</strong> <span class=\"pyro-traco-meta\">Intenção 1</span> <span class=\"pyro-traco-valor\">6</span> </li><li> <strong>Raio (metros)</strong> <span class=\"pyro-traco-meta\">Intenção 1</span> <span class=\"pyro-traco-valor\">1</span> </li></ul><p class=\"pyro-linha-dano dano-energia\">Dano — Energia</p><div class=\"dice-roll\" data-formula=\"2d8\">16</div><div class=\"pyro-mira pendente\"> <p>Tiro além de 4m: falta o teste de mira.</p> <button type=\"button\" class=\"pyro-teste-mira\" data-ator-uuid=\"Actor.id00000000000001\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000003\" data-distancia=\"\" data-limite=\"4\" data-alcance=\"6\" data-mirado=\"0\" data-corpo=\"0\" data-divisor=\"1\"> <i class=\"fa-solid fa-crosshairs\"></i> Teste de Mira </button> </div><div class=\"pyro-resistencia\"> <p class=\"pyro-dt\">Resistir: ND 13</p> <button type=\"button\" class=\"pyro-rolar-resistencia\"> <i class=\"fa-solid fa-shield-halved\"></i> Resistir — Vontade (SAB) </button> </div><div class=\"pyro-area-card\"> <button type=\"button\" class=\"pyro-posicionar-area\"> <i class=\"fa-solid fa-draw-polygon\"></i> Posicionar área</button> <span class=\"pyro-nota\">Círculo raio 1 m · dura 1 turno</span> </div></div>",
+        "content": "<div class=\"pyro-chat pyro-item-card\"><header class=\"pyro-item-topo\"> <img src=\"icons/svg/item-bag.svg\" alt=\"\" /> <div><h3>Lança de Energia</h3><span class=\"pyro-item-meta\">1 ação · Gastou 3 de estamina. · Gastou 3 de Energia.</span></div> </header><ul class=\"pyro-tracos\"><li> <strong>Dano</strong> <span class=\"pyro-traco-meta\">Intenção 1</span> <span class=\"pyro-traco-valor\">2d8 Energia</span> </li><li> <strong>Alcance (metros)</strong> <span class=\"pyro-traco-meta\">Intenção 1</span> <span class=\"pyro-traco-valor\">6</span> </li><li> <strong>Raio (metros)</strong> <span class=\"pyro-traco-meta\">Intenção 1</span> <span class=\"pyro-traco-valor\">1</span> </li></ul><p class=\"pyro-linha-dano dano-energia\">Dano — Energia</p><div class=\"dice-roll\" data-formula=\"2d8\">16</div><div class=\"pyro-mira pendente\"> <p>Tiro além de 4m: falta o teste de mira.</p> <button type=\"button\" class=\"pyro-teste-mira\" data-ator-uuid=\"Actor.id00000000000001\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000003\" data-distancia=\"\" data-limite=\"4\" data-alcance=\"6\" data-mirado=\"0\" data-corpo=\"0\" data-divisor=\"1\"> <i class=\"fa-solid fa-crosshairs\"></i> Teste de Mira </button> </div><div class=\"pyro-resistencia\"> <p class=\"pyro-dt\">Resistir: ND 13</p> <button type=\"button\" class=\"pyro-rolar-resistencia\"> <i class=\"fa-solid fa-shield-halved\"></i> Resistir — Vontade (SAB) </button> </div><div class=\"pyro-area-card\"> <button type=\"button\" class=\"pyro-posicionar-area\"> <i class=\"fa-solid fa-draw-polygon\"></i> Posicionar área</button> <span class=\"pyro-nota\">Círculo raio 1 m · dura 1 turno</span> </div><div class=\"pyro-classe-rolagem classe-rotineira\"> <span class=\"pyro-classe-rotulo\">Rotineira</span> <div class=\"pyro-contar-botoes\"><button type=\"button\" class=\"pyro-contar-uso\" data-item-uuid=\"Actor.id00000000000001.Item.id00000000000003\" data-classe=\"rotineira\"> <i class=\"fa-solid fa-plus\"></i> <span>Contar uso</span> </button></div> </div></div>",
         "rolls": [
           {
             "formula": "2d8",
@@ -1354,7 +1354,9 @@
               },
               "presa": false,
               "alvos": 1
-            }
+            },
+            "classeRolagem": "rotineira",
+            "usoDe": "Actor.id00000000000001.Item.id00000000000003"
           }
         }
       }
@@ -1471,7 +1473,9 @@
               },
               "presa": false,
               "alvos": 1
-            }
+            },
+            "classeRolagem": null,
+            "usoDe": "Actor.id00000000000001.Item.id00000000000003"
           }
         }
       }

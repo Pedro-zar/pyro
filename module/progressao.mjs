@@ -158,11 +158,21 @@ export function ndAjustado(nd, { semTreino = false, semFerramentas = false } = {
 /*  Integração com documentos                                                 */
 /* -------------------------------------------------------------------------- */
 
-/** A trilha de avanço de um item vem do data model dele (TRILHA_AVANCO). */
+/**
+ * A trilha de avanço de um item vem do data model dele (TRILHA_AVANCO). A
+ * habilidade decide item a item: só a que é feitiço tem trilha.
+ */
 export function tabelaDoItem(item) {
-  const trilha = item?.system?.constructor?.TRILHA_AVANCO;
+  const sys = item?.system;
+  const trilha = sys?.trilhaDeAvanco !== undefined
+    ? sys.trilhaDeAvanco : sys?.constructor?.TRILHA_AVANCO;
   return trilha ? PYRO.avancoPorUso?.[trilha] ?? null : null;
 }
+
+/** Onde o nível e os contadores são gravados: o feitiço usa os da habilidade. */
+const camposDoProgresso = item => (item?.type === "habilidade"
+  ? { nivel: "system.nivel", contadores: "system.contadores" }
+  : { nivel: "system.progresso.nivel", contadores: "system.progresso.contadores" });
 
 /**
  * O item sobe de nível pelo uso? O gesto de forma divide o data model com o
@@ -170,6 +180,10 @@ export function tabelaDoItem(item) {
  */
 export const progridePorUso = item => !!item?.system?.progresso && !!tabelaDoItem(item)
   && !(item.type === "runa" && item.system.tipoRuna !== "elemento");
+
+/** O tipo do item nas listas de prática: a habilidade que progride é sempre um feitiço. */
+export const tipoPraticado = item => loc(item.type === "habilidade"
+  ? "PYRO.Feitico.Novo" : `TYPES.Item.${item.type}`);
 
 /**
  * Registra um uso no item e grava o resultado. Avisa no chat quando o nível
@@ -181,9 +195,10 @@ export async function registrarUso(item, classe) {
   if (!tabela || !progresso || !CLASSES.includes(classe)) return null;
 
   const resultado = avancar(progresso, classe, tabela);
+  const campos = camposDoProgresso(item);
   await item.update({
-    "system.progresso.nivel": resultado.nivel,
-    "system.progresso.contadores": resultado.contadores
+    [campos.nivel]: resultado.nivel,
+    [campos.contadores]: resultado.contadores
   });
 
   if (resultado.subiu) {

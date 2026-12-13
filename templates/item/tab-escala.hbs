@@ -49,6 +49,36 @@
     {{pyroDica "PYRO.Escala.DicaCusto"}}
   </div>
 
+  {{!-- Transformação: o que a forma cobra a cada intervalo, na mesma curva
+        do custo. O intervalo continua na aba Funcionamento. --}}
+  {{#if escala.ehForma}}
+  <div class="bloco">
+    <h4 class="titulo-secao">{{localize "PYRO.Transformacao.Manutencao.Titulo"}}
+      <button type="button" class="icone" data-action="adicionarManutencaoEscala"
+              title="{{localize 'PYRO.Escala.AdicionarCusto'}}"><i class="fa-solid fa-plus"></i></button>
+    </h4>
+    {{#if system.escala.manutencao.length}}
+    <div class="escala-cabecalho custo">
+      <span class="rotulo">{{localize "PYRO.Escala.Recurso"}}</span>
+      <span class="rotulo">{{localize "PYRO.Item.Base"}}</span>
+      <span class="rotulo">{{localize "PYRO.Escala.Curva"}}</span>
+      <span></span>
+    </div>
+    {{#each system.escala.manutencao as |c ci|}}
+    <div class="escala-linha custo">
+      <select name="system.escala.manutencao.{{ci}}.recurso">{{selectOptions @root.escala.recursoOpts selected=c.recurso}}</select>
+      <input type="number" step="any" name="system.escala.manutencao.{{ci}}.base" value="{{c.base}}" />
+      <span class="escala-curva numero">{{lookup (lookup @root.escala.manutencao ci) "sequencia"}}</span>
+      <button type="button" class="icone perigo" data-action="removerManutencaoEscala" data-index="{{ci}}"
+              title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    {{/each}}
+    {{else}}
+    <p class="secao-vazia">{{localize "PYRO.Escala.SemCusto"}}</p>
+    {{/if}}
+  </div>
+  {{/if}}
+
   <div class="bloco">
     <h4 class="titulo-secao">{{localize "PYRO.Escala.Escalamentos"}}
       <button type="button" class="icone" data-action="adicionarEscalamento"

@@ -10,7 +10,7 @@ import { fisico, equipado } from './inventario-regras.mjs';
  */
 import { PYRO } from "./config.mjs";
 import { flagsDe, formasAtivas, SYSTEM_ID } from "./sistema.mjs";
-import { degrausDeNivel } from "./dados.mjs";
+import { degrausDeNivel, chaveVariavel } from "./dados.mjs";
 
 /**
  * Por que um efeito não está valendo agora, fora o "desligado" que o jogador
@@ -101,7 +101,29 @@ export function variaveisDeEfeito(actor, item = null, { naFicha = false } = {}) 
   const atributos = naFicha ? atributosSemEfeitos(actor) : atributosEmJogo(actor);
   const nvl = item ? nivelDoDono(item) : 0;
   // @nvl5, @nvl10...: 1 do nível escrito em diante, 0 antes (ver degrau).
-  return { ...atributos, nvl, ...degrausDeNivel(nvl) };
+  // As da forma vão por baixo: um escalamento chamado "For" não apaga o atributo.
+  return { ...variaveisDaForma(actor, item), ...atributos, nvl, ...degrausDeNivel(nvl) };
+}
+
+/**
+ * O que a transformação com Intenção rendeu: os pontos e o valor de cada
+ * escalamento, guardados no marcador quando o personagem entrou na forma.
+ * Fora da forma vale um ponto em cada escalamento, que é o mínimo de um uso:
+ * a prévia do efeito e o texto da manutenção têm o que mostrar.
+ */
+export function variaveisDaForma(actor, item) {
+  if (!item?.system?.transformaComIntencao) return {};
+  const marcador = (actor?.effects ?? []).find(e => flagsDe(e)?.transformacao === item.id);
+  const guardadas = flagsDe(marcador)?.escala?.variaveis;
+  if (guardadas) return { ...guardadas };
+  const escalamentos = item.system.escala?.escalamentos ?? [];
+  const variaveis = { intencao: escalamentos.length, esforco: escalamentos.length };
+  for (const cfg of escalamentos) {
+    const chave = chaveVariavel(cfg?.nome);
+    if (!chave || variaveis[chave] !== undefined) continue;
+    variaveis[chave] = Math.max(0, Math.floor(Number(cfg?.base) || 0));
+  }
+  return variaveis;
 }
 
 /** As variáveis de um efeito já criado, pelo dono dele. */
