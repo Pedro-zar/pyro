@@ -1720,6 +1720,9 @@
         "bonusEstamina": 0,
         "atributos": {},
         "pendentes": [],
+        "pilaresPendentes": [],
+        "pilaresValendo": 0,
+        "fundacao": null,
         "pilares": [],
         "podeErguerPilar": false
       },

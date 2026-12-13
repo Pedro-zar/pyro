@@ -1097,15 +1097,20 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const c = this.actor.system.cultivo;
     if (!c) return null;
     const necessaria = c.proximo?.energia ?? 0;
+    // Na fundação a barra diz o estágio dela e conta os pilares.
+    const subestagio = c.fundacao
+      ? ` · ${loc(`PYRO.Cultivo.Fundacao.${c.fundacao.estagio}`)}${c.fundacao.pinaculo ? ` (${loc("PYRO.Cultivo.Pinaculo")})` : ""}`
+      : "";
     return {
       ...c,
-      rotulo: loc(PYRO.cultivo.estagios[c.estagio].label),
+      rotulo: loc(PYRO.cultivo.estagios[c.estagio].label) + subestagio,
+      numero: c.fundacao ? c.pilaresValendo : c.nivel,
       necessaria,
       pct: necessaria > 0 ? Math.clamp(Math.round((c.acumulada / necessaria) * 100), 0, 100) : 0,
       dicaRomper: !c.proximo ? loc("PYRO.Cultivo.SemProximo")
         : !necessaria ? loc("PYRO.Cultivo.NivelIndefinido")
           : loc("PYRO.Cultivo.RomperBotaoDica", { nivel: c.proximo.nivel, nd: c.proximo.nd, energia: necessaria }),
-      pendente: c.pendentes.length > 0
+      pendente: c.pendentes.length > 0 || c.pilaresPendentes.length > 0
     };
   }
 

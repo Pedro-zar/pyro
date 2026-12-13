@@ -26,6 +26,7 @@ import {
 } from "../teste.mjs";
 import { htmlFalhaAutomatica, htmlResultadoND, htmlBotaoSorte } from "../chat.mjs";
 import { SYSTEM_ID, flagsDe, flagsDoSistema, formasAtivas, naFila, souMestreAtivo } from "../sistema.mjs";
+import { dialogoDoAtor } from "../tema.mjs";
 import {
   aparenciaDasFormas, intervaloDaManutencao, custoDaManutencao, cobrancasDaManutencao,
   cobrancasPagaveis, textoDaManutencao, marcadorDeForma, duracaoDaForma, textosDoPagamento,
@@ -848,10 +849,12 @@ export class PyroActor extends Actor {
   /**
    * Cobra custos em recursos: { estamina, mana, energia, energiaNatural... }.
    * Estamina transborda para PV quando falta (SRD Recursos). A energia do
-   * feiticeiro transborda para a energia acumulada do cultivo: ele pode
-   * gastar o que juntou para a Condensação de QI como uma barra a mais, ao
-   * preço de demorar a subir. Qualquer outro recurso precisa existir na
-   * ficha e bastar, senão nada é cobrado.
+   * feiticeiro pode transbordar para a energia acumulada do cultivo: ele
+   * gasta o que juntou para a Condensação de QI como uma barra a mais, ao
+   * preço de demorar a subir. Isso nunca acontece sozinho: uma janela diz
+   * quanto vai sair e quanto fica, e só com o sim dele a conta segue.
+   * Qualquer outro recurso precisa existir na ficha e bastar, senão nada é
+   * cobrado.
    *
    * Devolve o que saiu de cada um (`daCondensacao` é o que veio da energia
    * acumulada), ou null quando faltou.
@@ -876,6 +879,11 @@ export class PyroActor extends Actor {
         return null;
       }
       const daBarra = Math.min(atual, valor);
+      /*
+       * Gastar o cultivo é uma decisão, e não um efeito colateral: quem
+       * recusa (ou fecha a janela) não paga nada, e o que ia usar não sai.
+       */
+      if (valor > daBarra && !(await this.#confirmarUsoDaCondensacao(valor - daBarra, reserva))) return null;
       pagos[chave] = daBarra;
       if (valor > daBarra) pagos.daCondensacao = valor - daBarra;
       update[`system.recursos.${chave}.value`] = atual - daBarra;
@@ -893,6 +901,24 @@ export class PyroActor extends Actor {
       });
     }
     return { daEstamina, dosPv, ...pagos };
+  }
+
+  /** Pergunta se a energia que falta pode sair da acumulada do cultivo. */
+  #confirmarUsoDaCondensacao(falta, acumulada) {
+    const cultivo = this.system.cultivo;
+    const proximo = cultivo?.proximo;
+    const dados = { falta, acumulada, resta: acumulada - falta };
+    return foundry.applications.api.DialogV2.confirm({
+      ...dialogoDoAtor(this),
+      window: { title: game.i18n.localize("PYRO.Cultivo.UsarAcumuladaTitulo") },
+      content: `<p>${game.i18n.format("PYRO.Cultivo.UsarAcumulada", dados)}</p>
+        <p class="pyro-aviso">${proximo?.energia
+          ? game.i18n.format("PYRO.Cultivo.UsarAcumuladaAtraso", { ...dados, nivel: proximo.nivel, necessaria: proximo.energia })
+          : game.i18n.localize("PYRO.Cultivo.UsarAcumuladaAviso")}</p>`,
+      yes: { label: game.i18n.localize("PYRO.Cultivo.UsarAcumuladaSim") },
+      no: { label: game.i18n.localize("PYRO.Cultivo.UsarAcumuladaNao"), default: true },
+      rejectClose: false
+    });
   }
 
   /**

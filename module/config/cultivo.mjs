@@ -11,6 +11,8 @@ PYRO.ATRIBUTO_DO_CULTIVO = "sab";
 
 /** Os atributos que o cultivo fortalece ("+1 em um atributo físico"). */
 PYRO.ATRIBUTOS_FISICOS = ["for", "vig", "des", "agi"];
+/** Os que um pilar da fundação fortalece: os físicos ou a Presença. */
+PYRO.ATRIBUTOS_DO_PILAR = [...PYRO.ATRIBUTOS_FISICOS, "pre"];
 
 /**
  * Níveis de sucesso, pela margem do teste (total - ND). A lista vai do pior
@@ -40,6 +42,10 @@ PYRO.niveisDeSucesso = [
  */
 const nivel = (energia, nd, extras = {}) => ({
   energia, nd, gargalo: false, perdido: false, atributo: false, vida: 0, estamina: 0, dobra: false, ...extras
+});
+
+const pilar = (estagio, extras = {}) => ({
+  estagio, pinaculo: false, atributo: false, vida: 0, estamina: 0, ...extras
 });
 
 /**
@@ -89,7 +95,27 @@ PYRO.cultivoPadrao = {
     // 0 perfeito, 1 sem falhas, 2 fraturado, 3 ou mais estilhaçado.
     valores: [2, 1.5, 1.25, 1.1],
     // O décimo pilar: só com os nove perfeitos e este nível de condensação.
-    decimo: { nivel: 10, vida: 1 }
+    decimo: { nivel: 10 },
+    /*
+     * O que cada pilar dá além da energia, na ordem em que são erguidos, e
+     * em que estágio da fundação ele deixa o feiticeiro. `pinaculo` é o
+     * último pilar do estágio. Com nove é o Pseudo-Núcleo, a porta da
+     * Formação do Núcleo.
+     *   atributo  +1 num atributo físico ou em Presença, à escolha.
+     *   vida, estamina  +N por VIG.
+     */
+    beneficios: [
+      pilar("inicial", { estamina: 1 }),
+      pilar("inicial"),
+      pilar("inicial", { pinaculo: true, atributo: true }),
+      pilar("intermediario", { vida: 1 }),
+      pilar("intermediario"),
+      pilar("intermediario", { pinaculo: true, atributo: true }),
+      pilar("avancado", { estamina: 1 }),
+      pilar("avancado", { pinaculo: true, atributo: true }),
+      pilar("pseudoNucleo", { atributo: true }),
+      pilar("pseudoNucleoPerfeito", { vida: 1 })
+    ]
   }
 };
 

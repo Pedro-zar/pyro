@@ -1682,12 +1682,16 @@
       "bonusEstamina": 0,
       "atributos": {},
       "pendentes": [],
+      "pilaresPendentes": [],
+      "pilaresValendo": 0,
+      "fundacao": null,
       "pilares": [],
       "podeErguerPilar": false,
       "rotulo": "Condensação de QI",
+      "numero": 0,
       "necessaria": 60,
       "pct": 0,
-      "dicaRomper": "Tentar o nível 1: teste de Cultivo ND 15. Gasta 60 de energia se passar.",
+      "dicaRomper": "",
       "pendente": false
     },
     "detMin": 1,
@@ -2225,6 +2229,14 @@
         "des": "DES",
         "agi": "AGI"
       },
+      "doPilar": {
+        "": "—",
+        "for": "FOR",
+        "vig": "VIG",
+        "des": "DES",
+        "agi": "AGI",
+        "pre": "PRE"
+      },
       "pilares": [],
       "podeTerPilar": false
     },
@@ -2456,6 +2468,14 @@
         "vig": "VIG",
         "des": "DES",
         "agi": "AGI"
+      },
+      "doPilar": {
+        "": "—",
+        "for": "FOR",
+        "vig": "VIG",
+        "des": "DES",
+        "agi": "AGI",
+        "pre": "PRE"
       },
       "pilares": [],
       "podeTerPilar": false
@@ -4154,12 +4174,16 @@
       "bonusEstamina": 0,
       "atributos": {},
       "pendentes": [],
+      "pilaresPendentes": [],
+      "pilaresValendo": 0,
+      "fundacao": null,
       "pilares": [],
       "podeErguerPilar": false,
       "rotulo": "Condensação de QI",
+      "numero": 0,
       "necessaria": 60,
       "pct": 0,
-      "dicaRomper": "Tentar o nível 1: teste de Cultivo ND 15. Gasta 60 de energia se passar.",
+      "dicaRomper": "",
       "pendente": false
     },
     "detMin": 1,

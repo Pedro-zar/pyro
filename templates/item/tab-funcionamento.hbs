@@ -813,6 +813,11 @@
         <label>{{localize "PYRO.Cultivo.Rachaduras"}}
           <input type="number" name="system.cultivo.pilares.{{p.i}}.rachaduras" value="{{p.rachaduras}}" min="0" /></label>
         <span>{{p.estado}} (+{{p.valor}})</span>
+        <span class="pyro-nota">{{p.estagio}}{{#if p.bonus}} · {{p.bonus}}{{/if}}</span>
+        {{#if p.pedeAtributo}}
+        <select name="system.cultivo.pilares.{{p.i}}.atributo"
+                title="{{localize 'PYRO.Cultivo.AtributoDoPilar'}}">{{selectOptions @root.cultivoDoCaminho.doPilar selected=p.atributo}}</select>
+        {{/if}}
         <button type="button" class="icone perigo" data-action="removerPilar" data-index="{{p.i}}"
                 title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
       </div>

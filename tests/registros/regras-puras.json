@@ -6071,6 +6071,13 @@
       "des",
       "agi"
     ],
+    "ATRIBUTOS_DO_PILAR": [
+      "for",
+      "vig",
+      "des",
+      "agi",
+      "pre"
+    ],
     "niveisDeSucesso": [
       {
         "chave": "catastrofica",
@@ -6272,9 +6279,80 @@
           1.1
         ],
         "decimo": {
-          "nivel": 10,
-          "vida": 1
-        }
+          "nivel": 10
+        },
+        "beneficios": [
+          {
+            "estagio": "inicial",
+            "pinaculo": false,
+            "atributo": false,
+            "vida": 0,
+            "estamina": 1
+          },
+          {
+            "estagio": "inicial",
+            "pinaculo": false,
+            "atributo": false,
+            "vida": 0,
+            "estamina": 0
+          },
+          {
+            "estagio": "inicial",
+            "pinaculo": true,
+            "atributo": true,
+            "vida": 0,
+            "estamina": 0
+          },
+          {
+            "estagio": "intermediario",
+            "pinaculo": false,
+            "atributo": false,
+            "vida": 1,
+            "estamina": 0
+          },
+          {
+            "estagio": "intermediario",
+            "pinaculo": false,
+            "atributo": false,
+            "vida": 0,
+            "estamina": 0
+          },
+          {
+            "estagio": "intermediario",
+            "pinaculo": true,
+            "atributo": true,
+            "vida": 0,
+            "estamina": 0
+          },
+          {
+            "estagio": "avancado",
+            "pinaculo": false,
+            "atributo": false,
+            "vida": 0,
+            "estamina": 1
+          },
+          {
+            "estagio": "avancado",
+            "pinaculo": true,
+            "atributo": true,
+            "vida": 0,
+            "estamina": 0
+          },
+          {
+            "estagio": "pseudoNucleo",
+            "pinaculo": false,
+            "atributo": true,
+            "vida": 0,
+            "estamina": 0
+          },
+          {
+            "estagio": "pseudoNucleoPerfeito",
+            "pinaculo": false,
+            "atributo": false,
+            "vida": 1,
+            "estamina": 0
+          }
+        ]
       }
     },
     "cultivo": {
@@ -6440,9 +6518,80 @@
           1.1
         ],
         "decimo": {
-          "nivel": 10,
-          "vida": 1
-        }
+          "nivel": 10
+        },
+        "beneficios": [
+          {
+            "estagio": "inicial",
+            "pinaculo": false,
+            "atributo": false,
+            "vida": 0,
+            "estamina": 1
+          },
+          {
+            "estagio": "inicial",
+            "pinaculo": false,
+            "atributo": false,
+            "vida": 0,
+            "estamina": 0
+          },
+          {
+            "estagio": "inicial",
+            "pinaculo": true,
+            "atributo": true,
+            "vida": 0,
+            "estamina": 0
+          },
+          {
+            "estagio": "intermediario",
+            "pinaculo": false,
+            "atributo": false,
+            "vida": 1,
+            "estamina": 0
+          },
+          {
+            "estagio": "intermediario",
+            "pinaculo": false,
+            "atributo": false,
+            "vida": 0,
+            "estamina": 0
+          },
+          {
+            "estagio": "intermediario",
+            "pinaculo": true,
+            "atributo": true,
+            "vida": 0,
+            "estamina": 0
+          },
+          {
+            "estagio": "avancado",
+            "pinaculo": false,
+            "atributo": false,
+            "vida": 0,
+            "estamina": 1
+          },
+          {
+            "estagio": "avancado",
+            "pinaculo": true,
+            "atributo": true,
+            "vida": 0,
+            "estamina": 0
+          },
+          {
+            "estagio": "pseudoNucleo",
+            "pinaculo": false,
+            "atributo": true,
+            "vida": 0,
+            "estamina": 0
+          },
+          {
+            "estagio": "pseudoNucleoPerfeito",
+            "pinaculo": false,
+            "atributo": false,
+            "vida": 1,
+            "estamina": 0
+          }
+        ]
       }
     }
   },

@@ -104,7 +104,7 @@ test("pilares: o multiplicador começa em 1 e cada pilar soma o valor dele", () 
   try {
     const perfeito = cultivador({ nivel: 10, pilares: dez }).system;
     assert.equal(perfeito.cultivo.multiplicador, 1 + 10 * 2);
-    assert.equal(perfeito.cultivo.bonusVida, 2 + 1 + 1, "níveis 5, 9 e 10, mais o décimo pilar");
+    assert.equal(perfeito.cultivo.bonusVida, 3 + 2, "níveis 5, 9 e 10, mais os pilares 4 e 10");
     const comFalha = cultivador({ nivel: 10, pilares: [...dez.slice(0, 8), { rachaduras: 1 }, { rachaduras: 0 }] }).system;
     assert.equal(comFalha.cultivo.multiplicador, 1 + 8 * 2 + 1.5);
   } finally { PYRO.cultivo.habilidadePerdida = antes; }
@@ -237,27 +237,68 @@ test("Cultivo no nível 0 é perícia sem treino: o ND 12 de cultivar vira 14", 
   assert.match(mensagens.lista[0].flavor, /ND 12 → 14/);
 });
 
-test("energia que falta na barra sai da energia acumulada do cultivo", async () => {
+test("energia que falta na barra só sai da acumulada com a confirmação de quem usa", async () => {
   const novo = () => {
     const ator = cultivador({ nivel: 3, acumulada: 50 });
     ator._dadosSystem.recursos.energia.value = 2;
     ator.preparar();
     return ator;
   };
-  // Cabe na barra: a acumulada não é tocada.
+  const pagar = async (ator, custos, resposta) => {
+    dialogos.limpar();
+    if (resposta !== undefined) dialogos.responder(resposta);
+    return ator.pagarCustos(custos);
+  };
+  // Cabe na barra: não pergunta nada e a acumulada não é tocada.
   const cabe = novo();
-  assert.deepEqual(await cabe.pagarCustos({ energia: 2 }), { daEstamina: 0, dosPv: 0, energia: 2 });
+  assert.deepEqual(await pagar(cabe, { energia: 2 }), { daEstamina: 0, dosPv: 0, energia: 2 });
+  assert.equal(dialogos.abertos.length, 0);
   assert.deepEqual([cabe.system.recursos.energia.value, cultivoDe(cabe).acumulada], [0, 50]);
-  // Passa da barra: a barra zera e o resto sai da acumulada.
-  const passa = novo();
-  assert.deepEqual(await passa.pagarCustos({ energia: 12 }), { daEstamina: 0, dosPv: 0, energia: 2, daCondensacao: 10 });
-  assert.deepEqual([passa.system.recursos.energia.value, cultivoDe(passa).acumulada], [0, 40]);
-  // Nem as duas juntas pagam: nada é cobrado.
+  // Passa da barra e ele confirma: a barra zera e o resto sai da acumulada.
+  const sim = novo();
+  assert.deepEqual(await pagar(sim, { energia: 12 }, true), { daEstamina: 0, dosPv: 0, energia: 2, daCondensacao: 10 });
+  assert.equal(dialogos.abertos.length, 1);
+  assert.deepEqual([sim.system.recursos.energia.value, cultivoDe(sim).acumulada], [0, 40]);
+  // Recusou, ou fechou a janela: nada é cobrado, nem a barra.
+  for (const resposta of [false, null]) {
+    const nao = novo();
+    assert.equal(await pagar(nao, { energia: 12, estamina: 3 }, resposta), null);
+    assert.deepEqual([nao.system.recursos.energia.value, cultivoDe(nao).acumulada], [2, 50]);
+    assert.equal(nao.system.recursos.estamina.value, novo().system.recursos.estamina.value);
+  }
+  // Nem as duas juntas pagam: avisa sem perguntar, e nada é cobrado.
   const falta = novo();
-  assert.equal(await falta.pagarCustos({ energia: 53 }), null);
+  assert.equal(await pagar(falta, { energia: 53 }), null);
+  assert.equal(dialogos.abertos.length, 0);
   assert.deepEqual([falta.system.recursos.energia.value, cultivoDe(falta).acumulada], [2, 50]);
   // Só a energia tem essa reserva.
-  assert.equal(await novo().pagarCustos({ mana: 500 }), null);
+  assert.equal(await pagar(novo(), { mana: 500 }), null);
   // Quem não cultiva continua sem transbordo.
   assert.equal(await criarAtor({}).pagarCustos({ energia: 9999 }), null);
+});
+
+test("benefícios dos pilares: recurso no 1, 4 e 7, atributo no 3, 6, 8 e 9", () => {
+  const com = (n, escolhas = {}) => cultivador({ nivel: 9,
+    pilares: Array.from({ length: n }, (x, i) => ({ rachaduras: 1, atributo: escolhas[i + 1] ?? "" })) }).system;
+  // [pilares, vida, estamina, estágio, pináculo]; a condensação 9 já dá 2 de vida e 1 de estamina.
+  const casos = [
+    [1, 2, 2, "inicial", false], [2, 2, 2, "inicial", false], [3, 2, 2, "inicial", true],
+    [4, 3, 2, "intermediario", false], [6, 3, 2, "intermediario", true],
+    [7, 3, 3, "avancado", false], [8, 3, 3, "avancado", true], [9, 3, 3, "pseudoNucleo", false]
+  ];
+  for (const [n, vida, estamina, estagio, pinaculo] of casos) {
+    const c = com(n).cultivo;
+    assert.deepEqual([c.bonusVida, c.bonusEstamina, c.fundacao.estagio, c.fundacao.pinaculo, c.pilaresValendo],
+      [vida, estamina, estagio, pinaculo, n], `${n} pilares`);
+  }
+  assert.equal(com(0).cultivo.fundacao, null);
+  // Atributo: físico ou Presença, escolhido no pilar; sem escolha fica pendente.
+  const nove = com(9, { 3: "pre", 6: "for", 8: "pre", 9: "int" });
+  assert.deepEqual(nove.cultivo.atributos, { pre: 2, for: 1 });
+  assert.deepEqual(nove.cultivo.pilaresPendentes, [9], "Inteligência não é escolha de pilar");
+  assert.equal(nove.atributos.pre.total, 12);
+  assert.deepEqual(com(5).cultivo.pilaresPendentes, [3]);
+  // Pilar que não vale não dá nada.
+  const cedo = cultivador({ nivel: 8, pilares: [{ rachaduras: 1 }] }).system.cultivo;
+  assert.deepEqual([cedo.bonusEstamina, cedo.fundacao], [1, null]);
 });

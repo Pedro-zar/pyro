@@ -761,7 +761,9 @@ export class CaminhoData extends BaseItemData {
         atributos: new fields.ObjectField(),
         // Pilares da fundação, na ordem em que foram erguidos.
         pilares: new fields.ArrayField(new fields.SchemaField({
-          rachaduras: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 1 })
+          rachaduras: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 1 }),
+          // O atributo escolhido, nos pilares que dão um (físico ou Presença).
+          atributo: str("")
         }))
       }),
       // Recursos personalizados concedidos por este caminho (Energia Natural etc).

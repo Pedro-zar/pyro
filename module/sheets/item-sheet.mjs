@@ -1011,9 +1011,19 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         .map((cfg, i) => (cfg.atributo ? { nivel: i + 1, escolhido: dados.atributos?.[i + 1] ?? "" } : null))
         .filter(Boolean),
       fisicos,
+      doPilar: Object.fromEntries([["", "—"],
+        ...PYRO.ATRIBUTOS_DO_PILAR.map(k => [k, loc(PYRO.atributos[k])])]),
       pilares: pilaresDoCultivo(dados).map((p, i) => ({
         ...p, i, numero: i + 1,
-        estado: loc(`PYRO.Cultivo.Pilar.${Math.min(p.rachaduras, 3)}`)
+        estado: loc(`PYRO.Cultivo.Pilar.${Math.min(p.rachaduras, 3)}`),
+        estagio: p.beneficio ? loc(`PYRO.Cultivo.Fundacao.${p.beneficio.estagio}`)
+          + (p.beneficio.pinaculo ? ` (${loc("PYRO.Cultivo.Pinaculo")})` : "") : "",
+        // O que o pilar dá além da energia, em poucas palavras.
+        bonus: [
+          p.beneficio?.vida ? loc("PYRO.Cultivo.PilarBonus.vida", { n: p.beneficio.vida }) : null,
+          p.beneficio?.estamina ? loc("PYRO.Cultivo.PilarBonus.estamina", { n: p.beneficio.estamina }) : null
+        ].filter(Boolean).join(", "),
+        pedeAtributo: !!p.beneficio?.atributo
       })),
       podeTerPilar: nivel >= PYRO.cultivo.pilares.nivelMinimo
     };

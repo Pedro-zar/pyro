@@ -63,7 +63,12 @@ export function pilaresDoCultivo(cultivo) {
     const decimo = i === cfg.maximo;
     const vale = nivel >= cfg.nivelMinimo
       && (i < cfg.maximo || (decimo && novePerfeitos && nivel >= cfg.decimo.nivel));
-    return { rachaduras: Math.max(0, Number(p.rachaduras) || 0), valor: valorDoPilar(p.rachaduras), vale, decimo };
+    return {
+      rachaduras: Math.max(0, Number(p.rachaduras) || 0), valor: valorDoPilar(p.rachaduras), vale, decimo,
+      // O que este pilar dá além da energia (ver PYRO.cultivo.pilares.beneficios).
+      beneficio: cfg.beneficios[i] ?? null,
+      atributo: PYRO.ATRIBUTOS_DO_PILAR.includes(p.atributo) ? p.atributo : ""
+    };
   });
 }
 
@@ -78,8 +83,11 @@ export function pilaresDoCultivo(cultivo) {
  *                ou ele já ergueu um pilar (erguer fecha a condensação).
  *   podeRomper   há próximo, a energia dele já foi definida e a acumulada
  *                chega.
- *   atributos    { for: 2, ... } do que foi escolhido nos níveis alcançados.
+ *   atributos    { for: 2, ... } do que foi escolhido nos níveis alcançados
+ *                e nos pilares que dão atributo.
  *   pendentes    níveis alcançados que dão atributo e ainda não têm escolha.
+ *   pilaresPendentes  o mesmo, para os pilares (pelo número do pilar).
+ *   fundacao     { estagio, pinaculo } do último pilar que vale, ou null.
  */
 export function resumoDoCultivo(actor) {
   const caminho = caminhoDeCultivo(actor);
@@ -107,6 +115,17 @@ export function resumoDoCultivo(actor) {
     else pendentes.push(i + 1);
   });
 
+  // Os pilares que valem também fortalecem: recurso em uns, atributo em outros.
+  const pilaresPendentes = [];
+  valendo.forEach(p => {
+    if (!p.beneficio?.atributo) return;
+    if (p.atributo) atributos[p.atributo] = (atributos[p.atributo] ?? 0) + 1;
+    else pilaresPendentes.push(pilares.indexOf(p) + 1);
+  });
+  const doPilar = campo => valendo.reduce((t, p) => t + (p.beneficio?.[campo] ?? 0), 0);
+  // O estágio da fundação é o do último pilar que vale.
+  const fundacao = valendo.at(-1)?.beneficio ?? null;
+
   const cfgProximo = !pilares.length && nivel < niveisAbertos ? tabela.niveis[nivel] : null;
   const estagio = pilares.length ? "fundacao" : "condensacao";
   const maximoDePilares = tabela.pilares.maximo
@@ -130,11 +149,13 @@ export function resumoDoCultivo(actor) {
     energiaBase,
     multiplicador,
     energiaMax: Math.floor(energiaBase * multiplicador),
-    bonusVida: alcancados.reduce((t, cfg) => t + cfg.vida, 0)
-      + (valendo.some(p => p.decimo) ? tabela.pilares.decimo.vida : 0),
-    bonusEstamina: alcancados.reduce((t, cfg) => t + cfg.estamina, 0),
+    bonusVida: alcancados.reduce((t, cfg) => t + cfg.vida, 0) + doPilar("vida"),
+    bonusEstamina: alcancados.reduce((t, cfg) => t + cfg.estamina, 0) + doPilar("estamina"),
     atributos,
     pendentes,
+    pilaresPendentes,
+    pilaresValendo: valendo.length,
+    fundacao: fundacao ? { estagio: fundacao.estagio, pinaculo: fundacao.pinaculo } : null,
     pilares,
     podeErguerPilar: nivel >= tabela.pilares.nivelMinimo && pilares.length < maximoDePilares
   };
