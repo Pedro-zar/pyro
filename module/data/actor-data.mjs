@@ -185,6 +185,8 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       // Cada ponto soma a VIG total ao máximo de PV, após os efeitos de atributo.
       pvPorVigBonus: dec(0),
       estaminaPorVigBonus: dec(0),
+      // O que a sobrecarga cobra: de 0 a 10, e o que passa vira exaustão (ver estresse.mjs).
+      estresse: num(0, { min: 0, max: 10 }),
 
       recursos: new fields.SchemaField({
         pv: recurso(56),        // VIG 8 x (6 + DET 1)

@@ -164,6 +164,7 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "estresse": 0,
       "recursos": {
         "pv": {
           "value": 0,
@@ -341,6 +342,7 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "estresse": 0,
         "recursos": {
           "pv": {
             "value": 0,
@@ -627,6 +629,7 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
@@ -804,6 +807,7 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
@@ -1486,6 +1490,7 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
@@ -1664,6 +1669,7 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
@@ -2388,6 +2394,7 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
@@ -2565,6 +2572,7 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
@@ -3224,6 +3232,7 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
@@ -3401,6 +3410,7 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
@@ -4488,6 +4498,7 @@
     },
     "pvPorVigBonus": 0,
     "estaminaPorVigBonus": 0,
+    "estresse": 0,
     "recursos": {
       "pv": {
         "value": 56,
@@ -4665,6 +4676,7 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
@@ -5259,6 +5271,15 @@
             "initial": 0
           }
         },
+        "estresse": {
+          "opcoes": {
+            "required": true,
+            "integer": true,
+            "initial": 0,
+            "min": 0,
+            "max": 10
+          }
+        },
         "recursos": {
           "fields": {
             "pv": {
@@ -5812,6 +5833,7 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
@@ -5989,6 +6011,7 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
@@ -6581,6 +6604,15 @@
             "opcoes": {
               "required": true,
               "initial": 0
+            }
+          },
+          "estresse": {
+            "opcoes": {
+              "required": true,
+              "integer": true,
+              "initial": 0,
+              "min": 0,
+              "max": 10
             }
           },
           "recursos": {
@@ -7135,6 +7167,7 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
@@ -7312,6 +7345,7 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
@@ -7904,6 +7938,15 @@
             "opcoes": {
               "required": true,
               "initial": 0
+            }
+          },
+          "estresse": {
+            "opcoes": {
+              "required": true,
+              "integer": true,
+              "initial": 0,
+              "min": 0,
+              "max": 10
             }
           },
           "recursos": {
@@ -8458,6 +8501,7 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
@@ -8635,6 +8679,7 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
@@ -9227,6 +9272,15 @@
             "opcoes": {
               "required": true,
               "initial": 0
+            }
+          },
+          "estresse": {
+            "opcoes": {
+              "required": true,
+              "integer": true,
+              "initial": 0,
+              "min": 0,
+              "max": 10
             }
           },
           "recursos": {
@@ -9781,6 +9835,7 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
@@ -9958,6 +10013,7 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
@@ -10550,6 +10606,15 @@
             "opcoes": {
               "required": true,
               "initial": 0
+            }
+          },
+          "estresse": {
+            "opcoes": {
+              "required": true,
+              "integer": true,
+              "initial": 0,
+              "min": 0,
+              "max": 10
             }
           },
           "recursos": {
@@ -11104,6 +11169,7 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
@@ -11281,6 +11347,7 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
@@ -11873,6 +11940,15 @@
             "opcoes": {
               "required": true,
               "initial": 0
+            }
+          },
+          "estresse": {
+            "opcoes": {
+              "required": true,
+              "integer": true,
+              "initial": 0,
+              "min": 0,
+              "max": 10
             }
           },
           "recursos": {
@@ -12427,6 +12503,7 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
@@ -12604,6 +12681,7 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
@@ -13196,6 +13274,15 @@
             "opcoes": {
               "required": true,
               "initial": 0
+            }
+          },
+          "estresse": {
+            "opcoes": {
+              "required": true,
+              "integer": true,
+              "initial": 0,
+              "min": 0,
+              "max": 10
             }
           },
           "recursos": {
@@ -13750,6 +13837,7 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
@@ -13927,6 +14015,7 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
@@ -14519,6 +14608,15 @@
             "opcoes": {
               "required": true,
               "initial": 0
+            }
+          },
+          "estresse": {
+            "opcoes": {
+              "required": true,
+              "integer": true,
+              "initial": 0,
+              "min": 0,
+              "max": 10
             }
           },
           "recursos": {
@@ -15075,6 +15173,7 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
@@ -15252,6 +15351,7 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,

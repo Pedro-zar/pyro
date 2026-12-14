@@ -10,7 +10,7 @@ import {
   htmlClasseDaRolagem, flagsDaClasse, bonusPorNivel, ndAjustado
 } from "../progressao.mjs";
 import {
-  sincronizarSobrepeso, sincronizarDesmaio, sincronizarEstadoDeVida, aplicarExaustao,
+  sincronizarSobrepeso, sincronizarDesmaio, sincronizarEstadoDeVida,
   dadosDoEfeitoAplicado
 } from "../efeitos.mjs";
 import { formularioDoAtor, esc, loc } from "../ui.mjs";
@@ -27,6 +27,7 @@ import {
 import { htmlFalhaAutomatica, htmlResultadoND, htmlBotaoSorte } from "../chat.mjs";
 import { SYSTEM_ID, flagsDe, flagsDoSistema, formasAtivas, naFila, souMestreAtivo } from "../sistema.mjs";
 import { dialogoDoAtor } from "../tema.mjs";
+import { aplicarEstresse, estresseDe, ndComEstresse } from "../estresse.mjs";
 import {
   aparenciaDasFormas, intervaloDaManutencao, custoDaManutencao, cobrancasDaManutencao,
   cobrancasPagaveis, textoDaManutencao, marcadorDeForma, duracaoDaForma, textosDoPagamento,
@@ -459,7 +460,8 @@ export class PyroActor extends Actor {
    * escolhe quando não houve regra nenhuma.
    *
    * @param {number} [opcoes.nd] dificuldade vinda do card.
-   * @param {number} [opcoes.exaustao] exaustão que a falha custa.
+   * @param {number} [opcoes.estresse] estresse que a falha custa. O estresse
+   *   que o personagem já tem soma no ND (ver estresse.mjs).
    * @param {string} [opcoes.atributo] chave do atributo do teste. Sem ela —
    *   é o caso da perícia aberta na ficha, sem regra nenhuma por trás —, a
    *   janela pergunta, entre os atributos que a perícia aceita.
@@ -471,7 +473,7 @@ export class PyroActor extends Actor {
    *   separados por vírgula).
    * @returns {Promise<boolean>} false quando o diálogo foi cancelado.
    */
-  async rolarSobrecarga({ nd = 0, exaustao = 1, atributo = null, bonusAtributo = 0,
+  async rolarSobrecarga({ nd = 0, estresse = 1, atributo = null, bonusAtributo = 0,
                           itemUuid = null, pericia: dePericia = null } = {}) {
     // A perícia clicada manda; só quando a chamada veio de um card é que ela
     // é procurada pelo nome.
@@ -498,8 +500,10 @@ export class PyroActor extends Actor {
       : (aceitos.includes("vig") ? "vig" : aceitos[0]);
     const delta = Math.round(Number(bonusAtributo) || 0);
 
+    const acumulado = estresseDe(this);
     const dicas = [
       dica || loc("PYRO.Sobrecarga.SemPericia"),
+      acumulado ? game.i18n.format("PYRO.Estresse.NoND", { n: acumulado }) : null,
       dosEfeitos.dica || null,
       // O ajuste de atributo só chega pela regra, junto do atributo fixo.
       delta ? game.i18n.format("PYRO.Sobrecarga.AtributoAjustado", {
@@ -524,11 +528,13 @@ export class PyroActor extends Actor {
           // Aberto pela ficha não há dificuldade nenhuma decidida: o campo
           // abre vazio, e um "0" escrito ali passaria por ND válido e faria o
           // teste sair sem sucesso, sem falha e sem exaustão.
-          nd: Number(nd) || null,
+          // O ND que veio do card já aparece com o estresse dentro, igual ao
+          // que a janela e o card anunciaram.
+          nd: ndComEstresse(this, nd) || null,
           // Só o teste de sobrecarga tem este campo: é o preço da falha, e ele
           // fica editável porque a mesa às vezes negocia o que o excesso custa.
-          extras: campoNumero("exaustao", "PYRO.Sobrecarga.ExaustaoAoFalhar",
-            Math.max(0, Math.round(Number(exaustao) || 0)), 0)
+          extras: campoNumero("estresse", "PYRO.Sobrecarga.EstresseAoFalhar",
+            Math.max(0, Math.round(Number(estresse) || 0)), 0)
             + (achada?.system?.exigeFerramentas
               ? campoCheckbox("semFerramentas", "PYRO.Pericia.SemFerramentas") : "")
         }),
@@ -550,7 +556,12 @@ export class PyroActor extends Actor {
     opts.vantagem += vantagens;
     aplicarEfeitosDePericia(opts, dosEfeitos);
 
-    const ndOriginal = Number(res.nd) || 0;
+    // O estresse acumulado entra no ND antes de qualquer outro ajuste, e a
+    // classe da rolagem é medida já com ele: o teste ficou mais difícil.
+    // Vindo de um card o campo já trazia o estresse somado. Aberto pela ficha
+    // ele nasce vazio, e o estresse entra por cima do que foi escrito.
+    const ndEscrito = Number(res.nd) || 0;
+    const ndOriginal = Number(nd) ? ndEscrito : ndComEstresse(this, ndEscrito);
     const semFerramentas = !!pericia?.system?.exigeFerramentas && !!res.semFerramentas;
     const ndFinal = ndAjustado(ndOriginal, { semTreino: !aprendida, semFerramentas });
     // Apagar o ND é rolar por rolar: sem dificuldade, sem classe e sem uso.
@@ -563,17 +574,25 @@ export class PyroActor extends Actor {
     const sucesso = !!roll && roll.total >= ndFinal;
 
     /*
-     * A exaustão é cobrada aqui, e não no card da magia: o card diz o que
+     * O estresse é cobrado aqui, e não no card da magia: o card diz o que
      * está em jogo, este teste é que decide. Pool zerada é falha automática
      * (SRD Atributos) e custa igual.
      */
-    const niveis = Math.max(0, Math.round(Number(res.exaustao) || 0));
+    const pontos = Math.max(0, Math.round(Number(res.estresse) || 0));
     // Sem rolagem o card já diz "falha automática": repetir "falhou" abaixo
     // seria a mesma notícia duas vezes.
     let html = roll && ndOriginal ? htmlResultadoND(sucesso) : "";
-    if (ndOriginal && !sucesso && niveis > 0) {
-      const total = await aplicarExaustao(this, niveis);
-      html += `<p>${game.i18n.format("PYRO.Sobrecarga.Exaustao", { niveis, total })}</p>`;
+    if (ndOriginal && acumulado) {
+      html += `<p class="pyro-nota">${game.i18n.format("PYRO.Estresse.NoND", { n: acumulado })}</p>`;
+    }
+    if (ndOriginal && !sucesso && pontos > 0) {
+      const ficou = await aplicarEstresse(this, pontos);
+      html += `<p>${game.i18n.format("PYRO.Sobrecarga.Estresse", { pontos, total: ficou.estresse })}</p>`;
+      // Passou de 10: saem 10 de estresse e entra exaustão.
+      if (ficou.exaustao) {
+        html += `<p>${game.i18n.format("PYRO.Estresse.Transbordou",
+          { niveis: ficou.exaustao, total: ficou.totalExaustao })}</p>`;
+      }
     } else if (ndOriginal && sucesso) {
       html += `<p>${loc("PYRO.Sobrecarga.Resistiu")}</p>`;
     }

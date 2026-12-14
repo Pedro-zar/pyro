@@ -505,13 +505,14 @@ function prepararBotaoSobrecarga(message, element) {
       }
       /*
        * Trava enquanto o diálogo está aberto: ele não é modal, e o card fica
-       * clicável atrás dele — dois cliques virariam dois testes e exaustão
+       * clicável atrás dele — dois cliques virariam dois testes e estresse
        * cobrada em dobro. Cancelar devolve o botão.
        */
       botao.disabled = true;
       const feito = await actor.rolarSobrecarga({
         nd: Number(botao.dataset.nd) || 0,
-        exaustao: Number(botao.dataset.exaustao) || 0,
+        // Card de antes do estresse guardava o número com o nome antigo.
+        estresse: Number(botao.dataset.estresse ?? botao.dataset.exaustao) || 0,
         atributo: botao.dataset.atributo,
         bonusAtributo: Number(botao.dataset.bonusAtributo) || 0,
         itemUuid: botao.dataset.itemUuid || null

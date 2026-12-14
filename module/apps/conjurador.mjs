@@ -18,6 +18,7 @@ import { juntarDados } from "../dados.mjs";
 import { pintarTema } from "../tema.mjs";
 import { caminho } from "../sistema.mjs";
 import { loc } from "../ui.mjs";
+import { ndComEstresse } from "../estresse.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -320,7 +321,7 @@ export class ConjuradorApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
       sobrecarga: calc.sobrecarga,
       sobrecargaTexto: calc.sobrecarga > 0
-        ? loc("PYRO.Conjurador.SobrecargaN", { nivel: calc.sobrecarga, nd: calc.nd }) : "",
+        ? loc("PYRO.Conjurador.SobrecargaN", { nivel: calc.sobrecarga, nd: ndComEstresse(this.actor, calc.nd) }) : "",
       dtTexto: usaDt ? loc("PYRO.Magia.DT", { valor: calc.dt }) : "",
       limiteBase: actor.system.sobrecargaLimite,
 

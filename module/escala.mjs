@@ -22,6 +22,7 @@ import { dadosDaAreaNoCard, htmlBotaoArea } from "./area.mjs";
 import { flagsDoSistema } from "./sistema.mjs";
 import { htmlClasseDaRolagem, flagsDaClasse } from "./progressao.mjs";
 import { nomeDoRecurso, textosDoPagamento } from "./transformacao.mjs";
+import { ndComEstresse } from "./estresse.mjs";
 
 
 /** Um escalamento nunca sai com menos de um ponto, como a Intenção e o Esforço. */
@@ -179,9 +180,9 @@ export function htmlSobrecargaDaEscala(actor, item, calc) {
     itemUuid: item.uuid,
     atributo,
     nd: calc.nd,
-    exaustao: calc.excesso,
+    estresse: calc.excesso,
     bonusAtributo: ajustesDeAtributo(actor, item)[atributo] ?? 0,
-    motivo: loc("PYRO.Escala.LimitePendente", { excesso: calc.excesso, nd: calc.nd })
+    motivo: loc("PYRO.Escala.LimitePendente", { excesso: calc.excesso, nd: ndComEstresse(actor, calc.nd) })
   });
 }
 

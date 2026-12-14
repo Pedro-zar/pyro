@@ -129,6 +129,16 @@
       </div>
       {{/if}}
 
+      <h3 class="titulo-secao">{{localize "PYRO.Estresse.Nome"}}</h3>
+      <div class="botoes-reacao exaustao" title="{{localize 'PYRO.Estresse.Dica'}}">
+        <button type="button" data-action="ajustarEstresse" data-delta="-1"
+                title="{{localize 'PYRO.Estresse.Menos'}}" {{#unless estresse}}disabled{{/unless}}>
+          <i class="fa-solid fa-minus"></i></button>
+        <span class="exaustao-nivel numero {{#if estresse}}com-exaustao{{/if}}">{{estresse}} / {{estresseMax}}</span>
+        <button type="button" data-action="ajustarEstresse" data-delta="1"
+                title="{{localize 'PYRO.Estresse.Mais'}}"><i class="fa-solid fa-plus"></i></button>
+      </div>
+
       <h3 class="titulo-secao">{{localize "PYRO.Exaustao.Nome"}}</h3>
       <div class="botoes-reacao exaustao" title="{{localize 'PYRO.Exaustao.Dica'}}">
         <button type="button" data-action="ajustarExaustao" data-delta="-1"

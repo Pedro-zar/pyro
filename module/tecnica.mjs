@@ -21,6 +21,7 @@ import { htmlClasseDaRolagem, flagsDaClasse } from "./progressao.mjs";
 import { semForNoDano, acoesComConfusao, barradoPorMental, regraMental } from "./condicoes.mjs";
 import { lerDanoRecebido } from "./reacao.mjs";
 import { dadosDaAreaNoCard, htmlBotaoArea } from "./area.mjs";
+import { ndComEstresse } from "./estresse.mjs";
 
 
 /* -------------------------------------------------------------------------- */
@@ -897,10 +898,10 @@ export async function usarTecnica(actor, item, {
       itemUuid: item.uuid,
       atributo: "vig",
       nd: calc.nd,
-      exaustao: calc.excesso,
+      estresse: calc.excesso,
       // "+2 VIG com a katana" vale no teste da técnica que golpeia com ela.
       bonusAtributo: ajustesDeAtributo(actor, [item, ataque?.item]).vig ?? 0,
-      motivo: loc("PYRO.Tecnica.LimitePendente", { excesso: calc.excesso, nd: calc.nd })
+      motivo: loc("PYRO.Tecnica.LimitePendente", { excesso: calc.excesso, nd: ndComEstresse(actor, calc.nd) })
     }));
   }
 

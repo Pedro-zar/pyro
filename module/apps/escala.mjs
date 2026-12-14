@@ -10,6 +10,7 @@ import { nomeDoRecurso } from "../transformacao.mjs";
 import { ajustesDeCusto, custoAjustado } from "../efeitos.mjs";
 import { pintarTema } from "../tema.mjs";
 import { caminho } from "../sistema.mjs";
+import { ndComEstresse } from "../estresse.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -112,7 +113,7 @@ export class EscalaApp extends HandlebarsApplicationMixin(ApplicationV2) {
       limite: calc.limite,
       excesso: calc.excesso,
       excessoTexto: calc.excesso > 0
-        ? game.i18n.format("PYRO.Escala.Excesso", { excesso: calc.excesso, nd: calc.nd })
+        ? game.i18n.format("PYRO.Escala.Excesso", { excesso: calc.excesso, nd: ndComEstresse(this.actor, calc.nd) })
         : "",
       previa: {
         titulo: game.i18n.localize("PYRO.Escala.Previa"),

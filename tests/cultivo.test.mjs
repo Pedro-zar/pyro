@@ -16,7 +16,9 @@ import { custoDaManutencao, intervaloDaManutencao, textoDaManutencao } from "../
 import { variaveisDeEfeito } from "../module/regras-efeito.mjs";
 import { SYSTEM_ID } from "../module/sistema.mjs";
 import { progridePorUso, registrarUso, descreverRequisito } from "../module/progressao.mjs";
-import { praticaveis } from "../module/descanso.mjs";
+import { praticaveis, descansar, QUALIDADES } from "../module/descanso.mjs";
+import { somarEstresse, aplicarEstresse, ndComEstresse } from "../module/estresse.mjs";
+import { nivelExaustao, aplicarExaustao } from "../module/efeitos.mjs";
 import { usarEscala } from "../module/escala.mjs";
 
 const atrib = (v = {}) => Object.fromEntries(
@@ -543,4 +545,70 @@ test("o intervalo da manutenção aceita fórmula e nunca vale menos que 1", asy
   await ator.manterTransformacoes(4);
   assert.equal(ator.system.recursos.estamina.value, antes - 2);
   assert.match(textoDaManutencao(forma), /2 turnos/);
+});
+
+test("estresse: vai até 10, e o que passa tira 10 e vira exaustão", async () => {
+  assert.deepEqual(somarEstresse(0, 3), { estresse: 3, exaustao: 0 });
+  assert.deepEqual(somarEstresse(7, 3), { estresse: 10, exaustao: 0 });
+  assert.deepEqual(somarEstresse(10, 2), { estresse: 2, exaustao: 1 });
+  assert.deepEqual(somarEstresse(8, 3), { estresse: 1, exaustao: 1 });
+  assert.deepEqual(somarEstresse(10, 20), { estresse: 10, exaustao: 2 });
+
+  const ator = cultivador();
+  assert.equal(ator.system.estresse, 0);
+  await aplicarEstresse(ator, 10);
+  assert.deepEqual([ator.system.estresse, nivelExaustao(ator)], [10, 0]);
+  const ficou = await aplicarEstresse(ator, 2);
+  assert.deepEqual([ator.system.estresse, nivelExaustao(ator)], [2, 1]);
+  assert.deepEqual(ficou, { estresse: 2, exaustao: 1, totalExaustao: 1, mudou: -8 });
+  // Tirar não passa de zero nem mexe na exaustão.
+  await aplicarEstresse(ator, -5);
+  assert.deepEqual([ator.system.estresse, nivelExaustao(ator)], [0, 1]);
+});
+
+test("sobrecarga: a falha dá estresse, e o estresse que já existe soma no ND", async () => {
+  const ator = cultivador({}, { atributos: { sab: 12 } });
+  const rolar = (nd, estresse) => {
+    dialogos.responder(respostas({ nd, estresse }));
+    mensagens.lista.length = 0;
+    return ator.rolarSobrecarga({ nd, estresse, atributo: "sab" });
+  };
+  // Falha (o dado fixo é 1): 3 de estresse, nenhuma exaustão.
+  dadosFixos.valor = 1;
+  await rolar(30, 3);
+  assert.deepEqual([ator.system.estresse, nivelExaustao(ator)], [3, 0]);
+  assert.match(mensagens.lista.at(-1).content ?? mensagens.lista.at(-1).flavor ?? "", /Estresse|estresse/);
+  // Com 3 de estresse, o ND 11 do card chega à janela como 14, e o card do teste avisa.
+  // As janelas e os cards anunciam o mesmo número.
+  assert.equal(ndComEstresse(ator, 11), 14);
+  assert.equal(ndComEstresse(ator, 0), 0);
+  await rolar(11, 2);
+  assert.ok(dialogos.abertos.at(-1).conteudo.includes('name="nd" value="14"'), dialogos.abertos.at(-1).conteudo);
+  const texto = JSON.stringify(mensagens.lista.at(-1));
+  assert.match(texto, /Estresse 3: \+3 no ND/);
+  // Falhas seguidas: de 10 para cima sai 10 e entra 1 de exaustão.
+  await ator.update({ "system.estresse": 10 });
+  await rolar(40, 2);
+  assert.deepEqual([ator.system.estresse, nivelExaustao(ator)], [2, 1]);
+  dadosFixos.valor = null;
+});
+
+test("descanso: tira estresse pela qualidade e por relaxar; exaustão só com repouso", async () => {
+  const descansa = async (qualidade, escolhas = {}) => {
+    const ator = cultivador();
+    await aplicarExaustao(ator, 2);
+    await ator.update({ "system.estresse": 10 });
+    await descansar(ator, { qualidade, mensagemId: `m-${qualidade}`, escolhas });
+    return [ator.system.estresse, nivelExaustao(ator)];
+  };
+  assert.deepEqual(await descansa("pessimo"), [10, 2]);
+  assert.deepEqual(await descansa("ruim"), [10, 2]);
+  assert.deepEqual(await descansa("normal"), [5, 2]);
+  assert.deepEqual(await descansa("confortavel"), [0, 2]);
+  assert.deepEqual(await descansa("luxuoso"), [0, 2]);
+  // 1 ação tira mais 5; 2 ações tiram 1 de exaustão.
+  assert.deepEqual(await descansa("normal", { relaxar: { vezes: 1 } }), [0, 2]);
+  assert.deepEqual(await descansa("ruim", { relaxar: { vezes: 1 } }), [5, 2]);
+  assert.deepEqual(await descansa("normal", { repousar: { vezes: 1 } }), [5, 1]);
+  assert.equal(QUALIDADES.normal.acoes, 2);
 });

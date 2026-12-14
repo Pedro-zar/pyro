@@ -1689,6 +1689,8 @@
       "inativos": []
     },
     "exaustao": 0,
+    "estresse": 0,
+    "estresseMax": 10,
     "cultivo": {
       "caminhoId": "id00000000000002",
       "nivel": 0,
@@ -2017,6 +2019,8 @@
       "inativos": []
     },
     "exaustao": 0,
+    "estresse": 0,
+    "estresseMax": 10,
     "cultivo": null,
     "detMin": 1,
     "economia": {
@@ -3379,6 +3383,8 @@
       "inativos": []
     },
     "exaustao": 0,
+    "estresse": 0,
+    "estresseMax": 10,
     "cultivo": null,
     "detMin": 1,
     "economia": {
@@ -4197,6 +4203,8 @@
       "inativos": []
     },
     "exaustao": 0,
+    "estresse": 0,
+    "estresseMax": 10,
     "cultivo": {
       "caminhoId": "id00000000000002",
       "nivel": 0,
@@ -4757,6 +4765,8 @@
       "inativos": []
     },
     "exaustao": 0,
+    "estresse": 0,
+    "estresseMax": 10,
     "cultivo": null,
     "detMin": 1,
     "economia": {
@@ -5713,6 +5723,8 @@
       "inativos": []
     },
     "exaustao": 0,
+    "estresse": 0,
+    "estresseMax": 10,
     "cultivo": null,
     "detMin": 1,
     "economia": {
@@ -7340,6 +7352,8 @@
       "inativos": []
     },
     "exaustao": 0,
+    "estresse": 0,
+    "estresseMax": 10,
     "cultivo": null,
     "detMin": 1,
     "economia": {

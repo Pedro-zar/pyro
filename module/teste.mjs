@@ -347,19 +347,19 @@ export function aplicarEfeitosDePericia(opts, ajustes) {
  *   oferecer o "contar uso" dela — é o teste que mede a dificuldade (SRD).
  * @param {string} dados.atributo atributo do teste (SAB na magia, VIG na técnica).
  * @param {number} dados.nd dificuldade já calculada.
- * @param {number} dados.exaustao exaustão que a falha custa.
+ * @param {number} dados.estresse estresse que a falha custa.
  * @param {number} [dados.bonusAtributo] o que um efeito preso ao item soma ao
  *   atributo do teste ("+2 VIG com a katana").
  * @param {string} dados.motivo linha que o diálogo e o card repetem.
  */
 export function htmlBotaoSobrecarga({
-  atorUuid, itemUuid = "", atributo, nd, exaustao, bonusAtributo = 0, motivo
+  atorUuid, itemUuid = "", atributo, nd, estresse, bonusAtributo = 0, motivo
 }) {
   return `<div class="pyro-sobrecarga pendente">
     <p>${motivo}</p>
     <button type="button" class="pyro-teste-sobrecarga"
             data-ator-uuid="${atorUuid}" data-item-uuid="${itemUuid}"
-            data-atributo="${atributo}" data-nd="${nd}" data-exaustao="${exaustao}"
+            data-atributo="${atributo}" data-nd="${nd}" data-estresse="${estresse}"
             data-bonus-atributo="${bonusAtributo}">
       <i class="fa-solid fa-dice-d20"></i> ${loc("PYRO.Sobrecarga.Botao")}
     </button>

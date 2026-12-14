@@ -36,6 +36,7 @@ import {
 } from "./linhas.mjs";
 import { acoesDeEfeito } from "./acoes.mjs";
 import { cultivar, romperNivel } from "../cultivo.mjs";
+import { aplicarEstresse, estresseDe, ESTRESSE_MAX } from "../estresse.mjs";
 import { ehBasica } from "../tecnicas-basicas.mjs";
 
 /**
@@ -103,6 +104,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       ajustarEconomia: PyroActorSheet.#ajustarEconomia,
       vontadeDeViver: PyroActorSheet.#vontadeDeViver,
       ajustarExaustao: PyroActorSheet.#ajustarExaustao,
+      ajustarEstresse: PyroActorSheet.#ajustarEstresse,
       recuperar: PyroActorSheet.#recuperar,
       abrirRecuperacao: PyroActorSheet.#abrirRecuperacao,
       abrirConjurador: PyroActorSheet.#abrirConjurador,
@@ -326,6 +328,8 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       ].filter(Boolean).join(","),
       efeitos: this.#categoriasEfeitos(),
       exaustao: nivelExaustao(actor),
+      estresse: estresseDe(actor),
+      estresseMax: ESTRESSE_MAX,
       cultivo: this.#cultivo(),
       // A DET só chega a 0 onde a mesa ligou a regra do prólogo.
       detMin: PYRO.regraAtiva("det0") ? 0 : 1,
@@ -499,7 +503,12 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     await this.actor.vontadeDeViver();
   }
 
-  /** -1/+1 de exaustão à mão: mesma trilha da sobrecarga e do sobrepeso. */
+  /** -1/+1 de estresse à mão. O ponto além de 10 vira exaustão, como na sobrecarga. */
+  static async #ajustarEstresse(event, target) {
+    await aplicarEstresse(this.actor, Number(target.dataset.delta) || 0);
+  }
+
+  /** -1/+1 de exaustão à mão: mesma trilha do estresse que transborda e do sobrepeso. */
   static async #ajustarExaustao(event, target) {
     await aplicarExaustao(this.actor, Number(target.dataset.delta) || 0);
   }

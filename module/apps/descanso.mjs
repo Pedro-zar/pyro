@@ -5,7 +5,7 @@
  */
 import { caminho } from "../sistema.mjs";
 import {
-  QUALIDADES, acoesParaEscolher, acoesGastas, descansar, textoDeAcoes, opcoesDeEscolha, textoDaExaustao
+  QUALIDADES, acoesParaEscolher, acoesGastas, descansar, textoDeAcoes, opcoesDeEscolha, textoDoEstresse
 } from "../descanso.mjs";
 import { pintarTema } from "../tema.mjs";
 import { novoAprendizado } from "../aprendizado.mjs";
@@ -100,7 +100,7 @@ export class DescansoApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
     return Object.assign(context, {
       qualidade: loc(QUALIDADES[this.qualidade]?.label ?? ""),
-      exaustaoTexto: textoDaExaustao(this.qualidade),
+      estresseTexto: textoDoEstresse(this.qualidade),
       semAcoes: this.#limite === 0,
       acoes,
       totalTexto: loc("PYRO.Descanso.Total", { n: gasto, max: this.#limite })

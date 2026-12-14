@@ -22,6 +22,7 @@ import { flagsDoSistema } from "./sistema.mjs";
 import { htmlClasseDaRolagem, flagsDaClasse } from "./progressao.mjs";
 import { acoesComConfusao } from "./condicoes.mjs";
 import { htmlBotaoArea } from "./area.mjs";
+import { ndComEstresse } from "./estresse.mjs";
 
 
 /** Tipo de dano que desliga a rolagem: a runa só produz efeito e números. */
@@ -1137,10 +1138,10 @@ export async function conjurar(actor, frase, {
       itemUuid: runas.map(r => r.uuid).filter(Boolean).join(","),
       atributo: "sab",
       nd: calc.nd,
-      exaustao: calc.sobrecarga,
+      estresse: calc.sobrecarga,
       // "+2 SAB nesta runa" vale no teste que ela obriga.
       bonusAtributo: ajustesDeAtributo(actor, itens).sab ?? 0,
-      motivo: loc("PYRO.Sobrecarga.Pendente", { nivel: calc.sobrecarga, nd: calc.nd })
+      motivo: loc("PYRO.Sobrecarga.Pendente", { nivel: calc.sobrecarga, nd: ndComEstresse(actor, calc.nd) })
     }));
   }
 

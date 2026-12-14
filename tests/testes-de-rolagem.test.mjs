@@ -137,21 +137,21 @@ test("teste de perícia", async () => {
 });
 
 test("teste de sobrecarga", async () => {
-  await cenario("sobrecarga.sucesso", { respostas: [RESPOSTA({ nd: 14, exaustao: 2 })] }, () => {
+  await cenario("sobrecarga.sucesso", { respostas: [RESPOSTA({ nd: 14, estresse: 2 })] }, () => {
     const ator = heroi();
-    return { ator, rodar: () => ator.rolarSobrecarga({ nd: 14, exaustao: 2, atributo: "sab" }) };
+    return { ator, rodar: () => ator.rolarSobrecarga({ nd: 14, estresse: 2, atributo: "sab" }) };
   });
-  await cenario("sobrecarga.falha", { respostas: [RESPOSTA({ nd: 20, exaustao: 3 })], dado: 1 }, () => {
+  await cenario("sobrecarga.falha", { respostas: [RESPOSTA({ nd: 20, estresse: 3 })], dado: 1 }, () => {
     const ator = heroi();
-    return { ator, rodar: () => ator.rolarSobrecarga({ nd: 20, exaustao: 3, atributo: "vig", bonusAtributo: 2 }) };
+    return { ator, rodar: () => ator.rolarSobrecarga({ nd: 20, estresse: 3, atributo: "vig", bonusAtributo: 2 }) };
   });
-  await cenario("sobrecarga.pelaFicha", { respostas: [RESPOSTA({ atributo: "sab", nd: 12, exaustao: 1 })] }, () => {
+  await cenario("sobrecarga.pelaFicha", { respostas: [RESPOSTA({ atributo: "sab", nd: 12, estresse: 1 })] }, () => {
     const ator = heroi();
     return { ator, rodar: () => ator.rolarSobrecarga({}) };
   });
   await cenario("sobrecarga.cancelada", {}, () => {
     const ator = heroi();
-    return { ator, rodar: () => ator.rolarSobrecarga({ nd: 12, exaustao: 1, atributo: "sab" }) };
+    return { ator, rodar: () => ator.rolarSobrecarga({ nd: 12, estresse: 1, atributo: "sab" }) };
   });
 });
 

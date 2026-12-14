@@ -12,6 +12,7 @@ import { PYRO } from "./config.mjs";
 import { esc, loc } from "./ui.mjs";
 import { flagsDe, flagsDoSistema, SYSTEM_ID } from "./sistema.mjs";
 import { aplicarExaustao, nivelExaustao } from "./efeitos.mjs";
+import { aplicarEstresse } from "./estresse.mjs";
 import { registrarUso, progridePorUso, tipoPraticado } from "./progressao.mjs";
 import { aprendizadosDe, avancarAprendizado } from "./aprendizado.mjs";
 
@@ -19,16 +20,19 @@ import { aprendizadosDe, avancarAprendizado } from "./aprendizado.mjs";
 /**
  * Qualidades do descanso, da pior para a melhor. `acoes` é quanto cabe de
  * ações no descanso (o normal dá 2, e cada degrau soma ou tira 1).
- * `exaustao` é quanto ele tira sozinho (SRD 6.2). O ruim tira 1 a cada dois
- * descansos: o meio ponto fica guardado na ficha até completar um.
+ * `estresse` é quanto ele tira sozinho. Exaustão nenhum descanso tira por
+ * conta própria: ela só sai com a ação de repousar.
  */
 export const QUALIDADES = {
-  pessimo: { label: "PYRO.Descanso.Qualidade.pessimo", acoes: 0, exaustao: 0 },
-  ruim: { label: "PYRO.Descanso.Qualidade.ruim", acoes: 1, exaustao: 0.5 },
-  normal: { label: "PYRO.Descanso.Qualidade.normal", acoes: 2, exaustao: 1 },
-  confortavel: { label: "PYRO.Descanso.Qualidade.confortavel", acoes: 3, exaustao: 2 },
-  luxuoso: { label: "PYRO.Descanso.Qualidade.luxuoso", acoes: 4, exaustao: 3 }
+  pessimo: { label: "PYRO.Descanso.Qualidade.pessimo", acoes: 0, estresse: 0 },
+  ruim: { label: "PYRO.Descanso.Qualidade.ruim", acoes: 1, estresse: 0 },
+  normal: { label: "PYRO.Descanso.Qualidade.normal", acoes: 2, estresse: 5 },
+  confortavel: { label: "PYRO.Descanso.Qualidade.confortavel", acoes: 3, estresse: 10 },
+  luxuoso: { label: "PYRO.Descanso.Qualidade.luxuoso", acoes: 4, estresse: 10 }
 };
+
+/** Quanto de estresse cada ação de relaxar tira. */
+export const ESTRESSE_POR_RELAXAR = 5;
 
 /**
  * O que dá para fazer durante o descanso, e quantas ações cada vez custa.
@@ -43,6 +47,7 @@ export const ACOES = {
   praticar: { custo: 1, escolhe: "praticavel", quantas: "porVez" },
   aprender: { custo: 1, escolhe: "aprendizado", quantas: "uma", variavel: true },
   tratar: { custo: 1 },
+  relaxar: { custo: 1 },
   repousar: { custo: 2 },
   fabricar: { custo: 1 },
   pesquisar: { custo: 1 },
@@ -102,11 +107,10 @@ export function opcoesDeEscolha(actor) {
   };
 }
 
-/** O texto da exaustão que a qualidade tira sozinha, ou "" quando não tira. */
-export function textoDaExaustao(qualidade) {
-  const valor = QUALIDADES[qualidade]?.exaustao ?? 0;
-  if (!valor) return "";
-  return valor < 1 ? loc("PYRO.Descanso.TiraExaustaoMeia") : loc("PYRO.Descanso.TiraExaustao", { n: valor });
+/** O texto do estresse que a qualidade tira sozinha, ou "" quando não tira. */
+export function textoDoEstresse(qualidade) {
+  const valor = QUALIDADES[qualidade]?.estresse ?? 0;
+  return valor ? loc("PYRO.Descanso.TiraEstresse", { n: valor }) : "";
 }
 
 /** "1 ação", "3 ações". */
@@ -167,7 +171,7 @@ export function prepararBotaoDescanso(message, element, abrir) {
 }
 
 /**
- * Descansa: a cena passa, a exaustão cai e cada ação escolhida faz o dela,
+ * Descansa: a cena passa, o estresse cai e cada ação escolhida faz o dela,
  * uma vez para cada vez que foi escolhida.
  *
  * @param {Actor} actor
@@ -219,13 +223,16 @@ export async function descansar(actor, { qualidade, mensagemId, escolhas = {} })
     if (ganho.size) await actor.update(update);
   }
 
-  /* --- Exaustão: a do descanso e 1 por repouso profundo ----------------- */
-  const acumulada = (Number(flagsDe(actor)?.exaustaoParcial) || 0) + q.exaustao;
-  const daQualidade = Math.floor(acumulada);
-  if (acumulada !== daQualidade || flagsDe(actor)?.exaustaoParcial) {
-    await actor.setFlag(SYSTEM_ID, "exaustaoParcial", acumulada - daQualidade);
+  /* --- Estresse: o do descanso e 5 por vez que relaxou ------------------ */
+  const tiraEstresse = q.estresse + vezes("relaxar") * ESTRESSE_POR_RELAXAR;
+  if (tiraEstresse > 0) {
+    const ficou = await aplicarEstresse(actor, -tiraEstresse);
+    // Quem não tinha estresse não perde nada, e o card não diz que perdeu.
+    if (ficou.mudou < 0) linhas.push(loc("PYRO.Descanso.Estresse", { valor: -ficou.mudou }));
   }
-  const tiraExaustao = daQualidade + vezes("repousar");
+
+  /* --- Exaustão: só sai com repouso profundo, 1 por vez ------------------ */
+  const tiraExaustao = vezes("repousar");
   if (tiraExaustao > 0) {
     const antes = nivelExaustao(actor);
     const depois = await aplicarExaustao(actor, -tiraExaustao);

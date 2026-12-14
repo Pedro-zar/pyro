@@ -18,6 +18,7 @@ import { camposDaReacao, ligarCamposDeDano } from "../reacao.mjs";
 import { pintarTema } from "../tema.mjs";
 import { caminho } from "../sistema.mjs";
 import { loc } from "../ui.mjs";
+import { ndComEstresse } from "../estresse.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -263,7 +264,7 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
       limiteTexto: game.i18n.format("PYRO.Executor.Limite", { n: calc.limite }),
       excesso: calc.excesso,
       excessoTexto: calc.excesso > 0
-        ? game.i18n.format("PYRO.Executor.Excesso", { excesso: calc.excesso, nd: calc.nd })
+        ? game.i18n.format("PYRO.Executor.Excesso", { excesso: calc.excesso, nd: ndComEstresse(this.actor, calc.nd) })
         : "",
       /*
        * O custo mostrado é o que vai ser cobrado: com os efeitos de custo e
