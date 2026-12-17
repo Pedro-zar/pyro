@@ -97,7 +97,7 @@ export function validarDestino(itens, item, local, { pontos = PONTOS, pessoal = 
   if (!fisico(item)) return 'Este item não usa o inventário físico.';
   if (!['organizar', 'separado', 'grade', 'equipado', 'suporte'].includes(local.tipo)) return 'Destino inválido.';
   if (['organizar', 'separado'].includes(local.tipo)) return null;
-  if (!quantidade(item)) return 'Uma pilha vazia deve ficar em Organizar.';
+  if (!quantidade(item)) return 'Uma pilha vazia deve ficar em Organizar ou Fora da carga.';
   if (local.tipo === 'equipado') {
     if (escudo(item)) return 'Escudos usam empunhadura. Escolha Empunhar e uma mão livre.';
     const cfg = invDe(item);

@@ -69,7 +69,7 @@ function destinosEquipar(actor, item) {
 function carregarEstilosInventario() {
   // A folha do manifesto pode estar em cache numa sessão já aberta.
   // Versionar a revisão visual também cobre recargas sem reiniciar o mundo.
-  const href = new URL('../styles/inventario.css?v=20261102-barra', import.meta.url).href;
+  const href = new URL('../styles/inventario.css?v=20261217-fonte', import.meta.url).href;
   const existente = document.getElementById('pyro-inventario-estilos');
   if (existente) { if (existente.href !== href) existente.href = href; return; }
   const link = document.createElement('link');
@@ -336,9 +336,13 @@ export function ativarInventario(sheet) {
   sheet._inventarioResize = new ResizeObserver(entries => {
     for (const { target } of entries) {
       const img = target.querySelector('img');
-      if (!img) continue;
-      img.hidden = false;
-      if (target.scrollHeight > target.clientHeight || target.scrollWidth > target.clientWidth) img.hidden = true;
+      const transborda = () => target.scrollHeight > target.clientHeight || target.scrollWidth > target.clientWidth;
+      // Volta ao normal antes de medir: o quadrado pode ter crescido.
+      target.style.removeProperty('--inv-fonte');
+      if (img) img.hidden = false;
+      if (img && transborda()) img.hidden = true;
+      // Ainda pediria rolagem: a fonte desce um ponto por vez até caber, e para no 8.
+      for (let fonte = 11; fonte >= 8 && transborda(); fonte--) target.style.setProperty('--inv-fonte', `${fonte}px`);
     }
   });
   root.querySelectorAll('.inv-item').forEach(el => sheet._inventarioResize.observe(el));

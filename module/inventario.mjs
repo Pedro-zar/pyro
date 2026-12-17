@@ -171,7 +171,7 @@ export function validarEdicaoInventario(item, changed, options) {
   if (!s) return;
   if ('peso' in s) s.peso = Math.round(Number(s.peso) * 100) / 100;
   if (s.quantidade === 0) {
-    s.inventario = foundry.utils.mergeObject(s.inventario ?? {}, { local: localLimpo({}), empunhada: [] }, { inplace: false });
+    s.inventario = foundry.utils.mergeObject(s.inventario ?? {}, { local: localLimpo({ tipo: 'separado' }), empunhada: [] }, { inplace: false });
     s.equipado = false;
   }
   const projetado = { id: item.id, type: item.type, system: foundry.utils.mergeObject(item.system.toObject(), s, { inplace: false }) };
