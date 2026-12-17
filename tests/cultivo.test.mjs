@@ -132,7 +132,7 @@ test("níveis perdidos só existem para quem tem a habilidade", () => {
     const semAHabilidade = cultivador({ nivel: 9 });
     assert.equal(semAHabilidade.system.cultivo.proximo, null);
     const com = cultivador({ nivel: 9 }, { itens: [{ type: "habilidade", name: "técnica perdida", system: {} }] });
-    assert.deepEqual([com.system.cultivo.proximo.nivel, com.system.cultivo.proximo.nd], [10, 42]);
+    assert.deepEqual([com.system.cultivo.proximo.nivel, com.system.cultivo.proximo.nd], [10, 45]);
     // No 10 ele ainda escolhe: romper para o 11 ou erguer o pilar.
     assert.equal(com.system.cultivo.podeErguerPilar, true);
   } finally { PYRO.cultivo.habilidadePerdida = antes; }
@@ -228,10 +228,24 @@ test("romper sem energia, com nível indefinido ou com a janela fechada não mud
   const semEnergia = cultivador({ nivel: 0, acumulada: 59 });
   assert.equal(await comDado(3, respostas(), () => romperNivel(semEnergia)), null);
   assert.equal(dialogos.abertos.length, 0);
-  // O nível 4 ainda não tem energia definida.
-  const indefinido = cultivador({ nivel: 3, acumulada: 99999 });
-  assert.equal(indefinido.system.cultivo.podeRomper, false);
-  assert.equal(await comDado(3, respostas(), () => romperNivel(indefinido)), null);
+  // Nível com energia 0 nas configurações está indefinido e não pode ser rompido.
+  const energiaDoQuatro = PYRO.cultivo.niveis[3].energia;
+  assert.equal(energiaDoQuatro, 900);
+  PYRO.cultivo.niveis[3].energia = 0;
+  try {
+    const indefinido = cultivador({ nivel: 3, acumulada: 99999 });
+    assert.equal(indefinido.system.cultivo.podeRomper, false);
+    assert.equal(await comDado(3, respostas(), () => romperNivel(indefinido)), null);
+  } finally {
+    PYRO.cultivo.niveis[3].energia = energiaDoQuatro;
+  }
+  // Com a tabela cheia, o 4 pede 900 e o 13 pede 3500 com ND 60.
+  assert.equal(cultivador({ nivel: 3, acumulada: 900 }).system.cultivo.podeRomper, true);
+  assert.equal(cultivador({ nivel: 3, acumulada: 899 }).system.cultivo.podeRomper, false);
+  assert.deepEqual(PYRO.cultivo.niveis.map(n => n.energia),
+    [60, 330, 700, 900, 1350, 1400, 2100, 2200, 3300, 3350, 3400, 3450, 3500]);
+  assert.deepEqual(PYRO.cultivo.niveis.map(n => n.nd),
+    [15, 17, 19, 21, 26, 28, 33, 35, 40, 45, 50, 55, 60]);
   const fechou = cultivador({ nivel: 0, acumulada: 60 });
   assert.equal(await comDado(3, null, () => romperNivel(fechou)), null);
   assert.deepEqual([cultivoDe(fechou).nivel, cultivoDe(fechou).acumulada], [0, 60]);

@@ -123,16 +123,16 @@ PYRO.cultivoPadrao = {
     nivel(60, 15),
     nivel(330, 17),
     nivel(700, 19, { atributo: true }),
-    nivel(0, 21, { atributo: true }),
-    nivel(0, 26, { gargalo: true, vida: 1 }),
-    nivel(0, 28, { atributo: true }),
-    nivel(0, 33, { gargalo: true, estamina: 1 }),
-    nivel(0, 35, { atributo: true }),
-    nivel(0, 40, { gargalo: true, vida: 1 }),
-    nivel(0, 42, { perdido: true, vida: 1 }),
-    nivel(0, 44, { perdido: true, dobra: true }),
-    nivel(0, 46, { perdido: true }),
-    nivel(0, 51, { perdido: true })
+    nivel(900, 21, { atributo: true }),
+    nivel(1350, 26, { gargalo: true, vida: 1 }),
+    nivel(1400, 28, { atributo: true }),
+    nivel(2100, 33, { gargalo: true, estamina: 1 }),
+    nivel(2200, 35, { atributo: true }),
+    nivel(3300, 40, { gargalo: true, vida: 1 }),
+    nivel(3350, 45, { perdido: true, vida: 1 }),
+    nivel(3400, 50, { perdido: true, dobra: true }),
+    nivel(3450, 55, { perdido: true }),
+    nivel(3500, 60, { perdido: true })
   ],
   pilares: {
     // A partir de que nível de condensação se pode erguer o primeiro pilar.

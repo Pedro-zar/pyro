@@ -170,7 +170,7 @@
           "value": 0,
           "max": 30,
           "bonus": 0,
-          "recuperacao": 10
+          "recuperacao": 2
         },
         "estamina": {
           "value": 0,
@@ -635,7 +635,7 @@
           "value": 56,
           "max": 35,
           "bonus": 0,
-          "recuperacao": 7
+          "recuperacao": 4
         },
         "estamina": {
           "value": 32,
@@ -1496,7 +1496,7 @@
           "value": 56,
           "max": 64,
           "bonus": 0,
-          "recuperacao": 8
+          "recuperacao": 5
         },
         "estamina": {
           "value": 32,
@@ -2400,7 +2400,7 @@
           "value": 56,
           "max": 100,
           "bonus": 0,
-          "recuperacao": 20
+          "recuperacao": 2
         },
         "estamina": {
           "value": 32,
@@ -3238,7 +3238,7 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 12
+          "recuperacao": 3
         },
         "estamina": {
           "value": 32,
@@ -4504,7 +4504,7 @@
         "value": 56,
         "max": 48,
         "bonus": 0,
-        "recuperacao": 12
+        "recuperacao": 3
       },
       "estamina": {
         "value": 32,
@@ -5839,7 +5839,7 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 12
+          "recuperacao": 3
         },
         "estamina": {
           "value": 32,
@@ -7173,7 +7173,7 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 12
+          "recuperacao": 3
         },
         "estamina": {
           "value": 32,
@@ -8507,7 +8507,7 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 12
+          "recuperacao": 3
         },
         "estamina": {
           "value": 32,
@@ -9841,7 +9841,7 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 12
+          "recuperacao": 3
         },
         "estamina": {
           "value": 32,
@@ -11175,7 +11175,7 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 12
+          "recuperacao": 3
         },
         "estamina": {
           "value": 32,
@@ -12509,7 +12509,7 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 12
+          "recuperacao": 3
         },
         "estamina": {
           "value": 32,
@@ -13843,7 +13843,7 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 12
+          "recuperacao": 3
         },
         "estamina": {
           "value": 32,
@@ -15179,7 +15179,7 @@
           "value": 56,
           "max": 24,
           "bonus": 0,
-          "recuperacao": 8
+          "recuperacao": 2
         },
         "estamina": {
           "value": 32,

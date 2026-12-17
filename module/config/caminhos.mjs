@@ -25,7 +25,7 @@ import { PYRO } from "./base.mjs";
  * lá: soma a DET como a mana.
  */
 PYRO.recursosBasePadrao = {
-  pv:       { formula: "[VIG] * ([VIDAVIG] + [DET])", recuperacao: "[VIG]" },
+  pv:       { formula: "[VIG] * ([VIDAVIG] + [DET])", recuperacao: "[DET] + 1" },
   estamina: { formula: "[VIG] * (3 + [DET])",         recuperacao: "[MAX]" },
   mana:     { formula: "[SAB] * ([NVL] + [DET])",     recuperacao: "[INT] / 2" },
   // A energia é do cultivo (ver config/cultivo.mjs): sem ele, não há energia.

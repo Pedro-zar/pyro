@@ -1077,7 +1077,7 @@
   "PYRO.Subjulgar.Subjuga": "subjuga ≤",
   "PYRO.Subjulgar.Legenda": "Compare o PV máximo do alvo com os tetos da linha do DET dele.",
   "PYRO.RecuperaPorCena": "+{valor}/cena",
-  "PYRO.Recuperar.Explicacao": "Cena: estamina cheia, +VIG de PV e a recuperação de mana.",
+  "PYRO.Recuperar.Explicacao": "Cena: estamina cheia, +DET+1 de PV e a recuperação de mana.",
   "PYRO.Alerta.SemEstamina": "Estamina zerada - Gaste todas ações restantes em \"Tomar Ar\".",
   "PYRO.Alerta.SoTomarAr": "Sem estamina: só dá para Tomar ar.",
   "PYRO.Alerta.Atordoado": "Atordoado: sem reações até a rodada acabar, e sem ações no turno marcado (nível 1) ou na rodada inteira (nível 2).",

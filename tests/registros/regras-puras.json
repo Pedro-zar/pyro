@@ -4125,7 +4125,7 @@
     "recursosBasePadrao": {
       "pv": {
         "formula": "[VIG] * ([VIDAVIG] + [DET])",
-        "recuperacao": "[VIG]"
+        "recuperacao": "[DET] + 1"
       },
       "estamina": {
         "formula": "[VIG] * (3 + [DET])",
@@ -4147,7 +4147,7 @@
     "recursosBase": {
       "pv": {
         "formula": "[VIG] * ([VIDAVIG] + [DET])",
-        "recuperacao": "[VIG]"
+        "recuperacao": "[DET] + 1"
       },
       "estamina": {
         "formula": "[VIG] * (3 + [DET])",
@@ -6191,7 +6191,7 @@
           "dobra": false
         },
         {
-          "energia": 0,
+          "energia": 900,
           "nd": 21,
           "gargalo": false,
           "perdido": false,
@@ -6201,7 +6201,7 @@
           "dobra": false
         },
         {
-          "energia": 0,
+          "energia": 1350,
           "nd": 26,
           "gargalo": true,
           "perdido": false,
@@ -6211,7 +6211,7 @@
           "dobra": false
         },
         {
-          "energia": 0,
+          "energia": 1400,
           "nd": 28,
           "gargalo": false,
           "perdido": false,
@@ -6221,7 +6221,7 @@
           "dobra": false
         },
         {
-          "energia": 0,
+          "energia": 2100,
           "nd": 33,
           "gargalo": true,
           "perdido": false,
@@ -6231,7 +6231,7 @@
           "dobra": false
         },
         {
-          "energia": 0,
+          "energia": 2200,
           "nd": 35,
           "gargalo": false,
           "perdido": false,
@@ -6241,7 +6241,7 @@
           "dobra": false
         },
         {
-          "energia": 0,
+          "energia": 3300,
           "nd": 40,
           "gargalo": true,
           "perdido": false,
@@ -6251,8 +6251,8 @@
           "dobra": false
         },
         {
-          "energia": 0,
-          "nd": 42,
+          "energia": 3350,
+          "nd": 45,
           "gargalo": false,
           "perdido": true,
           "atributo": false,
@@ -6261,8 +6261,8 @@
           "dobra": false
         },
         {
-          "energia": 0,
-          "nd": 44,
+          "energia": 3400,
+          "nd": 50,
           "gargalo": false,
           "perdido": true,
           "atributo": false,
@@ -6271,8 +6271,8 @@
           "dobra": true
         },
         {
-          "energia": 0,
-          "nd": 46,
+          "energia": 3450,
+          "nd": 55,
           "gargalo": false,
           "perdido": true,
           "atributo": false,
@@ -6281,8 +6281,8 @@
           "dobra": false
         },
         {
-          "energia": 0,
-          "nd": 51,
+          "energia": 3500,
+          "nd": 60,
           "gargalo": false,
           "perdido": true,
           "atributo": false,
@@ -6431,7 +6431,7 @@
           "dobra": false
         },
         {
-          "energia": 0,
+          "energia": 900,
           "nd": 21,
           "gargalo": false,
           "perdido": false,
@@ -6441,7 +6441,7 @@
           "dobra": false
         },
         {
-          "energia": 0,
+          "energia": 1350,
           "nd": 26,
           "gargalo": true,
           "perdido": false,
@@ -6451,7 +6451,7 @@
           "dobra": false
         },
         {
-          "energia": 0,
+          "energia": 1400,
           "nd": 28,
           "gargalo": false,
           "perdido": false,
@@ -6461,7 +6461,7 @@
           "dobra": false
         },
         {
-          "energia": 0,
+          "energia": 2100,
           "nd": 33,
           "gargalo": true,
           "perdido": false,
@@ -6471,7 +6471,7 @@
           "dobra": false
         },
         {
-          "energia": 0,
+          "energia": 2200,
           "nd": 35,
           "gargalo": false,
           "perdido": false,
@@ -6481,7 +6481,7 @@
           "dobra": false
         },
         {
-          "energia": 0,
+          "energia": 3300,
           "nd": 40,
           "gargalo": true,
           "perdido": false,
@@ -6491,8 +6491,8 @@
           "dobra": false
         },
         {
-          "energia": 0,
-          "nd": 42,
+          "energia": 3350,
+          "nd": 45,
           "gargalo": false,
           "perdido": true,
           "atributo": false,
@@ -6501,8 +6501,8 @@
           "dobra": false
         },
         {
-          "energia": 0,
-          "nd": 44,
+          "energia": 3400,
+          "nd": 50,
           "gargalo": false,
           "perdido": true,
           "atributo": false,
@@ -6511,8 +6511,8 @@
           "dobra": true
         },
         {
-          "energia": 0,
-          "nd": 46,
+          "energia": 3450,
+          "nd": 55,
           "gargalo": false,
           "perdido": true,
           "atributo": false,
@@ -6521,8 +6521,8 @@
           "dobra": false
         },
         {
-          "energia": 0,
-          "nd": 51,
+          "energia": 3500,
+          "nd": 60,
           "gargalo": false,
           "perdido": true,
           "atributo": false,
