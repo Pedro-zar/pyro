@@ -136,6 +136,8 @@ export function resumoDoCultivo(actor) {
     caminhoId: caminho.id,
     nivel,
     acumulada,
+    // Qi de pílulas já tomadas, que entra no próximo cultivar.
+    qiDePilulas: Math.max(0, Math.floor(Number(dados.qiDePilulas) || 0)),
     talento: Number(dados.talento) || 0,
     talentoEfetivo: talentoEfetivo(dados.talento),
     feiticeiro: nivel >= 1,
@@ -163,4 +165,69 @@ export function resumoDoCultivo(actor) {
     pilares,
     podeErguerPilar: nivel >= tabela.pilares.nivelMinimo && pilares.length < maximoDePilares
   };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Pílulas                                                                   */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * O Qi que a n-ésima pílula de uma categoria rende: X / (1 + log2(n)), para
+ * baixo. A primeira rende tudo, a segunda metade, a décima 23%.
+ */
+export function qiDaPilula(potencia, n) {
+  const x = Math.max(0, Number(potencia) || 0);
+  const posicao = Math.max(1, Math.floor(Number(n) || 1));
+  return Math.floor(x / (1 + Math.log2(posicao)));
+}
+
+/**
+ * Várias pílulas de uma vez: cada uma na sua posição da contagem, arredondada
+ * sozinha antes de somar.
+ * @returns {{parcelas: Array<{n: number, qi: number}>, total: number}}
+ */
+export function qiDasPilulas(potencia, jaConsumidas, quantidade) {
+  const antes = Math.max(0, Math.floor(Number(jaConsumidas) || 0));
+  const vezes = Math.max(0, Math.floor(Number(quantidade) || 0));
+  const parcelas = Array.from({ length: vezes }, (_, i) => {
+    const n = antes + i + 1;
+    return { n, qi: qiDaPilula(potencia, n) };
+  });
+  return { parcelas, total: parcelas.reduce((soma, p) => soma + p.qi, 0) };
+}
+
+/** Duas categorias são a mesma quando o nome bate sem acento nem caixa. */
+const mesmaCategoria = (a, b) => PYRO.normalizarTexto(a) === PYRO.normalizarTexto(b);
+
+/** A categoria de uma pílula do inventário: a escolhida, ou o nome dela. */
+export const categoriaDaPilula = item =>
+  String(item?.system?.pilula?.categoria ?? "").trim() || String(item?.name ?? "").trim();
+
+/** Quantas pílulas desta categoria o Caminho já consumiu. */
+export function pilulasConsumidas(cultivo, categoria) {
+  const linha = (cultivo?.pilulas ?? []).find(l => mesmaCategoria(l.nome, categoria));
+  return Math.max(0, Math.floor(Number(linha?.consumidas) || 0));
+}
+
+/** A lista de contagens com mais `quantidade` na categoria, criando a linha se ela é nova. */
+export function contarPilulas(cultivo, categoria, quantidade) {
+  const lista = (cultivo?.pilulas ?? []).map(l => ({ nome: l.nome, consumidas: Number(l.consumidas) || 0 }));
+  const linha = lista.find(l => mesmaCategoria(l.nome, categoria));
+  if (linha) linha.consumidas += quantidade;
+  else lista.push({ nome: categoria, consumidas: quantidade });
+  return lista;
+}
+
+/**
+ * As categorias que uma ficha oferece: as que o Caminho já conta, sem
+ * repetir. O sistema não traz nenhuma pronta; cada uma nasce da primeira
+ * pílula dela, ou da mão do mestre no Caminho.
+ */
+export function categoriasDePilula(cultivo) {
+  const nomes = [];
+  for (const nome of (cultivo?.pilulas ?? []).map(l => l.nome)) {
+    const limpo = String(nome ?? "").trim();
+    if (limpo && !nomes.some(n => mesmaCategoria(n, limpo))) nomes.push(limpo);
+  }
+  return nomes;
 }

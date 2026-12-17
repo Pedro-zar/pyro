@@ -7,7 +7,8 @@ import { PYRO, dialogos, mensagens, dadosFixos } from "./ambiente.mjs";
 import { criarAtor, reiniciarIds } from "./fabrica.mjs";
 import { nivelDeSucesso } from "../module/sucesso.mjs";
 import { resumoDoCultivo, talentoEfetivo, energiaDaCondensacao } from "../module/cultivo-regras.mjs";
-import { cultivar, romperNivel } from "../module/cultivo.mjs";
+import { cultivar, romperNivel, tomarPilula, pilulasNoInventario } from "../module/cultivo.mjs";
+import { qiDaPilula, qiDasPilulas, categoriasDePilula } from "../module/cultivo-regras.mjs";
 import { bonusPorNivel } from "../module/progressao.mjs";
 import { darItem } from "./fabrica.mjs";
 import { PyroActorSheet } from "../module/sheets/actor-sheet.mjs";
@@ -625,4 +626,79 @@ test("descanso: tira estresse pela qualidade e por relaxar; exaustão só com re
   assert.deepEqual(await descansa("ruim", { relaxar: { vezes: 1 } }), [5, 2]);
   assert.deepEqual(await descansa("normal", { repousar: { vezes: 1 } }), [5, 1]);
   assert.equal(QUALIDADES.normal.acoes, 2);
+});
+
+test("pílula: X / (1 + log2(n)), cada uma arredondada sozinha", () => {
+  const pct = n => Math.round(10000 / (1 + Math.log2(n))) / 100;
+  assert.deepEqual([1, 2, 3, 4, 10, 20].map(pct), [100, 50, 38.69, 33.33, 23.14, 18.79]);
+  assert.deepEqual([1, 2, 3, 4, 10, 20].map(n => qiDaPilula(100, n)), [100, 50, 38, 33, 23, 18]);
+  // Já consumiu 10 e toma mais 2 de potência 100: 22 + 21.
+  assert.deepEqual(qiDasPilulas(100, 10, 2), { parcelas: [{ n: 11, qi: 22 }, { n: 12, qi: 21 }], total: 43 });
+  assert.deepEqual(qiDasPilulas(100, 0, 0), { parcelas: [], total: 0 });
+});
+
+test("pílula: contagem por categoria, Qi guardado e entregue no próximo cultivar", async () => {
+  const ator = cultivador({ nivel: 1, acumulada: 5, talento: 10,
+    pilulas: [{ nome: "Condensação de QI", consumidas: 10 }] }, { itens: [
+    { type: "consumivel", name: "Pílula de Condensação", system: { quantidade: 3,
+      pilula: { ativa: true, potencia: 100, categoria: "condensação de qi" } } },
+    { type: "consumivel", name: "Pílula do Lótus", system: { quantidade: 1, pilula: { ativa: true, potencia: 80 } } },
+    { type: "consumivel", name: "Poção", system: { quantidade: 1 } }] });
+  const item = nome => ator.items.find(i => i.name === nome);
+  assert.deepEqual(pilulasNoInventario(ator).map(i => i.name), ["Pílula de Condensação", "Pílula do Lótus"]);
+
+  // Duas do inventário pela janela: 11ª e 12ª da categoria.
+  mensagens.lista.length = 0;
+  dialogos.responder({ origem: item("Pílula de Condensação").id, quantidade: 2 });
+  assert.equal(await tomarPilula(ator), 43);
+  assert.equal(item("Pílula de Condensação").system.quantidade, 1);
+  assert.deepEqual(cultivoDe(ator).pilulas.map(p => ({ ...p })), [{ nome: "Condensação de QI", consumidas: 12 }]);
+  assert.equal(cultivoDe(ator).qiDePilulas, 43);
+  assert.equal(ator.system.cultivo.qiDePilulas, 43);
+  assert.match(mensagens.lista.at(-1).content, /11ª pílula: \+22/);
+
+  // Usar o item direto conta igual. Sem categoria, a pílula abre a dela pelo nome: é a 1ª.
+  await item("Pílula do Lótus").usar();
+  assert.equal(item("Pílula do Lótus").system.quantidade, 0);
+  assert.deepEqual(cultivoDe(ator).pilulas.map(p => [p.nome, p.consumidas]),
+    [["Condensação de QI", 12], ["Pílula do Lótus", 1]]);
+  assert.equal(cultivoDe(ator).qiDePilulas, 43 + 80);
+
+  // Avulsa, numa categoria que já existe e numa nova.
+  dialogos.responder({ origem: "avulsa", quantidade: 1, categoria: "Estabelecimento da Fundação", potencia: 50 });
+  assert.equal(await tomarPilula(ator), 50);
+  dialogos.responder({ origem: "avulsa", quantidade: 1, categoria: "nova", categoriaNova: "Pílula do lótus", potencia: 80 });
+  assert.equal(await tomarPilula(ator), 40, "a 2ª da mesma categoria, mesmo escrita com outra caixa");
+  assert.equal(cultivoDe(ator).pilulas.length, 3);
+  assert.equal(cultivoDe(ator).qiDePilulas, 213);
+
+  // Mais do que tem, ou sem categoria: nada muda.
+  dialogos.responder({ origem: item("Pílula de Condensação").id, quantidade: 5 });
+  assert.equal(await tomarPilula(ator), null);
+  dialogos.responder({ origem: "avulsa", quantidade: 1, categoria: "nova", categoriaNova: " ", potencia: 80 });
+  assert.equal(await tomarPilula(ator), null);
+  assert.equal(cultivoDe(ator).qiDePilulas, 213);
+
+  // O cultivar seguinte falha feio (ganho 0) e mesmo assim entrega as pílulas, sem multiplicar.
+  mensagens.lista.length = 0;
+  const ganho = await comDado(1, respostas({ bonus: -50 }), () => cultivar(ator));
+  assert.equal(ganho, 213);
+  assert.deepEqual([cultivoDe(ator).acumulada, cultivoDe(ator).qiDePilulas], [218, 0]);
+  assert.match(mensagens.lista.at(-1).content, /\+213 de Qi das pílulas/);
+  // A contagem fica para sempre; o Qi guardado não entra duas vezes.
+  assert.equal(await comDado(1, respostas({ bonus: -50 }), () => cultivar(ator)), 0);
+  assert.equal(cultivoDe(ator).pilulas[0].consumidas, 12);
+});
+
+test("pílula: as categorias oferecidas e os campos da ficha do consumível", async () => {
+  const ator = cultivador({ pilulas: [{ nome: "Lótus", consumidas: 2 }, { nome: "condensação de qi", consumidas: 1 }] },
+    { itens: [{ type: "consumivel", name: "Pílula", system: { pilula: { ativa: true, potencia: 10, categoria: "Antiga" } } },
+      { type: "consumivel", name: "Poção", system: {} }] });
+  // Só as que o Caminho já conta: o sistema não traz categoria pronta.
+  assert.deepEqual(categoriasDePilula(cultivoDe(ator)), ["Lótus", "condensação de qi"]);
+  assert.deepEqual(categoriasDePilula({}), []);
+  const ficha = nome => new PyroItemSheet({ document: ator.items.find(i => i.name === nome) })._prepareContext({});
+  assert.deepEqual(Object.keys((await ficha("Pílula")).categoriasDaPilula),
+    ["", "Lótus", "condensação de qi", "Antiga"]);
+  assert.equal((await ficha("Poção")).categoriasDaPilula, null);
 });

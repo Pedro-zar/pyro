@@ -434,6 +434,11 @@ export class PyroItem extends Item {
   async #consumir() {
     if (this.actor && !this.actor.podeAgir()) return;
     const sys = this.system;
+    // Pílula de cultivo não é um uso de cena: entra na conta do cultivo.
+    if (sys.pilula?.ativa && this.actor) {
+      const { consumirPilulas } = await import("../cultivo.mjs");
+      return consumirPilulas(this.actor, { item: this, quantidade: 1 });
+    }
     if (sys.quantidade < 1) {
       return ui.notifications.warn(game.i18n.localize("PYRO.Avisos.SemQuantidade"));
     }

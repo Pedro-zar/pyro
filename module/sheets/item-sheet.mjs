@@ -29,7 +29,9 @@ import {
   acoesBaseDaArma, tracosDaTecnica, calcularEsforco, acoesVariam
 } from "../tecnica.mjs";
 import { adicionarNaLista, removerDaLista, acoesDeEfeito } from "./acoes.mjs";
-import { talentoEfetivo, energiaDaCondensacao, pilaresDoCultivo } from "../cultivo-regras.mjs";
+import {
+  talentoEfetivo, energiaDaCondensacao, pilaresDoCultivo, categoriasDePilula, categoriaDaPilula
+} from "../cultivo-regras.mjs";
 
 /**
  * Opções de tipo de dano de um elemento. A primeira herda o tipo do próprio
@@ -118,6 +120,8 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       // Pilar novo nasce sem falhas (1 rachadura); o mestre acerta depois.
       adicionarPilar: adicionarNaLista("cultivo.pilares", () => ({ rachaduras: 1 })),
       removerPilar: removerDaLista("cultivo.pilares"),
+      adicionarPilula: adicionarNaLista("cultivo.pilulas", () => ({ nome: "", consumidas: 0 })),
+      removerPilula: removerDaLista("cultivo.pilulas"),
       // Um traço que a ação base aceita e a técnica ainda não tem; sem
       // nenhum livre, nada muda.
       adicionarTraco: adicionarNaLista("tracos", function (lista) {
@@ -474,6 +478,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       rotuloPalavra: ehElemento || item.type !== "runa" ? "PYRO.Item.Palavra" : "PYRO.Item.Gesto",
       ...this.#afinidadesDoCaminho(),
       cultivoDoCaminho: this.#cultivoDoCaminho(),
+      categoriasDaPilula: this.#categoriasDaPilula(),
       // A segunda afinidade só chega no nível 5 da habilidade base (SRD 3.3).
       podeAdicionarAfinidade: (sys.afinidades?.length ?? 0) < afinidadesPermitidas(item.actor, item),
       rotuloAbaCaminho,
@@ -906,6 +911,10 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       }
       case "consumivel": {
         if (sys.municao) partes.push(loc("PYRO.Item.MunicaoTag"));
+        if (sys.pilula?.ativa) {
+          partes.push(`${loc("PYRO.Pilula.Nome")}: ${categoriaDaPilula(this.item)}`,
+            `${loc("PYRO.Pilula.Potencia")} ${sys.pilula.potencia}`);
+        }
         if (sys.formula) {
           partes.push(sys.municao
             ? `${sys.formula} ${loc(PYRO.tiposDano[sys.tipoDano]?.label ?? "")}`
@@ -1021,6 +1030,20 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
    * O cultivo do Caminho de feitiçaria, para a ficha dele: os atributos de
    * cada nível que dá um, e os pilares com o que cada um vale.
    */
+  /**
+   * As categorias que a pílula pode escolher: as que o dono já conta no
+   * Caminho dele e a que ela já tinha. Vazio é categoria nova,
+   * com o nome da própria pílula.
+   */
+  #categoriasDaPilula() {
+    if (this.item.type !== "consumivel" || !this.item.system.pilula?.ativa) return null;
+    const caminho = (this.item.actor?.items ?? []).find(i => i.type === "caminho" && i.system.usaFeiticaria);
+    const nomes = categoriasDePilula(caminho?.system?.cultivo);
+    const atual = String(this.item.system.pilula.categoria ?? "").trim();
+    if (atual && !nomes.includes(atual)) nomes.push(atual);
+    return { "": loc("PYRO.Pilula.CategoriaPeloNome"), ...Object.fromEntries(nomes.map(n => [n, n])) };
+  }
+
   #cultivoDoCaminho() {
     if (this.item.type !== "caminho" || !this.item.system.usaFeiticaria) return null;
     const dados = this.item.system.cultivo ?? {};
@@ -1241,6 +1264,9 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     // Os pilares do cultivo chegam indexados, como toda lista do formulário.
     if (this.item.type === "caminho" && sys.cultivo?.pilares && !Array.isArray(sys.cultivo.pilares)) {
       sys.cultivo.pilares = linhasPorCima(sys.cultivo.pilares, this.item.system.toObject().cultivo?.pilares);
+    }
+    if (this.item.type === "caminho" && sys.cultivo?.pilulas && !Array.isArray(sys.cultivo.pilulas)) {
+      sys.cultivo.pilulas = linhasPorCima(sys.cultivo.pilulas, this.item.system.toObject().cultivo?.pilulas);
     }
 
     // As formas da área chegam indexadas; a guardada é a base de cada linha.

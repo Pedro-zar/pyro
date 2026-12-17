@@ -966,6 +966,8 @@
             "afinidade": "",
             "talento": 10,
             "atributos": "$undefined",
+            "pilulas": [],
+            "qiDePilulas": 0,
             "pilares": []
           },
           "recursos": [
@@ -1005,6 +1007,8 @@
               "afinidade": "",
               "talento": 10,
               "atributos": "$undefined",
+              "pilulas": [],
+              "qiDePilulas": 0,
               "pilares": []
             },
             "recursos": [],
@@ -1746,6 +1750,7 @@
         "caminhoId": "id00000000000020",
         "nivel": 0,
         "acumulada": 0,
+        "qiDePilulas": 0,
         "talento": 10,
         "talentoEfetivo": 10,
         "feiticeiro": false,
@@ -1863,6 +1868,8 @@
             "afinidade": "",
             "talento": 10,
             "atributos": "$undefined",
+            "pilulas": [],
+            "qiDePilulas": 0,
             "pilares": []
           },
           "recursos": [],
@@ -1895,6 +1902,8 @@
               "afinidade": "",
               "talento": 10,
               "atributos": "$undefined",
+              "pilulas": [],
+              "qiDePilulas": 0,
               "pilares": []
             },
             "recursos": [],
@@ -2720,6 +2729,8 @@
             "afinidade": "",
             "talento": 10,
             "atributos": "$undefined",
+            "pilulas": [],
+            "qiDePilulas": 0,
             "pilares": []
           },
           "recursos": [],
@@ -2752,6 +2763,8 @@
               "afinidade": "",
               "talento": 10,
               "atributos": "$undefined",
+              "pilulas": [],
+              "qiDePilulas": 0,
               "pilares": []
             },
             "recursos": [],
@@ -3558,6 +3571,8 @@
             "afinidade": "",
             "talento": 10,
             "atributos": "$undefined",
+            "pilulas": [],
+            "qiDePilulas": 0,
             "pilares": []
           },
           "recursos": [],
@@ -3590,6 +3605,8 @@
               "afinidade": "",
               "talento": 10,
               "atributos": "$undefined",
+              "pilulas": [],
+              "qiDePilulas": 0,
               "pilares": []
             },
             "recursos": [],
@@ -3673,6 +3690,8 @@
             "afinidade": "",
             "talento": 10,
             "atributos": "$undefined",
+            "pilulas": [],
+            "qiDePilulas": 0,
             "pilares": []
           },
           "recursos": [],
@@ -3705,6 +3724,8 @@
               "afinidade": "",
               "talento": 10,
               "atributos": "$undefined",
+              "pilulas": [],
+              "qiDePilulas": 0,
               "pilares": []
             },
             "recursos": [],
@@ -4017,6 +4038,11 @@
           "equipado": false,
           "parte": "cintura",
           "pilha": false,
+          "pilula": {
+            "ativa": false,
+            "potencia": 0,
+            "categoria": ""
+          },
           "inventario": {
             "versao": 0,
             "linhas": 1,
@@ -4061,6 +4087,11 @@
             "equipado": false,
             "parte": "cintura",
             "pilha": false,
+            "pilula": {
+              "ativa": false,
+              "potencia": 0,
+              "categoria": ""
+            },
             "inventario": {
               "versao": 0,
               "linhas": 1,

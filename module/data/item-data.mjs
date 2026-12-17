@@ -257,6 +257,16 @@ export class ConsumivelData extends BaseItemData {
        * um volume só.
        */
       pilha: new fields.BooleanField({ initial: false }),
+      /*
+       * Pílula de cultivo: dá Qi no próximo cultivar. A potência é o X da
+       * conta, e a categoria diz em qual contagem ela entra; vazia, a
+       * categoria é o nome da própria pílula (ver cultivo-regras.mjs).
+       */
+      pilula: new fields.SchemaField({
+        ativa: new fields.BooleanField({ initial: false }),
+        potencia: num(0, { min: 0 }),
+        categoria: str("")
+      }),
       inventario: campoInventario(),
       peso: dec(0, { min: 0 }),
       custo: num(0, { min: 0 }),
@@ -811,6 +821,13 @@ export class CaminhoData extends BaseItemData {
         talento: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 10 }),
         // O atributo físico escolhido em cada nível que dá um: { "3": "for" }.
         atributos: new fields.ObjectField(),
+        // Pílulas já consumidas, por categoria. A contagem é para sempre.
+        pilulas: new fields.ArrayField(new fields.SchemaField({
+          nome: str(""),
+          consumidas: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 })
+        })),
+        // Qi das pílulas já tomadas, esperando o próximo cultivar.
+        qiDePilulas: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
         // Pilares da fundação, na ordem em que foram erguidos.
         pilares: new fields.ArrayField(new fields.SchemaField({
           rachaduras: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 1 }),

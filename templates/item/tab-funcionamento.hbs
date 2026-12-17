@@ -111,6 +111,18 @@
       <label class="campo largo"><span class="rotulo">{{localize "PYRO.Item.TipoDano"}}</span>
         <select name="system.tipoDano">{{selectOptions tiposDano selected=system.tipoDano localize=true}}</select></label>
       {{/if}}
+      {{!-- Pílula de cultivo: a potência e a contagem em que ela entra. --}}
+      {{#unless system.municao}}
+      <label class="check-linha campo largo">
+        <input type="checkbox" name="system.pilula.ativa" {{checked system.pilula.ativa}} />
+        <span>{{localize "PYRO.Pilula.Nome"}}</span></label>
+      {{#if system.pilula.ativa}}
+      <label class="campo"><span class="rotulo">{{localize "PYRO.Pilula.Potencia"}}</span>
+        <input type="number" name="system.pilula.potencia" value="{{system.pilula.potencia}}" min="0" /></label>
+      <label class="campo largo"><span class="rotulo">{{localize "PYRO.Pilula.Categoria"}}</span>
+        <select name="system.pilula.categoria">{{selectOptions categoriasDaPilula selected=system.pilula.categoria}}</select></label>
+      {{/if}}
+      {{/unless}}
     </div>
   </div>
 {{/if}}
@@ -868,6 +880,25 @@
                 title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
       </div>
       {{/each}}
+    </div>
+    {{!-- Pílulas: quantas de cada categoria já foram consumidas, e o Qi que
+          espera o próximo cultivar. --}}
+    <div class="afinidades-lista">
+      <span class="rotulo">{{localize "PYRO.Pilula.Consumidas"}}
+        <button type="button" class="icone" data-action="adicionarPilula"
+                title="{{localize 'PYRO.Criar'}}"><i class="fa-solid fa-plus"></i></button>
+      </span>
+      {{#each system.cultivo.pilulas as |p pi|}}
+      <div class="linha-afinidade">
+        <input type="text" name="system.cultivo.pilulas.{{pi}}.nome" value="{{p.nome}}"
+               placeholder="{{localize 'PYRO.Pilula.Categoria'}}" />
+        <input type="number" name="system.cultivo.pilulas.{{pi}}.consumidas" value="{{p.consumidas}}" min="0" />
+        <button type="button" class="icone perigo" data-action="removerPilula" data-index="{{pi}}"
+                title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      {{/each}}
+      <label class="campo"><span class="rotulo">{{localize "PYRO.Pilula.QiGuardado"}}</span>
+        <input type="number" name="system.cultivo.qiDePilulas" value="{{system.cultivo.qiDePilulas}}" min="0" /></label>
     </div>
   </div>
   {{/if}}

@@ -9,7 +9,7 @@
  */
 import { PYRO } from "./config.mjs";
 import { htmlClasseDaRolagem, flagsDaClasse, ndAjustado } from "./progressao.mjs";
-import { formularioDoAtor, loc } from "./ui.mjs";
+import { formularioDoAtor, loc, esc } from "./ui.mjs";
 import { dicaMental } from "./condicoes.mjs";
 import {
   campoNumero, campoCheckbox, campoSelect, camposDeTeste, aplicarExaustaoNoTeste, formulaComVontade,
@@ -19,7 +19,9 @@ import {
 import { htmlFalhaAutomatica } from "./chat.mjs";
 import { flagsDoSistema } from "./sistema.mjs";
 import { nivelDeSucesso, htmlNivelDeSucesso } from "./sucesso.mjs";
-import { resumoDoCultivo } from "./cultivo-regras.mjs";
+import {
+  resumoDoCultivo, qiDasPilulas, categoriaDaPilula, pilulasConsumidas, contarPilulas, categoriasDePilula
+} from "./cultivo-regras.mjs";
 
 /**
  * Um teste de Cultivo contra um ND fixo: a janela comum de perícia (bônus,
@@ -89,7 +91,7 @@ function publicar(actor, teste, flavor, linhas) {
     speaker: ChatMessage.getSpeaker({ actor }),
     flavor: flavor + teste.textoND,
     content: `<div class="pyro-chat pyro-teste">${
-      [...teste.cabeca, ...linhas.map(l => `<p>${l}</p>`), ...teste.rodape].filter(Boolean).join("")}</div>`,
+      [...teste.cabeca, ...linhas.filter(Boolean).map(l => `<p>${l}</p>`), ...teste.rodape].filter(Boolean).join("")}</div>`,
     rolls: teste.rolls,
     flags: flagsDoSistema(teste.flags),
     ...(teste.rolls.length ? { sound: CONFIG.sounds.dice } : {})
@@ -131,13 +133,19 @@ export async function cultivar(actor) {
 
   const vezes = PYRO.cultivo.ganho[teste.nivel.chave] ?? 0;
   const extra = Math.round(Number(teste.res.energiaExtra) || 0);
-  const ganho = Math.max(0, resumo.talentoEfetivo * vezes + extra);
+  // O Qi das pílulas entra por fora: não multiplica nem depende do resultado.
+  const dasPilulas = resumo.qiDePilulas;
+  const ganho = Math.max(0, resumo.talentoEfetivo * vezes + extra) + dasPilulas;
   const total = resumo.acumulada + ganho;
-  await caminho.update({ "system.cultivo.acumulada": total });
+  await caminho.update({
+    "system.cultivo.acumulada": total,
+    ...(dasPilulas ? { "system.cultivo.qiDePilulas": 0 } : {})
+  });
 
   await publicar(actor, teste, loc("PYRO.Cultivo.CultivarFlavor"), [
     loc(extra ? "PYRO.Cultivo.GanhouComExtra" : "PYRO.Cultivo.Ganhou",
       { ganho, talento: resumo.talentoEfetivo, vezes, extra: extra > 0 ? `+${extra}` : extra }),
+    dasPilulas ? loc("PYRO.Pilula.NoCultivo", { qi: dasPilulas }) : null,
     loc("PYRO.Cultivo.Acumulada", { total, necessaria: resumo.proximo?.energia || "—" })
   ]);
   return ganho;
@@ -201,4 +209,108 @@ export async function romperNivel(actor) {
     proximo.atributo ? loc("PYRO.Cultivo.AtributoEscolhido", { atributo: opcoes[escolhido] }) : null
   ].filter(Boolean));
   return true;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Pílulas                                                                   */
+/* -------------------------------------------------------------------------- */
+
+/** As pílulas que o personagem carrega e ainda tem para tomar. */
+export const pilulasNoInventario = actor => (actor?.items ?? [])
+  .filter(i => i.type === "consumivel" && i.system.pilula?.ativa && i.system.quantidade > 0);
+
+/**
+ * Consome pílulas de uma categoria. Cada uma rende pela posição dela na
+ * contagem da categoria (ver qiDasPilulas); o Qi fica guardado no Caminho e
+ * entra inteiro no próximo cultivar.
+ *
+ * @param {object} opcoes
+ * @param {Item} [opcoes.item] a pílula do inventário. Sem ela é uma avulsa,
+ *   e a categoria e a potência vêm escritas.
+ * @returns {Promise<number|null>} o Qi guardado, ou null quando nada foi consumido.
+ */
+export async function consumirPilulas(actor, { item = null, categoria = "", potencia = 0, quantidade = 1 } = {}) {
+  const achado = cultivoDe(actor);
+  if (!achado) return null;
+  const { caminho } = achado;
+  const vezes = Math.max(0, Math.floor(Number(quantidade) || 0));
+  const nome = item ? categoriaDaPilula(item) : String(categoria ?? "").trim();
+  const x = item ? item.system.pilula.potencia : Math.max(0, Number(potencia) || 0);
+  if (!vezes || !nome) {
+    ui.notifications.warn(loc("PYRO.Pilula.Incompleta"));
+    return null;
+  }
+  if (item && item.system.quantidade < vezes) {
+    ui.notifications.warn(loc("PYRO.Pilula.SemQuantidade", { nome: item.name, tem: item.system.quantidade }));
+    return null;
+  }
+
+  const cultivo = caminho.system.cultivo;
+  const antes = pilulasConsumidas(cultivo, nome);
+  const conta = qiDasPilulas(x, antes, vezes);
+  const guardado = (Number(cultivo.qiDePilulas) || 0) + conta.total;
+  if (item) await item.update({ "system.quantidade": item.system.quantidade - vezes });
+  await caminho.update({
+    "system.cultivo.pilulas": contarPilulas(cultivo, nome, vezes),
+    "system.cultivo.qiDePilulas": guardado
+  });
+
+  const linhas = conta.parcelas.map(p => `<li>${loc("PYRO.Pilula.Parcela", { n: p.n, qi: p.qi })}</li>`).join("");
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<div class="pyro-chat">
+      <p><strong>${loc("PYRO.Pilula.Tomou", {
+        quantidade: vezes, nome: esc(item?.name ?? nome), categoria: esc(nome), potencia: x
+      })}</strong></p>
+      <ul>${linhas}</ul>
+      <p>${loc("PYRO.Pilula.Guardado", { qi: conta.total, total: guardado })}</p>
+    </div>`
+  });
+  return conta.total;
+}
+
+/** Valor do select que marca a pílula avulsa e a categoria nova. */
+const AVULSA = "avulsa";
+const NOVA = "nova";
+
+/**
+ * A janela do botão Pílula: uma do inventário, que já sabe a categoria e a
+ * potência dela, ou uma avulsa, escrita na hora.
+ */
+export async function tomarPilula(actor) {
+  const achado = cultivoDe(actor);
+  if (!achado) return null;
+  const cultivo = achado.caminho.system.cultivo;
+  const noInventario = pilulasNoInventario(actor);
+  const origens = {
+    ...Object.fromEntries(noInventario.map(i => [i.id, loc("PYRO.Pilula.DoInventario", {
+      nome: esc(i.name), potencia: i.system.pilula.potencia, quantidade: i.system.quantidade
+    })])),
+    [AVULSA]: loc("PYRO.Pilula.Avulsa")
+  };
+  const categorias = {
+    ...Object.fromEntries(categoriasDePilula(cultivo).map(nome => [nome, esc(nome)])),
+    [NOVA]: loc("PYRO.Pilula.CategoriaNova")
+  };
+  const res = await formularioDoAtor(actor, {
+    titulo: loc("PYRO.Pilula.Titulo"),
+    conteudo: campoSelect("origem", "PYRO.Pilula.Nome", origens, noInventario[0]?.id ?? AVULSA)
+      + campoNumero("quantidade", "PYRO.Pilula.Quantidade", 1, 1)
+      + `<fieldset><legend>${loc("PYRO.Pilula.Avulsa")}</legend>`
+      + campoSelect("categoria", "PYRO.Pilula.Categoria", categorias, Object.keys(categorias)[0])
+      + `<div class="form-group"><label>${loc("PYRO.Pilula.NomeDaNova")}</label>
+          <input type="text" name="categoriaNova" value=""></div>`
+      + campoNumero("potencia", "PYRO.Pilula.Potencia", 0, 0)
+      + "</fieldset>",
+    rotuloOk: "PYRO.Pilula.Tomar"
+  });
+  if (!res) return null;
+
+  const item = res.origem && res.origem !== AVULSA ? actor.items.get(res.origem) : null;
+  if (item) return consumirPilulas(actor, { item, quantidade: res.quantidade });
+  return consumirPilulas(actor, {
+    categoria: res.categoria === NOVA ? res.categoriaNova : res.categoria,
+    potencia: res.potencia,
+    quantidade: res.quantidade
+  });
 }

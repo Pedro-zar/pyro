@@ -90,6 +90,9 @@
       </div>
       <button type="button" data-action="cultivar" title="{{localize 'PYRO.Cultivo.CultivarBotaoDica'}}">
         <i class="fa-solid fa-yin-yang"></i> {{localize "PYRO.Cultivo.Cultivar"}}</button>
+      {{!-- O Qi das pílulas já tomadas aparece no botão até o próximo cultivar. --}}
+      <button type="button" data-action="tomarPilula" title="{{localize 'PYRO.Pilula.BotaoDica'}}">
+        <i class="fa-solid fa-capsules"></i> {{localize "PYRO.Pilula.Nome"}}{{#if cultivo.qiDePilulas}} <strong class="numero">+{{cultivo.qiDePilulas}}</strong>{{/if}}</button>
       <button type="button" data-action="romperNivel" title="{{cultivo.dicaRomper}}" {{#unless cultivo.podeRomper}}disabled{{/unless}}>
         <i class="fa-solid fa-arrow-up"></i> {{localize "PYRO.Cultivo.Romper"}}</button>
       {{#if cultivo.pendente}}<i class="fa-solid fa-triangle-exclamation" title="{{localize 'PYRO.Cultivo.AtributoPendente'}}"></i>{{/if}}

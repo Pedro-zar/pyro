@@ -35,7 +35,7 @@ import {
   linhaPericia, linhaRuna, linhaCaminho
 } from "./linhas.mjs";
 import { acoesDeEfeito } from "./acoes.mjs";
-import { cultivar, romperNivel } from "../cultivo.mjs";
+import { cultivar, romperNivel, tomarPilula } from "../cultivo.mjs";
 import { aplicarEstresse, estresseDe, ESTRESSE_MAX } from "../estresse.mjs";
 import { ehBasica } from "../tecnicas-basicas.mjs";
 
@@ -124,6 +124,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       escolherCorElemento: PyroActorSheet.#escolherCorElemento,
       cultivar: PyroActorSheet.#cultivar,
       romperNivel: PyroActorSheet.#romperNivel,
+      tomarPilula: PyroActorSheet.#tomarPilula,
       criarEfeito: PyroActorSheet.#criarEfeito,
       // A lista mistura efeitos do ator e dos itens dele: a linha diz o uuid.
       ...acoesDeEfeito((ficha, alvo) => {
@@ -1130,6 +1131,10 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static async #romperNivel() {
     await romperNivel(this.actor);
+  }
+
+  static async #tomarPilula() {
+    await tomarPilula(this.actor);
   }
 
   static #criarEfeito(event, target) {
