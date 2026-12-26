@@ -794,7 +794,8 @@ export async function usarTecnica(actor, item, {
 
   const pago = await actor.pagarCustos({ estamina: calc.estamina });
   if (!pago) return;
-  const gasto = await actor.gastarAcoes(acoes, { tipo });
+  // A estamina já saiu: a conferência dela foi a de cima (ver podeGastarAcoes).
+  const gasto = await actor.gastarAcoes(acoes, { tipo, jaPagou: true });
   if (!gasto.ok) return;
   // Munição some ao disparar, acertando ou errando.
   if (municao) await municao.update({ "system.quantidade": municao.system.quantidade - 1 });

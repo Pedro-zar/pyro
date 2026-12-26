@@ -984,9 +984,13 @@ export class PyroActor extends Actor {
    * @param {number} n o custo escrito.
    * @param {string} [opcoes.tipo] "acao" ou "reacao".
    * @param {boolean} [opcoes.tomarAr] o gasto é o próprio Tomar ar.
+   * @param {boolean} [opcoes.jaPagou] os recursos deste uso já foram pagos.
+   *   Quem pagou passou por aqui antes de pagar: a estamina em 0 agora é o
+   *   preço do próprio uso (gastou exatamente o que tinha), e não um
+   *   personagem sem fôlego. Só o contador volta a ser conferido.
    */
-  podeGastarAcoes(n, { tipo = "acao", aviso = true, tomarAr = false } = {}) {
-    if (!tomarAr && (this.system.recursos?.estamina?.value ?? 1) <= 0 && Number(n) > 0) {
+  podeGastarAcoes(n, { tipo = "acao", aviso = true, tomarAr = false, jaPagou = false } = {}) {
+    if (!tomarAr && !jaPagou && (this.system.recursos?.estamina?.value ?? 1) <= 0 && Number(n) > 0) {
       if (aviso) ui.notifications.warn(game.i18n.localize("PYRO.Alerta.SoTomarAr"));
       return false;
     }
@@ -1017,11 +1021,11 @@ export class PyroActor extends Actor {
    *   mostra como custo: o que saiu do contador em combate, o custo escrito
    *   fora dele.
    */
-  async gastarAcoes(n, { tipo = "acao", aviso = true, tomarAr = false, mirar = false } = {}) {
+  async gastarAcoes(n, { tipo = "acao", aviso = true, tomarAr = false, mirar = false, jaPagou = false } = {}) {
     const q = Math.max(0, Math.round(Number(n) || 0));
     if (!q) return { ok: true, texto: "", mira: 0 };
     return naFila({ uuid: `${this.uuid}#economia` }, async () => {
-      if (!this.podeGastarAcoes(q, { tipo, aviso, tomarAr })) return { ok: false, texto: "", mira: 0 };
+      if (!this.podeGastarAcoes(q, { tipo, aviso, tomarAr, jaPagou })) return { ok: false, texto: "", mira: 0 };
       /*
        * Qualquer ação que não seja outro Mirar desfaz a mira (SRD 5.4). Quem
        * gastou leva as vantagens consigo: se a ação era o ataque, é dela que

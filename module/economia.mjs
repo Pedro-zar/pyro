@@ -233,7 +233,7 @@ export async function fazerAcaoDoGuia(actor, chave) {
     pagoEstamina = await actor.pagarCustos({ estamina: cfg.estamina });
     if (!pagoEstamina) return;
   }
-  const gasto = await actor.gastarAcoes(cfg.acoes, { tipo });
+  const gasto = await actor.gastarAcoes(cfg.acoes, { tipo, jaPagou: true });
   if (!gasto.ok) return;
 
   const custos = [

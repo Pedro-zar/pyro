@@ -207,7 +207,7 @@ export async function cobrarEscalaDaForma(actor, item, pontos = {}) {
   if (!actor.podeGastarAcoes(acoes, { tipo })) return null;
   const pago = await actor.pagarCustos(calc.custos);
   if (!pago) return null;
-  const gasto = await actor.gastarAcoes(acoes, { tipo });
+  const gasto = await actor.gastarAcoes(acoes, { tipo, jaPagou: true });
   // Os dados do item sem as variáveis da forma: com elas dentro, todo
   // escalamento pareceria um nome já usado e ficaria de fora.
   const reservadas = new Set(Object.keys(item.getRollData({ semForma: true })));
@@ -241,7 +241,7 @@ export async function usarEscala(actor, item, pontos = {}) {
   if (!actor.podeGastarAcoes(acoes, { tipo })) return false;
   const pago = await actor.pagarCustos(calc.custos);
   if (!pago) return false;
-  const gasto = await actor.gastarAcoes(acoes, { tipo });
+  const gasto = await actor.gastarAcoes(acoes, { tipo, jaPagou: true });
 
   const rotulo = rotuloDosPontos(item);
   const dadosDoItem = item.getRollData();

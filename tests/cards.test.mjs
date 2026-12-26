@@ -5,6 +5,7 @@
  * as rolagens, as flags e o que foi cobrado da ficha não podem mudar.
  */
 import test from "node:test";
+import assert from "node:assert/strict";
 import { dialogos, mensagens, dadosFixos } from "./ambiente.mjs";
 import { registro, nomeDoTeste } from "./registro.mjs";
 import { criarAtor, darItem, reiniciarIds } from "./fabrica.mjs";
@@ -238,4 +239,80 @@ test("uso de itens", async () => {
     const e = darItem(ator, "equipamento", { name: "Capa", system: { descricao: "<p>Uma capa.</p>" } });
     return { ator, rodar: () => e.mostrarNoChat() };
   });
+});
+
+test("gastar exatamente a estamina que tem: o uso sai, e só o seguinte é barrado", async () => {
+  const estaminaEm = (ator, valor) => { ator._dadosSystem.recursos.estamina.value = valor; ator.preparar(); };
+  const limpar = () => { mensagens.limpar(); dialogos.limpar(); ui.notifications.avisos = []; };
+  const avisos = [];
+  const avisoOriginal = ui.notifications.warn;
+  ui.notifications.warn = texto => { avisos.push(texto); };
+  try {
+    /* --- Técnica de ataque ------------------------------------------------ */
+    const montar = () => {
+      const ator = lutador();
+      completarBasicas?.(ator);
+      const t = darItem(ator, "tecnica", { name: "Golpe Pesado", system: { acaoBase: "atacar", ranque: 2,
+        tracos: [{ chave: "potencia", grau: 1 }] } });
+      const ataque = ator.items.find(i => i.name === "Espada");
+      return { ator, golpear: () => usarTecnica(ator, t, { ataqueId: ataque.id, esforcos: { potencia: 1 } }) };
+    };
+    // O custo sai de uma execução com estamina de sobra.
+    const medida = montar();
+    await medida.golpear();
+    const custo = 80 - medida.ator.system.recursos.estamina.value;
+    assert.ok(custo > 0, "a técnica do teste precisa custar estamina");
+
+    const { ator, golpear } = montar();
+    estaminaEm(ator, custo);
+    limpar(); avisos.length = 0;
+    await golpear();
+    assert.equal(ator.system.recursos.estamina.value, 0);
+    assert.equal(mensagens.lista.length, 1, "o ataque saiu");
+    assert.match(mensagens.lista[0].content, /ações/, "com as ações no card");
+    assert.deepEqual(avisos, []);
+    // Agora sim ele está sem fôlego: o golpe seguinte não sai e nada é cobrado.
+    limpar();
+    await golpear();
+    assert.equal(mensagens.lista.length, 0);
+    assert.equal(ator.system.recursos.pv.value, 50);
+    assert.deepEqual(avisos, ["PYRO.Alerta.SoTomarAr"].map(c => game.i18n.localize(c)));
+
+    /* --- Feitiço (habilidade com Intenção) ------------------------------- */
+    avisos.length = 0;
+    reiniciarIds();
+    const feiticeiro = criarAtor({
+      system: { det: 2, atributos: atrib({ sab: 13, vig: 12 }), recursos: { energia: { value: 3 }, estamina: { value: 1 }, pv: { value: 30 } } },
+      items: [{ type: "caminho", name: "Caminho do Cultivo", system: { usaFeiticaria: true, cultivo: { nivel: 3, acumulada: 0 } } }]
+    });
+    const feitico = darItem(feiticeiro, "habilidade", { name: "Lança", system: { ehFeitico: true, custoAcoes: 1,
+      escala: { custos: [{ recurso: "energia", base: 1 }, { recurso: "estamina", base: 1 }],
+        escalamentos: [{ nome: "Dano", base: 2, porPonto: 1, faces: 8, tipoDano: "energia" }] } } });
+    limpar();
+    assert.ok(await usarEscala(feiticeiro, feitico, {}));
+    assert.equal(feiticeiro.system.recursos.estamina.value, 0);
+    assert.match(mensagens.lista[0].content, /1 ação/, "a ação entra no card, e não sai de graça");
+    assert.deepEqual(avisos, []);
+    limpar();
+    assert.equal(await usarEscala(feiticeiro, feitico, {}), false);
+    assert.equal(mensagens.lista.length, 0);
+    assert.equal(feiticeiro.system.recursos.energia.value, 2);
+
+    /* --- Habilidade comum -------------------------------------------------- */
+    avisos.length = 0;
+    const comum = lutador();
+    const hab = darItem(comum, "habilidade", { name: "Investida", system: { categoria: "ativavel", custoAcoes: 2, custoEstamina: 3 } });
+    estaminaEm(comum, 3);
+    limpar();
+    await hab.usar();
+    assert.equal(comum.system.recursos.estamina.value, 0);
+    assert.match(mensagens.lista[0].content, /2 ações/);
+    assert.deepEqual(avisos, []);
+    limpar();
+    await hab.usar();
+    assert.equal(mensagens.lista.length, 0);
+    assert.equal(comum.system.recursos.pv.value, 50, "sem estamina a habilidade não sai nem cobra dos PV");
+  } finally {
+    ui.notifications.warn = avisoOriginal;
+  }
 });

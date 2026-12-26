@@ -531,7 +531,7 @@ export class PyroItem extends Item {
 
     const chaveCusto = tipo === "reacao" ? "PYRO.Chat.CustoReacoes" : "PYRO.Chat.CustoAcoes";
     const gasto = this.actor
-      ? await this.actor.gastarAcoes(custoAcoes, { tipo })
+      ? await this.actor.gastarAcoes(custoAcoes, { tipo, jaPagou: true })
       : { ok: true, texto: custoAcoes ? game.i18n.format(chaveCusto, { acoes: custoAcoes }) : "" };
     return [gasto.texto || null, ...custos].filter(Boolean).join(" · ");
   }
