@@ -311,6 +311,7 @@ export function registrarMenuChat() {
     }
     prepararBotaoContarUso(message, element);
     prepararBotaoSobrecarga(message, element);
+    prepararBotoesDeManutencao(message, element);
     prepararBotaoMira(message, element);
     prepararBotaoArea(message, element);
     prepararBotoesDeMente(message, element);
@@ -484,6 +485,35 @@ function prepararBotaoContarUso(message, element) {
       }
       marcarFeito(botao, "PYRO.Uso.Contado");
       await gravarMarca(message, "usosContados", uuid);
+    });
+  }
+}
+
+/**
+ * A forma ficou sem energia para a manutenção: quem controla o personagem
+ * escolhe entre sair dela e continuar com a energia acumulada do cultivo.
+ */
+function prepararBotoesDeManutencao(message, element) {
+  const card = element.querySelector(".pyro-manutencao");
+  if (!card) return;
+  const botoes = [...card.querySelectorAll(".pyro-manter-forma")];
+  const feita = flagsDe(message)?.manutencaoResolvida;
+  for (const botao of botoes) {
+    if (feita) {
+      botao.disabled = true;
+      // O escolhido ganha a marca e continua dizendo o que foi escolhido.
+      if (botao.dataset.escolha === feita) botao.insertAdjacentHTML("afterbegin", '<i class="fa-solid fa-check"></i> ');
+      continue;
+    }
+    botao.addEventListener("click", async () => {
+      const actor = await fromUuid(card.dataset.atorUuid);
+      if (!actor?.isOwner) {
+        return ui.notifications.warn(game.i18n.localize("PYRO.Uso.SemPermissao"));
+      }
+      for (const b of botoes) b.disabled = true;
+      const resolveu = await actor.resolverManutencao(card.dataset.itemId, botao.dataset.escolha === "continuar");
+      if (!resolveu) ui.notifications.warn(game.i18n.localize("PYRO.Transformacao.Manutencao.ForaDaForma"));
+      await gravarMarca(message, "manutencaoResolvida", botao.dataset.escolha);
     });
   }
 }

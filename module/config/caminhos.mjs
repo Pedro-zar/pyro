@@ -29,7 +29,7 @@ PYRO.recursosBasePadrao = {
   estamina: { formula: "[VIG] * (3 + [DET])",         recuperacao: "[MAX]" },
   mana:     { formula: "[SAB] * ([NVL] + [DET])",     recuperacao: "[INT] / 2" },
   // A energia é do cultivo (ver config/cultivo.mjs): sem ele, não há energia.
-  energia:  { formula: "0",                           recuperacao: "[INT] / 2" },
+  energia:  { formula: "0",                           recuperacao: "[DET] + 1" },
   vontade:  { formula: "[DET] * 5",                   recuperacao: "" }
 };
 

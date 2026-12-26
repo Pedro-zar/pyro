@@ -4137,7 +4137,7 @@
       },
       "energia": {
         "formula": "0",
-        "recuperacao": "[INT] / 2"
+        "recuperacao": "[DET] + 1"
       },
       "vontade": {
         "formula": "[DET] * 5",
@@ -4159,7 +4159,7 @@
       },
       "energia": {
         "formula": "0",
-        "recuperacao": "[INT] / 2"
+        "recuperacao": "[DET] + 1"
       },
       "vontade": {
         "formula": "[DET] * 5",

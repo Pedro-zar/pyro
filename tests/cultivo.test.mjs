@@ -702,3 +702,65 @@ test("pílula: as categorias oferecidas e os campos da ficha do consumível", as
     ["", "Lótus", "condensação de qi", "Antiga"]);
   assert.equal((await ficha("Poção")).categoriasDaPilula, null);
 });
+
+test("manutenção sem energia: o chat pergunta, e quem aceita segue pagando com a acumulada", async () => {
+  const montar = () => {
+    const ator = cultivador({ nivel: 3, acumulada: 100 }, { itens: [
+      { type: "habilidade", name: "Forma", system: { categoria: "transformacao",
+        manutencao: { intervalo: "1", unidade: "turnos", custos: [{ recurso: "energia", valor: "2" }] } } }] });
+    ator._dadosSystem.recursos.energia.value = 3;
+    ator.preparar();
+    return { ator, forma: ator.items.find(i => i.name === "Forma") };
+  };
+  const marcadorDe = (ator, forma) => ator.effects.find(e => e.flags?.[SYSTEM_ID]?.transformacao === forma.id);
+  const estado = ator => [ator.system.recursos.energia.value, cultivoDe(ator).acumulada];
+
+  const { ator, forma } = montar();
+  await ator.alternarTransformacao(forma);
+  // Primeiro turno: a barra paga.
+  assert.deepEqual((await ator.manterTransformacoes(1)).caidas, []);
+  assert.deepEqual(estado(ator), [1, 100]);
+  // Segundo turno: a barra não cobre. A forma não cai, a acumulada não é tocada e o chat pergunta.
+  mensagens.limpar(); dialogos.limpar();
+  assert.deepEqual((await ator.manterTransformacoes(1)).caidas, []);
+  assert.deepEqual(estado(ator), [1, 100]);
+  assert.equal(ator.emTransformacao(forma.id), true);
+  assert.equal(mensagens.lista.length, 1);
+  assert.match(mensagens.lista[0].content, /pyro-manter-forma/);
+  assert.equal(dialogos.abertos.length, 0, "nada de janela: a pergunta é no chat");
+  // Enquanto ninguém responde, a dívida cresce e o card não se repete.
+  await ator.manterTransformacoes(2);
+  assert.equal(mensagens.lista.length, 1);
+  assert.equal(marcadorDe(ator, forma).flags[SYSTEM_ID].manutencaoDevida, 3);
+
+  // Aceitou: paga as três cobranças que esperavam (6), 1 da barra e 5 da acumulada.
+  assert.equal(await ator.resolverManutencao(forma.id, true), true);
+  assert.deepEqual(estado(ator), [0, 95]);
+  assert.equal(ator.emTransformacao(forma.id), true);
+  // Dali em diante sai da acumulada sem perguntar de novo.
+  mensagens.limpar();
+  assert.deepEqual((await ator.manterTransformacoes(2)).caidas, []);
+  assert.deepEqual(estado(ator), [0, 91]);
+  assert.equal(mensagens.lista.length, 0);
+  assert.equal(dialogos.abertos.length, 0);
+  // Quando nem a acumulada cobre, a forma cai como sempre.
+  ator.items.find(i => i.type === "caminho")._dadosSystem.cultivo.acumulada = 1;
+  ator.preparar();
+  assert.deepEqual((await ator.manterTransformacoes(1)).caidas, [forma.id]);
+
+  // Recusou: sai da forma sem gastar a acumulada.
+  const outro = montar();
+  await outro.ator.alternarTransformacao(outro.forma);
+  await outro.ator.manterTransformacoes(2);
+  assert.equal(await outro.ator.resolverManutencao(outro.forma.id, false), true);
+  assert.equal(outro.ator.emTransformacao(outro.forma.id), false);
+  assert.deepEqual(estado(outro.ator), [1, 100]);
+  assert.equal(await outro.ator.resolverManutencao(outro.forma.id, true), false, "fora da forma não há o que resolver");
+
+  // Sem energia acumulada nenhuma não há pergunta: a forma cai.
+  const seco = montar();
+  seco.ator.items.find(i => i.type === "caminho")._dadosSystem.cultivo.acumulada = 0;
+  seco.ator.preparar();
+  await seco.ator.alternarTransformacao(seco.forma);
+  assert.deepEqual((await seco.ator.manterTransformacoes(2)).caidas, [seco.forma.id]);
+});

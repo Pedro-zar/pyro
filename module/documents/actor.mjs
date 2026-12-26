@@ -882,7 +882,7 @@ export class PyroActor extends Actor {
    * Devolve o que saiu de cada um (`daCondensacao` é o que veio da energia
    * acumulada), ou null quando faltou.
    */
-  async pagarCustos(cobra = {}) {
+  async pagarCustos(cobra = {}, { condensacao = false } = {}) {
     const recursos = this.system.recursos;
     const { estamina = 0, ...resto } = cobra;
 
@@ -906,7 +906,10 @@ export class PyroActor extends Actor {
        * Gastar o cultivo é uma decisão, e não um efeito colateral: quem
        * recusa (ou fecha a janela) não paga nada, e o que ia usar não sai.
        */
-      if (valor > daBarra && !(await this.#confirmarUsoDaCondensacao(valor - daBarra, reserva))) return null;
+      // `condensacao`: a decisão já foi tomada antes (a forma mantida com a
+      // energia acumulada), e não é perguntada de novo a cada cobrança.
+      if (valor > daBarra && !condensacao
+        && !(await this.#confirmarUsoDaCondensacao(valor - daBarra, reserva))) return null;
       pagos[chave] = daBarra;
       if (valor > daBarra) pagos.daCondensacao = valor - daBarra;
       update[`system.recursos.${chave}.value`] = atual - daBarra;
@@ -1433,23 +1436,121 @@ export class PyroActor extends Actor {
 
       const forma = esc(item.name);
       const nome = esc(this.name);
-      const pagaveis = cobrancasPagaveis(cobra, this.system.recursos, vezes);
+      /*
+       * A energia acumulada do cultivo paga a manutenção só para quem já
+       * escolheu isso nesta forma (ver resolverManutencao). Antes da escolha
+       * a conta é só com a barra.
+       */
+      const usaReserva = flags.usaCondensacao === true;
+      const comReserva = this.#recursosComCondensacao();
+      const pagaveis = cobrancasPagaveis(cobra, usaReserva ? comReserva : this.system.recursos, vezes);
+      // O que daria para pagar entrando a reserva, medido antes de cobrar.
+      const comAjuda = usaReserva ? pagaveis : cobrancasPagaveis(cobra, comReserva, vezes);
       if (pagaveis > 0) {
         const total = Object.fromEntries(
           Object.entries(cobra).map(([chave, valor]) => [chave, valor * pagaveis]));
-        const pago = await this.pagarCustos(total);
+        const pago = await this.pagarCustos(total, { condensacao: usaReserva });
         if (pago) {
           relatos.push(game.i18n.format("PYRO.Tempo.Manteve", {
             nome, forma, custos: textosDoPagamento(pago).join(" ")
           }));
         }
       }
-      if (pagaveis < vezes) {
-        relatos.push(game.i18n.format("PYRO.Tempo.FormaCaiu", { nome, forma }));
-        caidas.push(item.id);
+      if (pagaveis >= vezes) continue;
+      /*
+       * Faltou energia na barra, mas a acumulada cobriria: a forma não cai.
+       * A escolha vai para o chat, para quem controla o personagem, e as
+       * cobranças que ficaram para trás esperam a resposta.
+       */
+      if (comAjuda > pagaveis) {
+        const devidas = (Number(flags.manutencaoDevida) || 0) + (vezes - pagaveis);
+        // Lido antes de gravar: o update mexe neste mesmo objeto de flags.
+        const jaPerguntou = flags.perguntouCondensacao === true;
+        await marcador.update({
+          [`flags.${SYSTEM_ID}.manutencaoDevida`]: devidas,
+          [`flags.${SYSTEM_ID}.perguntouCondensacao`]: true
+        });
+        if (!jaPerguntou) await this.#perguntarManutencao(item);
+        continue;
       }
+      relatos.push(game.i18n.format("PYRO.Tempo.FormaCaiu", { nome, forma }));
+      caidas.push(item.id);
     }
     return { relatos, caidas };
+  }
+
+  /** Os recursos com a energia acumulada do cultivo somada à barra de energia. */
+  #recursosComCondensacao() {
+    const recursos = this.system.recursos ?? {};
+    const reserva = Math.max(0, Number(this.system.cultivo?.acumulada) || 0);
+    return { ...recursos, energia: { ...recursos.energia, value: (Number(recursos.energia?.value) || 0) + reserva } };
+  }
+
+  /** O card que pergunta se a forma continua às custas da energia acumulada. */
+  #perguntarManutencao(item) {
+    const dados = { nome: esc(this.name), forma: esc(item.name) };
+    return ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: this }),
+      whisper: temDonoJogador(this) ? [] : donosDe(this),
+      content: `<div class="pyro-chat pyro-manutencao" data-ator-uuid="${this.uuid}" data-item-id="${item.id}">
+        <p>${game.i18n.format("PYRO.Transformacao.Manutencao.SemEnergia", dados)}</p>
+        <div class="pyro-contar-botoes">
+          <button type="button" class="pyro-manter-forma" data-escolha="continuar">
+            <i class="fa-solid fa-yin-yang"></i> ${game.i18n.localize("PYRO.Transformacao.Manutencao.Continuar")}</button>
+          <button type="button" class="pyro-manter-forma" data-escolha="parar">
+            <i class="fa-solid fa-stop"></i> ${game.i18n.localize("PYRO.Transformacao.Manutencao.Parar")}</button>
+        </div>
+      </div>`
+    });
+  }
+
+  /**
+   * A resposta ao card da manutenção. Continuar marca a forma para usar a
+   * energia acumulada dali em diante, sem perguntar de novo, e paga as
+   * cobranças que ficaram esperando. Parar sai da forma.
+   * @param {string} itemId a transformação.
+   * @param {boolean} continuar
+   * @returns {Promise<boolean>} false quando não havia o que resolver.
+   */
+  async resolverManutencao(itemId, continuar) {
+    const item = this.items.get(itemId);
+    const marcador = marcadorDeForma(this, itemId);
+    if (!item || !marcador || !this.emTransformacao(itemId)) return false;
+    if (!continuar) {
+      await this.sairDaTransformacao(itemId);
+      return true;
+    }
+    const devidas = Math.max(0, Number(flagsDe(marcador)?.manutencaoDevida) || 0);
+    await marcador.update({
+      [`flags.${SYSTEM_ID}.usaCondensacao`]: true,
+      [`flags.${SYSTEM_ID}.manutencaoDevida`]: 0,
+      [`flags.${SYSTEM_ID}.perguntouCondensacao`]: false
+    });
+    const cobra = custoDaManutencao(item);
+    const pagaveis = cobrancasPagaveis(cobra, this.#recursosComCondensacao(), devidas);
+    const linhas = [];
+    if (pagaveis > 0) {
+      const total = Object.fromEntries(Object.entries(cobra).map(([chave, valor]) => [chave, valor * pagaveis]));
+      const pago = await this.pagarCustos(total, { condensacao: true });
+      if (pago) {
+        linhas.push(game.i18n.format("PYRO.Tempo.Manteve", {
+          nome: esc(this.name), forma: esc(item.name), custos: textosDoPagamento(pago).join(" ")
+        }));
+      }
+    }
+    // Nem a acumulada cobre o que ficou para trás: a forma cai agora.
+    if (pagaveis < devidas) {
+      linhas.push(game.i18n.format("PYRO.Tempo.FormaCaiu", { nome: esc(this.name), forma: esc(item.name) }));
+      await this.sairDaTransformacao(itemId, { aviso: false });
+    }
+    if (linhas.length) {
+      await ChatMessage.create({
+        speaker: ChatMessage.getSpeaker({ actor: this }),
+        whisper: temDonoJogador(this) ? [] : donosDe(this),
+        content: `<div class="pyro-chat">${linhas.map(l => `<p>${l}</p>`).join("")}</div>`
+      });
+    }
+    return true;
   }
 
   /**
