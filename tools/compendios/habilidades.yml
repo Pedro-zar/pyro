@@ -394,16 +394,6 @@
     descricao: <p>É o oposto da Aura de Proteção, o usuário desliga completamente e contém a energia dele dentro do corpo, tornando-o indetectável a outros usuários de energia espiritual. É uma técnica principalmente furtiva, um usuário experiente se torna invisível a detecção baseada em energia espiritual.</p><p>Quando ativo, a Aura de Proteção será desativada, e a Aura de Energia não poderá ser usada.</p><p>Também é usado passivamente para recuperar de exaustão de energia, pois suprimir a energia ajuda o corpo a recuperar ela mais rapidamente.</p>
     categoria: transformacao
 
-- nome: Feitiçaria - Criar Feitiços
-  id: 5JtyoSIwuTqHMBKM
-  pasta: Raça/Feitiçaria
-  system:
-    descricao: <p>Feitiços são a expressão das habilidades pessoais únicas através da sua energia. A aplicação individual da energia é formada pela natureza, desejos e afinidade do usuário. É o que torna fortes feiticeiros diferentes uns dos outros.</p><p>Os feitiços são inseparáveis da afinidade de energia. Um fortificador amplifica seu físico, conjurador cria objetos, um transmutador transforma propriedades da energia, um emissor projeta energia, um manipulador controla coisas e um especialista é alguém com uma habilidade que não se enquadra nas categorias padrão. O poder de um feitiço escala diretamente com o quanto ele se alinha com a natureza real do usuário.</p>
-    categoria: passiva
-    escalaPorNivel: +1 ponto de criação por nível
-    formula: '[NVL]*(2+[NVL5=1;0]+[NVL10=1;0]+[NVL15=1;0]+[NVL20=1;0])'
-    unidadeFormula: ' pontos'
-
 - nome: Feitiçaria Avançada - Esconder Aura
   id: ZnSf4RSXLfHEdaVn
   pasta: Raça/Feitiçaria
@@ -536,3 +526,23 @@
           alvosItem:
             - nome: Garras
             - nome: Mordida
+
+- nome: Pugilismo
+  id: m2lFBJi8lwhVyeIz
+  pasta: Classe
+  system:
+    descricao: <p>Seus socos causam mais dano.</p>
+    categoria: passiva
+    escalaPorNivel: +25% de dano dos socos por nível.
+    formula: '25*[NVL]'
+    unidadeFormula: '% de dano nos socos'
+
+- nome: Maestria em []
+  id: bn3q2hn0MDfP8Ooa
+  pasta: Classe
+  system:
+    descricao: <p>Escolha um tipo de arma ou de ataque (Adaga, Katar, Espada, Katana, Socos, Chutes) e escreva no nome da habilidade. O dano causado com ele aumenta.</p><p>A Maestria vale para um tipo específico de arma ou ataque, e não para uma categoria inteira.</p>
+    categoria: passiva
+    escalaPorNivel: +10% de dano com o tipo de arma escolhido por nível.
+    formula: '10*[NVL]'
+    unidadeFormula: '% de dano com a arma escolhida'

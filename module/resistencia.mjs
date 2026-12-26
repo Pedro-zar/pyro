@@ -17,7 +17,7 @@ import {
   classificarRolagem, poolDoTeste, htmlClasseDaRolagem, flagsDaClasse, ndAjustado
 } from "./progressao.mjs";
 import { formularioDoAtor, esc, loc } from "./ui.mjs";
-import { dicaMental, dicaMentais, pilhasDe } from "./condicoes.mjs";
+import { dicaMental, dicaMentais, ajusteDeFurtividade } from "./condicoes.mjs";
 import {
   campoCheckbox, campoSelect, camposDeTeste, aplicarExaustaoNoTeste, formulaComVontade,
   htmlVontadeGasta, textoDoND, periciaPorNome, ajudaDaPericia, garantirPericia,
@@ -175,9 +175,10 @@ export async function rolarResistencia(actor, {
   // Os efeitos entram antes da medida de classe, como no teste de perícia.
   if (daPericia.dosEfeitos) aplicarEfeitosDePericia(opts, daPericia.dosEfeitos);
   // Invisível se esconde melhor (SRD 6.3): +1 vantagem em Furtividade.
-  if (pilhasDe(actor, "invisivel") > 0 && nome
-    && PYRO.normalizarTexto(nome) === PYRO.normalizarTexto(PYRO.NOME_PERICIA_FURTIVIDADE)) {
-    opts.vantagem += 1;
+  if (nome && PYRO.normalizarTexto(nome) === PYRO.normalizarTexto(PYRO.NOME_PERICIA_FURTIVIDADE)) {
+    const furtivo = ajusteDeFurtividade(actor);
+    opts.vantagem += furtivo.vantagem;
+    opts.desvantagem += furtivo.desvantagem;
   }
 
   /*

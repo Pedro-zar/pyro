@@ -105,7 +105,10 @@ async function janelaDeMira(actor, {
   const chave = mirar.pericia?.system?.atributos?.[0] ?? "des";
   const exigeFerramentas = !!mirar.pericia?.system?.exigeFerramentas;
   // Alvo invisível: 2 desvantagens em quem mira nele (SRD 6.3).
-  const alvoInvisivel = pilhasDe(game.user.targets?.first()?.actor, "invisivel") > 0;
+  const alvo = game.user.targets?.first()?.actor ?? null;
+  const alvoInvisivel = pilhasDe(alvo, "invisivel") > 0;
+  // O tamanho do alvo (SRD 7.2): o pequeno é difícil de acertar, o grande é fácil.
+  const doTamanho = PYRO.vantagensDoTamanho(alvo?.system?.tamanho, alvo?.system?.tamanhoExato);
   /*
    * Quem mirou escolhe: a vantagem de cada Mirar, ou uma parte do corpo com
    * a penalidade dela (SRD 5.4). A parte gasta só o primeiro Mirar, e os
@@ -124,6 +127,8 @@ async function janelaDeMira(actor, {
       : (corpo ? null : loc("PYRO.Mira.SemAlvoLimite", { limite })),
     loc(ajuste.nota),
     alvoInvisivel ? loc("PYRO.Mira.AlvoInvisivel") : null,
+    doTamanho > 0 ? loc("PYRO.Mira.AlvoPequeno", { n: doTamanho }) : null,
+    doTamanho < 0 ? loc("PYRO.Mira.AlvoGrande", { n: -doTamanho }) : null,
     mirado > 1 ? loc("PYRO.Mira.ParteDica", { n: mirado - 1 }) : null,
     divisor > 1 ? loc("PYRO.Mira.Preciso", { divisor }) : null,
     mirar.dica,
@@ -164,6 +169,8 @@ async function janelaDeMira(actor, {
   opts.vantagem += mirar.vantagens;
   aplicarEfeitosDePericia(opts, dosEfeitos);
   if (alvoInvisivel) opts.desvantagem += 2;
+  opts.desvantagem += Math.max(0, doTamanho);
+  opts.vantagem += Math.max(0, -doTamanho);
   const parte = PYRO.partesDoGolpe[res.parte] ? res.parte : null;
   if (parte) {
     opts.bonus += PYRO.partesDoGolpe[parte].mira;

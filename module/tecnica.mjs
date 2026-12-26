@@ -358,7 +358,9 @@ export function ataquesDoAtor(actor, { extras = [], ajustar = true } = {}) {
         nome: item.name,
         item,
         danos: (item.system.danos ?? []).filter(d => d.formula?.trim()),
-        acoes: item.system.acoes ?? 2,
+        acoes: acoesDaArma(actor, item),
+        // O custo escrito na arma: é ele que diz a família (leve, média, pesada).
+        acoesBase: item.system.acoes ?? 2,
         alcance,
         alcanceMenor: alcance.menor,
         alcanceMaximo: alcance.maximo,
@@ -367,10 +369,26 @@ export function ataquesDoAtor(actor, { extras = [], ajustar = true } = {}) {
     });
 }
 
-/** Família de uma arma pelo custo em ações (SRD Técnicas: leve, média, pesada). */
+/**
+ * As ações de uma arma na mão de quem a usa (SRD 7.2): arma de um tamanho
+ * acima custa 1 ação a mais por degrau, e a de um tamanho abaixo, 1 a menos,
+ * nunca menos que 1. O ataque desarmado é o próprio corpo e não muda.
+ */
+export function acoesDaArma(actor, item) {
+  const base = Number(item?.system?.acoes ?? 2) || 0;
+  if (!actor || item?.system?.desarmado) return base;
+  const ajuste = PYRO.acoesPorTamanho(item.system.tamanho, actor.system?.tamanho);
+  return ajuste ? Math.max(1, base + ajuste) : base;
+}
+
+/**
+ * Família de uma arma pelo custo em ações (SRD Técnicas: leve, média,
+ * pesada). Vale o custo escrito nela: uma adaga de gigante continua leve.
+ */
 export function familiaDoAtaque(ataque) {
-  if (ataque.acoes <= 1) return "leve";
-  return ataque.acoes === 2 ? "media" : "pesada";
+  const acoes = ataque.acoesBase ?? ataque.acoes;
+  if (acoes <= 1) return "leve";
+  return acoes === 2 ? "media" : "pesada";
 }
 
 /**

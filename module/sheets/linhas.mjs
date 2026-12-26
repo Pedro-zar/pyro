@@ -17,7 +17,7 @@ import { comUnidade, calcularFormula } from "../dados.mjs";
 import { descreverRequisito } from "../progressao.mjs";
 import {
   tracosDaTecnica, valorDoTraco, textoDoValor, textoDaCondicao,
-  posturaExigida, posturaAtivaVale, acoesVariam
+  posturaExigida, posturaAtivaVale, acoesVariam, acoesDaArma
 } from "../tecnica.mjs";
 
 /** "1 ação" ou "2 ações": a chave do singular ou do plural pelo número. */
@@ -61,10 +61,12 @@ export function linhaArma(actor, item) {
   // O alcance da lista é o que a arma tem AGORA: um efeito que estica o
   // golpe muda o número aqui, e não só no card do ataque.
   const alcance = textoDeAlcance(alcanceDaArma(actor, item));
+  // As ações já com o tamanho da arma frente ao de quem a segura (SRD 7.2).
+  const acoes = acoesDaArma(actor, item);
   // "6d6 cortante, 2 ações, alcance 1m, peso 9"
   const detalheTexto = [
     resumoDano || null,
-    sys.acoes ? `${sys.acoes} ${umOuVarios(sys.acoes, "PYRO.Custos.acao", "PYRO.Custos.acaoPlural")}` : null,
+    acoes ? `${acoes} ${umOuVarios(acoes, "PYRO.Custos.acao", "PYRO.Custos.acaoPlural")}` : null,
     `${loc("PYRO.Item.Alcance").toLocaleLowerCase()} ${alcance}`,
     `${loc("PYRO.PesoAbrev")} ${sys.peso}`
   ].filter(Boolean).join(", ");

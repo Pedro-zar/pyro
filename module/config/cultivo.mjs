@@ -83,6 +83,7 @@ PYRO.niveisDeSucesso = [
  *   vida       +N de vida por VIG.
  *   estamina   +N de estamina por VIG.
  *   dobra      daqui em diante a energia da condensação vale em dobro.
+ *   cultivoAte a perícia Cultivo passa a poder subir até este nível.
  */
 const nivel = (energia, nd, extras = {}) => ({
   energia, nd, gargalo: false, perdido: false, atributo: false, vida: 0, estamina: 0, dobra: false, ...extras
@@ -131,7 +132,7 @@ PYRO.cultivoPadrao = {
     nivel(3300, 40, { gargalo: true, vida: 1 }),
     nivel(3350, 45, { perdido: true, vida: 1 }),
     nivel(3400, 50, { perdido: true, dobra: true }),
-    nivel(3450, 55, { perdido: true }),
+    nivel(3450, 55, { perdido: true, cultivoAte: 20 }),
     nivel(3500, 60, { perdido: true })
   ],
   pilares: {

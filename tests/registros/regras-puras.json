@@ -1909,6 +1909,7 @@
     "[2.6,{\"vantagem\":1,\"desvantagem\":1,\"bonus\":-2,\"explode\":true}]": "1d4x - 2"
   },
   "funcoesDoPYRO": [
+    "acoesPorTamanho",
     "afinidadesDeFeitico",
     "afinidadesValidas",
     "alcanceTamanho",
@@ -1928,6 +1929,7 @@
     "custoIntencao",
     "custosDoFeitico",
     "dadosArmaTamanho",
+    "degrauDeArma",
     "elementoDaCombinacao",
     "elementosBase",
     "escalaTamanho",
@@ -1954,6 +1956,7 @@
     "tamanhoExatoNaFaixa",
     "tamanhoNaFaixa",
     "turnosDeSegundos",
+    "vantagensDoTamanho",
     "vidaPorVigTamanho"
   ],
   "htmlClasseDaRolagem": {
@@ -2630,6 +2633,23 @@
         ]
       }
     },
+    "VANTAGENS_DOS_PEQUENOS": {
+      "minusculo": 8,
+      "pequenino": 4,
+      "pequeno": 2
+    },
+    "DEGRAUS_DE_ARMA": [
+      "minusculo",
+      "pequenino",
+      [
+        "pequeno",
+        "medio"
+      ],
+      "grande",
+      "gigante",
+      "massivo",
+      "colossal"
+    ],
     "ORDEM_CORPO": 0,
     "ORDEM_BASE": 2,
     "partesCorpo": {
@@ -4122,6 +4142,7 @@
       "elemento": "PYRO.Runas.elemento",
       "forma": "PYRO.Runas.forma"
     },
+    "FATOR_VARIOS_ELEMENTOS": 0.75,
     "recursosBasePadrao": {
       "pv": {
         "formula": "[VIG] * ([VIDAVIG] + [DET])",
@@ -5948,6 +5969,7 @@
     "NOME_PERICIA_SOBRECARGA": "sobrecarga",
     "NOME_PERICIA_MIRA": "mirar",
     "NOME_PERICIA_FURTIVIDADE": "furtividade",
+    "NOME_APRENDIZADO_RAPIDO": "aprendizado rapido",
     "NOME_PERICIA_ENSINO": "ensino",
     "aprendizado": {
       "areas": {
@@ -6278,7 +6300,8 @@
           "atributo": false,
           "vida": 0,
           "estamina": 0,
-          "dobra": false
+          "dobra": false,
+          "cultivoAte": 20
         },
         {
           "energia": 3500,
@@ -6518,7 +6541,8 @@
           "atributo": false,
           "vida": 0,
           "estamina": 0,
-          "dobra": false
+          "dobra": false,
+          "cultivoAte": 20
         },
         {
           "energia": 3500,

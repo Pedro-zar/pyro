@@ -19,7 +19,7 @@ import {
   aplicarExaustaoNoTeste, aplicarVontadeNoTeste, valorComInspiracao, htmlVontadeGasta,
   ehPericiaDeRegra, camposDeTeste, campoSelect, efeitosDaPericia, aplicarEfeitosDePericia
 } from "./teste.mjs";
-import { pilhasDe, dicaMentais } from "./condicoes.mjs";
+import { dicaMentais, ajusteDeFurtividade } from "./condicoes.mjs";
 import { htmlFalhaAutomatica } from "./chat.mjs";
 import { temDonoJogador, donosDe } from "./tecnica.mjs";
 import { esc, formularioDoAtor, loc } from "./ui.mjs";
@@ -84,8 +84,10 @@ export function prepararLado(actor, escolha = {}) {
     opts.bonus += porNivel.bonus;
     opts.vantagem += porNivel.vantagens;
     // A mesma vantagem que a Furtividade tem no teste comum (SRD 6.3).
-    if (pilhasDe(actor, "invisivel") > 0 && ehPericiaDeRegra(pericia, PYRO.NOME_PERICIA_FURTIVIDADE)) {
-      opts.vantagem += 1;
+    if (ehPericiaDeRegra(pericia, PYRO.NOME_PERICIA_FURTIVIDADE)) {
+      const furtivo = ajusteDeFurtividade(actor);
+      opts.vantagem += furtivo.vantagem;
+      opts.desvantagem += furtivo.desvantagem;
     }
     /*
      * Os efeitos da perícia entram como o nível: antes da pool guardada, que

@@ -410,6 +410,16 @@ export function resumoDaFrase(calc, { bonusDano = [], opsAlcance = [] } = {}) {
     numeros.set(nome, grupo);
   };
 
+  /*
+   * Mais de uma fonte de dano na mesma frase: cada uma rende 75% (SRD 8.6).
+   * Fonte é a runa de elemento que rola dados de dano ou de cura. Duas runas
+   * de Fogo são duas fontes; a de Morte não é, porque o Subjulgar não causa
+   * dano direto, e a runa marcada como "não causa dano" também não.
+   */
+  const ehFonteDeDano = pr => pr.item.system.tipoRuna === "elemento" && !pr.subjulgar
+    && pr.tipoDano !== SEM_DANO && (pr.scalings ?? []).some(sc => sc.faces > 0);
+  const fatorDasFontes = calc.porRuna.filter(ehFonteDeDano).length > 1 ? PYRO.FATOR_VARIOS_ELEMENTOS : 1;
+
   for (const pr of calc.porRuna) {
     const sys = pr.item.system;
     const nomeRuna = sys.palavra || pr.item.name;
@@ -428,7 +438,8 @@ export function resumoDaFrase(calc, { bonusDano = [], opsAlcance = [] } = {}) {
          * botões de aplicar, as @variáveis, os 6 do fogo.
          */
         const dados = dadosDeDano(pr, sc);
-        const fator = fatorDeDano(pr, sc);
+        // Só as fontes de dano perdem com a mistura; os dados de um gesto, não.
+        const fator = fatorDeDano(pr, sc) * (ehFonteDeDano(pr) ? fatorDasFontes : 1);
         // A fórmula fica só com os dados (já com o reforço); o
         // fator da Intenção viaja ao lado e multiplica o total na hora de
         // rolar — o card mostra "6d6" e a linha do multiplicador embaixo.

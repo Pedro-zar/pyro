@@ -448,8 +448,17 @@ function main() {
     itens.push({ doc: { _id: idEstavel('inventario', chave), name: p.nome, type: 'equipamento', img: 'icons/containers/bags/pack-leather-brown.webp', system: { categoria: 'mochila', quantidade: 1, peso: 0, inventario: { ...presetItem({ name: p.nome, type: 'equipamento', system: {} }), recipiente: !p.suporte, suporte: !!p.suporte, forneceMunicao: !!p.forneceMunicao, internasLinhas: p.linhas, internasColunas: p.colunas, pontos: p.pontos } } }, efeitos: [], raridade: 'bruto' });
   }
   if (path.resolve(SAIDA) !== path.join(RAIZ, 'packs', '_source', 'itens')) throw new Error('Destino de geração inválido');
+  /*
+   * Os arquivos "preservado-*" são itens e pastas feitos à mão, que não saem
+   * do itens.md (os itens arcanos, o ataque desarmado). A pasta é refeita do
+   * zero, então eles são lidos antes e devolvidos depois.
+   */
+  const preservados = !fs.existsSync(SAIDA) ? [] : fs.readdirSync(SAIDA)
+    .filter(nome => nome.startsWith("preservado-") && nome.endsWith(".json"))
+    .map(nome => [nome, fs.readFileSync(path.join(SAIDA, nome))]);
   fs.rmSync(SAIDA, { recursive: true, force: true });
   fs.mkdirSync(SAIDA, { recursive: true });
+  for (const [nome, conteudo] of preservados) fs.writeFileSync(path.join(SAIDA, nome), conteudo);
 
   const ajustesPath = path.join(RAIZ, 'tools', 'inventario-itens.json');
   const ajustes = fs.existsSync(ajustesPath) ? JSON.parse(fs.readFileSync(ajustesPath, 'utf8')) : {};

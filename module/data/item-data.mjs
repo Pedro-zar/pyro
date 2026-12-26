@@ -662,6 +662,22 @@ export class TecnicaData extends BaseItemData {
 /* ---------------------------- Perícia ---------------------------------------- */
 
 /**
+ * Até que nível a perícia Cultivo pode subir pelo que a Condensação de QI do
+ * dono já abriu (o `cultivoAte` dos níveis). Zero para qualquer outra perícia.
+ *
+ * O nível de condensação é lido do dado guardado do Caminho, e não do
+ * derivado: a perícia pode ser preparada antes dele.
+ */
+function tetoDoCultivo(item) {
+  const actor = item?.actor;
+  if (!actor || PYRO.normalizarTexto(item.name) !== PYRO.normalizarTexto(PYRO.NOME_PERICIA_CULTIVO)) return 0;
+  const caminho = actor.items?.find?.(i => i.type === "caminho"
+    && (i._source?.system?.usaFeiticaria ?? i.system?.usaFeiticaria));
+  const nivel = Number(caminho?._source?.system?.cultivo?.nivel ?? caminho?.system?.cultivo?.nivel) || 0;
+  return Math.max(0, ...(PYRO.cultivo?.niveis ?? []).slice(0, nivel).map(n => Number(n.cultivoAte) || 0));
+}
+
+/**
  * Perícia (SRD 3b): trilha separada das habilidades, treinada pelos testes.
  * Nasce no nível 0, sem bônus, e passa a valer +1 por nível (+1 vantagem a
  * cada 5) a partir do primeiro avanço.
@@ -687,6 +703,9 @@ export class PericiaData extends BaseItemData {
 
   prepareDerivedData() {
     this.aprendida = this.progresso.nivel > 0;
+    // A Condensação 12 abre a perícia Cultivo até o nível 20 (SRD 10.6).
+    const teto = tetoDoCultivo(this.parent);
+    if (teto > this.progresso.nivelMax) this.progresso.nivelMax = teto;
   }
 }
 

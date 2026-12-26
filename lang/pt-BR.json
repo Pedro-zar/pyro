@@ -1412,6 +1412,8 @@
   "PYRO.Mira.Parte": "Mirar em",
   "PYRO.Mira.UsarVantagem": "Nenhuma parte (+{n} vantagem)",
   "PYRO.Mira.AlvoInvisivel": "Alvo invisível: 2 desvantagens.",
+  "PYRO.Mira.AlvoPequeno": "Alvo pequeno: {n} desvantagem(ns).",
+  "PYRO.Mira.AlvoGrande": "Alvo grande: {n} vantagem(ns).",
   "PYRO.Mira.ParteDica": "Mirar numa parte gasta o primeiro Mirar. Os outros continuam valendo: +{n} vantagem.",
   "PYRO.Mira.Preciso": "Preciso: o ND da distância já vem dividido por {divisor}.",
   "PYRO.Mira.DePerto": "Golpe de perto: o alcance da arma conta como alcance menor, +1 vantagem. (já aplicado)",

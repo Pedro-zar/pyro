@@ -88,6 +88,38 @@ PYRO.tamanhos = {
   colossal:  { label: "PYRO.Tamanhos.colossal",  token: 16,   dadosArma: 16,   alcance: 16, vidaPorVig: 32, multCarga: 32, exato: [16, null] }
 };
 
+/**
+ * Vantagens que o tamanho dá a quem tenta se esconder, e desvantagens que ele
+ * impõe a quem mira nessa criatura (SRD 7.2). Negativo inverte: a criatura
+ * grande se esconde com desvantagens e é mais fácil de acertar.
+ *
+ * Os pequenos têm valor fixo. De Grande para cima vale o lado em espaços
+ * menos 1: 2x2 é -1, 3x3 é -2, 4x4 é -3, 8x8 é -7, 16x16 é -15.
+ */
+PYRO.VANTAGENS_DOS_PEQUENOS = { minusculo: 8, pequenino: 4, pequeno: 2 };
+
+PYRO.vantagensDoTamanho = (tamanho, exato = 0) => {
+  if (tamanho in PYRO.VANTAGENS_DOS_PEQUENOS) return PYRO.VANTAGENS_DOS_PEQUENOS[tamanho];
+  if (!PYRO.tamanhos[tamanho]?.exato) return 0;
+  return -(PYRO.escalaTamanho(tamanho, exato) - 1);
+};
+
+/**
+ * Degrau de tamanho para o peso de uma arma na mão: Pequeno e Médio usam as
+ * mesmas armas (os dois têm dados x1), e cada degrau de diferença custa ou
+ * poupa 1 ação (SRD 7.2).
+ */
+PYRO.DEGRAUS_DE_ARMA = ["minusculo", "pequenino", ["pequeno", "medio"], "grande", "gigante", "massivo", "colossal"];
+
+PYRO.degrauDeArma = tamanho => {
+  const i = PYRO.DEGRAUS_DE_ARMA.findIndex(d => (Array.isArray(d) ? d.includes(tamanho) : d === tamanho));
+  // Tamanho desconhecido conta como Médio, que é o padrão de toda arma.
+  return i < 0 ? PYRO.degrauDeArma("medio") : i;
+};
+
+/** Ações a mais (ou a menos) de uma arma pelo tamanho dela frente ao de quem a usa. */
+PYRO.acoesPorTamanho = (daArma, doDono) => PYRO.degrauDeArma(daArma) - PYRO.degrauDeArma(doDono);
+
 /** Grande e maiores pedem um lado exato dentro da faixa. */
 PYRO.pedeTamanhoExato = tamanho => !!PYRO.tamanhos[tamanho]?.exato;
 

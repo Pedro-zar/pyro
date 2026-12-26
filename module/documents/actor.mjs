@@ -16,7 +16,7 @@ import {
 import { formularioDoAtor, esc, loc } from "../ui.mjs";
 import {
   custoDeFriagem, dadosDeMolhado, reduzirCondicao, pilhasDe, empilharCondicao, efeitoDaCondicao,
-  regraMental, barradoPorMental, dicaMental, dicaMentais
+  regraMental, barradoPorMental, dicaMental, dicaMentais, ajusteDeFurtividade
 } from "../condicoes.mjs";
 import {
   campoCheckbox, campoNumero, campoSelect, camposDeTeste, aplicarExaustaoNoTeste,
@@ -397,10 +397,15 @@ export class PyroActor extends Actor {
     opts.vantagem += porNivel.vantagens;
     // Os efeitos entram antes da medida de classe, como o nível da perícia.
     aplicarEfeitosDePericia(opts, dosEfeitos);
-    // Invisível se esconde melhor (SRD 6.3): +1 vantagem em Furtividade.
-    const invisivel = pilhasDe(this, "invisivel") > 0
-      && ehPericiaDeRegra(pericia, PYRO.NOME_PERICIA_FURTIVIDADE);
-    if (invisivel) opts.vantagem += 1;
+    // Furtividade: o invisível e o pequeno se escondem melhor, o grande pior
+    // (SRD 6.3 e 7.2).
+    const furtiva = ehPericiaDeRegra(pericia, PYRO.NOME_PERICIA_FURTIVIDADE);
+    const invisivel = furtiva && pilhasDe(this, "invisivel") > 0;
+    if (furtiva) {
+      const furtivo = ajusteDeFurtividade(this);
+      opts.vantagem += furtivo.vantagem;
+      opts.desvantagem += furtivo.desvantagem;
+    }
 
     const ndOriginal = Number(res.nd) || 0;
     const semFerramentas = sys.exigeFerramentas && !!res.semFerramentas;

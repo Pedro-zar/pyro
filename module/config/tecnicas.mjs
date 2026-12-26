@@ -609,6 +609,11 @@ PYRO.NOME_PERICIA_SOBRECARGA = "sobrecarga";
 PYRO.NOME_PERICIA_MIRA = "mirar";
 /** Furtividade: a que a Invisibilidade dá vantagem. */
 PYRO.NOME_PERICIA_FURTIVIDADE = "furtividade";
+/**
+ * A habilidade base do Humano (SRD 3.3): como aluno, quem a tem acelera o
+ * aprendizado com professor sem dobrar as penalidades do teste de Ensino.
+ */
+PYRO.NOME_APRENDIZADO_RAPIDO = "aprendizado rapido";
 /** Ensino: o teste do professor em Aprender com professor. */
 PYRO.NOME_PERICIA_ENSINO = "ensino";
 

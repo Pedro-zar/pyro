@@ -513,3 +513,17 @@ export function efeitosDetalhados(actor) {
 
   return lista;
 }
+
+/**
+ * O que o corpo de quem se esconde soma ao teste de Furtividade: +1 vantagem
+ * de quem está invisível (SRD 6.3) e as vantagens ou desvantagens do tamanho
+ * (SRD 7.2). Vale no teste comum, no oposto e na resistência.
+ * @returns {{vantagem: number, desvantagem: number}}
+ */
+export function ajusteDeFurtividade(actor) {
+  const doTamanho = PYRO.vantagensDoTamanho(actor?.system?.tamanho, actor?.system?.tamanhoExato);
+  return {
+    vantagem: (pilhasDe(actor, "invisivel") > 0 ? 1 : 0) + Math.max(0, doTamanho),
+    desvantagem: Math.max(0, -doTamanho)
+  };
+}

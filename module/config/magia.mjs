@@ -434,3 +434,12 @@ PYRO.tiposRuna = {
 
 /** Custo de mana de uma Intenção N: soma triangular N(N+1)/2. */
 PYRO.custoIntencao = N => (N * (N + 1)) / 2;
+
+/**
+ * Magia com mais de uma fonte de dano rola 75% de cada uma (SRD 8.6). Fonte
+ * é cada runa de elemento que rola dano ou cura: Fogo + Vento, Fogo + Vida e
+ * duas runas de Fogo são duas fontes. Morte não conta, porque não causa dano
+ * direto, e uma combinação aprendida como afinidade (Calor) é uma runa só.
+ * Os gestos e os modificadores não entram na conta.
+ */
+PYRO.FATOR_VARIOS_ELEMENTOS = 0.75;

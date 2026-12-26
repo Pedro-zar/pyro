@@ -26,12 +26,19 @@ const guardados = aluno => foundry.utils.deepClone(flagsDe(aluno)?.aprendizados 
  * todo arredondamento (SRD 1.6). As penalidades dobradas também pesam nas
  * ações, porque elas sobem o ND. A falha anterior desconta 2 de cada, e o
  * desconto entra por último.
+ *
+ * O aluno com Aprendizado Rápido (Humano, SRD 3.3) acelera sem dobrar as
+ * penalidades: só as ações caem pela metade.
  */
+/** O aluno tem a habilidade Aprendizado Rápido? */
+export const aprendeRapido = aluno => (aluno?.items ?? []).some(i => i.type === "habilidade"
+  && PYRO.normalizarTexto(i.name) === PYRO.normalizarTexto(PYRO.NOME_APRENDIZADO_RAPIDO));
+
 export function contaDoAprendizado(dados, aluno, professor) {
   const pen = (PYRO.aprendizado.areas[dados.area]?.penalidade ?? 0)
     + (PYRO.aprendizado.dificuldades[dados.dificuldade]?.penalidade ?? 0);
   const dets = (Number(aluno?.system?.det) || 0) + (Number(professor?.system?.det) || 0);
-  const penalidade = dados.acelerar ? pen * 2 : pen;
+  const penalidade = dados.acelerar && !aprendeRapido(aluno) ? pen * 2 : pen;
   const nd = 10 + penalidade;
   let acoes = 10 - dets + Math.floor(penalidade / 2);
   if (dados.acelerar) acoes = Math.floor(acoes / 2);
