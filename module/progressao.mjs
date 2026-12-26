@@ -109,10 +109,9 @@ const CONTADOR_DA_CLASSE = {
 };
 
 /**
- * Soma uma rolagem ao progresso e decide se o nível sobe. Regra da última
- * rolagem (SRD 3b): o requisito só vale se quem o fechou foi difícil ou
- * muito difícil, então uma rotineira nunca sobe nível mesmo completando a
- * conta. Ao subir, os contadores zeram.
+ * Soma uma rolagem ao progresso e decide se o nível sobe. A ordem não
+ * importa: qualquer rolagem que complete o requisito sobe o nível, a
+ * rotineira inclusive. Ao subir, os contadores zeram.
  * @param {{nivel: number, nivelMax: number, contadores: object}} progresso
  * @param {string} classe
  * @param {Array} tabela
@@ -123,8 +122,7 @@ export function avancar(progresso, classe, tabela) {
   contadores[CONTADOR_DA_CLASSE[classe]] += 1;
 
   const alvo = progresso.nivel + 1;
-  const podeSubir = classe !== "rotineira"
-    && alvo <= progresso.nivelMax
+  const podeSubir = alvo <= progresso.nivelMax
     && requisitoCumprido(requisitoDoNivel(tabela, alvo), contadores);
   if (!podeSubir) return { nivel: progresso.nivel, contadores, subiu: false };
   return {

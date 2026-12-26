@@ -34,23 +34,28 @@ function opcoesDeTipo(selecionado = "") {
 }
 
 /** Uma linha do dano: o valor (aceita conta) e o tipo dele. */
-function linhaDeDano(indice) {
+function linhaDeDano(indice, { valor = "", tipo = "" } = {}) {
   return `<div class="pyro-dano-recebido-linha">
-    <input type="text" name="danoRecebido.${indice}.valor" placeholder="0" inputmode="decimal" />
-    <select name="danoRecebido.${indice}.tipo">${opcoesDeTipo()}</select>
+    <input type="text" name="danoRecebido.${indice}.valor" value="${esc(String(valor ?? ""))}" placeholder="0" inputmode="decimal" />
+    <select name="danoRecebido.${indice}.tipo">${opcoesDeTipo(tipo)}</select>
     <button type="button" class="icone" data-pyro-remover-dano title="${esc(loc("PYRO.Excluir"))}">
       <i class="fa-solid fa-xmark"></i></button>
   </div>`;
 }
 
 /** O bloco do diálogo: o campo Dano, com uma linha por tipo e o botão de mais. */
-export function camposDeDanoRecebido() {
+/**
+ * @param {Array<{valor: number|string, tipo: string}>} [danos] o golpe que
+ *   veio de um card de ataque: as linhas já nascem preenchidas.
+ */
+export function camposDeDanoRecebido(danos = []) {
+  const iniciais = danos.length ? danos : [{}];
   return `<fieldset class="pyro-dano-recebido">
     <legend>${loc("PYRO.Reacao.Dano")}
       <button type="button" class="icone" data-pyro-adicionar-dano title="${esc(loc("PYRO.Reacao.AdicionarTipo"))}">
         <i class="fa-solid fa-plus"></i></button>
     </legend>
-    <div class="pyro-dano-recebido-linhas">${linhaDeDano(0)}</div>
+    <div class="pyro-dano-recebido-linhas">${iniciais.map((d, i) => linhaDeDano(i, d)).join("")}</div>
     <p class="pyro-dano-aviso" hidden>${esc(loc("PYRO.Reacao.SemDano"))}</p>
   </fieldset>`;
 }
@@ -67,17 +72,59 @@ export function camposDeDanoRecebido() {
  * atributo para dobrar. No lugar do ND vem o dano, por tipo: o ND real é o
  * que sobra depois da defesa de cada tipo.
  */
-export function camposDaReacao(actor, tipo) {
+export function camposDaReacao(actor, tipo, { danos = [] } = {}) {
   const coberto = pilhasDe(actor, "coberto") > 0;
   return camposDeTeste(actor, {
     dica: [
       loc("PYRO.Reacao.Base", { formula: actor.system[`${tipo}Texto`] || "0" }),
       coberto ? loc("PYRO.Reacao.ComCobertura") : null
     ].filter(Boolean).join(" "),
-    extras: camposDeDanoRecebido(),
+    extras: camposDeDanoRecebido(danos),
     comInspiracao: false,
     comND: false
   });
+}
+
+/**
+ * O dano de um card de ataque, pronto para as linhas da reação: um valor por
+ * tipo, sem o dano mental (a que não se reage) e sem parcela zerada.
+ * @param {Array<{tipo: string, total: number}>} danos as flags do card.
+ * @returns {Array<{valor: number, tipo: string}>}
+ */
+export function danosParaReagir(danos) {
+  const porTipo = new Map();
+  for (const d of danos ?? []) {
+    const tipo = d?.tipo ?? "";
+    const total = Math.max(0, Math.floor(Number(d?.total) || 0));
+    if (!total || !reagivel(tipo)) continue;
+    porTipo.set(tipo, (porTipo.get(tipo) ?? 0) + total);
+  }
+  return [...porTipo].map(([tipo, valor]) => ({ valor, tipo }));
+}
+
+/**
+ * Quanto de dano ainda chega depois da reação. O `nd` já é o golpe com a
+ * defesa de cada tipo descontada, e daí em diante o tipo não importa: a
+ * esquiva escapa de tudo ou de nada, e o bloqueio tira o que segurou.
+ */
+export function danoQuePassa(tipo, nd, resultado) {
+  const golpe = Math.max(0, Number(nd) || 0);
+  const obtido = Math.max(0, Number(resultado) || 0);
+  if (tipo === "esquiva") return obtido >= golpe ? 0 : golpe;
+  return Math.max(0, golpe - obtido);
+}
+
+/**
+ * O botão do card da reação que tira da ficha o dano que passou. Sem dano
+ * passando não há botão. Os dados moram no próprio botão, como no teste de
+ * sobrecarga: o card de falha automática também o carrega.
+ */
+export function htmlBotaoAplicarReacao(actor, dano) {
+  if (!(dano > 0)) return "";
+  return `<div class="pyro-contar-botoes">
+    <button type="button" class="pyro-aplicar-reacao" data-ator-uuid="${actor.uuid}" data-dano="${dano}">
+      <i class="fa-solid fa-heart-crack"></i> ${loc("PYRO.Reacao.Aplicar", { dano })}</button>
+  </div>`;
 }
 
 /**

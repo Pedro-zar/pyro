@@ -10,7 +10,8 @@ import { dialogos, mensagens, dadosFixos } from "./ambiente.mjs";
 import { registro, nomeDoTeste } from "./registro.mjs";
 import { criarAtor, darItem, reiniciarIds } from "./fabrica.mjs";
 import { calcular, montarFrase, resumoDaFrase, conjurar, itensDaFrase } from "../module/magia.mjs";
-import { usarTecnica } from "../module/tecnica.mjs";
+import { usarTecnica, tecnicasDeReacao } from "../module/tecnica.mjs";
+import { danosParaReagir, danoQuePassa, camposDeDanoRecebido } from "../module/reacao.mjs";
 import { completarBasicas } from "../module/tecnicas-basicas.mjs";
 import { usarEscala } from "../module/escala.mjs";
 
@@ -315,4 +316,67 @@ test("gastar exatamente a estamina que tem: o uso sai, e só o seguinte é barra
   } finally {
     ui.notifications.warn = avisoOriginal;
   }
+});
+
+test("reagir pelo card: o dano chega preenchido, e o card da reação aplica o que passou", async () => {
+  // O golpe do card vira as linhas da reação: um valor por tipo, sem o mental.
+  assert.deepEqual(danosParaReagir([
+    { tipo: "cortante", total: 12 }, { tipo: "calor", total: 5 }, { tipo: "cortante", total: 3 },
+    { tipo: "mental", total: 9 }, { tipo: "impacto", total: 0 }
+  ]), [{ valor: 15, tipo: "cortante" }, { valor: 5, tipo: "calor" }]);
+  assert.deepEqual(danosParaReagir([]), []);
+  const campos = camposDeDanoRecebido([{ valor: 15, tipo: "cortante" }, { valor: 5, tipo: "calor" }]);
+  assert.match(campos, /name="danoRecebido\.0\.valor" value="15"/);
+  assert.match(campos, /name="danoRecebido\.1\.valor" value="5"/);
+  assert.match(campos, /value="calor" selected/);
+  assert.match(camposDeDanoRecebido(), /name="danoRecebido\.0\.valor" value=""/);
+
+  // Depois da defesa o tipo não importa: a esquiva é tudo ou nada, o bloqueio tira o que segurou.
+  assert.deepEqual([danoQuePassa("esquiva", 14, 14), danoQuePassa("esquiva", 14, 13)], [0, 14]);
+  assert.deepEqual([danoQuePassa("bloqueio", 14, 9), danoQuePassa("bloqueio", 14, 14), danoQuePassa("bloqueio", 14, 30)], [5, 0, 0]);
+
+  // A janela oferece as técnicas da mesma reação, com a básica primeiro.
+  const ator = lutador();
+  completarBasicas?.(ator);
+  darItem(ator, "tecnica", { name: "Rolamento", system: { acaoBase: "esquivar" } });
+  darItem(ator, "tecnica", { name: "Aparar", system: { acaoBase: "bloquear" } });
+  const nomes = reacao => tecnicasDeReacao(ator, reacao).map(t => t.name);
+  assert.equal(nomes("esquiva").length, 2);
+  assert.equal(nomes("esquiva").at(-1), "Rolamento");
+  assert.equal(nomes("bloqueio").at(-1), "Aparar");
+  assert.deepEqual(tecnicasDeReacao(ator, null), []);
+
+  // Dois tipos, cada um com a sua defesa; o que sobra dos dois junto é o ND.
+  const defesas = ator.system.defesas.totais;
+  const esperado = Math.max(0, 40 - (defesas.cortante ?? 0)) + Math.max(0, 30 - (defesas.calor ?? 0));
+  const respostas = { bonus: 0, vantagem: 0, desvantagem: 0,
+    "danoRecebido.0.valor": "40", "danoRecebido.0.tipo": "cortante",
+    "danoRecebido.1.valor": "30", "danoRecebido.1.tipo": "calor" };
+  const botao = card => /class="pyro-aplicar-reacao" data-ator-uuid="([^"]+)" data-dano="(\d+)"/.exec(card.content);
+
+  // Bloqueio: passa o ND menos o que a rolagem segurou.
+  dadosFixos.valor = 1;
+  mensagens.limpar();
+  await ator.rolarBloqueio({ respostas });
+  let card = mensagens.lista.at(-1);
+  const segurou = card.rolls[0].total;
+  assert.ok(segurou < esperado, "o cenário precisa deixar dano passar");
+  assert.deepEqual(botao(card).slice(1), [ator.uuid, String(esperado - segurou)]);
+
+  // Esquiva que falha: passa tudo. Aplicar o valor do botão tira exatamente isso, sem defesa de novo.
+  mensagens.limpar();
+  await ator.rolarEsquiva({ respostas });
+  card = mensagens.lista.at(-1);
+  assert.ok(card.rolls[0].total < esperado);
+  assert.equal(botao(card)[2], String(esperado));
+  const antes = ator.system.recursos.pv.value;
+  await ator.aplicarDano([{ tipo: "", total: 7 }]);
+  assert.equal(ator.system.recursos.pv.value, antes - 7);
+
+  // Reação que segura tudo: sem botão.
+  mensagens.limpar();
+  await ator.rolarEsquiva({ respostas: { bonus: 0, vantagem: 0, desvantagem: 0,
+    "danoRecebido.0.valor": "1", "danoRecebido.0.tipo": "" } });
+  assert.equal(botao(mensagens.lista.at(-1)), null);
+  dadosFixos.valor = null;
 });

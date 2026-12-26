@@ -260,13 +260,13 @@
   },
   "avancar": {
     "[\"rotineira\"]": {
-      "nivel": 2,
+      "nivel": 3,
       "contadores": {
-        "rotineiras": 4,
-        "dificeis": 1,
+        "rotineiras": 0,
+        "dificeis": 0,
         "muitoDificeis": 0
       },
-      "subiu": false
+      "subiu": true
     },
     "[\"dificil\"]": {
       "nivel": 3,

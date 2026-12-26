@@ -525,7 +525,7 @@ test("feitiço sobe de nível pelo uso, na tabela das magias; a habilidade comum
   await ator.alternarTransformacao(ator.items.find(i => i.name === "Forma"));
   assert.match(mensagens.lista.at(-1).content, /data-classe="rotineira"/);
 
-  // Nível 2 pede 2 rotineiras e 1 difícil ou muito difícil; a rotineira nunca fecha a conta.
+  // Nível 2 pede 2 rotineiras e 1 difícil ou muito difícil, em qualquer ordem.
   await registrarUso(chama, "rotineira");
   await registrarUso(chama, "rotineira");
   assert.deepEqual([chama.system.nivel, chama.system.contadores.rotineiras], [1, 2]);
@@ -534,6 +534,13 @@ test("feitiço sobe de nível pelo uso, na tabela das magias; a habilidade comum
   assert.equal(chama.system.nivel, 2);
   assert.deepEqual({ ...chama.system.contadores }, { rotineiras: 0, dificeis: 0, muitoDificeis: 0 });
   assert.equal(chama.getRollData().nvl, 2);
+  // A ordem não importa: a rotineira que completa o requisito também sobe o nível.
+  await registrarUso(chama, "dificil");
+  await registrarUso(chama, "rotineira");
+  await registrarUso(chama, "rotineira");
+  assert.equal(chama.system.nivel, 2, "o nível 3 pede 3 rotineiras");
+  assert.equal((await registrarUso(chama, "rotineira")).subiu, true);
+  assert.equal(chama.system.nivel, 3);
   // A habilidade comum não conta uso.
   assert.equal(await registrarUso(golpe, "dificil"), null);
   assert.equal(golpe.system.nivel, 1);

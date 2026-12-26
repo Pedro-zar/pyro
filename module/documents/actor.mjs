@@ -43,7 +43,8 @@ import { donosDe, temDonoJogador, executarTecnica } from "../tecnica.mjs";
 import { basicasQueFaltam, dadosDaBasica, tecnicaBasica, dadosDoDesarmado, temDesarmado, TIPOS_COM_BASICAS } from "../tecnicas-basicas.mjs";
 import { multRecuperacaoDoAtor, comDensidade } from "../regioes.mjs";
 import {
-  camposDaReacao, ligarCamposDeDano, lerDanoRecebido, htmlContaDoDano, htmlDanoRestante
+  camposDaReacao, ligarCamposDeDano, lerDanoRecebido, htmlContaDoDano, htmlDanoRestante,
+  danoQuePassa, htmlBotaoAplicarReacao
 } from "../reacao.mjs";
 import {
   economiaDoAtor, planoDoGasto, textoDeAcoes, textoDoPlano, textoDoQueResta, anunciarAcao
@@ -657,14 +658,14 @@ export class PyroActor extends Actor {
    *
    * @param {object} [opcoes.ataqueId] arma que o Atacar abre selecionada.
    */
-  async usarTecnicaBasica(chave, { ataqueId = null } = {}) {
+  async usarTecnicaBasica(chave, { ataqueId = null, danos = [] } = {}) {
     const item = tecnicaBasica(this, chave);
     if (!item) {
       return ui.notifications.warn(game.i18n.format("PYRO.Tecnica.SemBasica", {
         nome: this.name, tecnica: game.i18n.localize(PYRO.tecnicasBasicas[chave]?.nome ?? chave)
       }));
     }
-    return executarTecnica(this, item, { ataqueId });
+    return executarTecnica(this, item, { ataqueId, danos });
   }
 
   async rolarEsquiva(opcoes = {}) {
@@ -687,8 +688,10 @@ export class PyroActor extends Actor {
    *   Evasão) multiplica o resultado junto com o da ficha.
    * @param {object} [opcoes.respostas] os campos já preenchidos no Executor da
    *   técnica. Com eles a janela própria da reação não abre.
+   * @param {Array} [opcoes.danos] o golpe de um card de ataque, para a janela
+   *   própria abrir com o dano preenchido (ver danosParaReagir).
    */
-  async #rolarReacao(tipo, { tecnica = null, respostas = null } = {}) {
+  async #rolarReacao(tipo, { tecnica = null, respostas = null, danos = [] } = {}) {
     if (!this.podeAgir()) return;
     // Insensato não se protege: sem cobertura, sem esquiva e sem bloqueio.
     if (barradoPorMental(this, "semReacoes")) return;
@@ -705,7 +708,7 @@ export class PyroActor extends Actor {
     const titulo = game.i18n.localize(chaves.titulo);
     const res = respostas ?? await formularioDoAtor(this, {
       titulo: tecnica ? `${titulo}: ${tecnica.nome}` : titulo,
-      conteudo: camposDaReacao(this, tipo),
+      conteudo: camposDaReacao(this, tipo, { danos }),
       aoRenderizar: ligarCamposDeDano
     });
     if (!res) return;
@@ -752,7 +755,9 @@ export class PyroActor extends Actor {
 
     const conta = htmlContaDoDano(contaDoDano);
     if (formula === null) {
-      return this.#falhaAutomatica(flavor, conta + htmlVontadeGasta(vontade) + avisoFriagem);
+      // Sem rolagem a reação não segurou nada: o golpe inteiro passa.
+      return this.#falhaAutomatica(flavor, conta + htmlVontadeGasta(vontade) + avisoFriagem
+        + htmlBotaoAplicarReacao(this, danoQuePassa(tipo, contaDoDano.total, 0)));
     }
 
     const dados = this.getRollData();
@@ -788,6 +793,8 @@ export class PyroActor extends Actor {
     return this.#cardDeTeste(roll, {
       flavor,
       html: conta + notaDoFator + resultado + avisoFriagem + htmlVontadeGasta(vontade)
+        // O que passou sai da ficha num clique, já com defesa e reação descontadas.
+        + htmlBotaoAplicarReacao(this, danoQuePassa(tipo, contaDoDano.total, total))
     });
   }
 

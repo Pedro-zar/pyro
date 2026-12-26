@@ -2,5 +2,15 @@
       dano que chega é escrito antes de executar, e a rolagem sai junto. --}}
 <section class="executor-reacao">
   <h3 class="titulo-secao">{{reacaoTitulo}}</h3>
+  {{!-- Sem name: a escolha troca a técnica da janela, e não entra nas
+        respostas da rolagem. --}}
+  {{#if podeTrocarTecnica}}
+  <label class="campo largo"><span class="rotulo">{{localize "TYPES.Item.tecnica"}}</span>
+    <select data-pyro-trocar-tecnica>
+      {{#each tecnicasDeReacao as |t|}}
+      <option value="{{t.id}}" {{#if t.ativa}}selected{{/if}}>{{t.nome}}</option>
+      {{/each}}
+    </select></label>
+  {{/if}}
   <div class="executor-reacao-campos">{{{camposReacao}}}</div>
 </section>

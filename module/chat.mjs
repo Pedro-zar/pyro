@@ -11,6 +11,7 @@ import { esc, loc } from "./ui.mjs";
 import { SYSTEM_ID, flagsDe, flagsDoSistema } from "./sistema.mjs";
 import { registrarUso } from "./progressao.mjs";
 import { prepararBotaoDescanso } from "./descanso.mjs";
+import { danosParaReagir } from "./reacao.mjs";
 import { prepararBotoesDeEnsino } from "./aprendizado.mjs";
 import { prepararBotoesDoOposto, aoCriarMensagemOposto } from "./teste-oposto.mjs";
 
@@ -260,16 +261,72 @@ function injetarRodape(message, element) {
     botoes.push(montarBotao("estamina", 1, "PYRO.Chat.AplicarEstamina", '<i class="fa-solid fa-wind"></i>'));
   }
 
+  /*
+   * Reagir ao golpe: abre a esquiva ou o bloqueio de quem clicou, com o dano
+   * do card já escrito. Qualquer um pode clicar, quantas vezes quiser: num
+   * ataque em área cada alvo reage por si.
+   */
+  const golpe = generico ? [] : danosParaReagir(danos);
+  const reacoes = !golpe.length ? "" : `<div class="pyro-acoes-card pyro-reagir">
+      <button type="button" class="pyro-reagir-botao" data-basica="esquivar">
+        <i class="fa-solid fa-person-running"></i> ${loc("PYRO.Esquivar")}</button>
+      <button type="button" class="pyro-reagir-botao" data-basica="bloquear">
+        <i class="fa-solid fa-shield"></i> ${loc("PYRO.Bloquear")}</button>
+    </div>`;
+
   const rodape = document.createElement("footer");
   rodape.className = "pyro-chat pyro-rodape-card";
   rodape.innerHTML = `
     <div class="pyro-fichas-dano">${fichas.join("")}</div>
-    <div class="pyro-acoes-card">${botoes.join("")}</div>`;
+    <div class="pyro-acoes-card">${botoes.join("")}</div>${reacoes}`;
   element.querySelector(".message-content")?.appendChild(rodape);
+
+  rodape.querySelectorAll(".pyro-reagir-botao").forEach(b =>
+    b.addEventListener("click", () => reagirAoCard(message, b.dataset.basica, golpe)));
 
   rodape.querySelectorAll(".pyro-aplicar").forEach(b =>
     b.addEventListener("click", () =>
       aplicarEm(message, b.dataset.modo, Number(b.dataset.mult) || 1)));
+}
+
+/**
+ * Quem reage a um card de ataque: os tokens selecionados de quem clicou, ou
+ * o personagem dele. Quem atacou fica de fora quando há mais alguém, para o
+ * mestre poder deixar o atacante selecionado junto dos alvos.
+ */
+async function reagirAoCard(message, basica, golpe) {
+  const meus = alvos().filter(a => a.isOwner);
+  const atacante = conjurador(message);
+  const outros = meus.filter(a => a.uuid !== atacante?.uuid);
+  const reagem = outros.length ? outros : meus;
+  if (!reagem.length) return ui.notifications.warn(game.i18n.localize("PYRO.Reacao.QuemReage"));
+  for (const actor of reagem) await actor.usarTecnicaBasica(basica, { danos: golpe });
+}
+
+/**
+ * "Aplicar dano" do card da reação: tira da ficha que reagiu o que passou.
+ * A defesa de cada tipo e o resultado da reação já foram descontados na
+ * conta do card, então o valor entra cheio, sem tipo.
+ */
+function prepararBotaoAplicarReacao(message, element) {
+  for (const botao of element.querySelectorAll(".pyro-aplicar-reacao")) {
+    if (flagsDe(message)?.danoDaReacaoAplicado) {
+      marcarFeito(botao, "PYRO.Reacao.Aplicado");
+      continue;
+    }
+    botao.addEventListener("click", async () => {
+      const actor = await fromUuid(botao.dataset.atorUuid);
+      if (!actor?.isOwner) {
+        return ui.notifications.warn(game.i18n.localize("PYRO.Uso.SemPermissao"));
+      }
+      // Trava antes de aplicar: um segundo clique tiraria a vida duas vezes.
+      botao.disabled = true;
+      const resumo = await actor.aplicarDano([{ tipo: "", total: Number(botao.dataset.dano) || 0 }]);
+      if (resumo) ui.notifications.info(resumo);
+      marcarFeito(botao, "PYRO.Reacao.Aplicado");
+      await gravarMarca(message, "danoDaReacaoAplicado", true);
+    });
+  }
 }
 
 /**
@@ -312,6 +369,7 @@ export function registrarMenuChat() {
     prepararBotaoContarUso(message, element);
     prepararBotaoSobrecarga(message, element);
     prepararBotoesDeManutencao(message, element);
+    prepararBotaoAplicarReacao(message, element);
     prepararBotaoMira(message, element);
     prepararBotaoArea(message, element);
     prepararBotoesDeMente(message, element);

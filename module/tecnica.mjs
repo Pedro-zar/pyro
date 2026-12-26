@@ -1108,13 +1108,24 @@ export async function usarTecnica(actor, item, {
 }
 
 /**
+ * As técnicas com que o personagem pode fazer esta reação: a básica primeiro,
+ * depois as dele. É o que a janela oferece para trocar sem fechar.
+ */
+export function tecnicasDeReacao(actor, reacao) {
+  if (!reacao) return [];
+  return (actor?.items ?? [])
+    .filter(i => i.type === "tecnica" && reacaoDaTecnica(i.system) === reacao)
+    .sort((a, b) => Number(!!b.system.basica) - Number(!!a.system.basica) || a.name.localeCompare(b.name));
+}
+
+/**
  * Abre o Executor da técnica. Fica aqui, e não na ficha, porque o "usar" do
  * item precisa chegar ao mesmo lugar que o botão da lista.
  */
-export async function executarTecnica(actor, item, { ataqueId = null } = {}) {
+export async function executarTecnica(actor, item, { ataqueId = null, danos = [] } = {}) {
   if (actor && !actor.podeAgir()) return;
   if (actor && !posturaPermite(actor, item.system)) return;
   if (actor && reacaoDaTecnica(item.system) && barradoPorMental(actor, "semReacoes")) return;
   const { ExecutorApp } = await import("./apps/executor.mjs");
-  return new ExecutorApp({ actor, item, ataqueId }).render(true);
+  return new ExecutorApp({ actor, item, ataqueId, danos }).render(true);
 }

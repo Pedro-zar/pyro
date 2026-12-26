@@ -9,7 +9,7 @@ import { PYRO } from "../config.mjs";
 import {
   tracosDaTecnica, calcularEsforco, ataquesDaTecnica, usarTecnica, textoDoTraco, textoDaCondicao,
   resumoDaTecnica, numeroDoTraco, posturaAtivaVale, posturaExigida, acoesDaExecucao,
-  esforcoMinimo, reacaoDaTecnica, municoesDoAtor, podeDuasArmas, estaminaDaAcaoBase,
+  esforcoMinimo, reacaoDaTecnica, tecnicasDeReacao, municoesDoAtor, podeDuasArmas, estaminaDaAcaoBase,
   armasDaOutraMao
 } from "../tecnica.mjs";
 import { ajustesDeCusto, custoAjustado, textoDeAlcance } from "../efeitos.mjs";
@@ -30,10 +30,12 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
    * @param {string} [options.ataqueId] arma que abre escolhida (o clique na
    *   arma abre o Atacar já com ela).
    */
-  constructor({ actor, item, ataqueId = null, ...options } = {}) {
+  constructor({ actor, item, ataqueId = null, danos = [], ...options } = {}) {
     super(options);
     this.actor = actor;
     this.item = item;
+    /** O golpe de um card de ataque: a reação abre com o dano preenchido. */
+    this.danos = danos;
     /** Piso do Esforço desta técnica: 0 na básica, 1 nas outras. */
     this.minimo = esforcoMinimo(item.system);
     /** Esforço por chave de traço, escolhido nesta execução. */
@@ -245,7 +247,11 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
       condicao: textoDaCondicao(sys),
       reacao,
       reacaoTitulo: reacao ? loc(reacao === "esquiva" ? "PYRO.Esquivar" : "PYRO.Bloquear") : "",
-      camposReacao: reacao ? camposDaReacao(this.actor, reacao) : "",
+      camposReacao: reacao ? camposDaReacao(this.actor, reacao, { danos: this.danos }) : "",
+      // As outras técnicas da mesma reação, para trocar sem fechar a janela.
+      tecnicasDeReacao: tecnicasDeReacao(this.actor, reacao)
+        .map(t => ({ id: t.id, nome: t.name, ativa: t.id === this.item.id })),
+      podeTrocarTecnica: tecnicasDeReacao(this.actor, reacao).length > 1,
 
       estaminaAtual: estamina.value,
       estaminaMax: estamina.max,
@@ -304,6 +310,22 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     return this.render({ parts: PARTES_DO_ESFORCO });
   }
 
+  /**
+   * Troca a técnica da reação sem fechar a janela. Só os traços e o rodapé
+   * são redesenhados: o dano que chega, os bônus e a Força de Vontade ficam
+   * como o jogador deixou.
+   */
+  #trocarTecnica(id) {
+    const nova = this.actor.items.get(id);
+    if (!nova || nova.id === this.item.id) return;
+    this.item = nova;
+    this.minimo = esforcoMinimo(nova.system);
+    this.esforcos = Object.fromEntries(tracosDaTecnica(nova.system).map(t => [t.chave, this.minimo]));
+    const titulo = this.element?.querySelector(".window-title");
+    if (titulo) titulo.textContent = this.title;
+    return this.render({ parts: PARTES_DO_ESFORCO });
+  }
+
   static #subirEsforco(event, target) {
     const chave = target.dataset.chave;
     this.esforcos[chave] = Math.max(this.minimo, this.esforcos[chave] ?? 0) + 1;
@@ -335,7 +357,11 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     // Uma vez por desenho da parte da reação, senão cada clique no "+"
     // criaria tantas linhas de dano quantas vezes o Esforço mudou.
-    if (options.parts?.includes("reacao")) ligarCamposDeDano(this.element);
+    if (options.parts?.includes("reacao")) {
+      ligarCamposDeDano(this.element);
+      this.element.querySelector("[data-pyro-trocar-tecnica]")
+        ?.addEventListener("change", evento => this.#trocarTecnica(evento.target.value));
+    }
   }
 
   static async #aoExecutar(_event, _form, formData) {
