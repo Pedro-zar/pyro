@@ -190,7 +190,7 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
 
       recursos: new fields.SchemaField({
         pv: recurso(56),        // VIG 8 x (6 + DET 1)
-        estamina: recurso(32),  // VIG 8 x (3 + DET 1)
+        estamina: recurso(24),  // VIG 8 x (2 + DET 1)
         mana: recurso(8),       // SAB 8 x (nível 0 + DET 1)
         energia: recurso(40),   // PRE 8 x (4 + DET 1)
         // Todo personagem começa a jornada com 0 pontos (SRD Atributos): o

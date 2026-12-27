@@ -170,13 +170,13 @@
           "value": 0,
           "max": 30,
           "bonus": 0,
-          "recuperacao": 2
+          "recuperacao": 0
         },
         "estamina": {
           "value": 0,
-          "max": 40,
+          "max": 30,
           "bonus": 0,
-          "recuperacao": 40
+          "recuperacao": 30
         },
         "mana": {
           "value": 8,
@@ -351,7 +351,7 @@
           },
           "estamina": {
             "value": 0,
-            "max": 32,
+            "max": 24,
             "bonus": 0
           },
           "mana": {
@@ -635,13 +635,13 @@
           "value": 56,
           "max": 35,
           "bonus": 0,
-          "recuperacao": 4
+          "recuperacao": 0
         },
         "estamina": {
-          "value": 32,
-          "max": 42,
+          "value": 24,
+          "max": 35,
           "bonus": 0,
-          "recuperacao": 42
+          "recuperacao": 35
         },
         "mana": {
           "value": 8,
@@ -815,8 +815,8 @@
             "bonus": 0
           },
           "estamina": {
-            "value": 32,
-            "max": 32,
+            "value": 24,
+            "max": 24,
             "bonus": 0
           },
           "mana": {
@@ -968,7 +968,20 @@
             "atributos": "$undefined",
             "pilulas": [],
             "qiDePilulas": 0,
-            "pilares": []
+            "pilares": [],
+            "nucleo": {
+              "cor": "",
+              "estagio": ""
+            },
+            "alma": {
+              "estagio": "",
+              "almas": []
+            },
+            "separacoes": [],
+            "dao": {
+              "corpo": "",
+              "espirito": ""
+            }
           },
           "recursos": [
             "energiaNatural"
@@ -1009,7 +1022,20 @@
               "atributos": "$undefined",
               "pilulas": [],
               "qiDePilulas": 0,
-              "pilares": []
+              "pilares": [],
+              "nucleo": {
+                "cor": "",
+                "estagio": ""
+              },
+              "alma": {
+                "estagio": "",
+                "almas": []
+              },
+              "separacoes": [],
+              "dao": {
+                "corpo": "",
+                "espirito": ""
+              }
             },
             "recursos": [],
             "recursosConfig": [],
@@ -1500,13 +1526,13 @@
           "value": 56,
           "max": 64,
           "bonus": 0,
-          "recuperacao": 5
+          "recuperacao": 0
         },
         "estamina": {
-          "value": 32,
-          "max": 56,
+          "value": 24,
+          "max": 48,
           "bonus": 0,
-          "recuperacao": 56
+          "recuperacao": 48
         },
         "mana": {
           "value": 8,
@@ -1681,8 +1707,8 @@
             "bonus": 0
           },
           "estamina": {
-            "value": 32,
-            "max": 32,
+            "value": 24,
+            "max": 24,
             "bonus": 0
           },
           "mana": {
@@ -1763,6 +1789,49 @@
           "conjuracao": 0,
           "especializacao": 0,
           "manipulacao": 0
+        },
+        "reino": {
+          "estagio": null,
+          "fundacaoPerfeita": false,
+          "aberto": {
+            "nucleo": false,
+            "alma": false,
+            "separacao": false,
+            "dao": false
+          },
+          "nucleo": {
+            "cor": "",
+            "estagio": "inicial",
+            "cores": [
+              "misturada",
+              "carmesim",
+              "verde",
+              "laranja",
+              "violeta"
+            ]
+          },
+          "alma": {
+            "estagio": "inicial",
+            "almas": [],
+            "maximo": 4,
+            "valendo": 0
+          },
+          "afinidades": {
+            "emissao": 0,
+            "fortificacao": 0,
+            "transmutacao": 0,
+            "conjuracao": 0,
+            "especializacao": 0,
+            "manipulacao": 0
+          },
+          "separacoes": [],
+          "feitas": 0,
+          "falhou": false,
+          "dao": {
+            "corpo": "inicial",
+            "espirito": "inicial",
+            "meioPasso": false
+          }
         },
         "perdidas": false,
         "niveisAbertos": 9,
@@ -1870,7 +1939,20 @@
             "atributos": "$undefined",
             "pilulas": [],
             "qiDePilulas": 0,
-            "pilares": []
+            "pilares": [],
+            "nucleo": {
+              "cor": "",
+              "estagio": ""
+            },
+            "alma": {
+              "estagio": "",
+              "almas": []
+            },
+            "separacoes": [],
+            "dao": {
+              "corpo": "",
+              "espirito": ""
+            }
           },
           "recursos": [],
           "recursosConfig": [],
@@ -1904,7 +1986,20 @@
               "atributos": "$undefined",
               "pilulas": [],
               "qiDePilulas": 0,
-              "pilares": []
+              "pilares": [],
+              "nucleo": {
+                "cor": "",
+                "estagio": ""
+              },
+              "alma": {
+                "estagio": "",
+                "almas": []
+              },
+              "separacoes": [],
+              "dao": {
+                "corpo": "",
+                "espirito": ""
+              }
             },
             "recursos": [],
             "recursosConfig": [],
@@ -2409,13 +2504,13 @@
           "value": 56,
           "max": 100,
           "bonus": 0,
-          "recuperacao": 2
+          "recuperacao": 0
         },
         "estamina": {
-          "value": 32,
-          "max": 80,
+          "value": 24,
+          "max": 60,
           "bonus": 0,
-          "recuperacao": 80
+          "recuperacao": 60
         },
         "mana": {
           "value": 8,
@@ -2589,8 +2684,8 @@
             "bonus": 0
           },
           "estamina": {
-            "value": 32,
-            "max": 32,
+            "value": 24,
+            "max": 24,
             "bonus": 0
           },
           "mana": {
@@ -2731,7 +2826,20 @@
             "atributos": "$undefined",
             "pilulas": [],
             "qiDePilulas": 0,
-            "pilares": []
+            "pilares": [],
+            "nucleo": {
+              "cor": "",
+              "estagio": ""
+            },
+            "alma": {
+              "estagio": "",
+              "almas": []
+            },
+            "separacoes": [],
+            "dao": {
+              "corpo": "",
+              "espirito": ""
+            }
           },
           "recursos": [],
           "recursosConfig": [],
@@ -2765,7 +2873,20 @@
               "atributos": "$undefined",
               "pilulas": [],
               "qiDePilulas": 0,
-              "pilares": []
+              "pilares": [],
+              "nucleo": {
+                "cor": "",
+                "estagio": ""
+              },
+              "alma": {
+                "estagio": "",
+                "almas": []
+              },
+              "separacoes": [],
+              "dao": {
+                "corpo": "",
+                "espirito": ""
+              }
             },
             "recursos": [],
             "recursosConfig": [],
@@ -3251,13 +3372,13 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 3
+          "recuperacao": 0
         },
         "estamina": {
-          "value": 32,
-          "max": 60,
+          "value": 24,
+          "max": 48,
           "bonus": 0,
-          "recuperacao": 60
+          "recuperacao": 48
         },
         "mana": {
           "value": 8,
@@ -3431,8 +3552,8 @@
             "bonus": 0
           },
           "estamina": {
-            "value": 32,
-            "max": 32,
+            "value": 24,
+            "max": 24,
             "bonus": 0
           },
           "mana": {
@@ -3573,7 +3694,20 @@
             "atributos": "$undefined",
             "pilulas": [],
             "qiDePilulas": 0,
-            "pilares": []
+            "pilares": [],
+            "nucleo": {
+              "cor": "",
+              "estagio": ""
+            },
+            "alma": {
+              "estagio": "",
+              "almas": []
+            },
+            "separacoes": [],
+            "dao": {
+              "corpo": "",
+              "espirito": ""
+            }
           },
           "recursos": [],
           "recursosConfig": [],
@@ -3607,7 +3741,20 @@
               "atributos": "$undefined",
               "pilulas": [],
               "qiDePilulas": 0,
-              "pilares": []
+              "pilares": [],
+              "nucleo": {
+                "cor": "",
+                "estagio": ""
+              },
+              "alma": {
+                "estagio": "",
+                "almas": []
+              },
+              "separacoes": [],
+              "dao": {
+                "corpo": "",
+                "espirito": ""
+              }
             },
             "recursos": [],
             "recursosConfig": [],
@@ -3692,7 +3839,20 @@
             "atributos": "$undefined",
             "pilulas": [],
             "qiDePilulas": 0,
-            "pilares": []
+            "pilares": [],
+            "nucleo": {
+              "cor": "",
+              "estagio": ""
+            },
+            "alma": {
+              "estagio": "",
+              "almas": []
+            },
+            "separacoes": [],
+            "dao": {
+              "corpo": "",
+              "espirito": ""
+            }
           },
           "recursos": [],
           "recursosConfig": [],
@@ -3726,7 +3886,20 @@
               "atributos": "$undefined",
               "pilulas": [],
               "qiDePilulas": 0,
-              "pilares": []
+              "pilares": [],
+              "nucleo": {
+                "cor": "",
+                "estagio": ""
+              },
+              "alma": {
+                "estagio": "",
+                "almas": []
+              },
+              "separacoes": [],
+              "dao": {
+                "corpo": "",
+                "espirito": ""
+              }
             },
             "recursos": [],
             "recursosConfig": [],
@@ -4041,7 +4214,8 @@
           "pilula": {
             "ativa": false,
             "potencia": 0,
-            "categoria": ""
+            "categoria": "",
+            "nivel": ""
           },
           "inventario": {
             "versao": 0,
@@ -4090,7 +4264,8 @@
             "pilula": {
               "ativa": false,
               "potencia": 0,
-              "categoria": ""
+              "categoria": "",
+              "nivel": ""
             },
             "inventario": {
               "versao": 0,
@@ -4535,13 +4710,13 @@
         "value": 56,
         "max": 48,
         "bonus": 0,
-        "recuperacao": 3
+        "recuperacao": 0
       },
       "estamina": {
-        "value": 32,
-        "max": 60,
+        "value": 24,
+        "max": 48,
         "bonus": 0,
-        "recuperacao": 60
+        "recuperacao": 48
       },
       "mana": {
         "value": 8,
@@ -4715,8 +4890,8 @@
           "bonus": 0
         },
         "estamina": {
-          "value": 32,
-          "max": 32,
+          "value": 24,
+          "max": 24,
           "bonus": 0
         },
         "mana": {
@@ -5344,14 +5519,14 @@
                 "value": {
                   "opcoes": {
                     "required": true,
-                    "initial": 32,
+                    "initial": 24,
                     "min": 0
                   }
                 },
                 "max": {
                   "opcoes": {
                     "required": true,
-                    "initial": 32,
+                    "initial": 24,
                     "min": 0
                   }
                 },
@@ -5870,13 +6045,13 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 3
+          "recuperacao": 0
         },
         "estamina": {
-          "value": 32,
-          "max": 60,
+          "value": 24,
+          "max": 48,
           "bonus": 0,
-          "recuperacao": 60
+          "recuperacao": 48
         },
         "mana": {
           "value": 8,
@@ -6050,8 +6225,8 @@
             "bonus": 0
           },
           "estamina": {
-            "value": 32,
-            "max": 32,
+            "value": 24,
+            "max": 24,
             "bonus": 0
           },
           "mana": {
@@ -6679,14 +6854,14 @@
                   "value": {
                     "opcoes": {
                       "required": true,
-                      "initial": 32,
+                      "initial": 24,
                       "min": 0
                     }
                   },
                   "max": {
                     "opcoes": {
                       "required": true,
-                      "initial": 32,
+                      "initial": 24,
                       "min": 0
                     }
                   },
@@ -7204,13 +7379,13 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 3
+          "recuperacao": 0
         },
         "estamina": {
-          "value": 32,
-          "max": 60,
+          "value": 24,
+          "max": 48,
           "bonus": 0,
-          "recuperacao": 60
+          "recuperacao": 48
         },
         "mana": {
           "value": 8,
@@ -7384,8 +7559,8 @@
             "bonus": 0
           },
           "estamina": {
-            "value": 32,
-            "max": 32,
+            "value": 24,
+            "max": 24,
             "bonus": 0
           },
           "mana": {
@@ -8013,14 +8188,14 @@
                   "value": {
                     "opcoes": {
                       "required": true,
-                      "initial": 32,
+                      "initial": 24,
                       "min": 0
                     }
                   },
                   "max": {
                     "opcoes": {
                       "required": true,
-                      "initial": 32,
+                      "initial": 24,
                       "min": 0
                     }
                   },
@@ -8538,13 +8713,13 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 3
+          "recuperacao": 0
         },
         "estamina": {
-          "value": 32,
-          "max": 60,
+          "value": 24,
+          "max": 48,
           "bonus": 0,
-          "recuperacao": 60
+          "recuperacao": 48
         },
         "mana": {
           "value": 8,
@@ -8718,8 +8893,8 @@
             "bonus": 0
           },
           "estamina": {
-            "value": 32,
-            "max": 32,
+            "value": 24,
+            "max": 24,
             "bonus": 0
           },
           "mana": {
@@ -9347,14 +9522,14 @@
                   "value": {
                     "opcoes": {
                       "required": true,
-                      "initial": 32,
+                      "initial": 24,
                       "min": 0
                     }
                   },
                   "max": {
                     "opcoes": {
                       "required": true,
-                      "initial": 32,
+                      "initial": 24,
                       "min": 0
                     }
                   },
@@ -9872,13 +10047,13 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 3
+          "recuperacao": 0
         },
         "estamina": {
-          "value": 32,
-          "max": 60,
+          "value": 24,
+          "max": 48,
           "bonus": 0,
-          "recuperacao": 60
+          "recuperacao": 48
         },
         "mana": {
           "value": 8,
@@ -10052,8 +10227,8 @@
             "bonus": 0
           },
           "estamina": {
-            "value": 32,
-            "max": 32,
+            "value": 24,
+            "max": 24,
             "bonus": 0
           },
           "mana": {
@@ -10681,14 +10856,14 @@
                   "value": {
                     "opcoes": {
                       "required": true,
-                      "initial": 32,
+                      "initial": 24,
                       "min": 0
                     }
                   },
                   "max": {
                     "opcoes": {
                       "required": true,
-                      "initial": 32,
+                      "initial": 24,
                       "min": 0
                     }
                   },
@@ -11206,13 +11381,13 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 3
+          "recuperacao": 0
         },
         "estamina": {
-          "value": 32,
-          "max": 60,
+          "value": 24,
+          "max": 48,
           "bonus": 0,
-          "recuperacao": 60
+          "recuperacao": 48
         },
         "mana": {
           "value": 8,
@@ -11386,8 +11561,8 @@
             "bonus": 0
           },
           "estamina": {
-            "value": 32,
-            "max": 32,
+            "value": 24,
+            "max": 24,
             "bonus": 0
           },
           "mana": {
@@ -12015,14 +12190,14 @@
                   "value": {
                     "opcoes": {
                       "required": true,
-                      "initial": 32,
+                      "initial": 24,
                       "min": 0
                     }
                   },
                   "max": {
                     "opcoes": {
                       "required": true,
-                      "initial": 32,
+                      "initial": 24,
                       "min": 0
                     }
                   },
@@ -12540,13 +12715,13 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 3
+          "recuperacao": 0
         },
         "estamina": {
-          "value": 32,
-          "max": 60,
+          "value": 24,
+          "max": 48,
           "bonus": 0,
-          "recuperacao": 60
+          "recuperacao": 48
         },
         "mana": {
           "value": 8,
@@ -12720,8 +12895,8 @@
             "bonus": 0
           },
           "estamina": {
-            "value": 32,
-            "max": 32,
+            "value": 24,
+            "max": 24,
             "bonus": 0
           },
           "mana": {
@@ -13349,14 +13524,14 @@
                   "value": {
                     "opcoes": {
                       "required": true,
-                      "initial": 32,
+                      "initial": 24,
                       "min": 0
                     }
                   },
                   "max": {
                     "opcoes": {
                       "required": true,
-                      "initial": 32,
+                      "initial": 24,
                       "min": 0
                     }
                   },
@@ -13874,13 +14049,13 @@
           "value": 56,
           "max": 48,
           "bonus": 0,
-          "recuperacao": 3
+          "recuperacao": 0
         },
         "estamina": {
-          "value": 32,
-          "max": 60,
+          "value": 24,
+          "max": 48,
           "bonus": 0,
-          "recuperacao": 60
+          "recuperacao": 48
         },
         "mana": {
           "value": 8,
@@ -14054,8 +14229,8 @@
             "bonus": 0
           },
           "estamina": {
-            "value": 32,
-            "max": 32,
+            "value": 24,
+            "max": 24,
             "bonus": 0
           },
           "mana": {
@@ -14683,14 +14858,14 @@
                   "value": {
                     "opcoes": {
                       "required": true,
-                      "initial": 32,
+                      "initial": 24,
                       "min": 0
                     }
                   },
                   "max": {
                     "opcoes": {
                       "required": true,
-                      "initial": 32,
+                      "initial": 24,
                       "min": 0
                     }
                   },
@@ -15210,13 +15385,13 @@
           "value": 56,
           "max": 24,
           "bonus": 0,
-          "recuperacao": 2
+          "recuperacao": 0
         },
         "estamina": {
-          "value": 32,
-          "max": 32,
+          "value": 24,
+          "max": 24,
           "bonus": 0,
-          "recuperacao": 32
+          "recuperacao": 24
         },
         "mana": {
           "value": 8,
@@ -15390,8 +15565,8 @@
             "bonus": 0
           },
           "estamina": {
-            "value": 32,
-            "max": 32,
+            "value": 24,
+            "max": 24,
             "bonus": 0
           },
           "mana": {

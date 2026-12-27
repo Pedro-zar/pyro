@@ -1949,6 +1949,7 @@
     "pedeTamanhoExato",
     "pontosDeAcoes",
     "pontosDeReacoes",
+    "pvNoDescanso",
     "razaoVida",
     "recursosDeGasto",
     "recursosDrenaveis",
@@ -4146,10 +4147,10 @@
     "recursosBasePadrao": {
       "pv": {
         "formula": "[VIG] * ([VIDAVIG] + [DET])",
-        "recuperacao": "[DET] + 1"
+        "recuperacao": ""
       },
       "estamina": {
-        "formula": "[VIG] * (3 + [DET])",
+        "formula": "[VIG] * (2 + [DET])",
         "recuperacao": "[MAX]"
       },
       "mana": {
@@ -4168,10 +4169,10 @@
     "recursosBase": {
       "pv": {
         "formula": "[VIG] * ([VIDAVIG] + [DET])",
-        "recuperacao": "[DET] + 1"
+        "recuperacao": ""
       },
       "estamina": {
-        "formula": "[VIG] * (3 + [DET])",
+        "formula": "[VIG] * (2 + [DET])",
         "recuperacao": "[MAX]"
       },
       "mana": {
@@ -6179,7 +6180,81 @@
         "fundacao": {
           "label": "PYRO.Cultivo.Estagio.fundacao",
           "ndCultivar": 0
+        },
+        "nucleo": {
+          "label": "PYRO.Cultivo.Estagio.nucleo",
+          "ndCultivar": 0
+        },
+        "alma": {
+          "label": "PYRO.Cultivo.Estagio.alma",
+          "ndCultivar": 0
+        },
+        "separacao": {
+          "label": "PYRO.Cultivo.Estagio.separacao",
+          "ndCultivar": 0
+        },
+        "dao": {
+          "label": "PYRO.Cultivo.Estagio.dao",
+          "ndCultivar": 0
+        },
+        "imortal": {
+          "label": "PYRO.Cultivo.Estagio.imortal",
+          "ndCultivar": 0,
+          "alem": true
         }
+      },
+      "nucleo": {
+        "subestagios": [
+          "inicial",
+          "intermediario",
+          "avancado",
+          "grandeCirculo"
+        ],
+        "cores": [
+          "misturada",
+          "carmesim",
+          "verde",
+          "laranja",
+          "violeta",
+          "dourada"
+        ],
+        "corPerfeita": "dourada"
+      },
+      "alma": {
+        "subestagios": [
+          "inicial",
+          "intermediario",
+          "avancado",
+          "grandeCirculo"
+        ],
+        "minimo": 1,
+        "maximo": 4,
+        "maximoPerfeito": 5,
+        "fator": 1.25
+      },
+      "separacao": {
+        "quantidade": 3,
+        "categorias": [
+          "mortal",
+          "celestial",
+          "nebuloso",
+          "frutoDoDao",
+          "eterno"
+        ],
+        "perfeitas": [
+          "frutoDoDao",
+          "eterno"
+        ],
+        "falha": "falha"
+      },
+      "dao": {
+        "subestagios": [
+          "inicial",
+          "intermediario",
+          "avancado",
+          "pico"
+        ],
+        "pico": "pico"
       },
       "niveis": [
         {
@@ -6420,7 +6495,81 @@
         "fundacao": {
           "label": "PYRO.Cultivo.Estagio.fundacao",
           "ndCultivar": 0
+        },
+        "nucleo": {
+          "label": "PYRO.Cultivo.Estagio.nucleo",
+          "ndCultivar": 0
+        },
+        "alma": {
+          "label": "PYRO.Cultivo.Estagio.alma",
+          "ndCultivar": 0
+        },
+        "separacao": {
+          "label": "PYRO.Cultivo.Estagio.separacao",
+          "ndCultivar": 0
+        },
+        "dao": {
+          "label": "PYRO.Cultivo.Estagio.dao",
+          "ndCultivar": 0
+        },
+        "imortal": {
+          "label": "PYRO.Cultivo.Estagio.imortal",
+          "ndCultivar": 0,
+          "alem": true
         }
+      },
+      "nucleo": {
+        "subestagios": [
+          "inicial",
+          "intermediario",
+          "avancado",
+          "grandeCirculo"
+        ],
+        "cores": [
+          "misturada",
+          "carmesim",
+          "verde",
+          "laranja",
+          "violeta",
+          "dourada"
+        ],
+        "corPerfeita": "dourada"
+      },
+      "alma": {
+        "subestagios": [
+          "inicial",
+          "intermediario",
+          "avancado",
+          "grandeCirculo"
+        ],
+        "minimo": 1,
+        "maximo": 4,
+        "maximoPerfeito": 5,
+        "fator": 1.25
+      },
+      "separacao": {
+        "quantidade": 3,
+        "categorias": [
+          "mortal",
+          "celestial",
+          "nebuloso",
+          "frutoDoDao",
+          "eterno"
+        ],
+        "perfeitas": [
+          "frutoDoDao",
+          "eterno"
+        ],
+        "falha": "falha"
+      },
+      "dao": {
+        "subestagios": [
+          "inicial",
+          "intermediario",
+          "avancado",
+          "pico"
+        ],
+        "pico": "pico"
       },
       "niveis": [
         {

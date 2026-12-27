@@ -1839,8 +1839,8 @@ export class PyroActor extends Actor {
 
   /**
    * Início de cena: cada recurso recupera o que a fórmula de recuperação dele
-   * diz (ver PYRO.recursosBasePadrao). No padrão, estamina cheia, +VIG de PV e
-   * metade da INT de mana e energia.
+   * diz (ver PYRO.recursosBasePadrao). No padrão, estamina cheia, metade da
+   * INT de mana e DET + 1 de energia. O PV só volta no descanso.
    * `aviso: false` deixa o card para quem chamou: o descanso conta a cena
    * junto com o resto num card só.
    */

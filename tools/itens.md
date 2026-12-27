@@ -142,3 +142,18 @@
 | Frasco do Vento Gélido  | Raro     | 2              | 0.5 |  880  | Pode ser arremessado. Cria uma tempestade de 5 metros de raio no ponto de impacto por 1 minuto. As criaturas na área recebem Friagem 3 e têm a movimentação reduzida pela metade. No início de cada turno, uma criatura afetada pode realizar um teste oposto de SAB contra o usuário; em caso de sucesso, o efeito termina para ela. |
 | Panaceia Suprema        | Lendário | 1              | 0.25 | 2240  | A criatura afetada recupera **10d8 PV** e remove todas as condições.                                         |
 | Lágrima dos Markoth     | Mítico   | 1              | 0.1 |   —   | A criatura afetada recupera todos os PV, Estamina e Mana e remove toda a Exaustão. Uma criatura só pode se beneficiar disto uma vez na vida. |
+
+## Pílulas de Cultivo
+| Item | Nível | Potência | Peso | Custo | Efeito |
+|---|---|---:|---:|---:|---|
+| Pílula de Condensação de QI | Condensação de QI | 100 | 0 | 0 | |
+| Núcleo de 1º Nível de Condensação de QI | Condensação de QI | 200 | 0 | 0 | |
+| Núcleo de 2º Nível de Condensação de QI | Condensação de QI | 350 | 0 | 0 | |
+| Núcleo de 3º Nível de Condensação de QI | Condensação de QI | 500 | 0 | 0 | |
+| Núcleo de 4º Nível de Condensação de QI | Condensação de QI | 650 | 0 | 0 | |
+| Núcleo de 5º Nível de Condensação de QI | Condensação de QI | 1000 | 0 | 0 | |
+| Núcleo de 6º Nível de Condensação de QI | Condensação de QI | 1150 | 0 | 0 | |
+| Núcleo de 7º Nível de Condensação de QI | Condensação de QI | 1500 | 0 | 0 | |
+| Núcleo de 8º Nível de Condensação de QI | Condensação de QI | 1650 | 0 | 0 | |
+| Núcleo de 9º Nível de Condensação de QI | Condensação de QI | 2000 | 0 | 0 | |
+| Pílula do Espírito Seco | Condensação de QI | 500 | 0 | 0 | |

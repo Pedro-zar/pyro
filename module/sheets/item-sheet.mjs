@@ -30,7 +30,8 @@ import {
 } from "../tecnica.mjs";
 import { adicionarNaLista, removerDaLista, acoesDeEfeito } from "./acoes.mjs";
 import {
-  talentoEfetivo, energiaDaCondensacao, pilaresDoCultivo, categoriasDePilula, categoriaDaPilula
+  talentoEfetivo, energiaDaCondensacao, pilaresDoCultivo, categoriasDePilula, categoriaDaPilula,
+  reinoDoCultivo, fundacaoDoCultivo, subestagioDoDao
 } from "../cultivo-regras.mjs";
 
 /**
@@ -122,6 +123,14 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       removerPilar: removerDaLista("cultivo.pilares"),
       adicionarPilula: adicionarNaLista("cultivo.pilulas", () => ({ nome: "", consumidas: 0 })),
       removerPilula: removerDaLista("cultivo.pilulas"),
+      formarNucleo: PyroItemSheet.#formarNucleo,
+      desfazerNucleo: PyroItemSheet.#desfazerNucleo,
+      adicionarAlma: adicionarNaLista("cultivo.alma.almas", () => ({ tipo: "" })),
+      removerAlma: removerDaLista("cultivo.alma.almas"),
+      adicionarSeparacao: adicionarNaLista("cultivo.separacoes", function (lista) {
+        return lista.length < PYRO.cultivo.separacao.quantidade ? { categoria: "" } : null;
+      }),
+      removerSeparacao: removerDaLista("cultivo.separacoes"),
       // Um traço que a ação base aceita e a técnica ainda não tem; sem
       // nenhum livre, nada muda.
       adicionarTraco: adicionarNaLista("tracos", function (lista) {
@@ -478,6 +487,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       rotuloPalavra: ehElemento || item.type !== "runa" ? "PYRO.Item.Palavra" : "PYRO.Item.Gesto",
       ...this.#afinidadesDoCaminho(),
       cultivoDoCaminho: this.#cultivoDoCaminho(),
+      niveisDaPilula: this.item.type === "consumivel" ? PyroItemSheet.#niveisDaPilula() : null,
       categoriasDaPilula: this.#categoriasDaPilula(),
       // A segunda afinidade só chega no nível 5 da habilidade base (SRD 3.3).
       podeAdicionarAfinidade: (sys.afinidades?.length ?? 0) < afinidadesPermitidas(item.actor, item),
@@ -914,6 +924,8 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         if (sys.pilula?.ativa) {
           partes.push(`${loc("PYRO.Pilula.Nome")}: ${categoriaDaPilula(this.item)}`,
             `${loc("PYRO.Pilula.Potencia")} ${sys.pilula.potencia}`);
+          const estagio = PYRO.cultivo.estagios[sys.pilula.nivel];
+          if (estagio) partes.push(loc(estagio.label));
         }
         if (sys.formula) {
           partes.push(sys.municao
@@ -1044,10 +1056,87 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     return { "": loc("PYRO.Pilula.CategoriaPeloNome"), ...Object.fromEntries(nomes.map(n => [n, n])) };
   }
 
+  /** Os níveis que uma pílula pode ter: os estágios do Reino Espiritual. */
+  static #niveisDaPilula() {
+    return Object.fromEntries([["", "—"], ...Object.entries(PYRO.cultivo.estagios)
+      .filter(([, e]) => !e.alem).map(([chave, e]) => [chave, loc(e.label)])]);
+  }
+
+  /**
+   * Os estágios depois da fundação, para a ficha do Caminho: as listas de
+   * cada escolha, já só com o que este feiticeiro pode ter.
+   */
+  #reinoDoCaminho(dados, fundacao) {
+    const cfg = PYRO.cultivo;
+    const pilares = fundacao.pilares;
+    const reino = reinoDoCultivo(dados, fundacao);
+    // `vazio` põe o "—" no começo: só onde ainda há o que escolher.
+    const opcoes = (chaves, prefixo, { vazio = false } = {}) => Object.fromEntries([
+      ...(vazio ? [["", "—"]] : []), ...chaves.map(c => [c, loc(`${prefixo}.${c}`)])]);
+    const subestagios = lista => opcoes(lista, "PYRO.Cultivo.Subestagio");
+    const sub = chave => loc(`PYRO.Cultivo.Subestagio.${chave}`);
+    const estagio = reino.estagio ?? (pilares.length ? "fundacao" : "condensacao");
+    const em = (...chaves) => chaves.includes(estagio);
+    const almas = reino.alma.almas;
+    return {
+      rotulo: loc(cfg.estagios[estagio].label) + ({
+        nucleo: () => ` · ${sub(reino.nucleo.estagio)}`,
+        alma: () => ` · ${sub(reino.alma.estagio)}`,
+        dao: () => ` · ${sub(subestagioDoDao(reino.dao))}`
+      }[estagio]?.() ?? ""),
+      /*
+       * O que a ficha mostra: só o estágio em que ele está e a porta do
+       * seguinte. O que já ficou para trás some, e volta ao desfazer o
+       * primeiro passo do estágio atual.
+       */
+      mostra: {
+        pilares: em("condensacao", "fundacao"),
+        nucleo: reino.aberto.nucleo && em("fundacao", "nucleo"),
+        alma: reino.aberto.alma && em("nucleo", "alma"),
+        separacao: reino.aberto.separacao && em("alma", "separacao"),
+        dao: reino.aberto.dao
+      },
+      nucleoFormado: estagio === "nucleo",
+      nucleo: reino.nucleo,
+      alma: reino.alma,
+      dao: reino.dao,
+      // Sem lista, a cor não se escolhe: é a do núcleo perfeito.
+      cores: reino.nucleo.cores.length ? opcoes(reino.nucleo.cores, "PYRO.Cultivo.Cor", { vazio: true }) : null,
+      cor: reino.nucleo.cor ? loc(`PYRO.Cultivo.Cor.${reino.nucleo.cor}`) : "",
+      subestagiosDoNucleo: subestagios(cfg.nucleo.subestagios),
+      // Antes da primeira alma só existe o Inicial.
+      subestagiosDaAlma: subestagios(almas.length ? cfg.alma.subestagios : cfg.alma.subestagios.slice(0, 1)),
+      subestagiosDoDao: subestagios(cfg.dao.subestagios),
+      podeTerAlma: reino.aberto.alma && almas.length < reino.alma.maximo,
+      almas: almas.map((a, i) => {
+        const ultima = i === almas.length - 1;
+        return {
+          ...a, i, numero: i + 1, ultima,
+          // A afinidade que a alma fortalece, com o quanto ela ficou.
+          fortalece: a.tipo ? `${loc(PYRO.tiposDeFeitico[a.tipo])} ${reino.afinidades[a.tipo]}%` : "",
+          // Só a última alma ainda escolhe: com a seguinte, a faixa já se resolveu.
+          escolhe: ultima && !a.automatica && a.opcoes.length > 0,
+          opcoes: opcoes(a.opcoes, "PYRO.Feitico.Tipo")
+        };
+      }),
+      // A próxima separação só depois de a anterior ter categoria.
+      podeSeparar: reino.aberto.separacao && reino.separacoes.length < cfg.separacao.quantidade
+        && reino.feitas === reino.separacoes.length,
+      separacoes: reino.separacoes.map((s, i) => ({
+        ...s, i, numero: i + 1, ultima: i === reino.separacoes.length - 1,
+        opcoes: opcoes(s.opcoes, "PYRO.Cultivo.Separacao", { vazio: true })
+      })),
+      ultimaSeparacao: reino.separacoes.length - 1,
+      afinidades: reino.afinidades
+    };
+  }
+
   #cultivoDoCaminho() {
     if (this.item.type !== "caminho" || !this.item.system.usaFeiticaria) return null;
     const dados = this.item.system.cultivo ?? {};
     const nivel = Number(dados.nivel) || 0;
+    const fundacao = fundacaoDoCultivo(dados);
+    const reino = this.#reinoDoCaminho(dados, fundacao);
     const fisicos = Object.fromEntries([["", "—"],
       ...PYRO.ATRIBUTOS_FISICOS.map(k => [k, loc(PYRO.atributos[k])])]);
     return {
@@ -1055,8 +1144,9 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       tiposDeFeitico: Object.fromEntries([["", "—"],
         ...Object.entries(PYRO.tiposDeFeitico).map(([k, v]) => [k, loc(v)])]),
       // A afinidade com cada tipo, em %, para quem já escolheu a dele.
-      afinidades: dados.afinidade ? Object.entries(PYRO.afinidadesDeFeitico(dados.afinidade))
+      afinidades: dados.afinidade ? Object.entries(reino.afinidades)
         .map(([k, pct]) => ({ nome: loc(PYRO.tiposDeFeitico[k]), pct })) : [],
+      reino,
       talentoMax: PYRO.cultivo.talentoMaximo,
       talentoEfetivo: talentoEfetivo(dados.talento),
       energiaBase: energiaDaCondensacao(nivel),
@@ -1066,8 +1156,11 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       fisicos,
       doPilar: Object.fromEntries([["", "—"],
         ...PYRO.ATRIBUTOS_DO_PILAR.map(k => [k, loc(PYRO.atributos[k])])]),
-      pilares: pilaresDoCultivo(dados).map((p, i) => ({
-        ...p, i, numero: i + 1,
+      // Com um pilar erguido a condensação fechou: só muda tirando o pilar.
+      nivelTravado: fundacao.pilares.length > 0,
+      pilares: fundacao.pilares.map((p, i) => ({
+        ...p, i, numero: i + 1, ultimo: i === fundacao.pilares.length - 1,
+        atributoNome: p.atributo ? loc(PYRO.atributos[p.atributo]) : "",
         estado: loc(`PYRO.Cultivo.Pilar.${Math.min(p.rachaduras, 3)}`),
         estagio: p.beneficio ? loc(`PYRO.Cultivo.Fundacao.${p.beneficio.estagio}`)
           + (p.beneficio.pinaculo ? ` (${loc("PYRO.Cultivo.Pinaculo")})` : "") : "",
@@ -1076,9 +1169,11 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
           p.beneficio?.vida ? loc("PYRO.Cultivo.PilarBonus.vida", { n: p.beneficio.vida }) : null,
           p.beneficio?.estamina ? loc("PYRO.Cultivo.PilarBonus.estamina", { n: p.beneficio.estamina }) : null
         ].filter(Boolean).join(", "),
-        pedeAtributo: !!p.beneficio?.atributo
+        // A lista do atributo só enquanto ele não foi escolhido.
+        pedeAtributo: !!p.beneficio?.atributo && !p.atributo
       })),
-      podeTerPilar: nivel >= PYRO.cultivo.pilares.nivelMinimo
+      // Pilar novo só com a condensação no nível deles, vaga sobrando e o núcleo por formar.
+      podeTerPilar: fundacao.podeErguer && reino.mostra.pilares
     };
   }
 
@@ -1268,6 +1363,12 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if (this.item.type === "caminho" && sys.cultivo?.pilulas && !Array.isArray(sys.cultivo.pilulas)) {
       sys.cultivo.pilulas = linhasPorCima(sys.cultivo.pilulas, this.item.system.toObject().cultivo?.pilulas);
     }
+    if (this.item.type === "caminho" && sys.cultivo?.separacoes && !Array.isArray(sys.cultivo.separacoes)) {
+      sys.cultivo.separacoes = linhasPorCima(sys.cultivo.separacoes, this.item.system.toObject().cultivo?.separacoes);
+    }
+    if (this.item.type === "caminho" && sys.cultivo?.alma?.almas && !Array.isArray(sys.cultivo.alma.almas)) {
+      sys.cultivo.alma.almas = linhasPorCima(sys.cultivo.alma.almas, this.item.system.toObject().cultivo?.alma?.almas);
+    }
 
     // As formas da área chegam indexadas; a guardada é a base de cada linha.
     if (["tecnica", "habilidade"].includes(this.item.type) && sys.area?.formas
@@ -1293,6 +1394,16 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
    * Repõe o que as regras dão para este elemento ou forma. Serve quando o
    * jogador mexeu demais nos números ou quando o mestre editou as tabelas.
    */
+  /** Derrete os pilares no núcleo: a Formação do Núcleo começa no Inicial. */
+  static async #formarNucleo() {
+    await this.item.update({ "system.cultivo.nucleo.estagio": PYRO.cultivo.nucleo.subestagios[0] });
+  }
+
+  /** Volta à fundação: o núcleo deixa de existir, e os pilares reaparecem. */
+  static async #desfazerNucleo() {
+    await this.item.update({ "system.cultivo.nucleo.estagio": "" });
+  }
+
   static async #restaurarScalings() {
     const { tipoRuna, subtipo, forma } = this.item.system;
     const chave = tipoRuna === "forma" ? forma : subtipo;

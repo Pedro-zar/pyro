@@ -25,13 +25,17 @@ import { PYRO } from "./base.mjs";
  * lá: soma a DET como a mana.
  */
 PYRO.recursosBasePadrao = {
-  pv:       { formula: "[VIG] * ([VIDAVIG] + [DET])", recuperacao: "[DET] + 1" },
-  estamina: { formula: "[VIG] * (3 + [DET])",         recuperacao: "[MAX]" },
+  // O PV não volta por cena: só no descanso (ver PYRO.pvNoDescanso).
+  pv:       { formula: "[VIG] * ([VIDAVIG] + [DET])", recuperacao: "" },
+  estamina: { formula: "[VIG] * (2 + [DET])",         recuperacao: "[MAX]" },
   mana:     { formula: "[SAB] * ([NVL] + [DET])",     recuperacao: "[INT] / 2" },
   // A energia é do cultivo (ver config/cultivo.mjs): sem ele, não há energia.
   energia:  { formula: "0",                           recuperacao: "[DET] + 1" },
   vontade:  { formula: "[DET] * 5",                   recuperacao: "" }
 };
+
+/** Quanto de PV um descanso devolve, de qualquer qualidade: DET + 1. */
+PYRO.pvNoDescanso = det => Math.max(0, (Number(det) || 0) + 1);
 
 PYRO.recursosBase = foundry.utils.deepClone(PYRO.recursosBasePadrao);
 

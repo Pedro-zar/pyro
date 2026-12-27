@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { PYRO, dialogos, mensagens, dadosFixos } from "./ambiente.mjs";
 import { criarAtor, reiniciarIds } from "./fabrica.mjs";
 import { nivelDeSucesso } from "../module/sucesso.mjs";
-import { resumoDoCultivo, talentoEfetivo, energiaDaCondensacao } from "../module/cultivo-regras.mjs";
+import { resumoDoCultivo, talentoEfetivo, energiaDaCondensacao, afinidadesComAlmas } from "../module/cultivo-regras.mjs";
 import { cultivar, romperNivel, tomarPilula, pilulasNoInventario } from "../module/cultivo.mjs";
 import { qiDaPilula, qiDasPilulas, categoriasDePilula } from "../module/cultivo-regras.mjs";
 import { bonusPorNivel } from "../module/progressao.mjs";
@@ -90,8 +90,8 @@ test("benefícios dos níveis: atributo, vida e estamina", () => {
   const multPv = PYRO.vidaPorVigTamanho(base.system.tamanho, 0) + 1;
   assert.equal(base.system.recursos.pv.max, 10 * multPv);
   assert.equal(nove.system.recursos.pv.max, 11 * (multPv + 2));
-  assert.equal(base.system.recursos.estamina.max, 10 * 4);
-  assert.equal(nove.system.recursos.estamina.max, 11 * 5);
+  assert.equal(base.system.recursos.estamina.max, 10 * 3);
+  assert.equal(nove.system.recursos.estamina.max, 11 * 4);
   void porVig;
 });
 
@@ -615,6 +615,32 @@ test("sobrecarga: a falha dá estresse, e o estresse que já existe soma no ND",
   dadosFixos.valor = null;
 });
 
+test("PV não volta por cena: só no descanso, DET + 1", async () => {
+  const ferido = async pv => {
+    const ator = cultivador();
+    await ator.update({ "system.recursos.pv.value": pv, "system.recursos.estamina.value": 0 });
+    return ator;
+  };
+  const cena = await ferido(5);
+  await cena.recuperarCena({ aviso: false });
+  assert.equal(cena.system.recursos.pv.value, 5);
+  // A estamina segue enchendo por cena: 2 + DET por VIG.
+  assert.deepEqual([cena.system.recursos.estamina.value, cena.system.recursos.estamina.max], [30, 30]);
+
+  const det = cena.system.det;
+  for (const qualidade of ["pessimo", "normal", "luxuoso"]) {
+    const ator = await ferido(5);
+    mensagens.limpar();
+    await descansar(ator, { qualidade, mensagemId: `pv-${qualidade}` });
+    assert.equal(ator.system.recursos.pv.value, 5 + det + 1, qualidade);
+    assert.match(mensagens.lista.at(-1).content, new RegExp(`Recuperou ${det + 1} de PV`));
+  }
+  // Não passa do máximo, e quem está inteiro não ganha linha no card.
+  const quase = await ferido(cena.system.recursos.pv.max - 1);
+  await descansar(quase, { qualidade: "normal", mensagemId: "pv-quase" });
+  assert.equal(quase.system.recursos.pv.value, quase.system.recursos.pv.max);
+});
+
 test("descanso: tira estresse pela qualidade e por relaxar; exaustão só com repouso", async () => {
   const descansa = async (qualidade, escolhas = {}) => {
     const ator = cultivador();
@@ -770,4 +796,190 @@ test("manutenção sem energia: o chat pergunta, e quem aceita segue pagando com
   seco.ator.preparar();
   await seco.ator.alternarTransformacao(seco.forma);
   assert.deepEqual((await seco.ator.manterTransformacoes(2)).caidas, [seco.forma.id]);
+});
+
+/* ------------------------- Depois da fundação ------------------------------ */
+
+const perfeitos = n => Array.from({ length: n }, () => ({ rachaduras: 0 }));
+// Cada estágio fechado, para chegar ao seguinte.
+const NUCLEO_FECHADO = { nucleo: { cor: "carmesim", estagio: "grandeCirculo" } };
+const ALMA_FECHADA = { ...NUCLEO_FECHADO, alma: { estagio: "grandeCirculo", almas: [{ tipo: "" }] } };
+const separadas = (...categorias) => ({ ...ALMA_FECHADA, separacoes: categorias.map(categoria => ({ categoria })) });
+
+test("pilares: só da condensação 9 em diante, e o décimo só com os nove perfeitos", () => {
+  const de = cultivo => cultivador(cultivo).system.cultivo;
+  assert.equal(de({ nivel: 8 }).podeErguerPilar, false);
+  assert.equal(de({ nivel: 9 }).podeErguerPilar, true);
+  // Nove comuns: a fundação fechou, e o que abre é o núcleo.
+  const comuns = de({ nivel: 9, pilares: [...perfeitos(8), { rachaduras: 2 }] });
+  assert.deepEqual([comuns.podeErguerPilar, comuns.reino.aberto.nucleo], [false, true]);
+  assert.equal(de({ nivel: 9, pilares: perfeitos(8) }).reino.aberto.nucleo, false);
+  // Nove perfeitos na condensação 10: o décimo vem antes do núcleo.
+  const quaseDez = de({ nivel: 10, pilares: perfeitos(9) });
+  assert.deepEqual([quaseDez.podeErguerPilar, quaseDez.reino.aberto.nucleo], [true, false]);
+  const dez = de({ nivel: 10, pilares: perfeitos(10) });
+  assert.deepEqual([dez.podeErguerPilar, dez.reino.aberto.nucleo, dez.reino.fundacaoPerfeita], [false, true, true]);
+});
+
+test("cada estágio só abre com o anterior fechado", () => {
+  const de = cultivo => cultivador({ nivel: 9, pilares: perfeitos(9), ...cultivo }).system.cultivo;
+  assert.equal(de({}).estagio, "fundacao");
+  // Sem a fundação fechada, o núcleo escrito não vale.
+  assert.equal(cultivador({ nivel: 9, pilares: perfeitos(5), ...NUCLEO_FECHADO }).system.cultivo.estagio, "fundacao");
+  const nucleo = de({ nucleo: { cor: "carmesim", estagio: "avancado" }, alma: { estagio: "inicial", almas: [{ tipo: "" }] } });
+  assert.deepEqual([nucleo.estagio, nucleo.reino.nucleo.cor, nucleo.reino.nucleo.estagio], ["nucleo", "carmesim", "avancado"]);
+  // O núcleo ainda não está no Grande Círculo: a alma escrita não conta.
+  assert.deepEqual([nucleo.reino.aberto.alma, nucleo.reino.alma.valendo], [false, 0]);
+  // Com o núcleo formado, os pilares já derreteram.
+  assert.equal(nucleo.podeErguerPilar, false);
+
+  const alma = de({ ...NUCLEO_FECHADO, alma: { estagio: "avancado", almas: [{ tipo: "" }] }, separacoes: [{ categoria: "mortal" }] });
+  assert.deepEqual([alma.estagio, alma.reino.aberto.separacao, alma.reino.feitas], ["alma", false, 0]);
+  // Grande Círculo sem alma nenhuma também não abre a Separação.
+  assert.equal(de({ ...NUCLEO_FECHADO, alma: { estagio: "grandeCirculo", almas: [] } }).reino.aberto.separacao, false);
+
+  const sep = (...categorias) => de(separadas(...categorias));
+  assert.deepEqual([sep().estagio, sep().reino.aberto.separacao], ["alma", true]);
+  assert.deepEqual([sep("mortal").estagio, sep("mortal").reino.feitas], ["separacao", 1]);
+  assert.deepEqual([sep("mortal", "celestial").estagio, sep("mortal", "celestial").reino.feitas], ["separacao", 2]);
+  // A terceira que falha deixa a ficha na Separação; a que dá certo já sobe.
+  const falha = sep("mortal", "celestial", "falha");
+  assert.deepEqual([falha.estagio, falha.reino.feitas, falha.reino.falhou, falha.reino.aberto.dao], ["separacao", 3, true, false]);
+  assert.equal(sep("mortal", "celestial", "nebuloso").estagio, "dao");
+  // Falha só existe na terceira, e separação sem categoria ainda não foi feita.
+  assert.equal(sep("falha").reino.feitas, 0);
+  assert.equal(sep("mortal", "", "nebuloso").reino.feitas, 1);
+});
+
+test("Busca do Dao: Corpo e Espírito sobem separados até o Imortal", () => {
+  const de = dao => cultivador({ nivel: 9, pilares: perfeitos(9), dao,
+    ...separadas("mortal", "mortal", "mortal") }).system.cultivo;
+  const inicio = de({});
+  assert.deepEqual([inicio.estagio, inicio.reino.dao.corpo, inicio.reino.dao.espirito, inicio.reino.dao.meioPasso],
+    ["dao", "inicial", "inicial", false]);
+  assert.equal(de({ corpo: "pico", espirito: "avancado" }).reino.dao.meioPasso, true);
+  assert.equal(de({ corpo: "inicial", espirito: "pico" }).reino.dao.meioPasso, true);
+  const imortal = de({ corpo: "pico", espirito: "pico" });
+  assert.deepEqual([imortal.estagio, imortal.reino.dao.meioPasso], ["imortal", false]);
+});
+
+test("fundação perfeita: núcleo dourado sem escolha, quinta alma, Fruto do Dao e Eterno", () => {
+  const dados = { nucleo: { cor: "dourada", estagio: "grandeCirculo" },
+    alma: { estagio: "grandeCirculo", almas: Array.from({ length: 5 }, () => ({ tipo: "" })) },
+    separacoes: [{ categoria: "eterno" }] };
+  const comum = cultivador({ nivel: 10, pilares: [...perfeitos(9), { rachaduras: 1 }], ...dados }).system.cultivo.reino;
+  assert.equal(comum.fundacaoPerfeita, false);
+  assert.equal(comum.nucleo.cor, "");
+  assert.ok(!comum.nucleo.cores.includes("dourada"));
+  assert.deepEqual(comum.alma.almas.map(a => a.vale), [true, true, true, true, false]);
+  assert.equal(comum.feitas, 0);
+  assert.ok(!comum.separacoes[0].opcoes.includes("frutoDoDao"));
+
+  // Com os dez perfeitos o núcleo é dourado, mesmo com outra cor escrita.
+  const perfeito = cultivador({ nivel: 10, pilares: perfeitos(10), ...dados,
+    nucleo: { cor: "verde", estagio: "grandeCirculo" } }).system.cultivo.reino;
+  assert.equal(perfeito.fundacaoPerfeita, true);
+  assert.deepEqual([perfeito.nucleo.cor, perfeito.nucleo.cores], ["dourada", []]);
+  assert.equal(perfeito.alma.valendo, 5);
+  assert.equal(perfeito.feitas, 1);
+});
+
+test("almas nascentes: cada uma multiplica uma afinidade por 1,25, da maior para a menor", () => {
+  const de = (afinidade, tipos) => afinidadesComAlmas(afinidade, tipos.map(tipo => ({ tipo })));
+  // Fortificação: principal 100, Emissão e Transmutação 80, Conjuração e Manipulação 60.
+  const uma = de("fortificacao", [""]);
+  assert.equal(uma.afinidades.fortificacao, 125);
+  assert.deepEqual([uma.almas[0].automatica, uma.almas[0].tipo], [true, "fortificacao"]);
+  // A segunda escolhe entre as duas de 80%; sem escolha escrita vale a primeira da lista.
+  const semEscolha = de("fortificacao", ["", ""]);
+  assert.deepEqual([semEscolha.almas[1].tipo, semEscolha.almas[1].opcoes], ["emissao", ["emissao", "transmutacao"]]);
+  assert.deepEqual([semEscolha.afinidades.emissao, semEscolha.afinidades.transmutacao], [100, 80]);
+  // A terceira é automática: a outra de 80%. A quarta escolhe uma das de 60%.
+  const quatro = de("fortificacao", ["", "transmutacao", "", "manipulacao"]);
+  assert.deepEqual(quatro.almas.map(a => [a.tipo, a.automatica]),
+    [["fortificacao", true], ["transmutacao", false], ["emissao", true], ["manipulacao", false]]);
+  assert.deepEqual(quatro.afinidades, { emissao: 100, fortificacao: 125, transmutacao: 100, conjuracao: 60,
+    especializacao: 0, manipulacao: 75 });
+  // O especialista não fortalece a própria: começa nas duas de 80%.
+  const especialista = de("especializacao", ["conjuracao", ""]);
+  assert.deepEqual([especialista.afinidades.especializacao, especialista.afinidades.conjuracao,
+    especialista.afinidades.manipulacao], [100, 100, 100]);
+});
+
+test("as almas nascentes entram nas afinidades do personagem", () => {
+  const c = cultivador({ nivel: 9, pilares: perfeitos(9), afinidade: "fortificacao", ...NUCLEO_FECHADO,
+    alma: { estagio: "inicial", almas: [{ tipo: "" }, { tipo: "emissao" }] } }).system.cultivo;
+  assert.deepEqual([c.afinidades.fortificacao, c.afinidades.emissao, c.afinidades.transmutacao], [125, 100, 80]);
+});
+
+test("ficha do Caminho: só o estágio atual e a porta do seguinte", async () => {
+  const montar = cultivo => cultivador({ nivel: 9, pilares: perfeitos(9), afinidade: "fortificacao", ...cultivo }, { itens: [
+    { type: "consumivel", name: "Pílula", system: { pilula: { ativa: true, potencia: 100, nivel: "condensacao" } } }] });
+  const doCaminho = async ator => (await new PyroItemSheet({ document: ator.items.find(i => i.type === "caminho") })
+    ._prepareContext({})).cultivoDoCaminho;
+  const barraDe = async ator => (await new PyroActorSheet({ document: ator })._prepareContext({})).cultivo.rotulo;
+  const mostra = async cultivo => Object.entries((await doCaminho(montar(cultivo))).reino.mostra)
+    .filter(([, sim]) => sim).map(([chave]) => chave);
+
+  // Condensação: o nível só trava com o primeiro pilar, e o botão de pilar só vem no 9.
+  const novato = await doCaminho(montar({ nivel: 8, pilares: [] }));
+  assert.deepEqual([novato.podeTerPilar, novato.nivelTravado], [false, false]);
+  const tres = await doCaminho(montar({ pilares: [{ rachaduras: 0 }, { rachaduras: 1 }, { rachaduras: 0, atributo: "for" }] }));
+  assert.deepEqual([tres.podeTerPilar, tres.nivelTravado], [true, true]);
+  // Só o último pilar se remove, e a lista do atributo some depois da escolha.
+  assert.deepEqual(tres.pilares.map(p => p.ultimo), [false, false, true]);
+  assert.deepEqual([tres.pilares[2].pedeAtributo, tres.pilares[2].atributoNome], [false, "FOR"]);
+  assert.equal((await doCaminho(montar({ pilares: perfeitos(3) }))).pilares[2].pedeAtributo, true);
+
+  // Fundação fechada: os pilares e a porta do núcleo. Formado o núcleo, os pilares somem.
+  assert.deepEqual(await mostra({}), ["pilares", "nucleo"]);
+  assert.deepEqual(await mostra({ pilares: perfeitos(5) }), ["pilares"]);
+  const formado = (await doCaminho(montar({ nucleo: { estagio: "inicial" } }))).reino;
+  assert.deepEqual([formado.mostra.pilares, formado.nucleoFormado, formado.rotulo],
+    [false, true, "Formação do Núcleo · Inicial"]);
+  assert.ok(!("" in formado.subestagiosDoNucleo), "o subestágio não tem a opção vazia");
+  // Núcleo no Grande Círculo: a porta da alma, só com o Inicial até a primeira alma.
+  assert.deepEqual(await mostra(NUCLEO_FECHADO), ["nucleo", "alma"]);
+  assert.deepEqual(Object.keys((await doCaminho(montar(NUCLEO_FECHADO))).reino.subestagiosDaAlma), ["inicial"]);
+
+  const ator = montar({ ...NUCLEO_FECHADO, alma: { estagio: "intermediario", almas: [{ tipo: "" }, { tipo: "" }] } });
+  assert.equal(await barraDe(ator), "Alma Nascente · Intermediário (2 almas)");
+  const reino = (await doCaminho(ator)).reino;
+  assert.equal(reino.rotulo, "Alma Nascente · Intermediário");
+  assert.deepEqual(Object.entries(reino.mostra).filter(([, sim]) => sim).map(([c]) => c), ["alma"]);
+  assert.ok(!("dourada" in reino.cores), "sem a fundação perfeita não há núcleo dourado");
+  // A primeira é automática; a segunda, a última, escolhe entre as de 80%, sem opção vazia.
+  assert.deepEqual(reino.almas.map(a => [a.escolhe, a.ultima, a.fortalece]),
+    [[false, false, "Fortificação 125%"], [true, true, "Emissão 100%"]]);
+  assert.deepEqual(Object.keys(reino.almas[1].opcoes), ["emissao", "transmutacao"]);
+  // Com a terceira alma a faixa se resolveu: a lista da segunda some.
+  const tresAlmas = (await doCaminho(montar({ ...NUCLEO_FECHADO,
+    alma: { almas: [{ tipo: "" }, { tipo: "transmutacao" }, { tipo: "" }] } }))).reino;
+  assert.deepEqual(tresAlmas.almas.map(a => [a.escolhe, a.fortalece]),
+    [[false, "Fortificação 125%"], [false, "Transmutação 100%"], [false, "Emissão 100%"]]);
+
+  // Separações: a seguinte só depois de a anterior ter categoria, e as almas somem na primeira.
+  assert.deepEqual(await mostra(separadas()), ["alma", "separacao"]);
+  assert.deepEqual(await mostra(separadas("mortal")), ["separacao"]);
+  assert.equal((await doCaminho(montar(separadas("mortal")))).reino.podeSeparar, true);
+  assert.equal((await doCaminho(montar(separadas("mortal", "")))).reino.podeSeparar, false);
+
+  // Busca do Dao: o maior entre Corpo e Espírito, e o Meio Passo com um deles no pico.
+  const dao = async valores => {
+    const a = montar({ ...separadas("mortal", "mortal", "mortal"), dao: valores });
+    return [(await doCaminho(a)).reino.rotulo, await barraDe(a)];
+  };
+  assert.deepEqual(await dao({}), ["Busca do Dao · Inicial", "Busca do Dao · Inicial"]);
+  assert.deepEqual((await dao({ corpo: "intermediario", espirito: "avancado" }))[0], "Busca do Dao · Avançado");
+  assert.deepEqual((await dao({ corpo: "pico" }))[1], "Busca do Dao · Meio passo para a imortalidade");
+  assert.deepEqual(await mostra({ ...separadas("mortal", "mortal", "mortal") }), ["dao"]);
+  const noDao = (await doCaminho(montar(separadas("mortal", "mortal", "mortal")))).reino;
+  assert.deepEqual([Object.keys(noDao.subestagiosDoDao)[0], noDao.dao.corpo, noDao.ultimaSeparacao], ["inicial", "inicial", 2]);
+
+  // Fundação perfeita: a cor não se escolhe.
+  const dourado = (await doCaminho(montar({ nivel: 10, pilares: perfeitos(10), nucleo: { estagio: "inicial" } }))).reino;
+  assert.deepEqual([dourado.cores, dourado.cor], [null, "Dourada"]);
+
+  const pilula = await new PyroItemSheet({ document: ator.items.find(i => i.name === "Pílula") })._prepareContext({});
+  assert.deepEqual(Object.keys(pilula.niveisDaPilula), ["", "condensacao", "fundacao", "nucleo", "alma", "separacao", "dao"]);
 });

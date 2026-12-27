@@ -73,6 +73,159 @@ export function pilaresDoCultivo(cultivo) {
 }
 
 /**
+ * Em que pé está a fundação, pelos pilares escritos:
+ *
+ *   perfeita     os dez pilares valendo, todos sem rachadura.
+ *   podeErguer   a condensação chegou ao nível dos pilares e ainda cabe um:
+ *                nove para todos, e o décimo só com os nove perfeitos e a
+ *                condensação no nível dele.
+ *   fechada      os nove valendo e nenhum a erguer: é o que abre a Formação
+ *                do Núcleo. Com os nove perfeitos, o décimo vem antes dela.
+ */
+export function fundacaoDoCultivo(cultivo) {
+  const cfg = PYRO.cultivo.pilares;
+  const nivel = Number(cultivo?.nivel) || 0;
+  const pilares = pilaresDoCultivo(cultivo);
+  const valendo = pilares.filter(p => p.vale);
+  const semRachadura = valendo.every(p => p.rachaduras === 0);
+  const cabeODecimo = valendo.length >= cfg.maximo && semRachadura && nivel >= cfg.decimo.nivel;
+  const maximo = cfg.maximo + (cabeODecimo ? 1 : 0);
+  return {
+    pilares, valendo, maximo,
+    perfeita: valendo.length > cfg.maximo && semRachadura,
+    podeErguer: nivel >= cfg.nivelMinimo && pilares.length < maximo,
+    fechada: valendo.length >= cfg.maximo && pilares.length >= maximo
+  };
+}
+
+/**
+ * As afinidades de feitiço com as almas nascentes. Cada alma multiplica uma
+ * afinidade por PYRO.cultivo.alma.fator (100 > 125, 80 > 100, 60 > 75), da
+ * faixa maior para a menor: a principal, depois as de 80%, as de 60% e a de
+ * 40%. Especialização nunca recebe: o especialista começa nas de 80%.
+ *
+ * Numa faixa com duas afinidades sobrando, a alma escolhe (`tipo`); sem
+ * escolha escrita, vale a primeira. Com uma só sobrando, é automática.
+ *
+ * @param {string} tipo a afinidade do feiticeiro
+ * @param {Array<{tipo: string}>} almas as almas que valem, na ordem
+ * @returns {{afinidades: Record<string, number>,
+ *            almas: Array<{tipo: string, automatica: boolean, pendente: boolean, opcoes: string[]}>}}
+ */
+export function afinidadesComAlmas(tipo, almas = []) {
+  const base = PYRO.afinidadesDeFeitico(tipo);
+  const afinidades = { ...base };
+  const fator = PYRO.cultivo.alma.fator;
+  const faixas = PYRO.AFINIDADE_POR_DISTANCIA.map(pct => Object.keys(base)
+    .filter(chave => base[chave] === pct && chave !== PYRO.TIPO_ESPECIALISTA));
+  const fortalecidas = new Set();
+  const resolvidas = almas.map(alma => {
+    const livres = faixas.map(f => f.filter(c => !fortalecidas.has(c))).find(f => f.length) ?? [];
+    const automatica = livres.length === 1;
+    // Sem escolha escrita vale a primeira da faixa, que é a que a lista mostra.
+    const escolhida = livres.includes(alma?.tipo) && !automatica ? alma.tipo : (livres[0] ?? "");
+    if (escolhida) {
+      fortalecidas.add(escolhida);
+      afinidades[escolhida] = Math.round(base[escolhida] * fator);
+    }
+    return { tipo: escolhida, automatica, pendente: !escolhida, opcoes: automatica ? [] : livres };
+  });
+  return { afinidades, almas: resolvidas };
+}
+
+/**
+ * Os estágios depois da fundação, lidos do Caminho. Cada um só abre com o
+ * anterior fechado, e o que está escrito num estágio fechado não vale:
+ *
+ *   nucleo      abre com a fundação fechada; começa ao escolher o subestágio.
+ *   alma        abre com o núcleo no Grande Círculo; começa na primeira alma.
+ *   separacao   abre com a alma no Grande Círculo e pelo menos uma alma;
+ *               começa na primeira separação com categoria.
+ *   dao         três separações feitas, a terceira sem falha. `meioPasso`
+ *               quando só o Corpo ou só o Espírito está no pico.
+ *   imortal     Corpo e Espírito no pico.
+ *   null        ainda está na condensação ou na fundação.
+ *
+ * Com a fundação perfeita o núcleo é dourado, sem escolha. Sem ela, não há
+ * núcleo dourado, quinta alma, Fruto do Dao nem Eterno.
+ *
+ * @param {object} cultivo system.cultivo do Caminho
+ * @param {{perfeita: boolean, fechada: boolean}} fundacao ver fundacaoDoCultivo
+ */
+export function reinoDoCultivo(cultivo, fundacao = fundacaoDoCultivo(cultivo)) {
+  const cfg = PYRO.cultivo;
+  const fundacaoPerfeita = !!fundacao.perfeita;
+  const dentre = (lista, valor, reserva = "") => (lista.includes(valor) ? valor : reserva);
+  const ultimo = lista => lista.at(-1);
+
+  const nucleoAberto = !!fundacao.fechada;
+  const coresComuns = cfg.nucleo.cores.filter(c => c !== cfg.nucleo.corPerfeita);
+  const cor = !nucleoAberto ? "" : fundacaoPerfeita ? cfg.nucleo.corPerfeita : dentre(coresComuns, cultivo?.nucleo?.cor);
+  const nucleoEstagio = nucleoAberto ? dentre(cfg.nucleo.subestagios, cultivo?.nucleo?.estagio) : "";
+  const almaAberta = nucleoEstagio === ultimo(cfg.nucleo.subestagios);
+
+  const maximoDeAlmas = fundacaoPerfeita ? cfg.alma.maximoPerfeito : cfg.alma.maximo;
+  const almasEscritas = almaAberta ? (cultivo?.alma?.almas ?? []) : [];
+  const resolvidas = afinidadesComAlmas(cultivo?.afinidade, almasEscritas.slice(0, maximoDeAlmas));
+  const almas = almasEscritas.map((a, i) => (i < maximoDeAlmas
+    ? { ...resolvidas.almas[i], vale: true }
+    : { tipo: "", automatica: false, pendente: false, opcoes: [], vale: false }));
+  // A Alma Nascente começa na primeira alma; antes dela, só o Inicial.
+  const almaEstagio = !almasEscritas.length ? ""
+    : dentre(cfg.alma.subestagios, cultivo?.alma?.estagio, cfg.alma.subestagios[0]);
+  const separacaoAberta = almaEstagio === ultimo(cfg.alma.subestagios) && almasEscritas.length >= cfg.alma.minimo;
+
+  // Uma separação conta quando tem categoria que ela pode ter; a contagem
+  // para na primeira que não tem.
+  const categoriasDa = i => [
+    ...cfg.separacao.categorias.filter(c => fundacaoPerfeita || !cfg.separacao.perfeitas.includes(c)),
+    ...(i === cfg.separacao.quantidade - 1 ? [cfg.separacao.falha] : [])
+  ];
+  const separacoes = (separacaoAberta ? (cultivo?.separacoes ?? []) : []).slice(0, cfg.separacao.quantidade)
+    .map((s, i) => ({ categoria: dentre(categoriasDa(i), s?.categoria), opcoes: categoriasDa(i) }));
+  const semCategoria = separacoes.findIndex(s => !s.categoria);
+  const feitas = semCategoria < 0 ? separacoes.length : semCategoria;
+  const falhou = feitas === cfg.separacao.quantidade && separacoes.at(-1).categoria === cfg.separacao.falha;
+  const passou = feitas === cfg.separacao.quantidade && !falhou;
+
+  const primeiro = cfg.dao.subestagios[0];
+  const corpo = dentre(cfg.dao.subestagios, cultivo?.dao?.corpo, primeiro);
+  const espirito = dentre(cfg.dao.subestagios, cultivo?.dao?.espirito, primeiro);
+  const picos = [corpo, espirito].filter(s => s === cfg.dao.pico).length;
+
+  const estagio = passou ? (picos === 2 ? "imortal" : "dao")
+    : feitas > 0 ? "separacao"
+      : almasEscritas.length ? "alma"
+        : nucleoEstagio ? "nucleo"
+          : null;
+
+  return {
+    estagio,
+    fundacaoPerfeita,
+    // O que já pode ser preenchido: cada estágio com o anterior fechado.
+    aberto: { nucleo: nucleoAberto, alma: almaAberta, separacao: separacaoAberta, dao: passou },
+    nucleo: { cor, estagio: nucleoEstagio || cfg.nucleo.subestagios[0],
+      // Com a fundação perfeita não há o que escolher: o núcleo é dourado.
+      cores: fundacaoPerfeita ? [] : coresComuns },
+    alma: { estagio: almaEstagio || cfg.alma.subestagios[0], almas, maximo: maximoDeAlmas,
+      valendo: Math.min(almasEscritas.length, maximoDeAlmas) },
+    afinidades: resolvidas.afinidades,
+    separacoes, feitas, falhou,
+    dao: { corpo, espirito, meioPasso: passou && picos === 1 }
+  };
+}
+
+/**
+ * O subestágio que a Busca do Dao mostra: o mais alto entre o Corpo e o
+ * Espírito, ou "meioPasso" quando só um deles chegou ao pico.
+ */
+export function subestagioDoDao(dao) {
+  if (dao?.meioPasso) return "meioPasso";
+  const ordem = PYRO.cultivo.dao.subestagios;
+  return ordem[Math.max(0, ordem.indexOf(dao?.corpo), ordem.indexOf(dao?.espirito))];
+}
+
+/**
  * O estado do cultivo do ator, ou null para quem não tem Caminho de
  * feitiçaria.
  *
@@ -88,6 +241,9 @@ export function pilaresDoCultivo(cultivo) {
  *   pendentes    níveis alcançados que dão atributo e ainda não têm escolha.
  *   pilaresPendentes  o mesmo, para os pilares (pelo número do pilar).
  *   fundacao     { estagio, pinaculo } do último pilar que vale, ou null.
+ *   estagio      a chave do estágio em PYRO.cultivo.estagios.
+ *   reino        os estágios depois da fundação (ver reinoDoCultivo).
+ *   afinidades   as de feitiço, já com as almas nascentes.
  */
 export function resumoDoCultivo(actor) {
   const caminho = caminhoDeCultivo(actor);
@@ -127,10 +283,9 @@ export function resumoDoCultivo(actor) {
   const fundacao = valendo.at(-1)?.beneficio ?? null;
 
   const cfgProximo = !pilares.length && nivel < niveisAbertos ? tabela.niveis[nivel] : null;
-  const estagio = pilares.length ? "fundacao" : "condensacao";
-  const maximoDePilares = tabela.pilares.maximo
-    + (valendo.length >= tabela.pilares.maximo && valendo.every(p => p.rachaduras === 0)
-      && nivel >= tabela.pilares.decimo.nivel ? 1 : 0);
+  const estadoDaFundacao = fundacaoDoCultivo({ ...dados, nivel });
+  const reino = reinoDoCultivo(dados, estadoDaFundacao);
+  const estagio = reino.estagio ?? (pilares.length ? "fundacao" : "condensacao");
 
   return {
     caminhoId: caminho.id,
@@ -144,7 +299,8 @@ export function resumoDoCultivo(actor) {
     // Energia ele tem do nível 1; feitiços, só do nível em que os aprende.
     aprendeFeiticos: nivel >= tabela.nivelDosFeiticos,
     afinidade: PYRO.tiposDeFeitico[dados.afinidade] ? dados.afinidade : "",
-    afinidades: PYRO.afinidadesDeFeitico(dados.afinidade),
+    afinidades: reino.afinidades,
+    reino,
     perdidas,
     niveisAbertos,
     estagio,
@@ -163,7 +319,8 @@ export function resumoDoCultivo(actor) {
     pilaresValendo: valendo.length,
     fundacao: fundacao ? { estagio: fundacao.estagio, pinaculo: fundacao.pinaculo } : null,
     pilares,
-    podeErguerPilar: nivel >= tabela.pilares.nivelMinimo && pilares.length < maximoDePilares
+    // Depois de formar o núcleo, os pilares já derreteram: não se ergue mais nenhum.
+    podeErguerPilar: !reino.estagio && estadoDaFundacao.podeErguer
   };
 }
 

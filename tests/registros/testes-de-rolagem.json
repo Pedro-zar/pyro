@@ -6,7 +6,7 @@
     "ficha": {
       "vontade": 0,
       "pv": 17,
-      "estamina": 32,
+      "estamina": 24,
       "exaustao": []
     }
   },
@@ -251,7 +251,7 @@
     "ficha": {
       "vontade": 2,
       "pv": 56,
-      "estamina": 32,
+      "estamina": 24,
       "exaustao": []
     }
   },

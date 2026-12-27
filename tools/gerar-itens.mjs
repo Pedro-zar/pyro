@@ -32,7 +32,9 @@ const CATEGORIAS = [
   { chave: "artefato",    titulo: "Artefatos",     pasta: "Artefatos" },
   { chave: "arcano",      titulo: "Itens Arcanos", pasta: "Itens Arcanos" },
   { chave: "mochila",     titulo: "Mochilas",      pasta: "Mochilas" },
-  { chave: "consumivel",  titulo: "Consumíveis",   pasta: "Consumíveis" }
+  { chave: "consumivel",  titulo: "Consumíveis",   pasta: "Consumíveis" },
+  // Fica dentro de Consumíveis, numa pasta só, sem divisão por raridade.
+  { chave: "pilula",      titulo: "Pílulas de Cultivo", pasta: "Pílulas de Cultivo", dentroDe: "consumivel" }
 ];
 
 /** Raridades canônicas, da mais comum para a mais rara. */
@@ -414,6 +416,48 @@ function converterConsumivel(cab, linha) {
   };
 }
 
+/** O nível de uma pílula, do nome do estágio para a chave dele no sistema. */
+const NIVEL_DA_PILULA = {
+  "condensacao de qi": "condensacao",
+  "estabelecimento da fundacao": "fundacao",
+  "formacao do nucleo": "nucleo",
+  "alma nascente": "alma",
+  "separacao espiritual": "separacao",
+  "busca do dao": "dao"
+};
+
+/** Pílula de cultivo: um consumível que só dá Qi (ver cultivo-regras.mjs). */
+function converterPilula(cab, linha) {
+  const nome = linha[coluna(cab, "Item")];
+  const efeito = linha[coluna(cab, "Efeito")] ?? "";
+  const nivelTexto = semAcento(linha[coluna(cab, "Nível")] ?? "");
+  if (nivelTexto && !NIVEL_DA_PILULA[nivelTexto]) anotar(nome, `Nível desconhecido: ${nivelTexto}`);
+  const system = {
+    descricao: paragrafos(efeito),
+    acoes: 0,
+    formula: "",
+    municao: false,
+    tipoDano: "perfurante",
+    equipado: false,
+    parte: "cintura",
+    pilula: {
+      ativa: true,
+      potencia: numero(linha[coluna(cab, "Potência")]),
+      categoria: "",
+      nivel: NIVEL_DA_PILULA[nivelTexto] ?? ""
+    },
+    peso: numero(linha[coluna(cab, "Peso")]),
+    custo: numero(linha[coluna(cab, "Custo")]),
+    quantidade: 1
+  };
+  return {
+    doc: { _id: idEstavel("pilula", nome), name: nome, type: "consumivel", img: ICONES.consumivel, system },
+    efeitos: [],
+    raridade: null,
+    categoria: "pilula"
+  };
+}
+
 /* -------------------------------------------------------------------------- */
 /*  Montagem                                                                  */
 /* -------------------------------------------------------------------------- */
@@ -425,6 +469,7 @@ function converter(bloco) {
       case "arma": return converterArma(cab, linha, raridade);
       case "municao": return converterMunicao(cab, linha);
       case "consumivel": return converterConsumivel(cab, linha);
+      case "pilula": return converterPilula(cab, linha);
       default: {
         const item = converterEquipamento(cab, linha, categoria, raridade);
         // Mochila e consumível trazem a raridade em coluna, não em subtítulo.
@@ -483,8 +528,11 @@ function main() {
     idPasta[cat.chave] = id;
     escrever(`_pasta-${cat.chave}.json`, {
       _id: id, _key: `!folders!${id}`, name: cat.pasta, type: "Item",
-      folder: null, sorting: "m", sort: (i + 1) * 100000, color: null
+      folder: cat.dentroDe ? idPasta[cat.dentroDe] : null, sorting: cat.dentroDe ? "a" : "m",
+      sort: (i + 1) * 100000, color: null
     });
+    // Pasta que mora dentro de outra não se divide por raridade.
+    if (cat.dentroDe) return;
     // Raridade sem item nenhum não vira pasta: ela aparece sozinha quando o
     // primeiro item daquele degrau for escrito no markdown.
     RARIDADES.filter(r => usadas.get(cat.chave)?.has(r.chave)).forEach((r, j) => {
@@ -544,7 +592,7 @@ function main() {
 function chaveDaCategoria(item) {
   const { type, system } = item.doc;
   if (type === "arma") return "arma";
-  if (type === "consumivel") return system.municao ? "municao" : "consumivel";
+  if (type === "consumivel") return system.pilula?.ativa ? "pilula" : system.municao ? "municao" : "consumivel";
   return system.categoria ?? "equipamento";
 }
 

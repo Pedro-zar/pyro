@@ -298,6 +298,7 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
+    "niveisDaPilula": null,
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -500,6 +501,7 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
+    "niveisDaPilula": null,
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -1711,6 +1713,49 @@
         "especializacao": 0,
         "manipulacao": 0
       },
+      "reino": {
+        "estagio": null,
+        "fundacaoPerfeita": false,
+        "aberto": {
+          "nucleo": false,
+          "alma": false,
+          "separacao": false,
+          "dao": false
+        },
+        "nucleo": {
+          "cor": "",
+          "estagio": "inicial",
+          "cores": [
+            "misturada",
+            "carmesim",
+            "verde",
+            "laranja",
+            "violeta"
+          ]
+        },
+        "alma": {
+          "estagio": "inicial",
+          "almas": [],
+          "maximo": 4,
+          "valendo": 0
+        },
+        "afinidades": {
+          "emissao": 0,
+          "fortificacao": 0,
+          "transmutacao": 0,
+          "conjuracao": 0,
+          "especializacao": 0,
+          "manipulacao": 0
+        },
+        "separacoes": [],
+        "feitas": 0,
+        "falhou": false,
+        "dao": {
+          "corpo": "inicial",
+          "espirito": "inicial",
+          "meioPasso": false
+        }
+      },
       "perdidas": false,
       "niveisAbertos": 9,
       "estagio": "condensacao",
@@ -1762,15 +1807,15 @@
         "value": 56,
         "max": 40,
         "pct": 100,
-        "nota": "+3/cena",
+        "nota": null,
         "label": "PV"
       },
       {
         "chave": "estamina",
-        "value": 32,
-        "max": 50,
-        "pct": 64,
-        "nota": "+50/cena",
+        "value": 24,
+        "max": 40,
+        "pct": 60,
+        "nota": "+40/cena",
         "label": "Estamina"
       },
       {
@@ -2041,15 +2086,15 @@
         "value": 0,
         "max": 30,
         "pct": 0,
-        "nota": "+2/cena",
+        "nota": null,
         "label": "PV"
       },
       {
         "chave": "estamina",
         "value": 0,
-        "max": 40,
+        "max": 30,
         "pct": 0,
-        "nota": "+40/cena",
+        "nota": "+30/cena",
         "label": "Estamina"
       },
       {
@@ -2269,6 +2314,76 @@
         "manipulacao": "Manipulação"
       },
       "afinidades": [],
+      "reino": {
+        "rotulo": "Condensação de QI",
+        "mostra": {
+          "pilares": true,
+          "nucleo": false,
+          "alma": false,
+          "separacao": false,
+          "dao": false
+        },
+        "nucleoFormado": false,
+        "nucleo": {
+          "cor": "",
+          "estagio": "inicial",
+          "cores": [
+            "misturada",
+            "carmesim",
+            "verde",
+            "laranja",
+            "violeta"
+          ]
+        },
+        "alma": {
+          "estagio": "inicial",
+          "almas": [],
+          "maximo": 4,
+          "valendo": 0
+        },
+        "dao": {
+          "corpo": "inicial",
+          "espirito": "inicial",
+          "meioPasso": false
+        },
+        "cores": {
+          "": "—",
+          "misturada": "Misturada",
+          "carmesim": "Carmesim",
+          "verde": "Verde",
+          "laranja": "Laranja",
+          "violeta": "Violeta"
+        },
+        "cor": "",
+        "subestagiosDoNucleo": {
+          "inicial": "Inicial",
+          "intermediario": "Intermediário",
+          "avancado": "Avançado",
+          "grandeCirculo": "Grande Círculo"
+        },
+        "subestagiosDaAlma": {
+          "inicial": "Inicial"
+        },
+        "subestagiosDoDao": {
+          "inicial": "Inicial",
+          "intermediario": "Intermediário",
+          "avancado": "Avançado",
+          "pico": "Pico"
+        },
+        "podeTerAlma": false,
+        "almas": [],
+        "podeSeparar": false,
+        "separacoes": [],
+        "ultimaSeparacao": -1,
+        "afinidades": {
+          "emissao": 0,
+          "fortificacao": 0,
+          "transmutacao": 0,
+          "conjuracao": 0,
+          "especializacao": 0,
+          "manipulacao": 0
+        }
+      },
       "talentoMax": 54,
       "talentoEfetivo": 10,
       "energiaBase": 0,
@@ -2288,9 +2403,11 @@
         "agi": "AGI",
         "pre": "PRE"
       },
+      "nivelTravado": false,
       "pilares": [],
       "podeTerPilar": false
     },
+    "niveisDaPilula": null,
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -2520,6 +2637,76 @@
         "manipulacao": "Manipulação"
       },
       "afinidades": [],
+      "reino": {
+        "rotulo": "Condensação de QI",
+        "mostra": {
+          "pilares": true,
+          "nucleo": false,
+          "alma": false,
+          "separacao": false,
+          "dao": false
+        },
+        "nucleoFormado": false,
+        "nucleo": {
+          "cor": "",
+          "estagio": "inicial",
+          "cores": [
+            "misturada",
+            "carmesim",
+            "verde",
+            "laranja",
+            "violeta"
+          ]
+        },
+        "alma": {
+          "estagio": "inicial",
+          "almas": [],
+          "maximo": 4,
+          "valendo": 0
+        },
+        "dao": {
+          "corpo": "inicial",
+          "espirito": "inicial",
+          "meioPasso": false
+        },
+        "cores": {
+          "": "—",
+          "misturada": "Misturada",
+          "carmesim": "Carmesim",
+          "verde": "Verde",
+          "laranja": "Laranja",
+          "violeta": "Violeta"
+        },
+        "cor": "",
+        "subestagiosDoNucleo": {
+          "inicial": "Inicial",
+          "intermediario": "Intermediário",
+          "avancado": "Avançado",
+          "grandeCirculo": "Grande Círculo"
+        },
+        "subestagiosDaAlma": {
+          "inicial": "Inicial"
+        },
+        "subestagiosDoDao": {
+          "inicial": "Inicial",
+          "intermediario": "Intermediário",
+          "avancado": "Avançado",
+          "pico": "Pico"
+        },
+        "podeTerAlma": false,
+        "almas": [],
+        "podeSeparar": false,
+        "separacoes": [],
+        "ultimaSeparacao": -1,
+        "afinidades": {
+          "emissao": 0,
+          "fortificacao": 0,
+          "transmutacao": 0,
+          "conjuracao": 0,
+          "especializacao": 0,
+          "manipulacao": 0
+        }
+      },
       "talentoMax": 54,
       "talentoEfetivo": 10,
       "energiaBase": 0,
@@ -2539,9 +2726,11 @@
         "agi": "AGI",
         "pre": "PRE"
       },
+      "nivelTravado": false,
       "pilares": [],
       "podeTerPilar": false
     },
+    "niveisDaPilula": null,
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -2759,6 +2948,15 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
+    "niveisDaPilula": {
+      "": "—",
+      "condensacao": "Condensação de QI",
+      "fundacao": "Estabelecimento da Fundação",
+      "nucleo": "Formação do Núcleo",
+      "alma": "Alma Nascente",
+      "separacao": "Separação Espiritual",
+      "dao": "Busca do Dao"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -2957,6 +3155,15 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
+    "niveisDaPilula": {
+      "": "—",
+      "condensacao": "Condensação de QI",
+      "fundacao": "Estabelecimento da Fundação",
+      "nucleo": "Formação do Núcleo",
+      "alma": "Alma Nascente",
+      "separacao": "Separação Espiritual",
+      "dao": "Busca do Dao"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -3409,15 +3616,15 @@
         "value": 56,
         "max": 35,
         "pct": 100,
-        "nota": "+4/cena",
+        "nota": null,
         "label": "PV"
       },
       {
         "chave": "estamina",
-        "value": 32,
-        "max": 42,
-        "pct": 76,
-        "nota": "+42/cena",
+        "value": 24,
+        "max": 35,
+        "pct": 69,
+        "nota": "+35/cena",
         "label": "Estamina"
       },
       {
@@ -3674,6 +3881,7 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
+    "niveisDaPilula": null,
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -3872,6 +4080,7 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
+    "niveisDaPilula": null,
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -4232,6 +4441,49 @@
         "especializacao": 0,
         "manipulacao": 0
       },
+      "reino": {
+        "estagio": null,
+        "fundacaoPerfeita": false,
+        "aberto": {
+          "nucleo": false,
+          "alma": false,
+          "separacao": false,
+          "dao": false
+        },
+        "nucleo": {
+          "cor": "",
+          "estagio": "inicial",
+          "cores": [
+            "misturada",
+            "carmesim",
+            "verde",
+            "laranja",
+            "violeta"
+          ]
+        },
+        "alma": {
+          "estagio": "inicial",
+          "almas": [],
+          "maximo": 4,
+          "valendo": 0
+        },
+        "afinidades": {
+          "emissao": 0,
+          "fortificacao": 0,
+          "transmutacao": 0,
+          "conjuracao": 0,
+          "especializacao": 0,
+          "manipulacao": 0
+        },
+        "separacoes": [],
+        "feitas": 0,
+        "falhou": false,
+        "dao": {
+          "corpo": "inicial",
+          "espirito": "inicial",
+          "meioPasso": false
+        }
+      },
       "perdidas": false,
       "niveisAbertos": 9,
       "estagio": "condensacao",
@@ -4283,15 +4535,15 @@
         "value": 56,
         "max": 64,
         "pct": 88,
-        "nota": "+5/cena",
+        "nota": null,
         "label": "PV"
       },
       {
         "chave": "estamina",
-        "value": 32,
-        "max": 56,
-        "pct": 57,
-        "nota": "+56/cena",
+        "value": 24,
+        "max": 48,
+        "pct": 50,
+        "nota": "+48/cena",
         "label": "Estamina"
       },
       {
@@ -4794,15 +5046,15 @@
         "value": 56,
         "max": 100,
         "pct": 56,
-        "nota": "+2/cena",
+        "nota": null,
         "label": "PV"
       },
       {
         "chave": "estamina",
-        "value": 32,
-        "max": 80,
+        "value": 24,
+        "max": 60,
         "pct": 40,
-        "nota": "+80/cena",
+        "nota": "+60/cena",
         "label": "Estamina"
       },
       {
@@ -5017,6 +5269,7 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
+    "niveisDaPilula": null,
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -5263,6 +5516,7 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
+    "niveisDaPilula": null,
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -5754,15 +6008,15 @@
         "value": 56,
         "max": 48,
         "pct": 100,
-        "nota": "+3/cena",
+        "nota": null,
         "label": "PV"
       },
       {
         "chave": "estamina",
-        "value": 32,
-        "max": 60,
-        "pct": 53,
-        "nota": "+60/cena",
+        "value": 24,
+        "max": 48,
+        "pct": 50,
+        "nota": "+48/cena",
         "label": "Estamina"
       },
       {
@@ -5972,6 +6226,7 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
+    "niveisDaPilula": null,
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -6192,6 +6447,7 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
+    "niveisDaPilula": null,
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -6437,6 +6693,7 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
+    "niveisDaPilula": null,
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -6654,6 +6911,7 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
+    "niveisDaPilula": null,
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -6846,6 +7104,7 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
+    "niveisDaPilula": null,
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -7104,6 +7363,7 @@
     "ajustesDaRuna": [],
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
+    "niveisDaPilula": null,
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -7389,15 +7649,15 @@
         "value": 56,
         "max": 24,
         "pct": 100,
-        "nota": "+2/cena",
+        "nota": null,
         "label": "PV"
       },
       {
         "chave": "estamina",
-        "value": 32,
-        "max": 32,
+        "value": 24,
+        "max": 24,
         "pct": 100,
-        "nota": "+32/cena",
+        "nota": "+24/cena",
         "label": "Estamina"
       },
       {

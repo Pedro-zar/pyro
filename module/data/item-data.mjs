@@ -265,7 +265,9 @@ export class ConsumivelData extends BaseItemData {
       pilula: new fields.SchemaField({
         ativa: new fields.BooleanField({ initial: false }),
         potencia: num(0, { min: 0 }),
-        categoria: str("")
+        categoria: str(""),
+        // O estágio de cultivo da pílula (chave de PYRO.cultivo.estagios).
+        nivel: str("")
       }),
       inventario: campoInventario(),
       peso: dec(0, { min: 0 }),
@@ -852,7 +854,24 @@ export class CaminhoData extends BaseItemData {
           rachaduras: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 1 }),
           // O atributo escolhido, nos pilares que dão um (físico ou Presença).
           atributo: str("")
-        }))
+        })),
+        /*
+         * Os estágios depois da fundação (ver reinoDoCultivo em
+         * cultivo-regras.mjs). O estágio em que o feiticeiro está sai do que
+         * já foi preenchido aqui, do mais alto para o mais baixo.
+         */
+        // Formação do Núcleo: a cor do núcleo e o subestágio.
+        nucleo: new fields.SchemaField({ cor: str(""), estagio: str("") }),
+        // Alma Nascente: o subestágio e as almas, na ordem em que nasceram.
+        // `tipo` é a afinidade que a alma fortalece, quando há escolha.
+        alma: new fields.SchemaField({
+          estagio: str(""),
+          almas: new fields.ArrayField(new fields.SchemaField({ tipo: str("") }))
+        }),
+        // Separação Espiritual: a categoria de cada separação feita.
+        separacoes: new fields.ArrayField(new fields.SchemaField({ categoria: str("") })),
+        // Busca do Dao: o subestágio do Corpo e o do Espírito.
+        dao: new fields.SchemaField({ corpo: str(""), espirito: str("") })
       }),
       // Recursos personalizados concedidos por este caminho (Energia Natural etc).
       recursos: new fields.ArrayField(new fields.StringField({ required: true }), { initial: [] }),

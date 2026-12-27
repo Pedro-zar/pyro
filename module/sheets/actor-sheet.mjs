@@ -36,6 +36,7 @@ import {
 } from "./linhas.mjs";
 import { acoesDeEfeito } from "./acoes.mjs";
 import { cultivar, romperNivel, tomarPilula } from "../cultivo.mjs";
+import { subestagioDoDao } from "../cultivo-regras.mjs";
 import { aplicarEstresse, estresseDe, ESTRESSE_MAX } from "../estresse.mjs";
 import { ehBasica } from "../tecnicas-basicas.mjs";
 
@@ -1109,13 +1110,23 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!c) return null;
     const necessaria = c.proximo?.energia ?? 0;
     // Na fundação a barra diz o estágio dela e conta os pilares.
-    const subestagio = c.fundacao
-      ? ` · ${loc(`PYRO.Cultivo.Fundacao.${c.fundacao.estagio}`)}${c.fundacao.pinaculo ? ` (${loc("PYRO.Cultivo.Pinaculo")})` : ""}`
-      : "";
+    const sub = chave => loc(`PYRO.Cultivo.Subestagio.${chave}`);
+    const r = c.reino;
+    // Depois da fundação, o subestágio é o do estágio em que ele está.
+    const doReino = {
+      nucleo: () => sub(r.nucleo.estagio) + (r.nucleo.cor ? ` (${loc(`PYRO.Cultivo.Cor.${r.nucleo.cor}`)})` : ""),
+      alma: () => `${sub(r.alma.estagio)} (${loc("PYRO.Cultivo.AlmasN", { n: r.alma.valendo })})`,
+      separacao: () => loc("PYRO.Cultivo.SeparacaoN", { n: r.feitas }),
+      dao: () => sub(subestagioDoDao(r.dao))
+    }[c.estagio];
+    const subestagio = doReino ? ` · ${doReino()}`
+      : c.estagio === "fundacao" && c.fundacao
+        ? ` · ${loc(`PYRO.Cultivo.Fundacao.${c.fundacao.estagio}`)}${c.fundacao.pinaculo ? ` (${loc("PYRO.Cultivo.Pinaculo")})` : ""}`
+        : "";
     return {
       ...c,
       rotulo: loc(PYRO.cultivo.estagios[c.estagio].label) + subestagio,
-      numero: c.fundacao ? c.pilaresValendo : c.nivel,
+      numero: c.estagio === "condensacao" ? c.nivel : c.estagio === "fundacao" ? c.pilaresValendo : "",
       necessaria,
       pct: necessaria > 0 ? Math.clamp(Math.round((c.acumulada / necessaria) * 100), 0, 100) : 0,
       dicaRomper: !c.proximo ? loc("PYRO.Cultivo.SemProximo")

@@ -1,6 +1,6 @@
 /**
- * Feitiçaria: o cultivo de energia (Condensação de QI, Estabelecimento da
- * Fundação) e os níveis de sucesso de um teste.
+ * Feitiçaria: o cultivo de energia (da Condensação de QI à Busca do Dao) e
+ * os níveis de sucesso de um teste.
  * Parte do PYRO: todas as tabelas escrevem no mesmo objeto (ver config.mjs).
  */
 import { PYRO } from "./base.mjs";
@@ -116,9 +116,60 @@ PYRO.cultivoPadrao = {
   nivelDosFeiticos: 2,
   // O talento vai até aqui, e o último ponto vale o dobro do anterior (54 = 106).
   talentoMaximo: 54,
+  /*
+   * Os estágios do Reino Espiritual, na ordem. `imortal` é o que vem depois
+   * dele (o Reino Imortal): está aqui só para ter nome, e não é nível de
+   * pílula.
+   */
   estagios: {
     condensacao: { label: "PYRO.Cultivo.Estagio.condensacao", ndCultivar: 12 },
-    fundacao: { label: "PYRO.Cultivo.Estagio.fundacao", ndCultivar: 0 }
+    fundacao: { label: "PYRO.Cultivo.Estagio.fundacao", ndCultivar: 0 },
+    nucleo: { label: "PYRO.Cultivo.Estagio.nucleo", ndCultivar: 0 },
+    alma: { label: "PYRO.Cultivo.Estagio.alma", ndCultivar: 0 },
+    separacao: { label: "PYRO.Cultivo.Estagio.separacao", ndCultivar: 0 },
+    dao: { label: "PYRO.Cultivo.Estagio.dao", ndCultivar: 0 },
+    imortal: { label: "PYRO.Cultivo.Estagio.imortal", ndCultivar: 0, alem: true }
+  },
+  /*
+   * Formação do Núcleo: os pilares derretem num núcleo, que tem uma cor. A
+   * dourada é a perfeita, só de quem teve a fundação perfeita (os dez
+   * pilares sem rachadura).
+   */
+  nucleo: {
+    subestagios: ["inicial", "intermediario", "avancado", "grandeCirculo"],
+    cores: ["misturada", "carmesim", "verde", "laranja", "violeta", "dourada"],
+    corPerfeita: "dourada"
+  },
+  /*
+   * Alma Nascente: de 1 a 4 almas em volta do núcleo (5 com a fundação
+   * perfeita). Cada uma multiplica uma afinidade de feitiço por `fator`,
+   * da maior para a menor (ver afinidadesComAlmas em cultivo-regras.mjs).
+   */
+  alma: {
+    subestagios: ["inicial", "intermediario", "avancado", "grandeCirculo"],
+    minimo: 1,
+    maximo: 4,
+    maximoPerfeito: 5,
+    fator: 1.25
+  },
+  /*
+   * Separação Espiritual: três separações, uma por nível, cada uma com uma
+   * categoria. As `perfeitas` pedem a fundação perfeita. `falha` só existe
+   * na terceira: quem falha fica na Separação em vez de subir.
+   */
+  separacao: {
+    quantidade: 3,
+    categorias: ["mortal", "celestial", "nebuloso", "frutoDoDao", "eterno"],
+    perfeitas: ["frutoDoDao", "eterno"],
+    falha: "falha"
+  },
+  /*
+   * Busca do Dao: o Corpo e o Espírito sobem separados. Um no pico e o outro
+   * não é o Meio Passo; os dois no pico, Imortal.
+   */
+  dao: {
+    subestagios: ["inicial", "intermediario", "avancado", "pico"],
+    pico: "pico"
   },
   niveis: [
     nivel(60, 15),

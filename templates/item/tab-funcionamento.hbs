@@ -121,6 +121,8 @@
         <input type="number" name="system.pilula.potencia" value="{{system.pilula.potencia}}" min="0" /></label>
       <label class="campo largo"><span class="rotulo">{{localize "PYRO.Pilula.Categoria"}}</span>
         <select name="system.pilula.categoria">{{selectOptions categoriasDaPilula selected=system.pilula.categoria}}</select></label>
+      <label class="campo largo"><span class="rotulo">{{localize "PYRO.Pilula.Nivel"}}</span>
+        <select name="system.pilula.nivel">{{selectOptions niveisDaPilula selected=system.pilula.nivel}}</select></label>
       {{/if}}
       {{/unless}}
     </div>
@@ -840,7 +842,8 @@
     <h4 class="titulo-secao">{{localize "PYRO.Cultivo.Titulo"}}</h4>
     <div class="grade-campos">
       <label class="campo"><span class="rotulo">{{localize "PYRO.Cultivo.Nivel"}}</span>
-        <input type="number" name="system.cultivo.nivel" value="{{system.cultivo.nivel}}" min="0" max="{{cultivoDoCaminho.niveisMax}}" /></label>
+        <input type="number" name="system.cultivo.nivel" value="{{system.cultivo.nivel}}" min="0" max="{{cultivoDoCaminho.niveisMax}}"
+               {{#if cultivoDoCaminho.nivelTravado}}disabled{{/if}} /></label>
       <label class="campo"><span class="rotulo">{{localize "PYRO.Cultivo.AcumuladaCampo"}}</span>
         <input type="number" name="system.cultivo.acumulada" value="{{system.cultivo.acumulada}}" min="0" /></label>
       <label class="campo"><span class="rotulo">{{localize "PYRO.Cultivo.Talento"}}</span>
@@ -858,29 +861,114 @@
       <select name="system.cultivo.atributos.{{a.nivel}}">{{selectOptions @root.cultivoDoCaminho.fisicos selected=a.escolhido}}</select></label>
     {{/each}}
 
+    {{!-- Só o estágio em que ele está e a porta do seguinte: o que ficou
+          para trás some, e volta ao desfazer o primeiro passo do atual. --}}
+    {{#with cultivoDoCaminho.reino as |r|}}
     <div class="afinidades-lista">
+      <span class="rotulo">{{localize "PYRO.Cultivo.EstagioAtual"}}: {{r.rotulo}}</span>
+
+      {{#if r.mostra.pilares}}
       <span class="rotulo">{{localize "PYRO.Cultivo.Pilares"}}
-        <button type="button" class="icone" data-action="adicionarPilar"
-                title="{{localize 'PYRO.Criar'}}"><i class="fa-solid fa-plus"></i></button>
+        {{#if @root.cultivoDoCaminho.podeTerPilar}}<button type="button" class="icone" data-action="adicionarPilar"
+                title="{{localize 'PYRO.Criar'}}"><i class="fa-solid fa-plus"></i></button>{{/if}}
       </span>
-      <p class="pyro-nota">{{localize "PYRO.Cultivo.PilaresDica"}}</p>
-      {{#each cultivoDoCaminho.pilares as |p|}}
+      {{#each @root.cultivoDoCaminho.pilares as |p|}}
       <div class="linha-afinidade {{#unless p.vale}}nao-vale{{/unless}}"
            {{#unless p.vale}}title="{{localize 'PYRO.Cultivo.PilarNaoVale'}}"{{/unless}}>
         <span>{{localize "PYRO.Cultivo.PilarN" n=p.numero}}</span>
         <label>{{localize "PYRO.Cultivo.Rachaduras"}}
           <input type="number" name="system.cultivo.pilares.{{p.i}}.rachaduras" value="{{p.rachaduras}}" min="0" /></label>
         <span>{{p.estado}} (+{{p.valor}})</span>
-        <span class="pyro-nota">{{p.estagio}}{{#if p.bonus}} · {{p.bonus}}{{/if}}</span>
+        <span class="pyro-nota">{{p.estagio}}{{#if p.bonus}} · {{p.bonus}}{{/if}}{{#if p.atributoNome}} · +1 {{p.atributoNome}}{{/if}}</span>
         {{#if p.pedeAtributo}}
         <select name="system.cultivo.pilares.{{p.i}}.atributo"
                 title="{{localize 'PYRO.Cultivo.AtributoDoPilar'}}">{{selectOptions @root.cultivoDoCaminho.doPilar selected=p.atributo}}</select>
         {{/if}}
+        {{#if p.ultimo}}
         <button type="button" class="icone perigo" data-action="removerPilar" data-index="{{p.i}}"
                 title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
+        {{/if}}
       </div>
       {{/each}}
+      {{/if}}
+
+      {{#if r.mostra.nucleo}}
+      <span class="rotulo">{{localize "PYRO.Cultivo.Estagio.nucleo"}}
+        {{#if r.nucleoFormado}}
+        <button type="button" class="icone perigo" data-action="desfazerNucleo"
+                title="{{localize 'PYRO.Cultivo.DesfazerNucleo'}}"><i class="fa-solid fa-xmark"></i></button>
+        {{else}}
+        <button type="button" class="icone" data-action="formarNucleo"
+                title="{{localize 'PYRO.Cultivo.FormarNucleo'}}"><i class="fa-solid fa-plus"></i></button>
+        {{/if}}
+      </span>
+      {{#if r.nucleoFormado}}
+      <div class="grade-campos">
+        <label class="campo"><span class="rotulo">{{localize "PYRO.Cultivo.EstagioAtual"}}</span>
+          <select name="system.cultivo.nucleo.estagio">{{selectOptions r.subestagiosDoNucleo selected=r.nucleo.estagio}}</select></label>
+        <label class="campo"><span class="rotulo">{{localize "PYRO.Cultivo.CorDoNucleo"}}</span>
+          {{#if r.cores}}
+          <select name="system.cultivo.nucleo.cor">{{selectOptions r.cores selected=r.nucleo.cor}}</select>
+          {{else}}
+          <span>{{r.cor}}</span>
+          {{/if}}</label>
+      </div>
+      {{/if}}
+      {{/if}}
+
+      {{#if r.mostra.alma}}
+      <span class="rotulo">{{localize "PYRO.Cultivo.Estagio.alma"}}
+        {{#if r.podeTerAlma}}<button type="button" class="icone" data-action="adicionarAlma"
+                title="{{localize 'PYRO.Criar'}}"><i class="fa-solid fa-plus"></i></button>{{/if}}
+      </span>
+      <label class="campo"><span class="rotulo">{{localize "PYRO.Cultivo.EstagioAtual"}}</span>
+        <select name="system.cultivo.alma.estagio">{{selectOptions r.subestagiosDaAlma selected=r.alma.estagio}}</select></label>
+      {{#each r.almas as |a|}}
+      <div class="linha-afinidade {{#unless a.vale}}nao-vale{{/unless}}">
+        <span>{{localize "PYRO.Cultivo.AlmaN" n=a.numero}}</span>
+        {{#if a.escolhe}}
+        <select name="system.cultivo.alma.almas.{{a.i}}.tipo">{{selectOptions a.opcoes selected=a.tipo}}</select>
+        {{/if}}
+        <span>{{a.fortalece}}</span>
+        {{#if a.ultima}}
+        <button type="button" class="icone perigo" data-action="removerAlma" data-index="{{a.i}}"
+                title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
+        {{/if}}
+      </div>
+      {{/each}}
+      {{/if}}
+
+      {{#if r.mostra.separacao}}
+      <span class="rotulo">{{localize "PYRO.Cultivo.Separacoes"}}
+        {{#if r.podeSeparar}}<button type="button" class="icone" data-action="adicionarSeparacao"
+                title="{{localize 'PYRO.Criar'}}"><i class="fa-solid fa-plus"></i></button>{{/if}}
+      </span>
+      {{#each r.separacoes as |s|}}
+      <div class="linha-afinidade">
+        <span>{{localize "PYRO.Cultivo.SeparacaoN" n=s.numero}}</span>
+        <select name="system.cultivo.separacoes.{{s.i}}.categoria">{{selectOptions s.opcoes selected=s.categoria}}</select>
+        {{#if s.ultima}}
+        <button type="button" class="icone perigo" data-action="removerSeparacao" data-index="{{s.i}}"
+                title="{{localize 'PYRO.Excluir'}}"><i class="fa-solid fa-xmark"></i></button>
+        {{/if}}
+      </div>
+      {{/each}}
+      {{/if}}
+
+      {{#if r.mostra.dao}}
+      <span class="rotulo">{{localize "PYRO.Cultivo.Estagio.dao"}}
+        <button type="button" class="icone perigo" data-action="removerSeparacao" data-index="{{r.ultimaSeparacao}}"
+                title="{{localize 'PYRO.Cultivo.DesfazerSeparacao'}}"><i class="fa-solid fa-xmark"></i></button>
+      </span>
+      <div class="grade-campos">
+        <label class="campo"><span class="rotulo">{{localize "PYRO.Cultivo.DaoCorpo"}}</span>
+          <select name="system.cultivo.dao.corpo">{{selectOptions r.subestagiosDoDao selected=r.dao.corpo}}</select></label>
+        <label class="campo"><span class="rotulo">{{localize "PYRO.Cultivo.DaoEspirito"}}</span>
+          <select name="system.cultivo.dao.espirito">{{selectOptions r.subestagiosDoDao selected=r.dao.espirito}}</select></label>
+      </div>
+      {{/if}}
     </div>
+    {{/with}}
     {{!-- Pílulas: quantas de cada categoria já foram consumidas, e o Qi que
           espera o próximo cultivar. --}}
     <div class="afinidades-lista">

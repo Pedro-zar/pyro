@@ -202,6 +202,14 @@ export async function descansar(actor, { qualidade, mensagemId, escolhas = {} })
   const linhas = [];
   const recursos = actor.system.recursos;
 
+  /* --- Vida: não volta por cena, só aqui (DET + 1) ----------------------- */
+  const pv = recursos.pv;
+  const cura = Math.min(PYRO.pvNoDescanso(actor.system.det), Math.max(0, pv.max - pv.value));
+  if (cura > 0) {
+    await actor.update({ "system.recursos.pv.value": pv.value + cura });
+    linhas.push(loc("PYRO.Descanso.Vida", { valor: cura }));
+  }
+
   /*
    * --- Meditar: INT a mais, além da cena, no recurso escolhido em cada vez.
    * Duas meditações podem ir para o mesmo recurso ou para dois.
