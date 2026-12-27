@@ -277,7 +277,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -299,6 +300,10 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -480,7 +485,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -502,6 +508,10 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -1811,6 +1821,14 @@
         "label": "PV"
       },
       {
+        "chave": "guarda",
+        "value": 22,
+        "max": 22,
+        "pct": 100,
+        "nota": null,
+        "label": "Guarda"
+      },
+      {
         "chave": "estamina",
         "value": 24,
         "max": 40,
@@ -1835,7 +1853,7 @@
         "label": "Vontade"
       }
     ],
-    "recursosCols": 4,
+    "recursosCols": 3,
     "selosPoder": [
       {
         "chave": "mago",
@@ -2090,6 +2108,14 @@
         "label": "PV"
       },
       {
+        "chave": "guarda",
+        "value": 16,
+        "max": 16,
+        "pct": 100,
+        "nota": null,
+        "label": "Guarda"
+      },
+      {
         "chave": "estamina",
         "value": 0,
         "max": 30,
@@ -2106,7 +2132,7 @@
         "label": "Vontade"
       }
     ],
-    "recursosCols": 3,
+    "recursosCols": 4,
     "selosPoder": [],
     "seloPrincipal": null,
     "coresElemento": [],
@@ -2281,7 +2307,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -2408,6 +2435,10 @@
       "podeTerPilar": false
     },
     "niveisDaPilula": null,
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -2604,7 +2635,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -2731,6 +2763,10 @@
       "podeTerPilar": false
     },
     "niveisDaPilula": null,
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -2927,7 +2963,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -2956,6 +2993,10 @@
       "alma": "Alma Nascente",
       "separacao": "Separação Espiritual",
       "dao": "Busca do Dao"
+    },
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -3134,7 +3175,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -3163,6 +3205,10 @@
       "alma": "Alma Nascente",
       "separacao": "Separação Espiritual",
       "dao": "Busca do Dao"
+    },
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -3620,6 +3666,14 @@
         "label": "PV"
       },
       {
+        "chave": "guarda",
+        "value": 23,
+        "max": 23,
+        "pct": 100,
+        "nota": null,
+        "label": "Guarda"
+      },
+      {
         "chave": "estamina",
         "value": 24,
         "max": 35,
@@ -3860,7 +3914,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -3882,6 +3937,10 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -4059,7 +4118,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -4081,6 +4141,10 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -4539,6 +4603,14 @@
         "label": "PV"
       },
       {
+        "chave": "guarda",
+        "value": 13,
+        "max": 13,
+        "pct": 100,
+        "nota": null,
+        "label": "Guarda"
+      },
+      {
         "chave": "estamina",
         "value": 24,
         "max": 48,
@@ -4555,7 +4627,7 @@
         "label": "Vontade"
       }
     ],
-    "recursosCols": 3,
+    "recursosCols": 4,
     "selosPoder": [
       {
         "chave": "fisico",
@@ -5050,6 +5122,14 @@
         "label": "PV"
       },
       {
+        "chave": "guarda",
+        "value": 12,
+        "max": 12,
+        "pct": 100,
+        "nota": null,
+        "label": "Guarda"
+      },
+      {
         "chave": "estamina",
         "value": 24,
         "max": 60,
@@ -5066,7 +5146,7 @@
         "label": "Vontade"
       }
     ],
-    "recursosCols": 3,
+    "recursosCols": 4,
     "selosPoder": [],
     "seloPrincipal": null,
     "coresElemento": [],
@@ -5248,7 +5328,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -5270,6 +5351,10 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -5495,7 +5580,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -5517,6 +5603,10 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -6012,6 +6102,14 @@
         "label": "PV"
       },
       {
+        "chave": "guarda",
+        "value": 18,
+        "max": 18,
+        "pct": 100,
+        "nota": null,
+        "label": "Guarda"
+      },
+      {
         "chave": "estamina",
         "value": 24,
         "max": 48,
@@ -6028,7 +6126,7 @@
         "label": "Vontade"
       }
     ],
-    "recursosCols": 3,
+    "recursosCols": 4,
     "selosPoder": [],
     "seloPrincipal": null,
     "coresElemento": [],
@@ -6205,7 +6303,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -6227,6 +6326,10 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -6426,7 +6529,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -6448,6 +6552,10 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -6672,7 +6780,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -6694,6 +6803,10 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -6890,7 +7003,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -6912,6 +7026,10 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -7083,7 +7201,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -7105,6 +7224,10 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -7342,7 +7465,8 @@
       "frio": "Frio",
       "energia": "Energia",
       "mental": "Mental",
-      "cura": "Cura"
+      "cura": "Cura (Guarda)",
+      "curaVida": "Cura (Vida)"
     },
     "formaOpts": {
       "": "Forma nova",
@@ -7364,6 +7488,10 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "recuperaOpts": {
+      "guarda": "Guarda",
+      "vida": "PV"
+    },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
     "rotuloAbaCaminho": null,
@@ -7653,6 +7781,14 @@
         "label": "PV"
       },
       {
+        "chave": "guarda",
+        "value": 16,
+        "max": 16,
+        "pct": 100,
+        "nota": null,
+        "label": "Guarda"
+      },
+      {
         "chave": "estamina",
         "value": 24,
         "max": 24,
@@ -7669,7 +7805,7 @@
         "label": "Vontade"
       }
     ],
-    "recursosCols": 3,
+    "recursosCols": 4,
     "selosPoder": [],
     "seloPrincipal": null,
     "coresElemento": [],

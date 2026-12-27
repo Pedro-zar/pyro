@@ -70,6 +70,8 @@ PYRO.reacoes = {
  *   alcance     até onde a criatura alcança, em metros, medido do centro do
  *               token. É a base da mira — o dobro disso não pede teste.
  *   vidaPorVig  PV por ponto de VIG antes da DET: PV = VIG x (vidaPorVig + DET).
+ *   guardaPorAgi  Guarda por ponto de AGI: quanto menor, mais difícil de pegar.
+ *               Guarda = INT + AGI x guardaPorAgi.
  *   multCarga   capacidade de carga = FOR x mult.
  *   exato       [mínimo, máximo] de espaços quando o tamanho não é fechado.
  *               Grande e maiores pedem esse número na ficha; máximo null é
@@ -78,14 +80,14 @@ PYRO.reacoes = {
  * Pequeno e Médio ocupam o mesmo grid, mas têm vida e carga diferentes.
  */
 PYRO.tamanhos = {
-  minusculo: { label: "PYRO.Tamanhos.minusculo", token: 0.25, dadosArma: 0.25, alcance: 0,  vidaPorVig: 0.25,  multCarga: 0.25 },
-  pequenino: { label: "PYRO.Tamanhos.pequenino", token: 0.5,  dadosArma: 0.5,  alcance: 1,  vidaPorVig: 0.5,  multCarga: 0.5 },
-  pequeno:   { label: "PYRO.Tamanhos.pequeno",   token: 1,    dadosArma: 1,    alcance: 1,  vidaPorVig: 1,  multCarga: 1 },
-  medio:     { label: "PYRO.Tamanhos.medio",     token: 1,    dadosArma: 1,    alcance: 1,  vidaPorVig: 2,  multCarga: 2 },
-  grande:    { label: "PYRO.Tamanhos.grande",    token: 2,    dadosArma: 2,    alcance: 2,  vidaPorVig: 4,  multCarga: 4, exato: [2, 3] },
-  gigante:   { label: "PYRO.Tamanhos.gigante",   token: 4,    dadosArma: 4,    alcance: 4,  vidaPorVig: 8, multCarga: 8, exato: [4, 7] },
-  massivo:   { label: "PYRO.Tamanhos.massivo",   token: 8,    dadosArma: 8,    alcance: 8,  vidaPorVig: 16, multCarga: 16, exato: [8, 15] },
-  colossal:  { label: "PYRO.Tamanhos.colossal",  token: 16,   dadosArma: 16,   alcance: 16, vidaPorVig: 32, multCarga: 32, exato: [16, null] }
+  minusculo: { label: "PYRO.Tamanhos.minusculo", token: 0.25, dadosArma: 0.25, alcance: 0,  vidaPorVig: 0.25, guardaPorAgi: 5,  multCarga: 0.25 },
+  pequenino: { label: "PYRO.Tamanhos.pequenino", token: 0.5,  dadosArma: 0.5,  alcance: 1,  vidaPorVig: 0.5, guardaPorAgi: 3,  multCarga: 0.5 },
+  pequeno:   { label: "PYRO.Tamanhos.pequeno",   token: 1,    dadosArma: 1,    alcance: 1,  vidaPorVig: 1, guardaPorAgi: 2,  multCarga: 1 },
+  medio:     { label: "PYRO.Tamanhos.medio",     token: 1,    dadosArma: 1,    alcance: 1,  vidaPorVig: 2, guardaPorAgi: 1,  multCarga: 2 },
+  grande:    { label: "PYRO.Tamanhos.grande",    token: 2,    dadosArma: 2,    alcance: 2,  vidaPorVig: 4, guardaPorAgi: 0.5,  multCarga: 4, exato: [2, 3] },
+  gigante:   { label: "PYRO.Tamanhos.gigante",   token: 4,    dadosArma: 4,    alcance: 4,  vidaPorVig: 8, guardaPorAgi: 0.25, multCarga: 8, exato: [4, 7] },
+  massivo:   { label: "PYRO.Tamanhos.massivo",   token: 8,    dadosArma: 8,    alcance: 8,  vidaPorVig: 16, guardaPorAgi: 0, multCarga: 16, exato: [8, 15] },
+  colossal:  { label: "PYRO.Tamanhos.colossal",  token: 16,   dadosArma: 16,   alcance: 16, vidaPorVig: 32, guardaPorAgi: 0, multCarga: 32, exato: [16, null] }
 };
 
 /**
@@ -199,6 +201,9 @@ PYRO.razaoVida = (de, para, det = 1, exatoDe = 0, exatoPara = 0) => {
 };
 
 /** Escalas mecânicas usam o lado da ficha, nunca a largura visual do token. */
+/** Guarda por ponto de AGI do tamanho: 1 no Médio, mais nos menores, menos nos maiores. */
+PYRO.guardaPorAgiTamanho = tamanho => PYRO.tamanhos[tamanho]?.guardaPorAgi ?? 1;
+
 PYRO.vidaPorVigTamanho = (tamanho, exato = 0) => {
   const cfg = PYRO.tamanhos[tamanho];
   return cfg?.exato ? 2 * PYRO.tamanhoExatoNaFaixa(tamanho, exato) : (cfg?.vidaPorVig ?? 2);

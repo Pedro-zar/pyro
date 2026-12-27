@@ -91,13 +91,14 @@ export const pvDaRegeneracao = actor =>
 async function regenerar(actor, relatos) {
   const valor = pvDaRegeneracao(actor);
   if (!valor) return;
-  const pv = actor.system.recursos?.pv;
-  // Vida cheia não rende linha no card: seria um relato por turno de algo que
-  // não mudou nada.
-  if (!pv || pv.value >= pv.max) return;
-  const antes = pv.value;
+  // Como toda cura que não diz outra coisa, a Regeneração repõe a Guarda.
+  const guarda = actor.system.recursos?.guarda;
+  // Guarda cheia não rende linha no card: seria um relato por turno de algo
+  // que não mudou nada.
+  if (!guarda || guarda.value >= guarda.max) return;
+  const antes = guarda.value;
   await actor.aplicarCura(valor);
-  const cura = Math.max(0, (actor.system.recursos?.pv?.value ?? antes) - antes);
+  const cura = Math.max(0, (actor.system.recursos?.guarda?.value ?? antes) - antes);
   relatos.push(loc("PYRO.Tempo.Regenerou", { nome: esc(actor.name), valor, cura }));
 }
 

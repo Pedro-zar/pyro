@@ -152,7 +152,7 @@
     "units": "m"
   },
   "primaryTokenAttribute": "recursos.pv",
-  "secondaryTokenAttribute": "recursos.mana",
+  "secondaryTokenAttribute": "recursos.guarda",
   "socket": true,
   "url": "",
   "manifest": "",

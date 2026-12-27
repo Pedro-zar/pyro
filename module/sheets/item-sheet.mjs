@@ -44,7 +44,8 @@ function opcoesTipoDano() {
     [SEM_DANO]: game.i18n.localize("PYRO.Dano.nenhum"),
     ...Object.fromEntries(Object.entries(PYRO.tiposDano)
       .map(([k, v]) => [k, game.i18n.localize(v.label)])),
-    cura: game.i18n.localize("PYRO.Dano.cura")
+    cura: game.i18n.localize("PYRO.Dano.cura"),
+    curaVida: game.i18n.localize("PYRO.Dano.curaVida")
   };
 }
 
@@ -488,6 +489,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       ...this.#afinidadesDoCaminho(),
       cultivoDoCaminho: this.#cultivoDoCaminho(),
       niveisDaPilula: this.item.type === "consumivel" ? PyroItemSheet.#niveisDaPilula() : null,
+      recuperaOpts: { guarda: loc("PYRO.Recursos.guarda"), vida: loc("PYRO.Recursos.pv") },
       categoriasDaPilula: this.#categoriasDaPilula(),
       // A segunda afinidade só chega no nível 5 da habilidade base (SRD 3.3).
       podeAdicionarAfinidade: (sys.afinidades?.length ?? 0) < afinidadesPermitidas(item.actor, item),

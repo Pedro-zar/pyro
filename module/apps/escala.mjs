@@ -54,7 +54,8 @@ export class EscalaApp extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   #medidores(calc) {
     const recursos = this.actor.system.recursos ?? {};
-    const pv = Number(recursos.pv?.value) || 0;
+    // O que falta de estamina sai da Guarda e depois do PV.
+    const pv = (Number(recursos.pv?.value) || 0) + (Number(recursos.guarda?.value) || 0);
     return Object.entries(calc.custos).map(([chave, custo]) => {
       const atual = Number(recursos[chave]?.value) || 0;
       const max = Number(recursos[chave]?.max) || 0;

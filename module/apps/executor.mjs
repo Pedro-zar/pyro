@@ -209,7 +209,8 @@ export class ExecutorApp extends HandlebarsApplicationMixin(ApplicationV2) {
      * também sai do PV: os dois disputam a mesma reserva, e a conta precisa
      * ser feita junta para o botão não liberar uma execução que mata o ator.
      */
-    const pv = this.actor.system.recursos.pv.value;
+    // A Guarda paga antes do PV: as duas contam como a vida que há para gastar.
+    const pv = this.actor.vidaComGuarda;
     const custaPv = (sys.onus ?? []).some(o => PYRO.onusTecnica[o]?.regra === "custaPv");
     const pvDoOnus = custaPv ? calc.somaEsforcos : 0;
     const faltaEstamina = calc.estamina + pvDoOnus > estamina.value + pv;

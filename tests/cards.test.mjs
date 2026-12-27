@@ -369,9 +369,10 @@ test("reagir pelo card: o dano chega preenchido, e o card da reação aplica o q
   card = mensagens.lista.at(-1);
   assert.ok(card.rolls[0].total < esperado);
   assert.equal(botao(card)[2], String(esperado));
-  const antes = ator.system.recursos.pv.value;
+  const somados = () => ator.system.recursos.pv.value + ator.system.recursos.guarda.value;
+  const antes = somados();
   await ator.aplicarDano([{ tipo: "", total: 7 }]);
-  assert.equal(ator.system.recursos.pv.value, antes - 7);
+  assert.equal(somados(), antes - 7);
 
   // Reação que segura tudo: sem botão.
   mensagens.limpar();

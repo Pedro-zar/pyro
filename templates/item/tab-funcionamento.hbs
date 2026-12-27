@@ -107,6 +107,10 @@
       <label class="campo largo">
         <span class="rotulo">{{#if system.municao}}{{localize "PYRO.Item.Dano"}}{{else}}{{localize "PYRO.Item.Formula"}}{{/if}}</span>
         <input type="text" name="system.formula" value="{{system.formula}}" placeholder="2d8" /></label>
+      {{#unless system.municao}}
+      <label class="campo"><span class="rotulo">{{localize "PYRO.Item.Recupera"}}</span>
+        <select name="system.recupera">{{selectOptions recuperaOpts selected=system.recupera}}</select></label>
+      {{/unless}}
       {{#if system.municao}}
       <label class="campo largo"><span class="rotulo">{{localize "PYRO.Item.TipoDano"}}</span>
         <select name="system.tipoDano">{{selectOptions tiposDano selected=system.tipoDano localize=true}}</select></label>

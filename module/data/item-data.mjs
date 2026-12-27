@@ -245,6 +245,8 @@ export class ConsumivelData extends BaseItemData {
       ...super.defineSchema(),
       acoes: num(2, { min: 0 }),
       formula: str(""), // ex: "2d8" (cura) ou dano da munição ("2d10")
+      // Onde a cura da fórmula entra: "guarda" ou "vida".
+      recupera: str("guarda"),
       municao: new fields.BooleanField({ initial: false }),
       tipoDano: str("perfurante"), // usado quando é munição
       // Munição pode ser presa nas costas ou na cintura.

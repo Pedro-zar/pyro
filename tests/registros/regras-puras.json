@@ -1934,6 +1934,7 @@
     "elementosBase",
     "escalaTamanho",
     "faixaTamanho",
+    "guardaPorAgiTamanho",
     "icone",
     "indexarProgressoes",
     "itemNaCategoria",
@@ -2559,6 +2560,7 @@
         "dadosArma": 0.25,
         "alcance": 0,
         "vidaPorVig": 0.25,
+        "guardaPorAgi": 5,
         "multCarga": 0.25
       },
       "pequenino": {
@@ -2567,6 +2569,7 @@
         "dadosArma": 0.5,
         "alcance": 1,
         "vidaPorVig": 0.5,
+        "guardaPorAgi": 3,
         "multCarga": 0.5
       },
       "pequeno": {
@@ -2575,6 +2578,7 @@
         "dadosArma": 1,
         "alcance": 1,
         "vidaPorVig": 1,
+        "guardaPorAgi": 2,
         "multCarga": 1
       },
       "medio": {
@@ -2583,6 +2587,7 @@
         "dadosArma": 1,
         "alcance": 1,
         "vidaPorVig": 2,
+        "guardaPorAgi": 1,
         "multCarga": 2
       },
       "grande": {
@@ -2591,6 +2596,7 @@
         "dadosArma": 2,
         "alcance": 2,
         "vidaPorVig": 4,
+        "guardaPorAgi": 0.5,
         "multCarga": 4,
         "exato": [
           2,
@@ -2603,6 +2609,7 @@
         "dadosArma": 4,
         "alcance": 4,
         "vidaPorVig": 8,
+        "guardaPorAgi": 0.25,
         "multCarga": 8,
         "exato": [
           4,
@@ -2615,6 +2622,7 @@
         "dadosArma": 8,
         "alcance": 8,
         "vidaPorVig": 16,
+        "guardaPorAgi": 0,
         "multCarga": 16,
         "exato": [
           8,
@@ -2627,6 +2635,7 @@
         "dadosArma": 16,
         "alcance": 16,
         "vidaPorVig": 32,
+        "guardaPorAgi": 0,
         "multCarga": 32,
         "exato": [
           16,
@@ -4149,6 +4158,10 @@
         "formula": "[VIG] * ([VIDAVIG] + [DET])",
         "recuperacao": ""
       },
+      "guarda": {
+        "formula": "[INT] + [AGI] * [GUARDAAGI]",
+        "recuperacao": ""
+      },
       "estamina": {
         "formula": "[VIG] * (2 + [DET])",
         "recuperacao": "[MAX]"
@@ -4169,6 +4182,10 @@
     "recursosBase": {
       "pv": {
         "formula": "[VIG] * ([VIDAVIG] + [DET])",
+        "recuperacao": ""
+      },
+      "guarda": {
+        "formula": "[INT] + [AGI] * [GUARDAAGI]",
         "recuperacao": ""
       },
       "estamina": {

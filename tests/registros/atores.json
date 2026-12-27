@@ -164,11 +164,19 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "guardaPorIntBonus": 0,
+      "guardaPorAgiBonus": 0,
       "estresse": 0,
       "recursos": {
         "pv": {
           "value": 0,
           "max": 30,
+          "bonus": 0,
+          "recuperacao": 0
+        },
+        "guarda": {
+          "value": 16,
+          "max": 16,
           "bonus": 0,
           "recuperacao": 0
         },
@@ -342,11 +350,18 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "guardaPorIntBonus": 0,
+        "guardaPorAgiBonus": 0,
         "estresse": 0,
         "recursos": {
           "pv": {
             "value": 0,
             "max": 56,
+            "bonus": 0
+          },
+          "guarda": {
+            "value": null,
+            "max": 16,
             "bonus": 0
           },
           "estamina": {
@@ -629,11 +644,19 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "guardaPorIntBonus": 0,
+      "guardaPorAgiBonus": 0,
       "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
           "max": 35,
+          "bonus": 0,
+          "recuperacao": 0
+        },
+        "guarda": {
+          "value": 23,
+          "max": 23,
           "bonus": 0,
           "recuperacao": 0
         },
@@ -807,11 +830,18 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "guardaPorIntBonus": 0,
+        "guardaPorAgiBonus": 0,
         "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
             "max": 56,
+            "bonus": 0
+          },
+          "guarda": {
+            "value": null,
+            "max": 16,
             "bonus": 0
           },
           "estamina": {
@@ -1520,11 +1550,19 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "guardaPorIntBonus": 0,
+      "guardaPorAgiBonus": 0,
       "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
           "max": 64,
+          "bonus": 0,
+          "recuperacao": 0
+        },
+        "guarda": {
+          "value": 13,
+          "max": 13,
           "bonus": 0,
           "recuperacao": 0
         },
@@ -1699,11 +1737,18 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "guardaPorIntBonus": 0,
+        "guardaPorAgiBonus": 0,
         "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
             "max": 56,
+            "bonus": 0
+          },
+          "guarda": {
+            "value": null,
+            "max": 16,
             "bonus": 0
           },
           "estamina": {
@@ -2498,11 +2543,19 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "guardaPorIntBonus": 0,
+      "guardaPorAgiBonus": 0,
       "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
           "max": 100,
+          "bonus": 0,
+          "recuperacao": 0
+        },
+        "guarda": {
+          "value": 12,
+          "max": 12,
           "bonus": 0,
           "recuperacao": 0
         },
@@ -2676,11 +2729,18 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "guardaPorIntBonus": 0,
+        "guardaPorAgiBonus": 0,
         "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
             "max": 56,
+            "bonus": 0
+          },
+          "guarda": {
+            "value": null,
+            "max": 16,
             "bonus": 0
           },
           "estamina": {
@@ -3366,11 +3426,19 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "guardaPorIntBonus": 0,
+      "guardaPorAgiBonus": 0,
       "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
           "max": 48,
+          "bonus": 0,
+          "recuperacao": 0
+        },
+        "guarda": {
+          "value": 18,
+          "max": 18,
           "bonus": 0,
           "recuperacao": 0
         },
@@ -3544,11 +3612,18 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "guardaPorIntBonus": 0,
+        "guardaPorAgiBonus": 0,
         "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
             "max": 56,
+            "bonus": 0
+          },
+          "guarda": {
+            "value": null,
+            "max": 16,
             "bonus": 0
           },
           "estamina": {
@@ -4206,6 +4281,7 @@
           "descricao": "$undefined",
           "acoes": 2,
           "formula": "2d4",
+          "recupera": "guarda",
           "municao": false,
           "tipoDano": "perfurante",
           "equipado": false,
@@ -4256,6 +4332,7 @@
             "descricao": "$undefined",
             "acoes": 2,
             "formula": "2d4",
+            "recupera": "guarda",
             "municao": false,
             "tipoDano": "perfurante",
             "equipado": false,
@@ -4704,11 +4781,19 @@
     },
     "pvPorVigBonus": 0,
     "estaminaPorVigBonus": 0,
+    "guardaPorIntBonus": 0,
+    "guardaPorAgiBonus": 0,
     "estresse": 0,
     "recursos": {
       "pv": {
         "value": 56,
         "max": 48,
+        "bonus": 0,
+        "recuperacao": 0
+      },
+      "guarda": {
+        "value": 18,
+        "max": 18,
         "bonus": 0,
         "recuperacao": 0
       },
@@ -4882,11 +4967,18 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "guardaPorIntBonus": 0,
+      "guardaPorAgiBonus": 0,
       "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
           "max": 56,
+          "bonus": 0
+        },
+        "guarda": {
+          "value": null,
+          "max": 16,
           "bonus": 0
         },
         "estamina": {
@@ -5477,6 +5569,18 @@
             "initial": 0
           }
         },
+        "guardaPorIntBonus": {
+          "opcoes": {
+            "required": true,
+            "initial": 0
+          }
+        },
+        "guardaPorAgiBonus": {
+          "opcoes": {
+            "required": true,
+            "initial": 0
+          }
+        },
         "estresse": {
           "opcoes": {
             "required": true,
@@ -5501,6 +5605,33 @@
                   "opcoes": {
                     "required": true,
                     "initial": 56,
+                    "min": 0
+                  }
+                },
+                "bonus": {
+                  "opcoes": {
+                    "required": true,
+                    "integer": true,
+                    "initial": 0
+                  }
+                }
+              },
+              "opcoes": {}
+            },
+            "guarda": {
+              "fields": {
+                "value": {
+                  "opcoes": {
+                    "required": true,
+                    "nullable": true,
+                    "initial": null,
+                    "min": 0
+                  }
+                },
+                "max": {
+                  "opcoes": {
+                    "required": true,
+                    "initial": 16,
                     "min": 0
                   }
                 },
@@ -6039,11 +6170,19 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "guardaPorIntBonus": 0,
+      "guardaPorAgiBonus": 0,
       "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
           "max": 48,
+          "bonus": 0,
+          "recuperacao": 0
+        },
+        "guarda": {
+          "value": 18,
+          "max": 18,
           "bonus": 0,
           "recuperacao": 0
         },
@@ -6217,11 +6356,18 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "guardaPorIntBonus": 0,
+        "guardaPorAgiBonus": 0,
         "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
             "max": 56,
+            "bonus": 0
+          },
+          "guarda": {
+            "value": null,
+            "max": 16,
             "bonus": 0
           },
           "estamina": {
@@ -6812,6 +6958,18 @@
               "initial": 0
             }
           },
+          "guardaPorIntBonus": {
+            "opcoes": {
+              "required": true,
+              "initial": 0
+            }
+          },
+          "guardaPorAgiBonus": {
+            "opcoes": {
+              "required": true,
+              "initial": 0
+            }
+          },
           "estresse": {
             "opcoes": {
               "required": true,
@@ -6836,6 +6994,33 @@
                     "opcoes": {
                       "required": true,
                       "initial": 56,
+                      "min": 0
+                    }
+                  },
+                  "bonus": {
+                    "opcoes": {
+                      "required": true,
+                      "integer": true,
+                      "initial": 0
+                    }
+                  }
+                },
+                "opcoes": {}
+              },
+              "guarda": {
+                "fields": {
+                  "value": {
+                    "opcoes": {
+                      "required": true,
+                      "nullable": true,
+                      "initial": null,
+                      "min": 0
+                    }
+                  },
+                  "max": {
+                    "opcoes": {
+                      "required": true,
+                      "initial": 16,
                       "min": 0
                     }
                   },
@@ -7373,11 +7558,19 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "guardaPorIntBonus": 0,
+      "guardaPorAgiBonus": 0,
       "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
           "max": 48,
+          "bonus": 0,
+          "recuperacao": 0
+        },
+        "guarda": {
+          "value": 18,
+          "max": 18,
           "bonus": 0,
           "recuperacao": 0
         },
@@ -7551,11 +7744,18 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "guardaPorIntBonus": 0,
+        "guardaPorAgiBonus": 0,
         "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
             "max": 56,
+            "bonus": 0
+          },
+          "guarda": {
+            "value": null,
+            "max": 16,
             "bonus": 0
           },
           "estamina": {
@@ -8146,6 +8346,18 @@
               "initial": 0
             }
           },
+          "guardaPorIntBonus": {
+            "opcoes": {
+              "required": true,
+              "initial": 0
+            }
+          },
+          "guardaPorAgiBonus": {
+            "opcoes": {
+              "required": true,
+              "initial": 0
+            }
+          },
           "estresse": {
             "opcoes": {
               "required": true,
@@ -8170,6 +8382,33 @@
                     "opcoes": {
                       "required": true,
                       "initial": 56,
+                      "min": 0
+                    }
+                  },
+                  "bonus": {
+                    "opcoes": {
+                      "required": true,
+                      "integer": true,
+                      "initial": 0
+                    }
+                  }
+                },
+                "opcoes": {}
+              },
+              "guarda": {
+                "fields": {
+                  "value": {
+                    "opcoes": {
+                      "required": true,
+                      "nullable": true,
+                      "initial": null,
+                      "min": 0
+                    }
+                  },
+                  "max": {
+                    "opcoes": {
+                      "required": true,
+                      "initial": 16,
                       "min": 0
                     }
                   },
@@ -8707,11 +8946,19 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "guardaPorIntBonus": 0,
+      "guardaPorAgiBonus": 0,
       "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
           "max": 48,
+          "bonus": 0,
+          "recuperacao": 0
+        },
+        "guarda": {
+          "value": 18,
+          "max": 18,
           "bonus": 0,
           "recuperacao": 0
         },
@@ -8885,11 +9132,18 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "guardaPorIntBonus": 0,
+        "guardaPorAgiBonus": 0,
         "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
             "max": 56,
+            "bonus": 0
+          },
+          "guarda": {
+            "value": null,
+            "max": 16,
             "bonus": 0
           },
           "estamina": {
@@ -9480,6 +9734,18 @@
               "initial": 0
             }
           },
+          "guardaPorIntBonus": {
+            "opcoes": {
+              "required": true,
+              "initial": 0
+            }
+          },
+          "guardaPorAgiBonus": {
+            "opcoes": {
+              "required": true,
+              "initial": 0
+            }
+          },
           "estresse": {
             "opcoes": {
               "required": true,
@@ -9504,6 +9770,33 @@
                     "opcoes": {
                       "required": true,
                       "initial": 56,
+                      "min": 0
+                    }
+                  },
+                  "bonus": {
+                    "opcoes": {
+                      "required": true,
+                      "integer": true,
+                      "initial": 0
+                    }
+                  }
+                },
+                "opcoes": {}
+              },
+              "guarda": {
+                "fields": {
+                  "value": {
+                    "opcoes": {
+                      "required": true,
+                      "nullable": true,
+                      "initial": null,
+                      "min": 0
+                    }
+                  },
+                  "max": {
+                    "opcoes": {
+                      "required": true,
+                      "initial": 16,
                       "min": 0
                     }
                   },
@@ -10041,11 +10334,19 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "guardaPorIntBonus": 0,
+      "guardaPorAgiBonus": 0,
       "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
           "max": 48,
+          "bonus": 0,
+          "recuperacao": 0
+        },
+        "guarda": {
+          "value": 18,
+          "max": 18,
           "bonus": 0,
           "recuperacao": 0
         },
@@ -10219,11 +10520,18 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "guardaPorIntBonus": 0,
+        "guardaPorAgiBonus": 0,
         "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
             "max": 56,
+            "bonus": 0
+          },
+          "guarda": {
+            "value": null,
+            "max": 16,
             "bonus": 0
           },
           "estamina": {
@@ -10814,6 +11122,18 @@
               "initial": 0
             }
           },
+          "guardaPorIntBonus": {
+            "opcoes": {
+              "required": true,
+              "initial": 0
+            }
+          },
+          "guardaPorAgiBonus": {
+            "opcoes": {
+              "required": true,
+              "initial": 0
+            }
+          },
           "estresse": {
             "opcoes": {
               "required": true,
@@ -10838,6 +11158,33 @@
                     "opcoes": {
                       "required": true,
                       "initial": 56,
+                      "min": 0
+                    }
+                  },
+                  "bonus": {
+                    "opcoes": {
+                      "required": true,
+                      "integer": true,
+                      "initial": 0
+                    }
+                  }
+                },
+                "opcoes": {}
+              },
+              "guarda": {
+                "fields": {
+                  "value": {
+                    "opcoes": {
+                      "required": true,
+                      "nullable": true,
+                      "initial": null,
+                      "min": 0
+                    }
+                  },
+                  "max": {
+                    "opcoes": {
+                      "required": true,
+                      "initial": 16,
                       "min": 0
                     }
                   },
@@ -11375,11 +11722,19 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "guardaPorIntBonus": 0,
+      "guardaPorAgiBonus": 0,
       "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
           "max": 48,
+          "bonus": 0,
+          "recuperacao": 0
+        },
+        "guarda": {
+          "value": 18,
+          "max": 18,
           "bonus": 0,
           "recuperacao": 0
         },
@@ -11553,11 +11908,18 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "guardaPorIntBonus": 0,
+        "guardaPorAgiBonus": 0,
         "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
             "max": 56,
+            "bonus": 0
+          },
+          "guarda": {
+            "value": null,
+            "max": 16,
             "bonus": 0
           },
           "estamina": {
@@ -12148,6 +12510,18 @@
               "initial": 0
             }
           },
+          "guardaPorIntBonus": {
+            "opcoes": {
+              "required": true,
+              "initial": 0
+            }
+          },
+          "guardaPorAgiBonus": {
+            "opcoes": {
+              "required": true,
+              "initial": 0
+            }
+          },
           "estresse": {
             "opcoes": {
               "required": true,
@@ -12172,6 +12546,33 @@
                     "opcoes": {
                       "required": true,
                       "initial": 56,
+                      "min": 0
+                    }
+                  },
+                  "bonus": {
+                    "opcoes": {
+                      "required": true,
+                      "integer": true,
+                      "initial": 0
+                    }
+                  }
+                },
+                "opcoes": {}
+              },
+              "guarda": {
+                "fields": {
+                  "value": {
+                    "opcoes": {
+                      "required": true,
+                      "nullable": true,
+                      "initial": null,
+                      "min": 0
+                    }
+                  },
+                  "max": {
+                    "opcoes": {
+                      "required": true,
+                      "initial": 16,
                       "min": 0
                     }
                   },
@@ -12709,11 +13110,19 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "guardaPorIntBonus": 0,
+      "guardaPorAgiBonus": 0,
       "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
           "max": 48,
+          "bonus": 0,
+          "recuperacao": 0
+        },
+        "guarda": {
+          "value": 18,
+          "max": 18,
           "bonus": 0,
           "recuperacao": 0
         },
@@ -12887,11 +13296,18 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "guardaPorIntBonus": 0,
+        "guardaPorAgiBonus": 0,
         "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
             "max": 56,
+            "bonus": 0
+          },
+          "guarda": {
+            "value": null,
+            "max": 16,
             "bonus": 0
           },
           "estamina": {
@@ -13482,6 +13898,18 @@
               "initial": 0
             }
           },
+          "guardaPorIntBonus": {
+            "opcoes": {
+              "required": true,
+              "initial": 0
+            }
+          },
+          "guardaPorAgiBonus": {
+            "opcoes": {
+              "required": true,
+              "initial": 0
+            }
+          },
           "estresse": {
             "opcoes": {
               "required": true,
@@ -13506,6 +13934,33 @@
                     "opcoes": {
                       "required": true,
                       "initial": 56,
+                      "min": 0
+                    }
+                  },
+                  "bonus": {
+                    "opcoes": {
+                      "required": true,
+                      "integer": true,
+                      "initial": 0
+                    }
+                  }
+                },
+                "opcoes": {}
+              },
+              "guarda": {
+                "fields": {
+                  "value": {
+                    "opcoes": {
+                      "required": true,
+                      "nullable": true,
+                      "initial": null,
+                      "min": 0
+                    }
+                  },
+                  "max": {
+                    "opcoes": {
+                      "required": true,
+                      "initial": 16,
                       "min": 0
                     }
                   },
@@ -14043,11 +14498,19 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "guardaPorIntBonus": 0,
+      "guardaPorAgiBonus": 0,
       "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
           "max": 48,
+          "bonus": 0,
+          "recuperacao": 0
+        },
+        "guarda": {
+          "value": 18,
+          "max": 18,
           "bonus": 0,
           "recuperacao": 0
         },
@@ -14221,11 +14684,18 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "guardaPorIntBonus": 0,
+        "guardaPorAgiBonus": 0,
         "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
             "max": 56,
+            "bonus": 0
+          },
+          "guarda": {
+            "value": null,
+            "max": 16,
             "bonus": 0
           },
           "estamina": {
@@ -14816,6 +15286,18 @@
               "initial": 0
             }
           },
+          "guardaPorIntBonus": {
+            "opcoes": {
+              "required": true,
+              "initial": 0
+            }
+          },
+          "guardaPorAgiBonus": {
+            "opcoes": {
+              "required": true,
+              "initial": 0
+            }
+          },
           "estresse": {
             "opcoes": {
               "required": true,
@@ -14840,6 +15322,33 @@
                     "opcoes": {
                       "required": true,
                       "initial": 56,
+                      "min": 0
+                    }
+                  },
+                  "bonus": {
+                    "opcoes": {
+                      "required": true,
+                      "integer": true,
+                      "initial": 0
+                    }
+                  }
+                },
+                "opcoes": {}
+              },
+              "guarda": {
+                "fields": {
+                  "value": {
+                    "opcoes": {
+                      "required": true,
+                      "nullable": true,
+                      "initial": null,
+                      "min": 0
+                    }
+                  },
+                  "max": {
+                    "opcoes": {
+                      "required": true,
+                      "initial": 16,
                       "min": 0
                     }
                   },
@@ -15379,11 +15888,19 @@
       },
       "pvPorVigBonus": 0,
       "estaminaPorVigBonus": 0,
+      "guardaPorIntBonus": 0,
+      "guardaPorAgiBonus": 0,
       "estresse": 0,
       "recursos": {
         "pv": {
           "value": 56,
           "max": 24,
+          "bonus": 0,
+          "recuperacao": 0
+        },
+        "guarda": {
+          "value": 16,
+          "max": 16,
           "bonus": 0,
           "recuperacao": 0
         },
@@ -15557,11 +16074,18 @@
         },
         "pvPorVigBonus": 0,
         "estaminaPorVigBonus": 0,
+        "guardaPorIntBonus": 0,
+        "guardaPorAgiBonus": 0,
         "estresse": 0,
         "recursos": {
           "pv": {
             "value": 56,
             "max": 56,
+            "bonus": 0
+          },
+          "guarda": {
+            "value": null,
+            "max": 16,
             "bonus": 0
           },
           "estamina": {

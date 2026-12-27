@@ -1061,6 +1061,8 @@ export async function conjurar(actor, frase, {
   // Totais separados: o menu do chat aplica dano ou cura sem somar o teste.
   const danos = [];
   let totalCura = 0;
+  // A cura que a runa manda para a Vida, e não para a Guarda.
+  let totalCuraVida = 0;
 
   /*
    * Variáveis desta conjuração, publicadas nas flags do card. Um efeito de uso
@@ -1210,6 +1212,7 @@ export async function conjurar(actor, frase, {
     // linha do multiplicador embaixo explica o número final.
     const total = fator === 1 ? roll.total : Math.floor(roll.total * fator);
     if (tipo === "cura") totalCura += total;
+    else if (tipo === "curaVida") totalCuraVida += total;
     else {
       // A fórmula acompanha o total: é dela que o Molhado tira o dado a somar.
       danos.push({ tipo, total, formula });
@@ -1234,7 +1237,7 @@ export async function conjurar(actor, frase, {
   }
 
   variaveis.danoTotal = danos.reduce((total, d) => total + d.total, 0);
-  variaveis.cura = totalCura;
+  variaveis.cura = totalCura + totalCuraVida;
   // "Para cada 6 rolado" é regra do fogo: só conta os dados de dano.
   if (danos.length) variaveis.seis = seis;
 
@@ -1335,7 +1338,7 @@ export async function conjurar(actor, frase, {
     content: `<div class="pyro-chat">${partes.join("")}</div>`,
     rolls,
     flags: flagsDoSistema({
-      danos, cura: totalCura, variaveis, efeitosRegra,
+      danos, cura: totalCura, ...(totalCuraVida ? { curaVida: totalCuraVida } : {}), variaveis, efeitosRegra,
       // Com o que o alvo resiste, para o botão do card saber o que rolar.
       ...(usaDt ? { resistencia: { nd: calc.dt, opcoes: resistencias } } : {}),
       // Qual recurso o dano mental drena é escolha da conjuração (SRD §6).

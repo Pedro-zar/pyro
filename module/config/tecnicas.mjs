@@ -408,6 +408,9 @@ PYRO.alvosEfeito = {
     alvos: () => ({
       "system.recursos.pv.bonus": "PYRO.Efeitos.Alvo.pvBonus",
       "system.pvPorVigBonus": "PYRO.Efeitos.Alvo.pvPorVigBonus",
+      "system.recursos.guarda.bonus": "PYRO.Efeitos.Alvo.guardaBonus",
+      "system.guardaPorIntBonus": "PYRO.Efeitos.Alvo.guardaPorIntBonus",
+      "system.guardaPorAgiBonus": "PYRO.Efeitos.Alvo.guardaPorAgiBonus",
       "system.recursos.estamina.bonus": "PYRO.Efeitos.Alvo.estaminaBonus",
       "system.estaminaPorVigBonus": "PYRO.Efeitos.Alvo.estaminaPorVigBonus",
       "system.recursos.mana.bonus": "PYRO.Efeitos.Alvo.manaBonus",

@@ -641,6 +641,103 @@ test("PV não volta por cena: só no descanso, DET + 1", async () => {
   assert.equal(quase.system.recursos.pv.value, quase.system.recursos.pv.max);
 });
 
+test("Guarda: INT + AGI x o tamanho, mais os efeitos por INT e por AGI", () => {
+  const de = (system = {}) => {
+    const ator = cultivador({}, { atributos: { int: 6, agi: 8 } });
+    Object.assign(ator._dadosSystem, system);
+    ator.preparar();
+    return ator.system.recursos.guarda.max;
+  };
+  assert.equal(de(), 14);
+  // Quanto menor, mais Guarda por AGI; quanto maior, menos. A INT não muda.
+  assert.deepEqual(["minusculo", "pequenino", "pequeno", "medio", "grande", "gigante", "massivo", "colossal"]
+    .map(tamanho => de({ tamanho })), [46, 30, 22, 14, 10, 8, 6, 6]);
+  assert.equal(de({ guardaPorIntBonus: 1 }), 20);
+  assert.equal(de({ guardaPorAgiBonus: 0.5 }), 18);
+});
+
+test("o dano bate primeiro na Guarda, e a cura vai para ela se não disser Vida", async () => {
+  const ator = cultivador({}, { atributos: { int: 6, agi: 8 } });
+  // Ficha que nunca teve a Guarda escrita começa com ela cheia.
+  assert.deepEqual([ator.system.recursos.guarda.value, ator.system.recursos.guarda.max], [14, 14]);
+  const barras = () => [ator.system.recursos.guarda.value, ator.system.recursos.pv.value];
+  await ator.update({ "system.recursos.guarda.value": 10, "system.recursos.pv.value": 20 });
+  assert.match(await ator.aplicarDano([{ tipo: "", total: 4 }]), /-4 de Guarda \(agora 6\)$|-4 de Guarda \(agora 6\) \(/);
+  assert.deepEqual(barras(), [6, 20]);
+  // O que passa da Guarda chega ao PV.
+  const resumo = await ator.aplicarDano([{ tipo: "", total: 9 }]);
+  assert.deepEqual(barras(), [0, 17]);
+  assert.match(resumo, /-6 de Guarda \(agora 0\) · -3 PV \(agora 17\)/);
+  await ator.aplicarDano([{ tipo: "", total: 5 }]);
+  assert.deepEqual(barras(), [0, 12]);
+
+  assert.match(await ator.aplicarCura(3), /\+3 de Guarda \(agora 3\)/);
+  assert.deepEqual(barras(), [3, 12]);
+  assert.match(await ator.aplicarCura(4, { em: "vida" }), /\+4 PV \(agora 16\)/);
+  assert.deepEqual(barras(), [3, 16]);
+  // Não passa do máximo.
+  await ator.aplicarCura(999);
+  assert.equal(ator.system.recursos.guarda.value, ator.system.recursos.guarda.max);
+  // A estamina que falta também passa pela Guarda antes do PV.
+  await ator.update({ "system.recursos.estamina.value": 0, "system.recursos.guarda.value": 1 });
+  assert.equal(ator.vidaComGuarda, 17);
+  assert.deepEqual(await ator.pagarEstamina(3), { daEstamina: 0, dosPv: 3 });
+  assert.deepEqual(barras(), [0, 14]);
+});
+
+test("descanso: a Guarda volta pela AGI e pela qualidade, e Ajeitar equipamento solta o card", async () => {
+  const descansa = async (qualidade, escolhas = {}) => {
+    const ator = cultivador({}, { atributos: { int: 6, agi: 9 } });
+    await ator.update({ "system.recursos.guarda.value": 0 });
+    mensagens.limpar();
+    await descansar(ator, { qualidade, mensagemId: `g-${qualidade}`, escolhas });
+    return ator.system.recursos.guarda.value;
+  };
+  assert.deepEqual([await descansa("pessimo"), await descansa("ruim"), await descansa("normal")], [4, 4, 9]);
+  // O máximo é 15 (INT 6 + AGI 9): o dobro da AGI já enche.
+  assert.deepEqual([await descansa("confortavel"), await descansa("luxuoso")], [15, 15]);
+  // Ajeitar equipamento não cura sozinho: solta um card com a INT, para quem clicar.
+  assert.equal(await descansa("normal", { ajeitar: { vezes: 2 } }), 9);
+  const cards = mensagens.lista.filter(m => /ajeita o equipamento/.test(m.content));
+  assert.deepEqual(cards.map(m => [m.flags[SYSTEM_ID].cura, m.flags[SYSTEM_ID].curaVida]), [[6, undefined], [6, undefined]]);
+});
+
+test("consumível de cura: vai para a Guarda, ou para a Vida no item que diz isso", async () => {
+  const usar = async system => {
+    const ator = cultivador();
+    const item = darItem(ator, "consumivel", { name: "Poção", system: { quantidade: 1, formula: "2d4", ...system } });
+    mensagens.limpar();
+    await item.usar();
+    const card = mensagens.lista.at(-1);
+    return [card.flags[SYSTEM_ID], card.rolls[0].total];
+  };
+  const [daGuarda, total] = await usar({});
+  assert.deepEqual([daGuarda.cura, daGuarda.curaVida], [total, undefined]);
+  const [daVida, totalVida] = await usar({ recupera: "vida" });
+  assert.deepEqual([daVida.cura, daVida.curaVida], [0, totalVida]);
+});
+
+test("Vontade de Viver: volta com 1 de PV e a Guarda inteira", async () => {
+  const ator = cultivador({}, { atributos: { int: 6, agi: 8 } });
+  await ator.update({ "system.recursos.pv.value": 0, "system.recursos.guarda.value": 0,
+    "system.recursos.vontade.value": 3 });
+  mensagens.limpar();
+  await ator.vontadeDeViver();
+  const r = ator.system.recursos;
+  assert.deepEqual([r.pv.value, r.guarda.value, r.vontade.value], [1, 14, 1]);
+  assert.match(mensagens.lista.at(-1).content, /voltou com 1 PV e a Guarda inteira \(14\)/);
+});
+
+test("Tratar ferimentos rola 1d4 de Vida, e o card cura a Vida", async () => {
+  const ator = cultivador();
+  mensagens.limpar();
+  await descansar(ator, { qualidade: "normal", mensagemId: "tratar", escolhas: { tratar: { vezes: 1 } } });
+  const card = mensagens.lista.at(-1);
+  const flags = card.flags[SYSTEM_ID];
+  assert.equal(card.rolls[0].formula, "1d4");
+  assert.deepEqual([flags.cura, flags.curaVida], [0, card.rolls[0].total]);
+});
+
 test("descanso: tira estresse pela qualidade e por relaxar; exaustão só com repouso", async () => {
   const descansa = async (qualidade, escolhas = {}) => {
     const ator = cultivador();

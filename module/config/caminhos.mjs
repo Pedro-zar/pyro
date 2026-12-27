@@ -9,11 +9,12 @@ import { PYRO } from "./base.mjs";
 /* -------------------------------------------------------------------------- */
 
 /**
- * Os cinco recursos que toda ficha tem. O mestre reescreve as duas fórmulas de
+ * Os seis recursos que toda ficha tem. O mestre reescreve as duas fórmulas de
  * cada um nas configurações, e estas são o ponto de partida:
  *
  *   formula      o máximo. [VIDAVIG] é a vida por VIG do tamanho (SRD 2.6),
- *                que é o que separa o PV de um Enorme do de um Médio.
+ *                que é o que separa o PV de um Enorme do de um Médio, e
+ *                [GUARDAAGI] a guarda por AGI, que faz o caminho contrário.
  *   recuperacao  quanto volta a cada cena. [MAX] é o máximo do próprio
  *                recurso, e é assim que a estamina enche inteira.
  *
@@ -27,6 +28,8 @@ import { PYRO } from "./base.mjs";
 PYRO.recursosBasePadrao = {
   // O PV não volta por cena: só no descanso (ver PYRO.pvNoDescanso).
   pv:       { formula: "[VIG] * ([VIDAVIG] + [DET])", recuperacao: "" },
+  // A Guarda apanha antes do PV. Também só volta no descanso (ver descanso.mjs).
+  guarda:   { formula: "[INT] + [AGI] * [GUARDAAGI]",  recuperacao: "" },
   estamina: { formula: "[VIG] * (2 + [DET])",         recuperacao: "[MAX]" },
   mana:     { formula: "[SAB] * ([NVL] + [DET])",     recuperacao: "[INT] / 2" },
   // A energia é do cultivo (ver config/cultivo.mjs): sem ele, não há energia.

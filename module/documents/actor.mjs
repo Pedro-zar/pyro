@@ -834,10 +834,9 @@ export class PyroActor extends Actor {
   /* ---------------------------------------------------------------------- */
 
   /**
-   * Vontade de Viver (SRD Atributos): a 0 PV, por 2 pontos, o personagem se
-   * agarra à própria vida e não cai. Recupera o suficiente para deixar de
-   * estar Machucado, que é o limiar de um quarto da vida máxima — nem mais
-   * que isso, porque a regra é sobreviver, não voltar inteiro.
+   * Vontade de Viver: a 0 PV, por 2 pontos, o personagem se agarra à própria
+   * vida e não cai. Volta com 1 de PV e a Guarda inteira: de pé e pronto
+   * para se defender, mas com a ferida ainda aberta.
    */
   async vontadeDeViver() {
     const recursos = this.system.recursos;
@@ -847,16 +846,18 @@ export class PyroActor extends Actor {
     if (recursos.vontade.value < PYRO.CUSTO_VONTADE_DE_VIVER) {
       return ui.notifications.warn(game.i18n.localize("PYRO.Avisos.SemVontade"));
     }
-    const alvo = this.system.limiaresPv.machucado;
+    const alvo = 1;
+    const guarda = recursos.guarda.max;
     await this.update({
       "system.recursos.vontade.value": recursos.vontade.value - PYRO.CUSTO_VONTADE_DE_VIVER,
-      "system.recursos.pv.value": alvo
+      "system.recursos.pv.value": alvo,
+      "system.recursos.guarda.value": guarda
     });
     return ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this }),
       content: `<div class="pyro-chat"><p class="pyro-vontade-viver">
         <strong>${game.i18n.localize("PYRO.Vontade.Viver")}</strong>
-        ${game.i18n.format("PYRO.Vontade.ViverCard", { pv: alvo })}</p></div>`
+        ${game.i18n.format("PYRO.Vontade.ViverCard", { pv: alvo, guarda })}</p></div>`
     });
   }
 
@@ -864,14 +865,40 @@ export class PyroActor extends Actor {
   /*  Estamina (com transbordo pra PV — SRD Recursos)                       */
   /* ---------------------------------------------------------------------- */
 
-  /** Paga um custo de estamina; o que faltar sai dos PV. Retorna o que foi pago. */
+  /**
+   * Quanto o personagem tem para perder antes de cair: a Guarda e o PV. É
+   * o que um custo em vida pode gastar.
+   */
+  get vidaComGuarda() {
+    const recursos = this.system.recursos;
+    return Math.max(0, recursos.guarda?.value ?? 0) + Math.max(0, recursos.pv.value);
+  }
+
+  /**
+   * As mudanças de quem perde `valor` de vida: sai primeiro da Guarda, e só
+   * o resto chega ao PV. Vale para o golpe e para o custo pago com vida.
+   * @returns {{update: object, naGuarda: number, noPv: number, guarda: number, pv: number}}
+   */
+  perdaDeVida(valor) {
+    const recursos = this.system.recursos;
+    const perda = Math.max(0, Number(valor) || 0);
+    const guardaAntes = Math.max(0, recursos.guarda?.value ?? 0);
+    const naGuarda = Math.min(guardaAntes, perda);
+    const noPv = perda - naGuarda;
+    const pv = Math.max(0, recursos.pv.value - noPv);
+    const update = { "system.recursos.pv.value": pv };
+    if (naGuarda) update["system.recursos.guarda.value"] = guardaAntes - naGuarda;
+    return { update, naGuarda, noPv, guarda: guardaAntes - naGuarda, pv };
+  }
+
+  /** Paga um custo de estamina; o que faltar sai da Guarda e depois dos PV. Retorna o que foi pago. */
   async pagarEstamina(custo) {
     const recursos = this.system.recursos;
     const daEstamina = Math.min(recursos.estamina.value, custo);
     const dosPv = custo - daEstamina;
     await this.update({
       "system.recursos.estamina.value": recursos.estamina.value - daEstamina,
-      "system.recursos.pv.value": Math.max(0, recursos.pv.value - dosPv)
+      ...this.perdaDeVida(dosPv).update
     });
     return { daEstamina, dosPv };
   }
@@ -930,7 +957,7 @@ export class PyroActor extends Actor {
     const daEstamina = Math.min(recursos.estamina.value, estamina);
     const dosPv = estamina - daEstamina;
     update["system.recursos.estamina.value"] = recursos.estamina.value - daEstamina;
-    update["system.recursos.pv.value"] = Math.max(0, recursos.pv.value - dosPv);
+    Object.assign(update, this.perdaDeVida(dosPv).update);
     await this.update(update);
     if (pagos.daCondensacao) {
       const cultivo = this.system.cultivo;
@@ -1787,8 +1814,8 @@ export class PyroActor extends Actor {
         : `${rotulo} ${liquido}`.trim());
     }
 
-    const pvNovo = Math.max(0, recursos.pv.value - emPv);
-    const update = { "system.recursos.pv.value": pvNovo };
+    // O golpe bate primeiro na Guarda; só o que passa dela chega ao PV.
+    const { update, naGuarda, noPv, guarda: guardaNova, pv: pvNovo } = this.perdaDeVida(emPv);
     if (emRecurso && temRecurso) {
       update[`system.recursos.${recursoMental}.value`] =
         Math.max(0, recursos[recursoMental].value - emRecurso);
@@ -1798,7 +1825,10 @@ export class PyroActor extends Actor {
     const nomeRecurso = () =>
       game.i18n.localize(PYRO.recursosDrenaveis()[recursoMental] ?? recursoMental);
     const partes = [];
-    if (emPv) partes.push(game.i18n.format("PYRO.Chat.AplicouDano", { valor: emPv, pv: pvNovo }));
+    if (naGuarda) {
+      partes.push(game.i18n.format("PYRO.Chat.AplicouDanoGuarda", { valor: naGuarda, guarda: guardaNova }));
+    }
+    if (noPv) partes.push(game.i18n.format("PYRO.Chat.AplicouDano", { valor: noPv, pv: pvNovo }));
     if (emRecurso && temRecurso) {
       partes.push(game.i18n.format("PYRO.Chat.AplicouMental", {
         valor: emRecurso, recurso: nomeRecurso()
@@ -1812,12 +1842,19 @@ export class PyroActor extends Actor {
     return `${this.name}: ${partes.join(" · ")} (${contas.join(" + ")})`;
   }
 
-  /** Cura PV até o máximo. */
-  async aplicarCura(valor) {
-    const pv = this.system.recursos.pv;
-    const novo = Math.min(pv.max, pv.value + Math.max(0, Math.floor(valor)));
-    await this.update({ "system.recursos.pv.value": novo });
-    return `${this.name}: ${game.i18n.format("PYRO.Chat.AplicouCura", { valor: novo - pv.value, pv: novo })}`;
+  /**
+   * Cura até o máximo. Sem dizer onde, a cura vai para a Guarda; `em: "vida"`
+   * é a que fecha ferida de verdade.
+   */
+  async aplicarCura(valor, { em = "guarda" } = {}) {
+    const chave = em === "vida" ? "pv" : "guarda";
+    const rec = this.system.recursos[chave];
+    const novo = Math.min(rec.max, rec.value + Math.max(0, Math.floor(valor)));
+    await this.update({ [`system.recursos.${chave}.value`]: novo });
+    const texto = chave === "pv"
+      ? game.i18n.format("PYRO.Chat.AplicouCura", { valor: novo - rec.value, pv: novo })
+      : game.i18n.format("PYRO.Chat.AplicouCuraGuarda", { valor: novo - rec.value, guarda: novo });
+    return `${this.name}: ${texto}`;
   }
 
   /** Devolve estamina (efeitos de fôlego, itens). */

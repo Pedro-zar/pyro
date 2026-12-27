@@ -89,6 +89,7 @@ export class ConfigElementosApp extends HandlebarsApplicationMixin(ApplicationV2
       "": loc("PYRO.Config.SemDano"),
       ...Object.fromEntries(Object.entries(PYRO.tiposDano).map(([k, v]) => [k, loc(v.label)])),
       cura: loc("PYRO.Dano.cura"),
+      curaVida: loc("PYRO.Dano.curaVida"),
       indefinido: loc("PYRO.Dano.indefinido")
     };
     return context;

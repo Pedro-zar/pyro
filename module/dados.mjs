@@ -117,7 +117,7 @@ const DEGRAU_DE_NIVEL = new RegExp(String.raw`\[NVL(\d+)\s*=\s*(${RAMO});(${RAMO
  * um atributo de quem usa: é o que faz "1d6 + [NVL]" crescer com o uso, sem o
  * jogador reescrever a fórmula a cada nível.
  *
- * [MAX] e [VIDAVIG] só têm valor nas fórmulas de recurso, que são as únicas
+ * [MAX], [VIDAVIG] e [GUARDAAGI] só têm valor nas fórmulas de recurso, que são as únicas
  * que os recebem nos dados (ver actor-data): o máximo do próprio recurso e a
  * vida por VIG do tamanho. Em qualquer outra fórmula eles valem 0.
  *
@@ -143,7 +143,7 @@ export function prepararFormula(formula, dados = null) {
       const ramo = (nivel >= Number(alvo) ? sim : nao).trim();
       return `(${ramo || 0})`;
     })
-    .replace(/\[(FOR|VIG|DES|AGI|INT|SAB|PRE|NVL|DET|MAX|VIDAVIG)\]/gi, (m, sigla) => `@${sigla.toLowerCase()}`)
+    .replace(/\[(FOR|VIG|DES|AGI|INT|SAB|PRE|NVL|DET|MAX|VIDAVIG|GUARDAAGI)\]/gi, (m, sigla) => `@${sigla.toLowerCase()}`)
     .replace(/\[NVL(\d+)\]/gi, (m, alvo) => `@nvl${alvo}`);
   // Sem o nível nos dados o @nvlN fica escrito: é uma fórmula sendo mostrada,
   // e não resolvida.

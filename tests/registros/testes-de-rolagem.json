@@ -1,33 +1,33 @@
 {
   "aplicarCura": {
-    "retorno": "Herói: +7 PV (agora 17)",
+    "retorno": "Herói: +0 de Guarda (agora 20)",
     "janelas": [],
     "mensagens": [],
     "ficha": {
       "vontade": 0,
-      "pv": 17,
+      "pv": 10,
       "estamina": 24,
       "exaustao": []
     }
   },
   "aplicarDano": {
-    "retorno": "Herói: -13 PV (agora 27) (Cortante 9 + Calor 4)",
+    "retorno": "Herói: -13 de Guarda (agora 7) (Cortante 9 + Calor 4)",
     "janelas": [],
     "mensagens": [],
     "ficha": {
       "vontade": 6,
-      "pv": 27,
+      "pv": 40,
       "estamina": 40,
       "exaustao": []
     }
   },
   "aplicarDano.cheio.dobro": {
-    "retorno": "Herói: -10 PV (agora 30) (Impacto 10)",
+    "retorno": "Herói: -10 de Guarda (agora 10) (Impacto 10)",
     "janelas": [],
     "mensagens": [],
     "ficha": {
       "vontade": 6,
-      "pv": 30,
+      "pv": 40,
       "estamina": 40,
       "exaustao": []
     }

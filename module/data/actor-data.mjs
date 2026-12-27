@@ -185,11 +185,23 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       // Cada ponto soma a VIG total ao máximo de PV, após os efeitos de atributo.
       pvPorVigBonus: dec(0),
       estaminaPorVigBonus: dec(0),
+      // O mesmo para a Guarda: cada ponto soma a INT ou a AGI total ao máximo.
+      guardaPorIntBonus: dec(0),
+      guardaPorAgiBonus: dec(0),
       // O que a sobrecarga cobra: de 0 a 10, e o que passa vira exaustão (ver estresse.mjs).
       estresse: num(0, { min: 0, max: 10 }),
 
       recursos: new fields.SchemaField({
         pv: recurso(56),        // VIG 8 x (6 + DET 1)
+        /*
+         * A Guarda nasce cheia: sem valor guardado (ficha nova, ou de antes
+         * de a Guarda existir), ela vale o máximo que os atributos dão.
+         */
+        guarda: new fields.SchemaField({
+          value: new fields.NumberField({ required: true, nullable: true, initial: null, min: 0 }),
+          max: dec(16, { min: 0 }),   // INT 8 + AGI 8
+          bonus: num(0)
+        }),
         estamina: recurso(24),  // VIG 8 x (2 + DET 1)
         mana: recurso(8),       // SAB 8 x (nível 0 + DET 1)
         energia: recurso(40),   // PRE 8 x (4 + DET 1)
@@ -370,7 +382,8 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
      */
     const daFormula = {
       ...this.parent.getRollData(),
-      vidavig: PYRO.vidaPorVigTamanho(this.tamanho, this.tamanhoExato)
+      vidavig: PYRO.vidaPorVigTamanho(this.tamanho, this.tamanhoExato),
+      guardaagi: PYRO.guardaPorAgiTamanho(this.tamanho)
     };
     const vig = this.atributos.vig.total;
     /*
@@ -387,7 +400,7 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     const habilidadeDona = chave => habilidades
       .filter(h => (h.system.recursos ?? []).includes(chave))
       .sort((a, b) => (Number(b.system.nivel) || 0) - (Number(a.system.nivel) || 0))[0] ?? null;
-    const prepararRecurso = (chave, caminhoDono, { recuperacao = "", porVig = 0 } = {}) => {
+    const prepararRecurso = (chave, caminhoDono, { recuperacao = "", porVig = 0, porFora = 0 } = {}) => {
       const rec = recursos[chave];
       const dono = caminhoDono ?? habilidadeDona(chave);
       const dados = { ...daFormula, nvl: nivelDoRecurso(this.parent, dono, chave) };
@@ -396,7 +409,7 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
        * reescreve a conta do PV não apaga o anel que dá +1 de vida por VIG.
        */
       rec.max = Math.floor(calcularFormula(configDoRecurso(dono, chave).formula, dados))
-        + vig * porVig + rec.bonus;
+        + vig * porVig + Math.floor(porFora) + rec.bonus;
       // A recuperação lê o máximo já pronto, para "[MAX]" encher o recurso.
       rec.recuperacao = Math.max(0,
         Math.floor(calcularFormula(recuperacao, { ...dados, max: rec.max })));
@@ -405,6 +418,10 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     // O cultivo fortalece o corpo: +1 de vida ou de estamina por VIG a cada bônus.
     prepararRecurso("pv", null, { recuperacao: doSistema.pv?.recuperacao,
       porVig: this.pvPorVigBonus + (this.cultivo?.bonusVida ?? 0) });
+    prepararRecurso("guarda", null, { recuperacao: doSistema.guarda?.recuperacao,
+      porFora: this.atributos.int.total * this.guardaPorIntBonus + this.atributos.agi.total * this.guardaPorAgiBonus });
+    // Guarda que ninguém escreveu ainda está cheia (ver o schema).
+    if (recursos.guarda.value === null) recursos.guarda.value = recursos.guarda.max;
     prepararRecurso("estamina", null, { recuperacao: doSistema.estamina?.recuperacao,
       porVig: this.estaminaPorVigBonus + (this.cultivo?.bonusEstamina ?? 0) });
     prepararRecurso("mana", caminhos.find(c => c.system.usaMagia) ?? null,

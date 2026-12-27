@@ -109,13 +109,16 @@ function totais(message) {
     return {
       danos: flags.danos ?? [],
       cura: flags.cura ?? 0,
+      // A cura que vai para a Vida, e não para a Guarda.
+      curaVida: flags.curaVida ?? 0,
       // Qual recurso o dano mental drena foi decidido por quem atacou, e vem
       // no card (SRD §6). Sem declaração, a mana.
       recursoMental: flags.recursoMental ?? "mana"
     };
   }
   const soma = (message?.rolls ?? []).reduce((t, r) => t + (r.total ?? 0), 0);
-  return { danos: [{ tipo: "", total: soma }], cura: soma, recursoMental: "mana" };
+  // Rolagem solta: o mesmo número serve para curar a Guarda ou a Vida.
+  return { danos: [{ tipo: "", total: soma }], cura: soma, curaVida: soma, recursoMental: "mana" };
 }
 
 function temRolagem(li) {
@@ -126,7 +129,7 @@ function temRolagem(li) {
 /** Aplica em todos os alvos e resume num único aviso. */
 async function aplicarEm(msg, tipo, multiplicador = 1) {
   if (!msg) return;
-  const { danos, cura, recursoMental } = totais(msg);
+  const { danos, cura, curaVida, recursoMental } = totais(msg);
   const destinos = alvos();
 
   if (!destinos.length) {
@@ -141,6 +144,7 @@ async function aplicarEm(msg, tipo, multiplicador = 1) {
     }
     const somaBruta = danos.reduce((soma, d) => soma + d.total, 0);
     if (tipo === "cura") resumos.push(await actor.aplicarCura(cura * multiplicador));
+    else if (tipo === "curaVida") resumos.push(await actor.aplicarCura(curaVida * multiplicador, { em: "vida" }));
     else if (tipo === "estamina") resumos.push(await actor.aplicarEstamina(somaBruta * multiplicador));
     else if (tipo === "mental") {
       resumos.push(await actor.aplicarDano(danos, { multiplicador, mental: true, recursoMental }));
@@ -197,6 +201,12 @@ function opcoes() {
       callback: li => aplicar(li, "cura", 1)
     },
     {
+      name: "PYRO.Chat.AplicarCuraVida",
+      icon: '<i class="fa-solid fa-heart-pulse"></i>',
+      condition: temRolagem,
+      callback: li => aplicar(li, "curaVida", 1)
+    },
+    {
       name: "PYRO.Chat.AplicarEstamina",
       icon: '<i class="fa-solid fa-wind"></i>',
       condition: temRolagem,
@@ -219,7 +229,8 @@ function injetarRodape(message, element) {
   if (!flags) return;
   const danos = flags.danos ?? [];
   const cura = flags.cura ?? 0;
-  if (!danos.length && !cura) return;
+  const curaVida = flags.curaVida ?? 0;
+  if (!danos.length && !cura && !curaVida) return;
 
 
   // Rolagem genérica (habilidade/feitiço sem tipo): um valor só, que pode
@@ -240,6 +251,9 @@ function injetarRodape(message, element) {
   if (cura && !generico) {
     fichas.push(`<span class="ficha-dano dano-cura"><strong>${cura}</strong> ${loc("PYRO.Chat.CuraChip")}</span>`);
   }
+  if (curaVida) {
+    fichas.push(`<span class="ficha-dano dano-cura"><strong>${curaVida}</strong> ${loc("PYRO.Chat.CuraVidaChip")}</span>`);
+  }
 
   /* --- Botões ------------------------------------------------------------ */
   const montarBotao = (modo, mult, titulo, conteudo) =>
@@ -257,7 +271,14 @@ function injetarRodape(message, element) {
   }
   if (cura) {
     botoes.push(montarBotao("cura", 1, "PYRO.Chat.AplicarCura",
-      `<i class="fa-solid fa-heart"></i> ${loc("PYRO.Chat.BotCurar")}`));
+      `<i class="fa-solid fa-shield-heart"></i> ${loc("PYRO.Chat.BotCurar")}`));
+  }
+  // Na rolagem solta o mesmo total pode ir para a Vida: o botão vem junto.
+  if (curaVida || (generico && cura)) {
+    botoes.push(montarBotao("curaVida", 1, "PYRO.Chat.AplicarCuraVida",
+      `<i class="fa-solid fa-heart-pulse"></i> ${loc("PYRO.Chat.BotCurarVida")}`));
+  }
+  if (cura) {
     botoes.push(montarBotao("estamina", 1, "PYRO.Chat.AplicarEstamina", '<i class="fa-solid fa-wind"></i>'));
   }
 

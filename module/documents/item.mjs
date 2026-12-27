@@ -461,8 +461,11 @@ export class PyroItem extends Item {
         ${htmlEfeitosDeUso(this)}
       </div>`,
       rolls: [roll],
-      // O rodapé do card decide: o valor pode virar cura ou estamina.
-      flags: flagsDoSistema({ danos: [], cura: roll.total }),
+      // O rodapé do card decide: o valor pode virar cura ou estamina. A cura
+      // vai para a Guarda, ou para a Vida no item que diz isso.
+      flags: flagsDoSistema(sys.recupera === "vida"
+        ? { danos: [], cura: 0, curaVida: roll.total }
+        : { danos: [], cura: roll.total }),
       sound: CONFIG.sounds.dice
     });
   }

@@ -817,10 +817,8 @@ export async function usarTecnica(actor, item, {
   if (!gasto.ok) return;
   // Munição some ao disparar, acertando ou errando.
   if (municao) await municao.update({ "system.quantidade": municao.system.quantidade - 1 });
-  if (cobraPv) {
-    const pv = actor.system.recursos.pv;
-    await actor.update({ "system.recursos.pv.value": Math.max(0, pv.value - calc.somaEsforcos) });
-  }
+  // O custo em vida passa pela Guarda antes, como o golpe.
+  if (cobraPv) await actor.update(actor.perdaDeVida(calc.somaEsforcos).update);
 
   /*
    * Sem excesso não há teste, e sem teste a execução é rotineira (SRD 3b).

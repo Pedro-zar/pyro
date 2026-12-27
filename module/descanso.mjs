@@ -20,16 +20,20 @@ import { aprendizadosDe, avancarAprendizado } from "./aprendizado.mjs";
 /**
  * Qualidades do descanso, da pior para a melhor. `acoes` é quanto cabe de
  * ações no descanso (o normal dá 2, e cada degrau soma ou tira 1).
- * `estresse` é quanto ele tira sozinho. Exaustão nenhum descanso tira por
+ * `estresse` é quanto ele tira sozinho, e `guarda` por quanto a AGI é
+ * multiplicada na Guarda que ele devolve. Exaustão nenhum descanso tira por
  * conta própria: ela só sai com a ação de repousar.
  */
 export const QUALIDADES = {
-  pessimo: { label: "PYRO.Descanso.Qualidade.pessimo", acoes: 0, estresse: 0 },
-  ruim: { label: "PYRO.Descanso.Qualidade.ruim", acoes: 1, estresse: 0 },
-  normal: { label: "PYRO.Descanso.Qualidade.normal", acoes: 2, estresse: 5 },
-  confortavel: { label: "PYRO.Descanso.Qualidade.confortavel", acoes: 3, estresse: 10 },
-  luxuoso: { label: "PYRO.Descanso.Qualidade.luxuoso", acoes: 4, estresse: 10 }
+  pessimo: { label: "PYRO.Descanso.Qualidade.pessimo", acoes: 0, estresse: 0, guarda: 0.5 },
+  ruim: { label: "PYRO.Descanso.Qualidade.ruim", acoes: 1, estresse: 0, guarda: 0.5 },
+  normal: { label: "PYRO.Descanso.Qualidade.normal", acoes: 2, estresse: 5, guarda: 1 },
+  confortavel: { label: "PYRO.Descanso.Qualidade.confortavel", acoes: 3, estresse: 10, guarda: 2 },
+  luxuoso: { label: "PYRO.Descanso.Qualidade.luxuoso", acoes: 4, estresse: 10, guarda: 2 }
 };
+
+/** Quanto de Vida um Tratar ferimentos devolve. */
+export const FORMULA_DE_TRATAR = "1d4";
 
 /** Quanto de estresse cada ação de relaxar tira. */
 export const ESTRESSE_POR_RELAXAR = 5;
@@ -47,6 +51,7 @@ export const ACOES = {
   praticar: { custo: 1, escolhe: "praticavel", quantas: "porVez" },
   aprender: { custo: 1, escolhe: "aprendizado", quantas: "uma", variavel: true },
   tratar: { custo: 1 },
+  ajeitar: { custo: 1 },
   relaxar: { custo: 1 },
   repousar: { custo: 2 },
   fabricar: { custo: 1 },
@@ -69,7 +74,7 @@ export function acoesGastas(escolhas = {}) {
 export function recursosMeditaveis(actor) {
   const sys = actor?.system ?? {};
   return Object.keys(sys.recursos ?? {}).filter(chave => {
-    if (["pv", "estamina", "vontade"].includes(chave)) return false;
+    if (["pv", "guarda", "estamina", "vontade"].includes(chave)) return false;
     if (chave === "mana") return !!sys.temMagia;
     if (chave === "energia") return !!sys.temFeiticos;
     return (sys.recursosConcedidos ?? []).includes(chave);
@@ -211,6 +216,18 @@ export async function descansar(actor, { qualidade, mensagemId, escolhas = {} })
   }
 
   /*
+   * --- Guarda: AGI no descanso normal, metade nos piores e o dobro nos
+   * melhores. Ajeitar o equipamento vem depois, num card próprio.
+   */
+  const guarda = actor.system.recursos.guarda;
+  const daQualidade = Math.floor(actor.system.atributos.agi.total * q.guarda);
+  const voltou = Math.min(daQualidade, Math.max(0, guarda.max - guarda.value));
+  if (voltou > 0) {
+    await actor.update({ "system.recursos.guarda.value": guarda.value + voltou });
+    linhas.push(loc("PYRO.Descanso.Guarda", { valor: voltou }));
+  }
+
+  /*
    * --- Meditar: INT a mais, além da cena, no recurso escolhido em cada vez.
    * Duas meditações podem ir para o mesmo recurso ou para dois.
    */
@@ -281,20 +298,38 @@ export async function descansar(actor, { qualidade, mensagemId, escolhas = {} })
   });
 
   /*
-   * Tratar ferimentos cura SAB de quem trata, e pode ser em si ou num
-   * companheiro: um card por vez, cada um com a cura, e o botão de curar do
-   * rodapé aplica em quem estiver selecionado (ver injetarRodape). Dois
-   * tratamentos podem ir para duas pessoas.
+   * Tratar ferimentos cura 1d4 de Vida, em si ou num companheiro: um card
+   * por vez, cada um com a rolagem, e o botão de curar do rodapé aplica em
+   * quem estiver selecionado (ver injetarRodape). Dois tratamentos podem ir
+   * para duas pessoas.
    */
-  const sab = actor.system.atributos.sab.total;
   for (let i = 0; i < vezes("tratar"); i++) {
+    const roll = await new Roll(FORMULA_DE_TRATAR).evaluate();
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
       content: `<div class="pyro-chat pyro-descanso-card">
         <p>${loc("PYRO.Descanso.Tratou", { nome: esc(actor.name) })}</p>
-        <p>${loc("PYRO.Descanso.Cura", { valor: sab })}</p>
+        ${await roll.render()}
+        <p>${loc("PYRO.Descanso.Cura", { valor: roll.total })}</p>
       </div>`,
-      flags: flagsDoSistema({ cura: sab })
+      rolls: [roll],
+      flags: flagsDoSistema({ cura: 0, curaVida: roll.total })
+    });
+  }
+
+  /*
+   * Ajeitar equipamento devolve INT de Guarda, em si ou num companheiro: o
+   * mesmo card com botão do Tratar ferimentos, só que para a Guarda.
+   */
+  const int = actor.system.atributos.int.total;
+  for (let i = 0; i < vezes("ajeitar"); i++) {
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `<div class="pyro-chat pyro-descanso-card">
+        <p>${loc("PYRO.Descanso.Ajeitou", { nome: esc(actor.name) })}</p>
+        <p>${loc("PYRO.Descanso.CuraDeGuarda", { valor: int })}</p>
+      </div>`,
+      flags: flagsDoSistema({ cura: int })
     });
   }
   return true;

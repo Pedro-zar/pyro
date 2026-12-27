@@ -887,6 +887,7 @@
     "ficha": {
       "recursos": {
         "pv": 60,
+        "guarda": 24,
         "estamina": 61,
         "mana": 181,
         "energia": 40,
@@ -955,6 +956,7 @@
     "ficha": {
       "recursos": {
         "pv": 60,
+        "guarda": 24,
         "estamina": 71,
         "mana": 191,
         "energia": 40,
@@ -985,6 +987,7 @@
     "ficha": {
       "recursos": {
         "pv": 60,
+        "guarda": 24,
         "estamina": 80,
         "mana": 200,
         "energia": 40,
@@ -1056,6 +1059,7 @@
     "ficha": {
       "recursos": {
         "pv": 60,
+        "guarda": 24,
         "estamina": 78,
         "mana": 198,
         "energia": 40,
@@ -1127,6 +1131,7 @@
     "ficha": {
       "recursos": {
         "pv": 60,
+        "guarda": 24,
         "estamina": 43,
         "mana": 163,
         "energia": 40,
@@ -1198,6 +1203,7 @@
     "ficha": {
       "recursos": {
         "pv": 60,
+        "guarda": 24,
         "estamina": 76,
         "mana": 196,
         "energia": 40,
@@ -1245,6 +1251,7 @@
     "ficha": {
       "recursos": {
         "pv": 50,
+        "guarda": 22,
         "estamina": 80,
         "mana": 8,
         "energia": 40,
@@ -1275,6 +1282,7 @@
     "ficha": {
       "recursos": {
         "pv": 50,
+        "guarda": 22,
         "estamina": 80,
         "mana": 8,
         "energia": 40,
@@ -1364,6 +1372,7 @@
     "ficha": {
       "recursos": {
         "pv": 30,
+        "guarda": 20,
         "estamina": 37,
         "mana": 8,
         "energia": 0,
@@ -1394,6 +1403,7 @@
     "ficha": {
       "recursos": {
         "pv": 30,
+        "guarda": 20,
         "estamina": 40,
         "mana": 8,
         "energia": 0,
@@ -1483,6 +1493,7 @@
     "ficha": {
       "recursos": {
         "pv": 30,
+        "guarda": 20,
         "estamina": 17,
         "mana": 8,
         "energia": 7,
@@ -1525,6 +1536,7 @@
     "ficha": {
       "recursos": {
         "pv": 50,
+        "guarda": 22,
         "estamina": 75,
         "mana": 8,
         "energia": 40,
@@ -1567,6 +1579,7 @@
     "ficha": {
       "recursos": {
         "pv": 50,
+        "guarda": 22,
         "estamina": 80,
         "mana": 8,
         "energia": 40,
@@ -1597,6 +1610,7 @@
     "ficha": {
       "recursos": {
         "pv": 50,
+        "guarda": 22,
         "estamina": 80,
         "mana": 8,
         "energia": 40,
@@ -1653,6 +1667,7 @@
     "ficha": {
       "recursos": {
         "pv": 50,
+        "guarda": 22,
         "estamina": 80,
         "mana": 8,
         "energia": 40,
@@ -1836,6 +1851,7 @@
     "ficha": {
       "recursos": {
         "pv": 50,
+        "guarda": 22,
         "estamina": 78,
         "mana": 8,
         "energia": 40,
@@ -1903,6 +1919,7 @@
     "ficha": {
       "recursos": {
         "pv": 50,
+        "guarda": 22,
         "estamina": 80,
         "mana": 8,
         "energia": 40,
@@ -1965,6 +1982,7 @@
     "ficha": {
       "recursos": {
         "pv": 50,
+        "guarda": 22,
         "estamina": 80,
         "mana": 8,
         "energia": 40,
@@ -1995,6 +2013,7 @@
     "ficha": {
       "recursos": {
         "pv": 50,
+        "guarda": 22,
         "estamina": 80,
         "mana": 8,
         "energia": 40,
@@ -2046,6 +2065,7 @@
     "ficha": {
       "recursos": {
         "pv": 50,
+        "guarda": 22,
         "estamina": 80,
         "mana": 8,
         "energia": 40,
