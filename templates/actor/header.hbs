@@ -64,7 +64,7 @@
 
     <div class="recursos" style="--rec-cols: {{recursosCols}};">
       {{#each recursosVisiveis as |rec|}}
-      <div class="recurso" style="--cor: var(--pyro-{{rec.chave}}, var(--pyro-recurso-custom))">
+      <div class="recurso" style="--cor: var(--pyro-{{rec.chave}}, var(--pyro-recurso-custom))"{{#if rec.dica}} title="{{rec.dica}}"{{/if}}>
         <div class="recurso-topo">
           <span class="rotulo">{{rec.label}}</span>
           {{#if rec.nota}}<span class="recurso-nota">{{rec.nota}}</span>{{/if}}

@@ -19,7 +19,8 @@ import { htmlBotaoSobrecarga, htmlBotaoMira, conferirMira, motivoDaMira } from "
 import { flagsDoSistema } from "./sistema.mjs";
 import { htmlClasseDaRolagem, flagsDaClasse } from "./progressao.mjs";
 import { semForNoDano, acoesComConfusao, barradoPorMental, regraMental } from "./condicoes.mjs";
-import { lerDanoRecebido } from "./reacao.mjs";
+import { lerDanoRecebido, regiaoDaResposta } from "./reacao.mjs";
+import { rolarLocalDoGolpe } from "./armadura.mjs";
 import { dadosDaAreaNoCard, htmlBotaoArea } from "./area.mjs";
 import { ndComEstresse } from "./estresse.mjs";
 
@@ -787,7 +788,7 @@ export async function usarTecnica(actor, item, {
     municao = municoesDoAtor(actor).find(m => m.id === municaoId) ?? null;
     if (!municao) return ui.notifications.warn(game.i18n.localize("PYRO.Avisos.SemMunicao"));
   }
-  if (reacao && !lerDanoRecebido(respostas, actor.system.defesas?.totais)) {
+  if (reacao && !lerDanoRecebido(respostas, actor.system.defesasNaRegiao(regiaoDaResposta(respostas)))) {
     return ui.notifications.warn(loc("PYRO.Reacao.SemDano"));
   }
   const calc = calcularEsforco(actor, usados, [item, ataque?.item],
@@ -1037,13 +1038,14 @@ export async function usarTecnica(actor, item, {
    * Onde o golpe pega (SRD 5.4): todo ataque rola 1d10 de localização. Quem
    * mirou numa parte escolhe no teste de mira, e é aquela que vale.
    */
-  if (ataque) {
-    const local = await new Roll("1d10").evaluate();
-    rolls.push(local);
-    const parte = PYRO.partesDoGolpe[PYRO.parteDoDado(local.total)];
-    partes.push(`<p class="pyro-nota pyro-local-golpe">${loc("PYRO.Golpe.LocalDado", {
-      parte: loc(parte.label), face: local.total
-    })}</p>`);
+  // Golpe em área não escolhe onde pega: vale o torso, sem rolar.
+  const emArea = item.system.area?.ativa === true;
+  let parteDoGolpe = null;
+  if (ataque && !emArea) {
+    const local = await rolarLocalDoGolpe();
+    rolls.push(local.roll);
+    parteDoGolpe = local.parte;
+    partes.push(local.html);
   }
 
   /*
@@ -1100,6 +1102,8 @@ export async function usarTecnica(actor, item, {
     rolls,
     flags: flagsDoSistema({
       danos, cura: 0, efeitosRegra, variaveis,
+      // Onde o golpe pegou: é a defesa dessa região que desconta o dano.
+      ...(parteDoGolpe ? { parteDoGolpe } : {}),
       // O recurso que o dano mental da arma drena, como no ataque comum.
       ...(ataque?.item?.system.recursoMental ? { recursoMental: ataque.item.system.recursoMental } : {}),
       ...(area ? { area } : {}),

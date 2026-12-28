@@ -123,7 +123,7 @@ export async function configurarItem(item) {
 
     ${campo('peso', 'Peso de uma unidade (kg)', item.system.peso, { step: .01 })}${campo('limitePilha', 'Limite por pilha', cfg.limitePilha ?? 1, { min: 1 })}
     ${escudo(item) ? '<p>Escudo: usa uma mão livre por empunhadura; não ocupa espaço de vestuário.</p><input type="checkbox" name="ponto_maos" hidden disabled>' : `<fieldset><legend>Locais compatíveis</legend>${Object.keys(PONTOS).map(k => check(`ponto_${k}`, ROTULOS[k], cfg.pontos?.includes(k))).join('')}</fieldset>`}
-    ${campo('vagas', 'Espaços ocupados', cfg.vagas ?? 1, { min: 1 })}
+    ${campo('vagas', 'Espaços ocupados', cfg.vagas ?? 1, { min: 0 })}
     <label data-hand-clothing>Mão de vestuário<select name="mao">${opcoes([['qualquer', 'Qualquer'], ['direita', 'Direita'], ['esquerda', 'Esquerda']], cfg.mao)}</select></label>
     </section><section data-storage-panel="recipiente">
     ${check('forneceMunicao', 'Disponibilizar munição guardada (aljava)', cfg.forneceMunicao)}${campo('internasLinhas', 'Linhas internas', cfg.internasLinhas)}${campo('internasColunas', 'Colunas internas', cfg.internasColunas)}
@@ -200,7 +200,7 @@ export function htmlInventario(actor, organizar = false) {
       <label class="inv-toggle" title="${livres.length ? 'Retire todos os itens de Organizar para poder fechar esta área.' : 'Mostrar área de organização'}">Organizar <input type="checkbox" role="switch" data-inv-organize-toggle ${organizar ? 'checked' : ''} ${livres.length ? 'disabled' : ''}><span class="inv-toggle-track"></span></label><button type="button" class="inv-add" data-inv-action="adicionar" title="Adicionar item ou recipiente" aria-label="Adicionar item ou recipiente">+</button><strong class="inv-load">Carga ${numero(pesoTotal(lista))}${actor.system.carga ? ` / ${numero(actor.system.carga.max)}` : ''} kg</strong></div>
     ${semMao.length ? `<p class="inv-excesso">Empunhadura sem mão disponível: ${semMao.map(i => esc(i.name)).join(', ')}. Use o botão direito para liberar ou escolher outras mãos.</p>` : ''}
     ${pendentes.length ? `<details class="inv-excesso"><summary>${pendentes.length} transferência(s) pendente(s)</summary><p>A recuperação automática faz até duas tentativas. Os itens permanecem protegidos enquanto houver divergências.</p>${pendentes.map(op => `<p>${esc(op.erro ?? 'Aguardando recuperação.')}</p>`).join('')}</details>` : ''}
-    ${actor.type === 'recipiente' ? `<section><h3>Conjuntos neste recipiente</h3><div class="inv-list">${lista.filter(i => localDe(i).tipo === 'equipado').map(i => tile(i)).join('')}</div></section>` : `<div class="inv-hands">${maosHTML}</div><div class="inv-paperdoll"><div class="inv-avatar" aria-hidden="true"><svg class="inv-silhouette" width="160" height="360" style="fill:var(--pyro-texto,#e5dccb)" viewBox="0 0 160 360" aria-hidden="true"><circle cx="80" cy="34" r="23"/><path d="M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z"/></svg></div>${pontosHTML}</div>`}
+    ${actor.type === 'recipiente' ? `<section><h3>Conjuntos neste recipiente</h3><div class="inv-list">${lista.filter(i => localDe(i).tipo === 'equipado').map(i => tile(i)).join('')}</div></section>` : `<div class="inv-hands">${maosHTML}${conjuntoHTML(actor)}</div><div class="inv-paperdoll"><div class="inv-avatar" aria-hidden="true"><svg class="inv-silhouette" width="160" height="360" style="fill:var(--pyro-texto,#e5dccb)" viewBox="0 0 160 360" aria-hidden="true"><circle cx="80" cy="34" r="23"/><path d="M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z"/></svg></div>${pontosHTML}</div>`}
     ${organizar ? `<section class="inv-organizar" data-inv-organizar><h3>Organizar</h3><p>Área temporária para organização fora de combate. Estes itens continuam pesando.</p><div class="inv-list">${livres.map(i => tile(i)).join('') || '<p>Arraste itens para cá.</p>'}</div></section>` : ''}
     <div class="inv-storage-layout">
     ${suportes.map(i => `<section class="inv-container" data-inv-suporte="${i.id}"><h3>${esc(i.name)}</h3><div class="inv-list">${filhos(lista, i.id).map(x => tile(x)).join('')}${Array.from({length:Math.max(0,(invDe(i).limiteArmas??1)-filhos(lista,i.id).length)},()=>'<span class="inv-sheath-empty" title="Arraste uma arma ou escudo compatível para este espaço" aria-label="Espaço de arma ou escudo livre"></span>').join('')}</div></section>`).join('')}
@@ -210,6 +210,17 @@ export function htmlInventario(actor, organizar = false) {
     ${actor.type === 'recipiente' ? '' : `<section class="inv-container inv-desarmados"><h3>Ataques desarmados</h3><div class="inv-list">${[...actor.items].filter(i => i.type === 'arma' && i.system?.desarmado).sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)).map(tileDesarmado).join('')}<button type="button" class="inv-add" data-inv-action="novoDesarmado" title="Criar ataque desarmado" aria-label="Criar ataque desarmado">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>`}
     <p class="inv-help">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>
   </div>`;
+}
+
+/** A categoria do conjunto vestido, com a conta inteira na dica. */
+function conjuntoHTML(actor) {
+  const c = actor.system?.conjunto;
+  if (!c) return '';
+  const dica = game.i18n.format('PYRO.Armadura.ConjuntoDica', {
+    peso: c.peso, eficiencia: Math.round(c.eficienciaAgi * 100), def: c.def, mult: c.multiplicadorDef,
+    guardaDef: c.guardaDef, movimento: actor.system.velocidade ?? 0, desvantagens: c.desvantagens
+  });
+  return `<span class="inv-hand-state inv-conjunto inv-conjunto-${c.categoria}" title="${esc(dica)}"><strong>${esc(game.i18n.format('PYRO.Armadura.Conjunto', { categoria: game.i18n.localize(c.label) }))}</strong> · ${c.peso}</span>`;
 }
 
 export async function moverPeloDialogo(actor, item) {

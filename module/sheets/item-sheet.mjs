@@ -1,4 +1,5 @@
-import { equipado, passoDaQuantidade } from '../inventario-regras.mjs';
+import { equipado, passoDaQuantidade, escudo } from '../inventario-regras.mjs';
+import { regiaoDaPeca, defDaPeca } from '../armadura.mjs';
 import { botaoConfigItem } from '../inventario-ui.mjs';
 /*
  * Ficha de item: contexto de cada tipo (runa, caminho, habilidade…) e
@@ -490,6 +491,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       cultivoDoCaminho: this.#cultivoDoCaminho(),
       niveisDaPilula: this.item.type === "consumivel" ? PyroItemSheet.#niveisDaPilula() : null,
       passoDaQuantidade: passoDaQuantidade(this.item),
+      armaduraDoItem: this.#armaduraDoItem(),
       recuperaOpts: Object.fromEntries(Object.entries(PYRO.RECUPERA_DO_CONSUMIVEL)
         .map(([chave, recurso]) => [chave, loc(`PYRO.Recursos.${recurso}`)])),
       categoriasDaPilula: this.#categoriasDaPilula(),
@@ -1058,6 +1060,28 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const atual = String(this.item.system.pilula.categoria ?? "").trim();
     if (atual && !nomes.includes(atual)) nomes.push(atual);
     return { "": loc("PYRO.Pilula.CategoriaPeloNome"), ...Object.fromEntries(nomes.map(n => [n, n])) };
+  }
+
+  /**
+   * O bloco Armadura da peça: o tipo e o peso só para o que entra no peso do
+   * conjunto (as quatro partes e o escudo), e a Defesa local só para a peça
+   * que protege uma região.
+   */
+  #armaduraDoItem() {
+    if (this.item.type !== "equipamento") return null;
+    const regiao = regiaoDaPeca(this.item);
+    const ehEscudo = escudo(this.item);
+    const sys = this.item.system;
+    return {
+      pesa: !!regiao || ehEscudo,
+      tipos: Object.fromEntries([["", loc("PYRO.Armadura.Tipo.nenhum")],
+        ...Object.entries(PYRO.armadura.tipos).map(([chave, t]) => [chave, loc(t.label)])]),
+      // O que o tipo dá, para o campo vazio mostrar o número que vale.
+      pesoDoTipo: (PYRO.armadura.tipos[sys.armadura?.tipo]?.peso ?? 0)
+        * (sys.parte === PYRO.armadura.parteEmDobro ? 2 : 1),
+      regiao: regiao && !ehEscudo ? loc(`PYRO.Armadura.Regiao.${regiao}`) : "",
+      def: defDaPeca(this.item)
+    };
   }
 
   /** Os níveis que uma pílula pode ter: os estágios do Reino Espiritual. */

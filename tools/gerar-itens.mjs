@@ -254,6 +254,12 @@ function efeitosDoTexto(nome, texto, idBase) {
   return efeitos;
 }
 
+/** A coluna Armadura do markdown, para a chave do tipo (PYRO.armadura.tipos). */
+const TIPO_DE_ARMADURA = {
+  bruta: "bruta", ultraleve: "ultraleve", leve: "leve", semileve: "semileve", media: "media",
+  semipesada: "semipesada", pesada: "pesada", ultrapesada: "ultrapesada"
+};
+
 function converterEquipamento(cab, linha, categoria, raridade) {
   const nome = linha[coluna(cab, "Equipamento", "Peça", "Item")];
   const parteTexto = linha[coluna(cab, "Parte do Corpo")];
@@ -270,12 +276,29 @@ function converterEquipamento(cab, linha, categoria, raridade) {
     defesas: { categorias: def.categorias, tipos: def.tipos },
     bloqueio: def.bloqueio,
     esquiva: def.esquiva,
+    defesaLocal: { fisico: 0, energetico: 0 },
+    armadura: { tipo: "", peso: null },
     peso: numero(linha[coluna(cab, "Peso")]),
     custo: numero(linha[coluna(cab, "Custo")]),
     quantidade: 1,
     cargaBonus: 0,
     reducaoMana: 0
   };
+
+  /*
+   * Armadura: com a coluna preenchida, as defesas saem das colunas próprias
+   * (geral e local) e não do texto do efeito, que agora fala das duas.
+   */
+  const tipoDeArmadura = TIPO_DE_ARMADURA[semAcento(linha[coluna(cab, "Armadura")] ?? "")] ?? "";
+  if (tipoDeArmadura) {
+    const col = nomeDaColuna => numero(linha[coluna(cab, nomeDaColuna)]);
+    system.armadura.tipo = tipoDeArmadura;
+    system.defesas = {
+      categorias: { fisico: col("Física geral"), energetico: col("Energética geral"), mental: col("Mental") },
+      tipos: {}
+    };
+    system.defesaLocal = { fisico: col("Física local"), energetico: col("Energética local") };
+  }
 
   // Mochila: "aumenta a capacidade de carga do usuário em 18".
   const carga = efeitoTexto.match(/capacidade de carga.*?em\s+(\d+)/i);
@@ -290,7 +313,8 @@ function converterEquipamento(cab, linha, categoria, raridade) {
   if (mana && !/conjunto|caso as/i.test(efeitoTexto)) system.reducaoMana = Number(mana[1]);
 
   const sobrou = def.sobrou.filter(t => !/capacidade de carga|de mana a menos/i.test(t));
-  anotar(nome, sobrou.join(" · "));
+  // Na peça de armadura o texto é só a descrição das colunas: nada a anotar.
+  if (!tipoDeArmadura) anotar(nome, sobrou.join(" · "));
 
   const icone = categoria.chave === "equipamento"
     ? ICONES.equipamento : ICONES[categoria.chave];

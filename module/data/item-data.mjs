@@ -219,6 +219,17 @@ export class EquipamentoData extends BaseItemData {
         }),
         tipos: new fields.SchemaField(tipos)
       }),
+      /*
+       * Armadura (ver armadura.mjs). As defesas de cima são a Defesa geral,
+       * que vale no corpo todo; a local só vale na região da peça.
+       */
+      defesaLocal: new fields.SchemaField({ fisico: num(0), energetico: num(0) }),
+      armadura: new fields.SchemaField({
+        // Chave de PYRO.armadura.tipos; vazio é peça que não é armadura.
+        tipo: str(""),
+        // Peso de armadura escrito à mão. Vazio, sai do tipo.
+        peso: new fields.NumberField({ required: true, nullable: true, initial: null, min: 0 })
+      }),
       // Dados extras somados às reações: "1d4" no bloqueio, "1d12" na esquiva.
       bloqueio: str(""),
       esquiva: str(""),

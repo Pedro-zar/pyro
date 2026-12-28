@@ -85,7 +85,7 @@ export function prepararLado(actor, escolha = {}) {
     opts.vantagem += porNivel.vantagens;
     // A mesma vantagem que a Furtividade tem no teste comum (SRD 6.3).
     if (ehPericiaDeRegra(pericia, PYRO.NOME_PERICIA_FURTIVIDADE)) {
-      const furtivo = ajusteDeFurtividade(actor);
+      const furtivo = ajusteDeFurtividade(actor, atributo);
       opts.vantagem += furtivo.vantagem;
       opts.desvantagem += furtivo.desvantagem;
     }

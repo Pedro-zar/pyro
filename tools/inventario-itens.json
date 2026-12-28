@@ -257,28 +257,6 @@
       "vagas": 2
     }
   },
-  "Escudo Redondo": {
-    "peso": 3,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [],
-      "vagas": 1,
-      "escudo": true
-    }
-  },
-  "Escudo Longo": {
-    "peso": 4,
-    "inventario": {
-      "linhas": 3,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [],
-      "vagas": 1,
-      "escudo": true
-    }
-  },
   "Amuleto Arcano": {
     "peso": 0.1,
     "inventario": {
@@ -1001,6 +979,185 @@
       "colunas": 1,
       "limitePilha": 50,
       "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Broquel de Pulso": {
+    "peso": 1,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 0
+    }
+  },
+  "Escudo de Pipa": {
+    "peso": 4,
+    "inventario": {
+      "linhas": 3,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1,
+      "escudo": true
+    }
+  },
+  "Escudo Castelo": {
+    "peso": 8,
+    "inventario": {
+      "linhas": 4,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1,
+      "escudo": true
+    },
+    "maos": 2
+  },
+  "Gibão de Couro": {
+    "peso": 2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Cota de Malha": {
+    "peso": 6,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Couraça de Placas": {
+    "peso": 15,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Capuz de Couro": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cabeca"
+      ],
+      "vagas": 1
+    }
+  },
+  "Capacete de Ferro": {
+    "peso": 1.2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cabeca"
+      ],
+      "vagas": 1
+    }
+  },
+  "Elmo Fechado": {
+    "peso": 2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cabeca"
+      ],
+      "vagas": 1
+    }
+  },
+  "Luvas de Couro": {
+    "peso": 0.2,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 2
+    }
+  },
+  "Luvas de Malha": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 2
+    }
+  },
+  "Manoplas de Ferro": {
+    "peso": 1,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 2
+    }
+  },
+  "Botas de Couro": {
+    "peso": 0.8,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "pes"
+      ],
+      "vagas": 1
+    }
+  },
+  "Botas de Malha": {
+    "peso": 1.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "pes"
+      ],
+      "vagas": 1
+    }
+  },
+  "Grevas de Ferro": {
+    "peso": 2.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "pes"
+      ],
       "vagas": 1
     }
   }

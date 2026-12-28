@@ -11,7 +11,7 @@
     }
   },
   "aplicarDano": {
-    "retorno": "Herói: -13 de Guarda (agora 7) (Cortante 9 + Calor 4)",
+    "retorno": "Herói: -9 de Guarda (agora 11) (Torso: Cortante 9-2=7 + Calor 4-2=2)",
     "janelas": [],
     "mensagens": [],
     "ficha": {
@@ -33,7 +33,7 @@
     }
   },
   "aplicarDano.mental": {
-    "retorno": "Herói: -6 de Mana (Mental 6)",
+    "retorno": "Herói: -4 de Mana (Mental 6-2=4)",
     "janelas": [],
     "mensagens": [],
     "ficha": {
@@ -260,7 +260,7 @@
     "janelas": [
       {
         "titulo": "Bloquear",
-        "conteudo": "<p class=\"hint\">Dados base: 3d4</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <fieldset class=\"pyro-dano-recebido\"> <legend>Dano <button type=\"button\" class=\"icone\" data-pyro-adicionar-dano title=\"Adicionar outro tipo de dano\"> <i class=\"fa-solid fa-plus\"></i></button> </legend> <div class=\"pyro-dano-recebido-linhas\"><div class=\"pyro-dano-recebido-linha\"> <input type=\"text\" name=\"danoRecebido.0.valor\" value=\"\" placeholder=\"0\" inputmode=\"decimal\" /> <select name=\"danoRecebido.0.tipo\"><option value=\"\" selected>Sem tipo</option><option value=\"impacto\">Impacto</option><option value=\"cortante\">Cortante</option><option value=\"perfurante\">Perfurante</option><option value=\"calor\">Calor</option><option value=\"frio\">Frio</option><option value=\"energia\">Energia</option></select> <button type=\"button\" class=\"icone\" data-pyro-remover-dano title=\"Excluir\"> <i class=\"fa-solid fa-xmark\"></i></button> </div></div> <p class=\"pyro-dano-aviso\" hidden>Informe o dano para esquivar ou bloquear.</p> </fieldset> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div>"
+        "conteudo": "<p class=\"hint\">Dados base: 3d4</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <fieldset class=\"pyro-dano-recebido\"> <legend>Dano <button type=\"button\" class=\"icone\" data-pyro-adicionar-dano title=\"Adicionar outro tipo de dano\"> <i class=\"fa-solid fa-plus\"></i></button> </legend> <div class=\"pyro-dano-recebido-linhas\"><div class=\"pyro-dano-recebido-linha\"> <input type=\"text\" name=\"danoRecebido.0.valor\" value=\"\" placeholder=\"0\" inputmode=\"decimal\" /> <select name=\"danoRecebido.0.tipo\"><option value=\"\" selected>Sem tipo</option><option value=\"impacto\">Impacto</option><option value=\"cortante\">Cortante</option><option value=\"perfurante\">Perfurante</option><option value=\"calor\">Calor</option><option value=\"frio\">Frio</option><option value=\"energia\">Energia</option></select> <button type=\"button\" class=\"icone\" data-pyro-remover-dano title=\"Excluir\"> <i class=\"fa-solid fa-xmark\"></i></button> </div></div> <label class=\"pyro-regiao-do-golpe\">Região atingida <select name=\"regiaoDoGolpe\"><option value=\"cabeca\" >Cabeça</option><option value=\"torso\" selected>Torso</option><option value=\"bracos\" >Braços</option><option value=\"pernas\" >Pernas</option></select></label> <p class=\"pyro-dano-aviso\" hidden>Informe o dano para esquivar ou bloquear.</p> </fieldset> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div>"
       }
     ],
     "mensagens": [],
@@ -276,13 +276,13 @@
     "janelas": [
       {
         "titulo": "Bloquear",
-        "conteudo": "<p class=\"hint\">Dados base: 3d4</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <fieldset class=\"pyro-dano-recebido\"> <legend>Dano <button type=\"button\" class=\"icone\" data-pyro-adicionar-dano title=\"Adicionar outro tipo de dano\"> <i class=\"fa-solid fa-plus\"></i></button> </legend> <div class=\"pyro-dano-recebido-linhas\"><div class=\"pyro-dano-recebido-linha\"> <input type=\"text\" name=\"danoRecebido.0.valor\" value=\"\" placeholder=\"0\" inputmode=\"decimal\" /> <select name=\"danoRecebido.0.tipo\"><option value=\"\" selected>Sem tipo</option><option value=\"impacto\">Impacto</option><option value=\"cortante\">Cortante</option><option value=\"perfurante\">Perfurante</option><option value=\"calor\">Calor</option><option value=\"frio\">Frio</option><option value=\"energia\">Energia</option></select> <button type=\"button\" class=\"icone\" data-pyro-remover-dano title=\"Excluir\"> <i class=\"fa-solid fa-xmark\"></i></button> </div></div> <p class=\"pyro-dano-aviso\" hidden>Informe o dano para esquivar ou bloquear.</p> </fieldset> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div>"
+        "conteudo": "<p class=\"hint\">Dados base: 3d4</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <fieldset class=\"pyro-dano-recebido\"> <legend>Dano <button type=\"button\" class=\"icone\" data-pyro-adicionar-dano title=\"Adicionar outro tipo de dano\"> <i class=\"fa-solid fa-plus\"></i></button> </legend> <div class=\"pyro-dano-recebido-linhas\"><div class=\"pyro-dano-recebido-linha\"> <input type=\"text\" name=\"danoRecebido.0.valor\" value=\"\" placeholder=\"0\" inputmode=\"decimal\" /> <select name=\"danoRecebido.0.tipo\"><option value=\"\" selected>Sem tipo</option><option value=\"impacto\">Impacto</option><option value=\"cortante\">Cortante</option><option value=\"perfurante\">Perfurante</option><option value=\"calor\">Calor</option><option value=\"frio\">Frio</option><option value=\"energia\">Energia</option></select> <button type=\"button\" class=\"icone\" data-pyro-remover-dano title=\"Excluir\"> <i class=\"fa-solid fa-xmark\"></i></button> </div></div> <label class=\"pyro-regiao-do-golpe\">Região atingida <select name=\"regiaoDoGolpe\"><option value=\"cabeca\" >Cabeça</option><option value=\"torso\" selected>Torso</option><option value=\"bracos\" >Braços</option><option value=\"pernas\" >Pernas</option></select></label> <p class=\"pyro-dano-aviso\" hidden>Informe o dano para esquivar ou bloquear.</p> </fieldset> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div>"
       }
     ],
     "mensagens": [
       {
-        "flavor": "Bloquear (reduz o dano) (ND 9) · 1 reação",
-        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"5d4\">20</div><p class=\"pyro-nota pyro-conta-dano\">Impacto 9 · ND 9</p><p class=\"pyro-resultado sucesso\"> Sucesso</p><p class=\"pyro-dano-restante segurou\">Bloqueou todo o dano.</p><p class=\"pyro-vontade-gasta\"><i class=\"fa-solid fa-fire-flame-curved\"></i> Gastou 1 de Força de Vontade — Benefício +1 vantagem(ns)</p><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "flavor": "Bloquear (reduz o dano) (ND 7) · 1 reação",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"5d4\">20</div><p class=\"pyro-nota pyro-conta-dano\">Impacto 9 − 2 = 7 · ND 7</p><p class=\"pyro-resultado sucesso\"> Sucesso</p><p class=\"pyro-dano-restante segurou\">Bloqueou todo o dano.</p><p class=\"pyro-vontade-gasta\"><i class=\"fa-solid fa-fire-flame-curved\"></i> Gastou 1 de Força de Vontade — Benefício +1 vantagem(ns)</p><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
         "rolls": [
           {
             "formula": "5d4",
@@ -304,13 +304,13 @@
     "janelas": [
       {
         "titulo": "Esquivar",
-        "conteudo": "<p class=\"hint\">Dados base: 3d12</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <fieldset class=\"pyro-dano-recebido\"> <legend>Dano <button type=\"button\" class=\"icone\" data-pyro-adicionar-dano title=\"Adicionar outro tipo de dano\"> <i class=\"fa-solid fa-plus\"></i></button> </legend> <div class=\"pyro-dano-recebido-linhas\"><div class=\"pyro-dano-recebido-linha\"> <input type=\"text\" name=\"danoRecebido.0.valor\" value=\"\" placeholder=\"0\" inputmode=\"decimal\" /> <select name=\"danoRecebido.0.tipo\"><option value=\"\" selected>Sem tipo</option><option value=\"impacto\">Impacto</option><option value=\"cortante\">Cortante</option><option value=\"perfurante\">Perfurante</option><option value=\"calor\">Calor</option><option value=\"frio\">Frio</option><option value=\"energia\">Energia</option></select> <button type=\"button\" class=\"icone\" data-pyro-remover-dano title=\"Excluir\"> <i class=\"fa-solid fa-xmark\"></i></button> </div></div> <p class=\"pyro-dano-aviso\" hidden>Informe o dano para esquivar ou bloquear.</p> </fieldset> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div>"
+        "conteudo": "<p class=\"hint\">Dados base: 3d12</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <fieldset class=\"pyro-dano-recebido\"> <legend>Dano <button type=\"button\" class=\"icone\" data-pyro-adicionar-dano title=\"Adicionar outro tipo de dano\"> <i class=\"fa-solid fa-plus\"></i></button> </legend> <div class=\"pyro-dano-recebido-linhas\"><div class=\"pyro-dano-recebido-linha\"> <input type=\"text\" name=\"danoRecebido.0.valor\" value=\"\" placeholder=\"0\" inputmode=\"decimal\" /> <select name=\"danoRecebido.0.tipo\"><option value=\"\" selected>Sem tipo</option><option value=\"impacto\">Impacto</option><option value=\"cortante\">Cortante</option><option value=\"perfurante\">Perfurante</option><option value=\"calor\">Calor</option><option value=\"frio\">Frio</option><option value=\"energia\">Energia</option></select> <button type=\"button\" class=\"icone\" data-pyro-remover-dano title=\"Excluir\"> <i class=\"fa-solid fa-xmark\"></i></button> </div></div> <label class=\"pyro-regiao-do-golpe\">Região atingida <select name=\"regiaoDoGolpe\"><option value=\"cabeca\" >Cabeça</option><option value=\"torso\" selected>Torso</option><option value=\"bracos\" >Braços</option><option value=\"pernas\" >Pernas</option></select></label> <p class=\"pyro-dano-aviso\" hidden>Informe o dano para esquivar ou bloquear.</p> </fieldset> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div>"
       }
     ],
     "mensagens": [
       {
-        "flavor": "Esquivar (2d12 + bônus) (ND 13) · 1 reação",
-        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d12\">36</div><p class=\"pyro-nota pyro-conta-dano\">Cortante 8 · Calor 5 · ND 13</p><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "flavor": "Esquivar (2d12 + bônus) (ND 9) · 1 reação",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d12\">36</div><p class=\"pyro-nota pyro-conta-dano\">Cortante 8 − 2 = 6 · Calor 5 − 2 = 3 · ND 9</p><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
         "rolls": [
           {
             "formula": "3d12",
@@ -332,13 +332,13 @@
     "janelas": [
       {
         "titulo": "Esquivar",
-        "conteudo": "<p class=\"hint\">Dados base: 3d12</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <fieldset class=\"pyro-dano-recebido\"> <legend>Dano <button type=\"button\" class=\"icone\" data-pyro-adicionar-dano title=\"Adicionar outro tipo de dano\"> <i class=\"fa-solid fa-plus\"></i></button> </legend> <div class=\"pyro-dano-recebido-linhas\"><div class=\"pyro-dano-recebido-linha\"> <input type=\"text\" name=\"danoRecebido.0.valor\" value=\"\" placeholder=\"0\" inputmode=\"decimal\" /> <select name=\"danoRecebido.0.tipo\"><option value=\"\" selected>Sem tipo</option><option value=\"impacto\">Impacto</option><option value=\"cortante\">Cortante</option><option value=\"perfurante\">Perfurante</option><option value=\"calor\">Calor</option><option value=\"frio\">Frio</option><option value=\"energia\">Energia</option></select> <button type=\"button\" class=\"icone\" data-pyro-remover-dano title=\"Excluir\"> <i class=\"fa-solid fa-xmark\"></i></button> </div></div> <p class=\"pyro-dano-aviso\" hidden>Informe o dano para esquivar ou bloquear.</p> </fieldset> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div>"
+        "conteudo": "<p class=\"hint\">Dados base: 3d12</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <fieldset class=\"pyro-dano-recebido\"> <legend>Dano <button type=\"button\" class=\"icone\" data-pyro-adicionar-dano title=\"Adicionar outro tipo de dano\"> <i class=\"fa-solid fa-plus\"></i></button> </legend> <div class=\"pyro-dano-recebido-linhas\"><div class=\"pyro-dano-recebido-linha\"> <input type=\"text\" name=\"danoRecebido.0.valor\" value=\"\" placeholder=\"0\" inputmode=\"decimal\" /> <select name=\"danoRecebido.0.tipo\"><option value=\"\" selected>Sem tipo</option><option value=\"impacto\">Impacto</option><option value=\"cortante\">Cortante</option><option value=\"perfurante\">Perfurante</option><option value=\"calor\">Calor</option><option value=\"frio\">Frio</option><option value=\"energia\">Energia</option></select> <button type=\"button\" class=\"icone\" data-pyro-remover-dano title=\"Excluir\"> <i class=\"fa-solid fa-xmark\"></i></button> </div></div> <label class=\"pyro-regiao-do-golpe\">Região atingida <select name=\"regiaoDoGolpe\"><option value=\"cabeca\" >Cabeça</option><option value=\"torso\" selected>Torso</option><option value=\"bracos\" >Braços</option><option value=\"pernas\" >Pernas</option></select></label> <p class=\"pyro-dano-aviso\" hidden>Informe o dano para esquivar ou bloquear.</p> </fieldset> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div>"
       }
     ],
     "mensagens": [
       {
-        "flavor": "Esquivar (2d12 + bônus) (ND 30) · 1 reação",
-        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d12\">3</div><p class=\"pyro-nota pyro-conta-dano\">Cortante 30 · ND 30</p><p class=\"pyro-resultado falha\"> Falha</p><div class=\"pyro-contar-botoes\"> <button type=\"button\" class=\"pyro-aplicar-reacao\" data-ator-uuid=\"Actor.id00000000000001\" data-dano=\"30\"> <i class=\"fa-solid fa-heart-crack\"></i> Aplicar 30 de dano</button> </div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "flavor": "Esquivar (2d12 + bônus) (ND 28) · 1 reação",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d12\">3</div><p class=\"pyro-nota pyro-conta-dano\">Cortante 30 − 2 = 28 · ND 28</p><p class=\"pyro-resultado falha\"> Falha</p><div class=\"pyro-contar-botoes\"> <button type=\"button\" class=\"pyro-aplicar-reacao\" data-ator-uuid=\"Actor.id00000000000001\" data-dano=\"28\"> <i class=\"fa-solid fa-heart-crack\"></i> Aplicar 28 de dano</button> </div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
         "rolls": [
           {
             "formula": "3d12",
@@ -360,13 +360,13 @@
     "janelas": [
       {
         "titulo": "Esquivar",
-        "conteudo": "<p class=\"hint\">Dados base: 3d12</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <fieldset class=\"pyro-dano-recebido\"> <legend>Dano <button type=\"button\" class=\"icone\" data-pyro-adicionar-dano title=\"Adicionar outro tipo de dano\"> <i class=\"fa-solid fa-plus\"></i></button> </legend> <div class=\"pyro-dano-recebido-linhas\"><div class=\"pyro-dano-recebido-linha\"> <input type=\"text\" name=\"danoRecebido.0.valor\" value=\"\" placeholder=\"0\" inputmode=\"decimal\" /> <select name=\"danoRecebido.0.tipo\"><option value=\"\" selected>Sem tipo</option><option value=\"impacto\">Impacto</option><option value=\"cortante\">Cortante</option><option value=\"perfurante\">Perfurante</option><option value=\"calor\">Calor</option><option value=\"frio\">Frio</option><option value=\"energia\">Energia</option></select> <button type=\"button\" class=\"icone\" data-pyro-remover-dano title=\"Excluir\"> <i class=\"fa-solid fa-xmark\"></i></button> </div></div> <p class=\"pyro-dano-aviso\" hidden>Informe o dano para esquivar ou bloquear.</p> </fieldset> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div>"
+        "conteudo": "<p class=\"hint\">Dados base: 3d12</p> <div class=\"form-group\"><label>Bônus fixo</label> <input type=\"number\" name=\"bonus\" value=\"0\"></div> <div class=\"form-group\"><label>Vantagens (+1 dado cada)</label> <input type=\"number\" name=\"vantagem\" value=\"0\" min=\"0\"></div> <div class=\"form-group\"><label>Desvantagens (-1 dado cada)</label> <input type=\"number\" name=\"desvantagem\" value=\"0\" min=\"0\"></div> <fieldset class=\"pyro-dano-recebido\"> <legend>Dano <button type=\"button\" class=\"icone\" data-pyro-adicionar-dano title=\"Adicionar outro tipo de dano\"> <i class=\"fa-solid fa-plus\"></i></button> </legend> <div class=\"pyro-dano-recebido-linhas\"><div class=\"pyro-dano-recebido-linha\"> <input type=\"text\" name=\"danoRecebido.0.valor\" value=\"\" placeholder=\"0\" inputmode=\"decimal\" /> <select name=\"danoRecebido.0.tipo\"><option value=\"\" selected>Sem tipo</option><option value=\"impacto\">Impacto</option><option value=\"cortante\">Cortante</option><option value=\"perfurante\">Perfurante</option><option value=\"calor\">Calor</option><option value=\"frio\">Frio</option><option value=\"energia\">Energia</option></select> <button type=\"button\" class=\"icone\" data-pyro-remover-dano title=\"Excluir\"> <i class=\"fa-solid fa-xmark\"></i></button> </div></div> <label class=\"pyro-regiao-do-golpe\">Região atingida <select name=\"regiaoDoGolpe\"><option value=\"cabeca\" >Cabeça</option><option value=\"torso\" selected>Torso</option><option value=\"bracos\" >Braços</option><option value=\"pernas\" >Pernas</option></select></label> <p class=\"pyro-dano-aviso\" hidden>Informe o dano para esquivar ou bloquear.</p> </fieldset> <p class=\"hint\">Força de Vontade: 6 ponto(s).</p> <div class=\"form-group\"><label>Benefício (1 vantagem por ponto)</label> <input type=\"number\" name=\"vontadeBeneficio\" value=\"0\" min=\"0\" max=\"3\"></div>"
       }
     ],
     "mensagens": [
       {
-        "flavor": "Esquivar (2d12 + bônus) (ND 12) · 1 reação",
-        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d12\">36</div><p class=\"pyro-nota pyro-conta-dano\">Cortante 12 · ND 12</p><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "flavor": "Esquivar (2d12 + bônus) (ND 10) · 1 reação",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d12\">36</div><p class=\"pyro-nota pyro-conta-dano\">Cortante 12 − 2 = 10 · ND 10</p><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
         "rolls": [
           {
             "formula": "3d12",
@@ -384,7 +384,7 @@
     }
   },
   "mira.longe.erra": {
-    "retorno": true,
+    "retorno": "[objeto]",
     "janelas": [
       {
         "titulo": "Teste de mira",
@@ -416,7 +416,7 @@
     }
   },
   "mira.pericia": {
-    "retorno": true,
+    "retorno": "[objeto]",
     "janelas": [
       {
         "titulo": "Teste de mira",
@@ -444,7 +444,7 @@
     }
   },
   "mira.perto": {
-    "retorno": true,
+    "retorno": "[objeto]",
     "janelas": [
       {
         "titulo": "Teste de mira",

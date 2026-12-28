@@ -2145,3 +2145,30 @@ button.selo-poder:hover { opacity: 1; border-color: var(--cor-selo); }
 .pyro .config-tabela th, .pyro .config-tabela td { padding: 0.15rem 0.35rem; text-align: left; vertical-align: middle; }
 .pyro .config-tabela input { width: 5rem; }
 .pyro .config-beneficio { font-size: 0.72rem; }
+
+/* Defesas: os botões de região ficam na linha do título, lado a lado. */
+.pyro .painel.defesas .defesas-cabecalho {
+  display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+  gap: var(--pyro-e-2); flex-wrap: nowrap;
+}
+.pyro .painel.defesas .defesas-regioes {
+  display: flex; flex-direction: row; flex-wrap: nowrap; gap: 3px; flex: none;
+}
+.pyro .painel.defesas .defesas-regioes button.defesas-regiao {
+  flex: 0 0 auto; width: auto; height: auto; min-height: 0; margin: 0;
+  padding: 1px 7px; font-size: 0.7rem; font-weight: 600; line-height: 1.3; letter-spacing: 0;
+  text-transform: none; white-space: nowrap;
+  background: transparent; color: var(--pyro-texto-2);
+  border: 1px solid var(--pyro-borda); border-radius: 3px; box-shadow: none; cursor: pointer;
+}
+.pyro .painel.defesas .defesas-regioes button.defesas-regiao:hover {
+  color: var(--pyro-acento-alto); border-color: var(--pyro-acento-ficha);
+}
+/* A região à vista: preenchida no acento da ficha, e sem clique. */
+.pyro .painel.defesas .defesas-regioes button.defesas-regiao.ativa,
+.pyro .painel.defesas .defesas-regioes button.defesas-regiao:disabled {
+  background: var(--pyro-acento-ficha); border-color: var(--pyro-acento-ficha); color: #fff;
+  opacity: 1; cursor: default; pointer-events: none;
+}
+.pyro details.bloco > summary.titulo-secao { cursor: pointer; }
+.pyro-dano-recebido .pyro-regiao-do-golpe { display: flex; align-items: center; gap: 6px; margin-top: 4px; }

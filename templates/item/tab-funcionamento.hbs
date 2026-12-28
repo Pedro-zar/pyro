@@ -73,26 +73,42 @@
 
   {{#unless ehArtefato}}
   <div class="bloco">
-    <h4 class="titulo-secao">{{localize "PYRO.Item.DefesasCategorias"}}</h4>
+    <h4 class="titulo-secao">{{localize "PYRO.Armadura.Titulo"}}</h4>
+    {{#if armaduraDoItem.pesa}}
+    <div class="grade-campos">
+      <label class="campo"><span class="rotulo">{{localize "PYRO.Armadura.TipoRotulo"}}</span>
+        <select name="system.armadura.tipo">{{selectOptions armaduraDoItem.tipos selected=system.armadura.tipo}}</select></label>
+      <label class="campo"><span class="rotulo">{{localize "PYRO.Armadura.Peso"}}</span>
+        <input type="number" name="system.armadura.peso" value="{{system.armadura.peso}}" min="0"
+               placeholder="{{armaduraDoItem.pesoDoTipo}}" /></label>
+    </div>
+    {{/if}}
     <div class="grade-def-equip">
-      <label><span class="rotulo">{{localize "PYRO.Dano.fisico"}}</span>
+      <label><span class="rotulo">{{localize "PYRO.Dano.fisico"}} · {{localize "PYRO.Armadura.Geral"}}</span>
         <input type="number" name="system.defesas.categorias.fisico" value="{{system.defesas.categorias.fisico}}" /></label>
-      <label><span class="rotulo">{{localize "PYRO.Dano.energetico"}}</span>
+      <label><span class="rotulo">{{localize "PYRO.Dano.energetico"}} · {{localize "PYRO.Armadura.Geral"}}</span>
         <input type="number" name="system.defesas.categorias.energetico" value="{{system.defesas.categorias.energetico}}" /></label>
       <label><span class="rotulo">{{localize "PYRO.Dano.mental"}}</span>
         <input type="number" name="system.defesas.categorias.mental" value="{{system.defesas.categorias.mental}}" /></label>
+      {{#if armaduraDoItem.regiao}}
+      <label><span class="rotulo">{{localize "PYRO.Dano.fisico"}} · {{armaduraDoItem.regiao}}</span>
+        <input type="number" name="system.defesaLocal.fisico" value="{{system.defesaLocal.fisico}}" /></label>
+      <label><span class="rotulo">{{localize "PYRO.Dano.energetico"}} · {{armaduraDoItem.regiao}}</span>
+        <input type="number" name="system.defesaLocal.energetico" value="{{system.defesaLocal.energetico}}" /></label>
+      {{/if}}
     </div>
+    {{#if armaduraDoItem.pesa}}<p class="pyro-nota">{{localize "PYRO.Armadura.DefDaPeca" n=armaduraDoItem.def}}</p>{{/if}}
   </div>
 
-  <div class="bloco">
-    <h4 class="titulo-secao">{{localize "PYRO.Item.DefesasTipos"}}</h4>
+  <details class="bloco">
+    <summary class="titulo-secao">{{localize "PYRO.Armadura.PorTipo"}}</summary>
     <div class="grade-def-equip">
       {{#each system.defesas.tipos as |val tipo|}}
       <label><span class="rotulo">{{localize (lookup (lookup @root.config.tiposDano tipo) "label")}}</span>
         <input type="number" name="system.defesas.tipos.{{tipo}}" value="{{val}}" /></label>
       {{/each}}
     </div>
-  </div>
+  </details>
   {{/unless}}
 {{/if}}
 

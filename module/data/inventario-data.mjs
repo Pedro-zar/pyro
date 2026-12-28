@@ -6,7 +6,7 @@ export function campoInventario() {
   return new f.SchemaField({
     versao: num(0), linhas: num(1, { min: 0 }), colunas: num(1, { min: 0 }),
     rotacionavel: new f.BooleanField({ initial: true }), limitePilha: num(1, { min: 1 }), identidade: str(),
-    pontos: new f.ArrayField(str()), vagas: num(1, { min: 1 }), mao: str('qualquer'),
+    pontos: new f.ArrayField(str()), vagas: num(1, { min: 0 }), mao: str('qualquer'),
     recipiente: new f.BooleanField(), suporte: new f.BooleanField(), arma: str(), armas: new f.ArrayField(str()), limiteArmas: num(1, { min: 1 }),
     forneceMunicao: new f.BooleanField(),
     escudo: new f.BooleanField(),

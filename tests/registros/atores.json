@@ -178,6 +178,12 @@
           "value": 16,
           "max": 16,
           "bonus": 0,
+          "parcelas": {
+            "int": 8,
+            "agi": 8,
+            "agiCheia": 8,
+            "def": 0
+          },
           "recuperacao": 0
         },
         "estamina": {
@@ -227,18 +233,36 @@
           "mental": 0
         },
         "categoriasTotais": {
-          "fisico": 0,
-          "energetico": 0,
-          "mental": 0
+          "fisico": 1,
+          "energetico": 1,
+          "mental": 1
         },
         "totais": {
-          "impacto": 0,
-          "cortante": 0,
-          "perfurante": 0,
-          "calor": 0,
-          "frio": 0,
-          "energia": 0,
-          "mental": 0
+          "impacto": 1,
+          "cortante": 1,
+          "perfurante": 1,
+          "calor": 1,
+          "frio": 1,
+          "energia": 1,
+          "mental": 1
+        },
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
         }
       },
       "dinheiro": 0,
@@ -430,6 +454,34 @@
         }
       },
       "cultivo": null,
+      "conjunto": {
+        "peso": 0,
+        "categoria": "leve",
+        "label": "PYRO.Armadura.Categoria.leve",
+        "eficienciaAgi": 1,
+        "multiplicadorDef": 0,
+        "desvantagens": 0,
+        "def": 0,
+        "guardaDef": 0,
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
+        }
+      },
       "raca": "humano",
       "primeiroRacialId": null,
       "escalaTamanho": 1,
@@ -658,6 +710,12 @@
           "value": 23,
           "max": 23,
           "bonus": 0,
+          "parcelas": {
+            "int": 15,
+            "agi": 8,
+            "agiCheia": 8,
+            "def": 0
+          },
           "recuperacao": 0
         },
         "estamina": {
@@ -707,18 +765,36 @@
           "mental": 0
         },
         "categoriasTotais": {
-          "fisico": 0,
-          "energetico": 0,
-          "mental": 0
+          "fisico": 3,
+          "energetico": 3,
+          "mental": 3
         },
         "totais": {
-          "impacto": 0,
-          "cortante": 0,
-          "perfurante": 0,
-          "calor": 0,
-          "frio": 0,
-          "energia": 0,
-          "mental": 0
+          "impacto": 3,
+          "cortante": 3,
+          "perfurante": 3,
+          "calor": 3,
+          "frio": 3,
+          "energia": 3,
+          "mental": 3
+        },
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
         }
       },
       "dinheiro": 0,
@@ -910,6 +986,34 @@
         }
       },
       "cultivo": null,
+      "conjunto": {
+        "peso": 0,
+        "categoria": "leve",
+        "label": "PYRO.Armadura.Categoria.leve",
+        "eficienciaAgi": 1,
+        "multiplicadorDef": 0,
+        "desvantagens": 0,
+        "def": 0,
+        "guardaDef": 0,
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
+        }
+      },
       "raca": "elfo",
       "primeiroRacialId": "id00000000000011",
       "escalaTamanho": 1,
@@ -1564,6 +1668,12 @@
           "value": 13,
           "max": 13,
           "bonus": 0,
+          "parcelas": {
+            "int": 9,
+            "agi": 4,
+            "agiCheia": 4,
+            "def": 0
+          },
           "recuperacao": 0
         },
         "estamina": {
@@ -1613,18 +1723,36 @@
           "mental": 0
         },
         "categoriasTotais": {
-          "fisico": 0,
-          "energetico": 0,
-          "mental": 0
+          "fisico": 4,
+          "energetico": 4,
+          "mental": 4
         },
         "totais": {
-          "impacto": 0,
-          "cortante": 0,
-          "perfurante": 0,
-          "calor": 0,
-          "frio": 0,
-          "energia": 0,
-          "mental": 0
+          "impacto": 4,
+          "cortante": 4,
+          "perfurante": 4,
+          "calor": 4,
+          "frio": 4,
+          "energia": 4,
+          "mental": 4
+        },
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
         }
       },
       "dinheiro": 0,
@@ -1908,6 +2036,34 @@
         "fundacao": null,
         "pilares": [],
         "podeErguerPilar": false
+      },
+      "conjunto": {
+        "peso": 0,
+        "categoria": "leve",
+        "label": "PYRO.Armadura.Categoria.leve",
+        "eficienciaAgi": 1,
+        "multiplicadorDef": 0,
+        "desvantagens": 0,
+        "def": 0,
+        "guardaDef": 0,
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
+        }
       },
       "raca": "humano",
       "primeiroRacialId": null,
@@ -2559,6 +2715,12 @@
           "value": 12,
           "max": 12,
           "bonus": 0,
+          "parcelas": {
+            "int": 8,
+            "agi": 4,
+            "agiCheia": 4,
+            "def": 0
+          },
           "recuperacao": 0
         },
         "estamina": {
@@ -2608,18 +2770,36 @@
           "mental": 0
         },
         "categoriasTotais": {
-          "fisico": 0,
-          "energetico": 0,
-          "mental": 0
+          "fisico": 1,
+          "energetico": 1,
+          "mental": 1
         },
         "totais": {
-          "impacto": 0,
-          "cortante": 0,
-          "perfurante": 0,
-          "calor": 0,
-          "frio": 0,
-          "energia": 0,
-          "mental": 0
+          "impacto": 1,
+          "cortante": 1,
+          "perfurante": 1,
+          "calor": 1,
+          "frio": 1,
+          "energia": 1,
+          "mental": 1
+        },
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
         }
       },
       "dinheiro": 0,
@@ -2811,6 +2991,34 @@
         }
       },
       "cultivo": null,
+      "conjunto": {
+        "peso": 0,
+        "categoria": "leve",
+        "label": "PYRO.Armadura.Categoria.leve",
+        "eficienciaAgi": 1,
+        "multiplicadorDef": 0,
+        "desvantagens": 0,
+        "def": 0,
+        "guardaDef": 0,
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
+        }
+      },
       "raca": "demiHumano",
       "primeiroRacialId": "id00000000000016",
       "escalaTamanho": 2,
@@ -3031,6 +3239,14 @@
               "mental": 0
             }
           },
+          "defesaLocal": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "armadura": {
+            "tipo": "",
+            "peso": null
+          },
           "bloqueio": "",
           "esquiva": "",
           "pilha": false,
@@ -3092,6 +3308,14 @@
                 "energia": 0,
                 "mental": 0
               }
+            },
+            "defesaLocal": {
+              "fisico": 0,
+              "energetico": 0
+            },
+            "armadura": {
+              "tipo": "",
+              "peso": null
             },
             "bloqueio": "",
             "esquiva": "",
@@ -3442,6 +3666,12 @@
           "value": 18,
           "max": 18,
           "bonus": 0,
+          "parcelas": {
+            "int": 8,
+            "agi": 10,
+            "agiCheia": 10,
+            "def": 0
+          },
           "recuperacao": 0
         },
         "estamina": {
@@ -3491,18 +3721,36 @@
           "mental": 0
         },
         "categoriasTotais": {
-          "fisico": 0,
-          "energetico": 0,
-          "mental": 0
+          "fisico": 2,
+          "energetico": 2,
+          "mental": 2
         },
         "totais": {
-          "impacto": 0,
-          "cortante": 0,
-          "perfurante": 0,
-          "calor": 0,
-          "frio": 0,
-          "energia": 0,
-          "mental": 0
+          "impacto": 2,
+          "cortante": 2,
+          "perfurante": 2,
+          "calor": 2,
+          "frio": 2,
+          "energia": 2,
+          "mental": 2
+        },
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
         }
       },
       "dinheiro": 0,
@@ -3694,6 +3942,34 @@
         }
       },
       "cultivo": null,
+      "conjunto": {
+        "peso": 0,
+        "categoria": "leve",
+        "label": "PYRO.Armadura.Categoria.leve",
+        "eficienciaAgi": 1,
+        "multiplicadorDef": 0,
+        "desvantagens": 0,
+        "def": 0,
+        "guardaDef": 0,
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
+        }
+      },
       "raca": "humano",
       "primeiroRacialId": "id00000000000003",
       "escalaTamanho": 1,
@@ -4173,6 +4449,14 @@
               "mental": 0
             }
           },
+          "defesaLocal": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "armadura": {
+            "tipo": "",
+            "peso": null
+          },
           "bloqueio": "",
           "esquiva": "",
           "pilha": false,
@@ -4234,6 +4518,14 @@
                 "energia": 0,
                 "mental": 0
               }
+            },
+            "defesaLocal": {
+              "fisico": 0,
+              "energetico": 0
+            },
+            "armadura": {
+              "tipo": "",
+              "peso": null
             },
             "bloqueio": "",
             "esquiva": "",
@@ -4797,6 +5089,12 @@
         "value": 18,
         "max": 18,
         "bonus": 0,
+        "parcelas": {
+          "int": 8,
+          "agi": 10,
+          "agiCheia": 10,
+          "def": 0
+        },
         "recuperacao": 0
       },
       "estamina": {
@@ -4846,18 +5144,36 @@
         "mental": 0
       },
       "categoriasTotais": {
-        "fisico": 0,
-        "energetico": 0,
-        "mental": 0
+        "fisico": 2,
+        "energetico": 2,
+        "mental": 2
       },
       "totais": {
-        "impacto": 0,
-        "cortante": 0,
-        "perfurante": 0,
-        "calor": 0,
-        "frio": 0,
-        "energia": 0,
-        "mental": 0
+        "impacto": 2,
+        "cortante": 2,
+        "perfurante": 2,
+        "calor": 2,
+        "frio": 2,
+        "energia": 2,
+        "mental": 2
+      },
+      "locais": {
+        "cabeca": {
+          "fisico": 0,
+          "energetico": 0
+        },
+        "torso": {
+          "fisico": 0,
+          "energetico": 0
+        },
+        "bracos": {
+          "fisico": 0,
+          "energetico": 0
+        },
+        "pernas": {
+          "fisico": 0,
+          "energetico": 0
+        }
       }
     },
     "dinheiro": 0,
@@ -5943,6 +6259,34 @@
       }
     },
     "cultivo": null,
+    "conjunto": {
+      "peso": 0,
+      "categoria": "leve",
+      "label": "PYRO.Armadura.Categoria.leve",
+      "eficienciaAgi": 1,
+      "multiplicadorDef": 0,
+      "desvantagens": 0,
+      "def": 0,
+      "guardaDef": 0,
+      "locais": {
+        "cabeca": {
+          "fisico": 0,
+          "energetico": 0
+        },
+        "torso": {
+          "fisico": 0,
+          "energetico": 0
+        },
+        "bracos": {
+          "fisico": 0,
+          "energetico": 0
+        },
+        "pernas": {
+          "fisico": 0,
+          "energetico": 0
+        }
+      }
+    },
     "raca": "humano",
     "primeiroRacialId": "id00000000000027",
     "escalaTamanho": 1,
@@ -6186,6 +6530,12 @@
           "value": 18,
           "max": 18,
           "bonus": 0,
+          "parcelas": {
+            "int": 8,
+            "agi": 10,
+            "agiCheia": 10,
+            "def": 0
+          },
           "recuperacao": 0
         },
         "estamina": {
@@ -6235,18 +6585,36 @@
           "mental": 0
         },
         "categoriasTotais": {
-          "fisico": 0,
-          "energetico": 0,
-          "mental": 0
+          "fisico": 2,
+          "energetico": 2,
+          "mental": 2
         },
         "totais": {
-          "impacto": 0,
-          "cortante": 0,
-          "perfurante": 0,
-          "calor": 0,
-          "frio": 0,
-          "energia": 0,
-          "mental": 0
+          "impacto": 2,
+          "cortante": 2,
+          "perfurante": 2,
+          "calor": 2,
+          "frio": 2,
+          "energia": 2,
+          "mental": 2
+        },
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
         }
       },
       "dinheiro": 0,
@@ -7332,6 +7700,34 @@
         }
       },
       "cultivo": null,
+      "conjunto": {
+        "peso": 0,
+        "categoria": "leve",
+        "label": "PYRO.Armadura.Categoria.leve",
+        "eficienciaAgi": 1,
+        "multiplicadorDef": 0,
+        "desvantagens": 0,
+        "def": 0,
+        "guardaDef": 0,
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
+        }
+      },
       "raca": "humano",
       "primeiroRacialId": "id00000000000027",
       "escalaTamanho": 1,
@@ -7574,6 +7970,12 @@
           "value": 18,
           "max": 18,
           "bonus": 0,
+          "parcelas": {
+            "int": 8,
+            "agi": 10,
+            "agiCheia": 10,
+            "def": 0
+          },
           "recuperacao": 0
         },
         "estamina": {
@@ -7623,18 +8025,36 @@
           "mental": 0
         },
         "categoriasTotais": {
-          "fisico": 0,
-          "energetico": 0,
-          "mental": 0
+          "fisico": 2,
+          "energetico": 2,
+          "mental": 2
         },
         "totais": {
-          "impacto": 0,
-          "cortante": 0,
-          "perfurante": 0,
-          "calor": 0,
-          "frio": 0,
-          "energia": 0,
-          "mental": 0
+          "impacto": 2,
+          "cortante": 2,
+          "perfurante": 2,
+          "calor": 2,
+          "frio": 2,
+          "energia": 2,
+          "mental": 2
+        },
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
         }
       },
       "dinheiro": 0,
@@ -8720,6 +9140,34 @@
         }
       },
       "cultivo": null,
+      "conjunto": {
+        "peso": 0,
+        "categoria": "leve",
+        "label": "PYRO.Armadura.Categoria.leve",
+        "eficienciaAgi": 1,
+        "multiplicadorDef": 0,
+        "desvantagens": 0,
+        "def": 0,
+        "guardaDef": 0,
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
+        }
+      },
       "raca": "humano",
       "primeiroRacialId": "id00000000000027",
       "escalaTamanho": 1,
@@ -8962,6 +9410,12 @@
           "value": 18,
           "max": 18,
           "bonus": 0,
+          "parcelas": {
+            "int": 8,
+            "agi": 10,
+            "agiCheia": 10,
+            "def": 0
+          },
           "recuperacao": 0
         },
         "estamina": {
@@ -9011,18 +9465,36 @@
           "mental": 0
         },
         "categoriasTotais": {
-          "fisico": 0,
-          "energetico": 0,
-          "mental": 0
+          "fisico": 2,
+          "energetico": 2,
+          "mental": 2
         },
         "totais": {
-          "impacto": 0,
-          "cortante": 0,
-          "perfurante": 0,
-          "calor": 0,
-          "frio": 0,
-          "energia": 0,
-          "mental": 0
+          "impacto": 2,
+          "cortante": 2,
+          "perfurante": 2,
+          "calor": 2,
+          "frio": 2,
+          "energia": 2,
+          "mental": 2
+        },
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
         }
       },
       "dinheiro": 0,
@@ -10108,6 +10580,34 @@
         }
       },
       "cultivo": null,
+      "conjunto": {
+        "peso": 0,
+        "categoria": "leve",
+        "label": "PYRO.Armadura.Categoria.leve",
+        "eficienciaAgi": 1,
+        "multiplicadorDef": 0,
+        "desvantagens": 0,
+        "def": 0,
+        "guardaDef": 0,
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
+        }
+      },
       "raca": "humano",
       "primeiroRacialId": "id00000000000027",
       "escalaTamanho": 1,
@@ -10350,6 +10850,12 @@
           "value": 18,
           "max": 18,
           "bonus": 0,
+          "parcelas": {
+            "int": 8,
+            "agi": 10,
+            "agiCheia": 10,
+            "def": 0
+          },
           "recuperacao": 0
         },
         "estamina": {
@@ -10399,18 +10905,36 @@
           "mental": 0
         },
         "categoriasTotais": {
-          "fisico": 0,
-          "energetico": 0,
-          "mental": 0
+          "fisico": 2,
+          "energetico": 2,
+          "mental": 2
         },
         "totais": {
-          "impacto": 0,
-          "cortante": 0,
-          "perfurante": 0,
-          "calor": 0,
-          "frio": 0,
-          "energia": 0,
-          "mental": 0
+          "impacto": 2,
+          "cortante": 2,
+          "perfurante": 2,
+          "calor": 2,
+          "frio": 2,
+          "energia": 2,
+          "mental": 2
+        },
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
         }
       },
       "dinheiro": 0,
@@ -11496,6 +12020,34 @@
         }
       },
       "cultivo": null,
+      "conjunto": {
+        "peso": 0,
+        "categoria": "leve",
+        "label": "PYRO.Armadura.Categoria.leve",
+        "eficienciaAgi": 1,
+        "multiplicadorDef": 0,
+        "desvantagens": 0,
+        "def": 0,
+        "guardaDef": 0,
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
+        }
+      },
       "raca": "humano",
       "primeiroRacialId": "id00000000000027",
       "escalaTamanho": 1,
@@ -11738,6 +12290,12 @@
           "value": 18,
           "max": 18,
           "bonus": 0,
+          "parcelas": {
+            "int": 8,
+            "agi": 10,
+            "agiCheia": 10,
+            "def": 0
+          },
           "recuperacao": 0
         },
         "estamina": {
@@ -11787,18 +12345,36 @@
           "mental": 0
         },
         "categoriasTotais": {
-          "fisico": 0,
-          "energetico": 0,
-          "mental": 0
+          "fisico": 2,
+          "energetico": 2,
+          "mental": 2
         },
         "totais": {
-          "impacto": 0,
-          "cortante": 0,
-          "perfurante": 0,
-          "calor": 0,
-          "frio": 0,
-          "energia": 0,
-          "mental": 0
+          "impacto": 2,
+          "cortante": 2,
+          "perfurante": 2,
+          "calor": 2,
+          "frio": 2,
+          "energia": 2,
+          "mental": 2
+        },
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
         }
       },
       "dinheiro": 0,
@@ -12884,6 +13460,34 @@
         }
       },
       "cultivo": null,
+      "conjunto": {
+        "peso": 0,
+        "categoria": "leve",
+        "label": "PYRO.Armadura.Categoria.leve",
+        "eficienciaAgi": 1,
+        "multiplicadorDef": 0,
+        "desvantagens": 0,
+        "def": 0,
+        "guardaDef": 0,
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
+        }
+      },
       "raca": "humano",
       "primeiroRacialId": "id00000000000027",
       "escalaTamanho": 1,
@@ -13126,6 +13730,12 @@
           "value": 18,
           "max": 18,
           "bonus": 0,
+          "parcelas": {
+            "int": 8,
+            "agi": 10,
+            "agiCheia": 10,
+            "def": 0
+          },
           "recuperacao": 0
         },
         "estamina": {
@@ -13175,18 +13785,36 @@
           "mental": 0
         },
         "categoriasTotais": {
-          "fisico": 0,
-          "energetico": 0,
-          "mental": 0
+          "fisico": 2,
+          "energetico": 2,
+          "mental": 2
         },
         "totais": {
-          "impacto": 0,
-          "cortante": 0,
-          "perfurante": 0,
-          "calor": 0,
-          "frio": 0,
-          "energia": 0,
-          "mental": 0
+          "impacto": 2,
+          "cortante": 2,
+          "perfurante": 2,
+          "calor": 2,
+          "frio": 2,
+          "energia": 2,
+          "mental": 2
+        },
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
         }
       },
       "dinheiro": 0,
@@ -14272,6 +14900,34 @@
         }
       },
       "cultivo": null,
+      "conjunto": {
+        "peso": 0,
+        "categoria": "leve",
+        "label": "PYRO.Armadura.Categoria.leve",
+        "eficienciaAgi": 1,
+        "multiplicadorDef": 0,
+        "desvantagens": 0,
+        "def": 0,
+        "guardaDef": 0,
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
+        }
+      },
       "raca": "humano",
       "primeiroRacialId": "id00000000000027",
       "escalaTamanho": 1,
@@ -14514,6 +15170,12 @@
           "value": 18,
           "max": 18,
           "bonus": 0,
+          "parcelas": {
+            "int": 8,
+            "agi": 10,
+            "agiCheia": 10,
+            "def": 0
+          },
           "recuperacao": 0
         },
         "estamina": {
@@ -14563,18 +15225,36 @@
           "mental": 0
         },
         "categoriasTotais": {
-          "fisico": 0,
-          "energetico": 0,
-          "mental": 0
+          "fisico": 2,
+          "energetico": 2,
+          "mental": 2
         },
         "totais": {
-          "impacto": 0,
-          "cortante": 0,
-          "perfurante": 0,
-          "calor": 0,
-          "frio": 0,
-          "energia": 0,
-          "mental": 0
+          "impacto": 2,
+          "cortante": 2,
+          "perfurante": 2,
+          "calor": 2,
+          "frio": 2,
+          "energia": 2,
+          "mental": 2
+        },
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
         }
       },
       "dinheiro": 0,
@@ -15660,6 +16340,34 @@
         }
       },
       "cultivo": null,
+      "conjunto": {
+        "peso": 0,
+        "categoria": "leve",
+        "label": "PYRO.Armadura.Categoria.leve",
+        "eficienciaAgi": 1,
+        "multiplicadorDef": 0,
+        "desvantagens": 0,
+        "def": 0,
+        "guardaDef": 0,
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
+        }
+      },
       "raca": "humano",
       "primeiroRacialId": "id00000000000027",
       "escalaTamanho": 1,
@@ -15904,6 +16612,12 @@
           "value": 16,
           "max": 16,
           "bonus": 0,
+          "parcelas": {
+            "int": 8,
+            "agi": 8,
+            "agiCheia": 8,
+            "def": 0
+          },
           "recuperacao": 0
         },
         "estamina": {
@@ -15953,18 +16667,36 @@
           "mental": 0
         },
         "categoriasTotais": {
-          "fisico": 0,
-          "energetico": 0,
-          "mental": 0
+          "fisico": 1,
+          "energetico": 1,
+          "mental": 1
         },
         "totais": {
-          "impacto": 0,
-          "cortante": 0,
-          "perfurante": 0,
-          "calor": 0,
-          "frio": 0,
-          "energia": 0,
-          "mental": 0
+          "impacto": 1,
+          "cortante": 1,
+          "perfurante": 1,
+          "calor": 1,
+          "frio": 1,
+          "energia": 1,
+          "mental": 1
+        },
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
         }
       },
       "dinheiro": 0,
@@ -16156,6 +16888,34 @@
         }
       },
       "cultivo": null,
+      "conjunto": {
+        "peso": 0,
+        "categoria": "leve",
+        "label": "PYRO.Armadura.Categoria.leve",
+        "eficienciaAgi": 1,
+        "multiplicadorDef": 0,
+        "desvantagens": 0,
+        "def": 0,
+        "guardaDef": 0,
+        "locais": {
+          "cabeca": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "torso": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "bracos": {
+            "fisico": 0,
+            "energetico": 0
+          },
+          "pernas": {
+            "fisico": 0,
+            "energetico": 0
+          }
+        }
+      },
       "raca": "humano",
       "primeiroRacialId": null,
       "escalaTamanho": 1,

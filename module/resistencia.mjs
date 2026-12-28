@@ -176,7 +176,7 @@ export async function rolarResistencia(actor, {
   if (daPericia.dosEfeitos) aplicarEfeitosDePericia(opts, daPericia.dosEfeitos);
   // Invisível se esconde melhor (SRD 6.3): +1 vantagem em Furtividade.
   if (nome && PYRO.normalizarTexto(nome) === PYRO.normalizarTexto(PYRO.NOME_PERICIA_FURTIVIDADE)) {
-    const furtivo = ajusteDeFurtividade(actor);
+    const furtivo = ajusteDeFurtividade(actor, chave);
     opts.vantagem += furtivo.vantagem;
     opts.desvantagem += furtivo.desvantagem;
   }

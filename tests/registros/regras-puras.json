@@ -2672,6 +2672,103 @@
       "maos": "PYRO.Partes.maos",
       "pes": "PYRO.Partes.pes"
     },
+    "armadura": {
+      "tipos": {
+        "bruta": {
+          "label": "PYRO.Armadura.Tipo.bruta",
+          "peso": 3
+        },
+        "ultraleve": {
+          "label": "PYRO.Armadura.Tipo.ultraleve",
+          "peso": 2
+        },
+        "leve": {
+          "label": "PYRO.Armadura.Tipo.leve",
+          "peso": 3
+        },
+        "semileve": {
+          "label": "PYRO.Armadura.Tipo.semileve",
+          "peso": 4
+        },
+        "media": {
+          "label": "PYRO.Armadura.Tipo.media",
+          "peso": 5
+        },
+        "semipesada": {
+          "label": "PYRO.Armadura.Tipo.semipesada",
+          "peso": 6
+        },
+        "pesada": {
+          "label": "PYRO.Armadura.Tipo.pesada",
+          "peso": 7
+        },
+        "ultrapesada": {
+          "label": "PYRO.Armadura.Tipo.ultrapesada",
+          "peso": 8
+        }
+      },
+      "parteEmDobro": "peitoral",
+      "categorias": {
+        "leve": {
+          "label": "PYRO.Armadura.Categoria.leve",
+          "ate": 19,
+          "eficienciaAgi": 1,
+          "multiplicadorDef": 0,
+          "movimento": "metade",
+          "desvantagens": 0
+        },
+        "media": {
+          "label": "PYRO.Armadura.Categoria.media",
+          "ate": 29,
+          "eficienciaAgi": 0.75,
+          "multiplicadorDef": 1,
+          "movimento": "metade",
+          "desvantagens": 1
+        },
+        "pesada": {
+          "label": "PYRO.Armadura.Categoria.pesada",
+          "ate": 35,
+          "eficienciaAgi": 0.5,
+          "multiplicadorDef": 2,
+          "movimento": "tresOitavos",
+          "desvantagens": 2
+        },
+        "ultrapesada": {
+          "label": "PYRO.Armadura.Categoria.ultrapesada",
+          "ate": 45,
+          "eficienciaAgi": 0,
+          "multiplicadorDef": 5,
+          "movimento": "menorPorQuatro",
+          "desvantagens": 3
+        }
+      },
+      "regioes": [
+        "cabeca",
+        "torso",
+        "bracos",
+        "pernas"
+      ],
+      "regiaoPadrao": "torso",
+      "regiaoDaParte": {
+        "cabeca": "cabeca",
+        "peitoral": "torso",
+        "maos": "bracos",
+        "pes": "pernas"
+      },
+      "regiaoDoGolpe": {
+        "cabeca": "cabeca",
+        "torso": "torso",
+        "bracoDireito": "bracos",
+        "bracoEsquerdo": "bracos",
+        "pernaDireita": "pernas",
+        "pernaEsquerda": "pernas"
+      },
+      "atributosPenalizados": [
+        "agi",
+        "des"
+      ],
+      "contaEscudoEmpunhado": false
+    },
     "partesMunicao": [
       "costas",
       "cintura"
@@ -4158,10 +4255,6 @@
         "formula": "[VIG] * ([VIDAVIG] + [DET])",
         "recuperacao": ""
       },
-      "guarda": {
-        "formula": "[INT] + [AGI] * [GUARDAAGI]",
-        "recuperacao": ""
-      },
       "estamina": {
         "formula": "[VIG] * (2 + [DET])",
         "recuperacao": "[MAX]"
@@ -4188,10 +4281,6 @@
     "recursosBase": {
       "pv": {
         "formula": "[VIG] * ([VIDAVIG] + [DET])",
-        "recuperacao": ""
-      },
-      "guarda": {
-        "formula": "[INT] + [AGI] * [GUARDAAGI]",
         "recuperacao": ""
       },
       "estamina": {

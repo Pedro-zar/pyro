@@ -1841,6 +1841,7 @@
               "danoTotal": 20,
               "potencia": 0.25
             },
+            "parteDoGolpe": "pernaEsquerda",
             "recursoMental": "mana",
             "classeRolagem": "rotineira",
             "usoDe": "Actor.id00000000000001.Item.id00000000000007"
@@ -1909,6 +1910,7 @@
               "acoes": 2,
               "danoTotal": 10
             },
+            "parteDoGolpe": "pernaEsquerda",
             "recursoMental": "mana",
             "classeRolagem": "rotineira",
             "usoDe": "Actor.id00000000000001.Item.id00000000000007"
@@ -1968,8 +1970,8 @@
         }
       },
       {
-        "flavor": "Esquivar (2d12 + bônus) (ND 10) · Rolamento",
-        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d12\">36</div><p class=\"pyro-nota pyro-conta-dano\">Cortante 10 · ND 10</p><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "flavor": "Esquivar (2d12 + bônus) (ND 8) · Rolamento",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d12\">36</div><p class=\"pyro-nota pyro-conta-dano\">Cortante 10 − 2 = 8 · ND 8</p><p class=\"pyro-resultado sucesso\"> Sucesso</p><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
         "rolls": [
           {
             "formula": "3d12",

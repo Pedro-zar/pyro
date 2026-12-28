@@ -224,6 +224,54 @@ PYRO.partesCorpo = {
   pes: "PYRO.Partes.pes"
 };
 
+/**
+ * Armaduras (SRD 7.5).
+ *
+ *   tipos       o peso de armadura de cada tipo de peça. A peça Bruta pesa
+ *               sempre como a Leve.
+ *   categorias  do conjunto, pela soma do peso das peças e dos escudos
+ *               equipados. `ate` é o teto da faixa.
+ *                 eficienciaAgi     quanto da Guarda AGI sobra (e da Guarda
+ *                                   que o descanso devolve).
+ *                 multiplicadorDef  por quanto a DEF das peças vira Guarda.
+ *                 movimento         a conta do Mover (ver movimentoDoConjunto).
+ *                 desvantagens      nos testes de AGI, de DES e de Furtividade.
+ *   regiaoDaParte  a região que a peça de cada parte protege com a Defesa
+ *               local. A Defesa geral vale no corpo todo.
+ *   contaEscudoEmpunhado  o escudo equipado entra no peso e na DEF do
+ *               conjunto (SRD 7.5). O de pulso é vestido nas mãos e entra
+ *               como qualquer peça.
+ */
+PYRO.armadura = {
+  tipos: {
+    bruta:       { label: "PYRO.Armadura.Tipo.bruta",       peso: 3 },
+    ultraleve:   { label: "PYRO.Armadura.Tipo.ultraleve",   peso: 2 },
+    leve:        { label: "PYRO.Armadura.Tipo.leve",        peso: 3 },
+    semileve:    { label: "PYRO.Armadura.Tipo.semileve",    peso: 4 },
+    media:       { label: "PYRO.Armadura.Tipo.media",       peso: 5 },
+    semipesada:  { label: "PYRO.Armadura.Tipo.semipesada",  peso: 6 },
+    pesada:      { label: "PYRO.Armadura.Tipo.pesada",      peso: 7 },
+    ultrapesada: { label: "PYRO.Armadura.Tipo.ultrapesada", peso: 9 }
+  },
+  // O peitoral pesa o dobro das outras peças do mesmo tipo.
+  parteEmDobro: "peitoral",
+  categorias: {
+    leve:        { label: "PYRO.Armadura.Categoria.leve",        ate: 18, eficienciaAgi: 1,    multiplicadorDef: 0, movimento: "metade",         desvantagens: 0 },
+    media:       { label: "PYRO.Armadura.Categoria.media",       ate: 30, eficienciaAgi: 0.75, multiplicadorDef: 1, movimento: "metade",         desvantagens: 1 },
+    pesada:      { label: "PYRO.Armadura.Categoria.pesada",      ate: 42, eficienciaAgi: 0.5,  multiplicadorDef: 2, movimento: "tresOitavos",    desvantagens: 2 },
+    ultrapesada: { label: "PYRO.Armadura.Categoria.ultrapesada", ate: Infinity, eficienciaAgi: 0,    multiplicadorDef: 5, movimento: "menorPorQuatro", desvantagens: 3 }
+  },
+  regioes: ["cabeca", "torso", "bracos", "pernas"],
+  regiaoPadrao: "torso",
+  regiaoDaParte: { cabeca: "cabeca", peitoral: "torso", maos: "bracos", pes: "pernas" },
+  regiaoDoGolpe: {
+    cabeca: "cabeca", torso: "torso", bracoDireito: "bracos", bracoEsquerdo: "bracos",
+    pernaDireita: "pernas", pernaEsquerda: "pernas"
+  },
+  atributosPenalizados: ["agi", "des"],
+  contaEscudoEmpunhado: true
+};
+
 /** Munição é presa ao corpo em poucos lugares. */
 PYRO.partesMunicao = ["costas", "cintura"];
 

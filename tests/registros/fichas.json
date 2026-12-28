@@ -301,6 +301,7 @@
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
     "passoDaQuantidade": 1,
+    "armaduraDoItem": null,
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -512,6 +513,7 @@
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
     "passoDaQuantidade": 1,
+    "armaduraDoItem": null,
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -639,7 +641,7 @@
     "descricaoHTML": ""
   },
   "arsenal": {
-    "inventarioHTML": "<div class=\"inv-root\" data-inventario>\n    <div class=\"inv-toolbar\"><label class=\"inv-money\">Dinheiro <input type=\"number\" name=\"system.dinheiro\" min=\"0\" value=\"0\"></label>\n      <label class=\"inv-toggle\" title=\"Retire todos os itens de Organizar para poder fechar esta área.\">Organizar <input type=\"checkbox\" role=\"switch\" data-inv-organize-toggle checked disabled><span class=\"inv-toggle-track\"></span></label><button type=\"button\" class=\"inv-add\" data-inv-action=\"adicionar\" title=\"Adicionar item ou recipiente\" aria-label=\"Adicionar item ou recipiente\">+</button><strong class=\"inv-load\">Carga 47,6 / 26 kg</strong></div>\n    \n    \n    <div class=\"inv-hands\"><span class=\"inv-hand-state\"><strong>Mão direita:</strong> livre</span><span class=\"inv-hand-state\"><strong>Mão esquerda:</strong> livre</span></div><div class=\"inv-paperdoll\"><div class=\"inv-avatar\" aria-hidden=\"true\"><svg class=\"inv-silhouette\" width=\"160\" height=\"360\" style=\"fill:var(--pyro-texto,#e5dccb)\" viewBox=\"0 0 160 360\" aria-hidden=\"true\"><circle cx=\"80\" cy=\"34\" r=\"23\"/><path d=\"M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z\"/></svg></div><section class=\"inv-body-slot inv-body-cabeca \" data-inv-slot=\"cabeca\"><strong>Cabeça</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-peitoral \" data-inv-slot=\"peitoral\"><strong>Peitoral</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-costas \" data-inv-slot=\"costas\"><strong>Costas</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-cintura \" data-inv-slot=\"cintura\"><strong>Cintura</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pescoco \" data-inv-slot=\"pescoco\"><strong>Pescoço</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-aneis \" data-inv-slot=\"aneis\"><strong>Anéis</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-maos \" data-inv-slot=\"maos\"><strong>Mãos (vestuário)</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pes \" data-inv-slot=\"pes\"><strong>Pés</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section></div>\n    <section class=\"inv-organizar\" data-inv-organizar><h3>Organizar</h3><p>Área temporária para organização fora de combate. Estes itens continuam pesando.</p><div class=\"inv-list\"><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000003\" data-inv-action=\"item\" data-inv-id=\"id00000000000003\" style=\"\" title=\"Arco — 1×1 — 2 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Arco</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000004\" data-inv-action=\"item\" data-inv-id=\"id00000000000004\" style=\"\" title=\"Elmo — 1×1 — 2 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Elmo</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000005\" data-inv-action=\"item\" data-inv-id=\"id00000000000005\" style=\"\" title=\"Amuleto — 1×1 — 0,1 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Amuleto</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000006\" data-inv-action=\"item\" data-inv-id=\"id00000000000006\" style=\"\" title=\"Cajado Arcano — 1×1 — 2 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Cajado Arcano</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000007\" data-inv-action=\"item\" data-inv-id=\"id00000000000007\" style=\"\" title=\"Mochila — 1×1 — 1 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Mochila</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000008\" data-inv-action=\"item\" data-inv-id=\"id00000000000008\" style=\"\" title=\"Flechas — 1×1 — 40 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Flechas</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000009\" data-inv-action=\"item\" data-inv-id=\"id00000000000009\" style=\"\" title=\"Poção — 1×1 — 0,5 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Poção</span></button></div></section>\n    <div class=\"inv-storage-layout\">\n    \n    <section class=\"inv-container\"><h3>Inventário pessoal <small>2×2</small></h3><div class=\"inv-grid-scroll\"><div class=\"inv-grid\" data-inv-grid=\"pessoal\" data-rows=\"2\" data-cols=\"2\" style=\"--inv-cols:2;--inv-rows:2\">\n    <span class=\"inv-cell\" style=\"grid-row:1;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:1;grid-column:2\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:2\"></span>\n    \n    <div class=\"inv-preview\" hidden></div></div></div></section>\n    \n    </div>\n    <section class=\"inv-container inv-desarmados\"><h3>Ataques desarmados</h3><div class=\"inv-list\"><button type=\"button\" class=\"inv-add\" data-inv-action=\"novoDesarmado\" title=\"Criar ataque desarmado\" aria-label=\"Criar ataque desarmado\">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>\n    <p class=\"inv-help\">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>\n  </div>",
+    "inventarioHTML": "<div class=\"inv-root\" data-inventario>\n    <div class=\"inv-toolbar\"><label class=\"inv-money\">Dinheiro <input type=\"number\" name=\"system.dinheiro\" min=\"0\" value=\"0\"></label>\n      <label class=\"inv-toggle\" title=\"Retire todos os itens de Organizar para poder fechar esta área.\">Organizar <input type=\"checkbox\" role=\"switch\" data-inv-organize-toggle checked disabled><span class=\"inv-toggle-track\"></span></label><button type=\"button\" class=\"inv-add\" data-inv-action=\"adicionar\" title=\"Adicionar item ou recipiente\" aria-label=\"Adicionar item ou recipiente\">+</button><strong class=\"inv-load\">Carga 47,6 / 26 kg</strong></div>\n    \n    \n    <div class=\"inv-hands\"><span class=\"inv-hand-state\"><strong>Mão direita:</strong> livre</span><span class=\"inv-hand-state\"><strong>Mão esquerda:</strong> livre</span><span class=\"inv-hand-state inv-conjunto inv-conjunto-leve\" title=\"Peso de armadura 0 · Guarda AGI 100% · DEF 0 x0 &#x3D; 0 de Guarda · movimento 5 m · 0 desvantagem(ns) em AGI, DES e Furtividade\"><strong>Conjunto Leve</strong> · 0</span></div><div class=\"inv-paperdoll\"><div class=\"inv-avatar\" aria-hidden=\"true\"><svg class=\"inv-silhouette\" width=\"160\" height=\"360\" style=\"fill:var(--pyro-texto,#e5dccb)\" viewBox=\"0 0 160 360\" aria-hidden=\"true\"><circle cx=\"80\" cy=\"34\" r=\"23\"/><path d=\"M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z\"/></svg></div><section class=\"inv-body-slot inv-body-cabeca \" data-inv-slot=\"cabeca\"><strong>Cabeça</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-peitoral \" data-inv-slot=\"peitoral\"><strong>Peitoral</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-costas \" data-inv-slot=\"costas\"><strong>Costas</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-cintura \" data-inv-slot=\"cintura\"><strong>Cintura</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pescoco \" data-inv-slot=\"pescoco\"><strong>Pescoço</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-aneis \" data-inv-slot=\"aneis\"><strong>Anéis</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-maos \" data-inv-slot=\"maos\"><strong>Mãos (vestuário)</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pes \" data-inv-slot=\"pes\"><strong>Pés</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section></div>\n    <section class=\"inv-organizar\" data-inv-organizar><h3>Organizar</h3><p>Área temporária para organização fora de combate. Estes itens continuam pesando.</p><div class=\"inv-list\"><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000003\" data-inv-action=\"item\" data-inv-id=\"id00000000000003\" style=\"\" title=\"Arco — 1×1 — 2 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Arco</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000004\" data-inv-action=\"item\" data-inv-id=\"id00000000000004\" style=\"\" title=\"Elmo — 1×1 — 2 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Elmo</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000005\" data-inv-action=\"item\" data-inv-id=\"id00000000000005\" style=\"\" title=\"Amuleto — 1×1 — 0,1 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Amuleto</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000006\" data-inv-action=\"item\" data-inv-id=\"id00000000000006\" style=\"\" title=\"Cajado Arcano — 1×1 — 2 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Cajado Arcano</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000007\" data-inv-action=\"item\" data-inv-id=\"id00000000000007\" style=\"\" title=\"Mochila — 1×1 — 1 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Mochila</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000008\" data-inv-action=\"item\" data-inv-id=\"id00000000000008\" style=\"\" title=\"Flechas — 1×1 — 40 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Flechas</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000009\" data-inv-action=\"item\" data-inv-id=\"id00000000000009\" style=\"\" title=\"Poção — 1×1 — 0,5 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Poção</span></button></div></section>\n    <div class=\"inv-storage-layout\">\n    \n    <section class=\"inv-container\"><h3>Inventário pessoal <small>2×2</small></h3><div class=\"inv-grid-scroll\"><div class=\"inv-grid\" data-inv-grid=\"pessoal\" data-rows=\"2\" data-cols=\"2\" style=\"--inv-cols:2;--inv-rows:2\">\n    <span class=\"inv-cell\" style=\"grid-row:1;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:1;grid-column:2\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:2\"></span>\n    \n    <div class=\"inv-preview\" hidden></div></div></div></section>\n    \n    </div>\n    <section class=\"inv-container inv-desarmados\"><h3>Ataques desarmados</h3><div class=\"inv-list\"><button type=\"button\" class=\"inv-add\" data-inv-action=\"novoDesarmado\" title=\"Criar ataque desarmado\" aria-label=\"Criar ataque desarmado\">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>\n    <p class=\"inv-help\">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>\n  </div>",
     "recuperacaoMana": 6,
     "tamanhoOpts": {
       "minusculo": "PYRO.Tamanhos.minusculo",
@@ -1822,6 +1824,7 @@
     "recursosVisiveis": [
       {
         "chave": "pv",
+        "dica": "",
         "value": 56,
         "max": 40,
         "pct": 100,
@@ -1830,6 +1833,7 @@
       },
       {
         "chave": "guarda",
+        "dica": "INT 12 + AGI 10 + DEF 0",
         "value": 22,
         "max": 22,
         "pct": 100,
@@ -1838,6 +1842,7 @@
       },
       {
         "chave": "estamina",
+        "dica": "",
         "value": 24,
         "max": 40,
         "pct": 60,
@@ -1846,6 +1851,7 @@
       },
       {
         "chave": "mana",
+        "dica": "",
         "value": 8,
         "max": 20,
         "pct": 40,
@@ -1854,6 +1860,7 @@
       },
       {
         "chave": "vontade",
+        "dica": "",
         "value": 0,
         "max": 10,
         "pct": 0,
@@ -1952,44 +1959,66 @@
     "defesaColunas": [
       {
         "label": "Físico",
-        "total": 0,
+        "total": 2,
         "tipos": [
           {
             "label": "Impacto",
-            "total": 0
+            "total": 2
           },
           {
             "label": "Cortante",
-            "total": 0
+            "total": 2
           },
           {
             "label": "Perfurante",
-            "total": 0
+            "total": 2
           }
         ]
       },
       {
         "label": "Energético",
-        "total": 0,
+        "total": 2,
         "tipos": [
           {
             "label": "Calor",
-            "total": 0
+            "total": 2
           },
           {
             "label": "Frio",
-            "total": 0
+            "total": 2
           },
           {
             "label": "Energia",
-            "total": 0
+            "total": 2
           }
         ]
       },
       {
         "label": "Mental",
-        "total": 0,
+        "total": 2,
         "tipos": []
+      }
+    ],
+    "regioesDeDefesa": [
+      {
+        "chave": "cabeca",
+        "label": "Cabeça",
+        "ativa": false
+      },
+      {
+        "chave": "torso",
+        "label": "Torso",
+        "ativa": true
+      },
+      {
+        "chave": "bracos",
+        "label": "Braços",
+        "ativa": false
+      },
+      {
+        "chave": "pernas",
+        "label": "Pernas",
+        "ativa": false
       }
     ],
     "biografiaHTML": "",
@@ -2004,7 +2033,7 @@
     "notasHTML": ""
   },
   "caido": {
-    "inventarioHTML": "<div class=\"inv-root\" data-inventario>\n    <div class=\"inv-toolbar\"><label class=\"inv-money\">Dinheiro <input type=\"number\" name=\"system.dinheiro\" min=\"0\" value=\"0\"></label>\n      <label class=\"inv-toggle\" title=\"Mostrar área de organização\">Organizar <input type=\"checkbox\" role=\"switch\" data-inv-organize-toggle  ><span class=\"inv-toggle-track\"></span></label><button type=\"button\" class=\"inv-add\" data-inv-action=\"adicionar\" title=\"Adicionar item ou recipiente\" aria-label=\"Adicionar item ou recipiente\">+</button><strong class=\"inv-load\">Carga 0 / 16 kg</strong></div>\n    \n    \n    <div class=\"inv-hands\"><span class=\"inv-hand-state\"><strong>Mão direita:</strong> livre</span><span class=\"inv-hand-state\"><strong>Mão esquerda:</strong> livre</span></div><div class=\"inv-paperdoll\"><div class=\"inv-avatar\" aria-hidden=\"true\"><svg class=\"inv-silhouette\" width=\"160\" height=\"360\" style=\"fill:var(--pyro-texto,#e5dccb)\" viewBox=\"0 0 160 360\" aria-hidden=\"true\"><circle cx=\"80\" cy=\"34\" r=\"23\"/><path d=\"M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z\"/></svg></div><section class=\"inv-body-slot inv-body-cabeca \" data-inv-slot=\"cabeca\"><strong>Cabeça</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-peitoral \" data-inv-slot=\"peitoral\"><strong>Peitoral</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-costas \" data-inv-slot=\"costas\"><strong>Costas</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-cintura \" data-inv-slot=\"cintura\"><strong>Cintura</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pescoco \" data-inv-slot=\"pescoco\"><strong>Pescoço</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-aneis \" data-inv-slot=\"aneis\"><strong>Anéis</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-maos \" data-inv-slot=\"maos\"><strong>Mãos (vestuário)</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pes \" data-inv-slot=\"pes\"><strong>Pés</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section></div>\n    \n    <div class=\"inv-storage-layout\">\n    \n    <section class=\"inv-container\"><h3>Inventário pessoal <small>2×2</small></h3><div class=\"inv-grid-scroll\"><div class=\"inv-grid\" data-inv-grid=\"pessoal\" data-rows=\"2\" data-cols=\"2\" style=\"--inv-cols:2;--inv-rows:2\">\n    <span class=\"inv-cell\" style=\"grid-row:1;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:1;grid-column:2\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:2\"></span>\n    \n    <div class=\"inv-preview\" hidden></div></div></div></section>\n    \n    </div>\n    <section class=\"inv-container inv-desarmados\"><h3>Ataques desarmados</h3><div class=\"inv-list\"><button type=\"button\" class=\"inv-add\" data-inv-action=\"novoDesarmado\" title=\"Criar ataque desarmado\" aria-label=\"Criar ataque desarmado\">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>\n    <p class=\"inv-help\">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>\n  </div>",
+    "inventarioHTML": "<div class=\"inv-root\" data-inventario>\n    <div class=\"inv-toolbar\"><label class=\"inv-money\">Dinheiro <input type=\"number\" name=\"system.dinheiro\" min=\"0\" value=\"0\"></label>\n      <label class=\"inv-toggle\" title=\"Mostrar área de organização\">Organizar <input type=\"checkbox\" role=\"switch\" data-inv-organize-toggle  ><span class=\"inv-toggle-track\"></span></label><button type=\"button\" class=\"inv-add\" data-inv-action=\"adicionar\" title=\"Adicionar item ou recipiente\" aria-label=\"Adicionar item ou recipiente\">+</button><strong class=\"inv-load\">Carga 0 / 16 kg</strong></div>\n    \n    \n    <div class=\"inv-hands\"><span class=\"inv-hand-state\"><strong>Mão direita:</strong> livre</span><span class=\"inv-hand-state\"><strong>Mão esquerda:</strong> livre</span><span class=\"inv-hand-state inv-conjunto inv-conjunto-leve\" title=\"Peso de armadura 0 · Guarda AGI 100% · DEF 0 x0 &#x3D; 0 de Guarda · movimento 4 m · 0 desvantagem(ns) em AGI, DES e Furtividade\"><strong>Conjunto Leve</strong> · 0</span></div><div class=\"inv-paperdoll\"><div class=\"inv-avatar\" aria-hidden=\"true\"><svg class=\"inv-silhouette\" width=\"160\" height=\"360\" style=\"fill:var(--pyro-texto,#e5dccb)\" viewBox=\"0 0 160 360\" aria-hidden=\"true\"><circle cx=\"80\" cy=\"34\" r=\"23\"/><path d=\"M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z\"/></svg></div><section class=\"inv-body-slot inv-body-cabeca \" data-inv-slot=\"cabeca\"><strong>Cabeça</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-peitoral \" data-inv-slot=\"peitoral\"><strong>Peitoral</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-costas \" data-inv-slot=\"costas\"><strong>Costas</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-cintura \" data-inv-slot=\"cintura\"><strong>Cintura</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pescoco \" data-inv-slot=\"pescoco\"><strong>Pescoço</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-aneis \" data-inv-slot=\"aneis\"><strong>Anéis</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-maos \" data-inv-slot=\"maos\"><strong>Mãos (vestuário)</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pes \" data-inv-slot=\"pes\"><strong>Pés</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section></div>\n    \n    <div class=\"inv-storage-layout\">\n    \n    <section class=\"inv-container\"><h3>Inventário pessoal <small>2×2</small></h3><div class=\"inv-grid-scroll\"><div class=\"inv-grid\" data-inv-grid=\"pessoal\" data-rows=\"2\" data-cols=\"2\" style=\"--inv-cols:2;--inv-rows:2\">\n    <span class=\"inv-cell\" style=\"grid-row:1;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:1;grid-column:2\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:2\"></span>\n    \n    <div class=\"inv-preview\" hidden></div></div></div></section>\n    \n    </div>\n    <section class=\"inv-container inv-desarmados\"><h3>Ataques desarmados</h3><div class=\"inv-list\"><button type=\"button\" class=\"inv-add\" data-inv-action=\"novoDesarmado\" title=\"Criar ataque desarmado\" aria-label=\"Criar ataque desarmado\">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>\n    <p class=\"inv-help\">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>\n  </div>",
     "recuperacaoMana": 4,
     "tamanhoOpts": {
       "minusculo": "PYRO.Tamanhos.minusculo",
@@ -2109,6 +2138,7 @@
     "recursosVisiveis": [
       {
         "chave": "pv",
+        "dica": "",
         "value": 0,
         "max": 30,
         "pct": 0,
@@ -2117,6 +2147,7 @@
       },
       {
         "chave": "guarda",
+        "dica": "INT 8 + AGI 8 + DEF 0",
         "value": 16,
         "max": 16,
         "pct": 100,
@@ -2125,6 +2156,7 @@
       },
       {
         "chave": "estamina",
+        "dica": "",
         "value": 0,
         "max": 30,
         "pct": 0,
@@ -2133,6 +2165,7 @@
       },
       {
         "chave": "vontade",
+        "dica": "",
         "value": 0,
         "max": 5,
         "pct": 0,
@@ -2203,44 +2236,66 @@
     "defesaColunas": [
       {
         "label": "Físico",
-        "total": 0,
+        "total": 1,
         "tipos": [
           {
             "label": "Impacto",
-            "total": 0
+            "total": 1
           },
           {
             "label": "Cortante",
-            "total": 0
+            "total": 1
           },
           {
             "label": "Perfurante",
-            "total": 0
+            "total": 1
           }
         ]
       },
       {
         "label": "Energético",
-        "total": 0,
+        "total": 1,
         "tipos": [
           {
             "label": "Calor",
-            "total": 0
+            "total": 1
           },
           {
             "label": "Frio",
-            "total": 0
+            "total": 1
           },
           {
             "label": "Energia",
-            "total": 0
+            "total": 1
           }
         ]
       },
       {
         "label": "Mental",
-        "total": 0,
+        "total": 1,
         "tipos": []
+      }
+    ],
+    "regioesDeDefesa": [
+      {
+        "chave": "cabeca",
+        "label": "Cabeça",
+        "ativa": false
+      },
+      {
+        "chave": "torso",
+        "label": "Torso",
+        "ativa": true
+      },
+      {
+        "chave": "bracos",
+        "label": "Braços",
+        "ativa": false
+      },
+      {
+        "chave": "pernas",
+        "label": "Pernas",
+        "ativa": false
       }
     ],
     "biografiaHTML": "",
@@ -2444,6 +2499,7 @@
     },
     "niveisDaPilula": null,
     "passoDaQuantidade": 1,
+    "armaduraDoItem": null,
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -2775,6 +2831,7 @@
     },
     "niveisDaPilula": null,
     "passoDaQuantidade": 1,
+    "armaduraDoItem": null,
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -3009,6 +3066,7 @@
       "dao": "Busca do Dao"
     },
     "passoDaQuantidade": 1,
+    "armaduraDoItem": null,
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -3224,6 +3282,7 @@
       "dao": "Busca do Dao"
     },
     "passoDaQuantidade": 1,
+    "armaduraDoItem": null,
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -3363,7 +3422,7 @@
     "ator.excluirEfeito": []
   },
   "elfaMaga": {
-    "inventarioHTML": "<div class=\"inv-root\" data-inventario>\n    <div class=\"inv-toolbar\"><label class=\"inv-money\">Dinheiro <input type=\"number\" name=\"system.dinheiro\" min=\"0\" value=\"0\"></label>\n      <label class=\"inv-toggle\" title=\"Mostrar área de organização\">Organizar <input type=\"checkbox\" role=\"switch\" data-inv-organize-toggle  ><span class=\"inv-toggle-track\"></span></label><button type=\"button\" class=\"inv-add\" data-inv-action=\"adicionar\" title=\"Adicionar item ou recipiente\" aria-label=\"Adicionar item ou recipiente\">+</button><strong class=\"inv-load\">Carga 0 / 16 kg</strong></div>\n    \n    \n    <div class=\"inv-hands\"><span class=\"inv-hand-state\"><strong>Mão direita:</strong> livre</span><span class=\"inv-hand-state\"><strong>Mão esquerda:</strong> livre</span></div><div class=\"inv-paperdoll\"><div class=\"inv-avatar\" aria-hidden=\"true\"><svg class=\"inv-silhouette\" width=\"160\" height=\"360\" style=\"fill:var(--pyro-texto,#e5dccb)\" viewBox=\"0 0 160 360\" aria-hidden=\"true\"><circle cx=\"80\" cy=\"34\" r=\"23\"/><path d=\"M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z\"/></svg></div><section class=\"inv-body-slot inv-body-cabeca \" data-inv-slot=\"cabeca\"><strong>Cabeça</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-peitoral \" data-inv-slot=\"peitoral\"><strong>Peitoral</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-costas \" data-inv-slot=\"costas\"><strong>Costas</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-cintura \" data-inv-slot=\"cintura\"><strong>Cintura</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pescoco \" data-inv-slot=\"pescoco\"><strong>Pescoço</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-aneis \" data-inv-slot=\"aneis\"><strong>Anéis</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-maos \" data-inv-slot=\"maos\"><strong>Mãos (vestuário)</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pes \" data-inv-slot=\"pes\"><strong>Pés</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section></div>\n    \n    <div class=\"inv-storage-layout\">\n    \n    <section class=\"inv-container\"><h3>Inventário pessoal <small>2×2</small></h3><div class=\"inv-grid-scroll\"><div class=\"inv-grid\" data-inv-grid=\"pessoal\" data-rows=\"2\" data-cols=\"2\" style=\"--inv-cols:2;--inv-rows:2\">\n    <span class=\"inv-cell\" style=\"grid-row:1;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:1;grid-column:2\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:2\"></span>\n    \n    <div class=\"inv-preview\" hidden></div></div></div></section>\n    \n    </div>\n    <section class=\"inv-container inv-desarmados\"><h3>Ataques desarmados</h3><div class=\"inv-list\"><button type=\"button\" class=\"inv-add\" data-inv-action=\"novoDesarmado\" title=\"Criar ataque desarmado\" aria-label=\"Criar ataque desarmado\">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>\n    <p class=\"inv-help\">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>\n  </div>",
+    "inventarioHTML": "<div class=\"inv-root\" data-inventario>\n    <div class=\"inv-toolbar\"><label class=\"inv-money\">Dinheiro <input type=\"number\" name=\"system.dinheiro\" min=\"0\" value=\"0\"></label>\n      <label class=\"inv-toggle\" title=\"Mostrar área de organização\">Organizar <input type=\"checkbox\" role=\"switch\" data-inv-organize-toggle  ><span class=\"inv-toggle-track\"></span></label><button type=\"button\" class=\"inv-add\" data-inv-action=\"adicionar\" title=\"Adicionar item ou recipiente\" aria-label=\"Adicionar item ou recipiente\">+</button><strong class=\"inv-load\">Carga 0 / 16 kg</strong></div>\n    \n    \n    <div class=\"inv-hands\"><span class=\"inv-hand-state\"><strong>Mão direita:</strong> livre</span><span class=\"inv-hand-state\"><strong>Mão esquerda:</strong> livre</span><span class=\"inv-hand-state inv-conjunto inv-conjunto-leve\" title=\"Peso de armadura 0 · Guarda AGI 100% · DEF 0 x0 &#x3D; 0 de Guarda · movimento 4 m · 0 desvantagem(ns) em AGI, DES e Furtividade\"><strong>Conjunto Leve</strong> · 0</span></div><div class=\"inv-paperdoll\"><div class=\"inv-avatar\" aria-hidden=\"true\"><svg class=\"inv-silhouette\" width=\"160\" height=\"360\" style=\"fill:var(--pyro-texto,#e5dccb)\" viewBox=\"0 0 160 360\" aria-hidden=\"true\"><circle cx=\"80\" cy=\"34\" r=\"23\"/><path d=\"M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z\"/></svg></div><section class=\"inv-body-slot inv-body-cabeca \" data-inv-slot=\"cabeca\"><strong>Cabeça</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-peitoral \" data-inv-slot=\"peitoral\"><strong>Peitoral</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-costas \" data-inv-slot=\"costas\"><strong>Costas</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-cintura \" data-inv-slot=\"cintura\"><strong>Cintura</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pescoco \" data-inv-slot=\"pescoco\"><strong>Pescoço</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-aneis \" data-inv-slot=\"aneis\"><strong>Anéis</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-maos \" data-inv-slot=\"maos\"><strong>Mãos (vestuário)</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pes \" data-inv-slot=\"pes\"><strong>Pés</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section></div>\n    \n    <div class=\"inv-storage-layout\">\n    \n    <section class=\"inv-container\"><h3>Inventário pessoal <small>2×2</small></h3><div class=\"inv-grid-scroll\"><div class=\"inv-grid\" data-inv-grid=\"pessoal\" data-rows=\"2\" data-cols=\"2\" style=\"--inv-cols:2;--inv-rows:2\">\n    <span class=\"inv-cell\" style=\"grid-row:1;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:1;grid-column:2\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:2\"></span>\n    \n    <div class=\"inv-preview\" hidden></div></div></div></section>\n    \n    </div>\n    <section class=\"inv-container inv-desarmados\"><h3>Ataques desarmados</h3><div class=\"inv-list\"><button type=\"button\" class=\"inv-add\" data-inv-action=\"novoDesarmado\" title=\"Criar ataque desarmado\" aria-label=\"Criar ataque desarmado\">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>\n    <p class=\"inv-help\">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>\n  </div>",
     "recuperacaoMana": 7,
     "tamanhoOpts": {
       "minusculo": "PYRO.Tamanhos.minusculo",
@@ -3679,6 +3738,7 @@
     "recursosVisiveis": [
       {
         "chave": "pv",
+        "dica": "",
         "value": 56,
         "max": 35,
         "pct": 100,
@@ -3687,6 +3747,7 @@
       },
       {
         "chave": "guarda",
+        "dica": "INT 15 + AGI 8 + DEF 0",
         "value": 23,
         "max": 23,
         "pct": 100,
@@ -3695,6 +3756,7 @@
       },
       {
         "chave": "estamina",
+        "dica": "",
         "value": 24,
         "max": 35,
         "pct": 69,
@@ -3703,6 +3765,7 @@
       },
       {
         "chave": "mana",
+        "dica": "",
         "value": 8,
         "max": 42,
         "pct": 19,
@@ -3711,6 +3774,7 @@
       },
       {
         "chave": "vontade",
+        "dica": "",
         "value": 0,
         "max": 15,
         "pct": 0,
@@ -3719,6 +3783,7 @@
       },
       {
         "chave": "energiaNatural",
+        "dica": "",
         "value": 0,
         "max": 98,
         "pct": 0,
@@ -3822,44 +3887,66 @@
     "defesaColunas": [
       {
         "label": "Físico",
-        "total": 0,
+        "total": 3,
         "tipos": [
           {
             "label": "Impacto",
-            "total": 0
+            "total": 3
           },
           {
             "label": "Cortante",
-            "total": 0
+            "total": 3
           },
           {
             "label": "Perfurante",
-            "total": 0
+            "total": 3
           }
         ]
       },
       {
         "label": "Energético",
-        "total": 0,
+        "total": 3,
         "tipos": [
           {
             "label": "Calor",
-            "total": 0
+            "total": 3
           },
           {
             "label": "Frio",
-            "total": 0
+            "total": 3
           },
           {
             "label": "Energia",
-            "total": 0
+            "total": 3
           }
         ]
       },
       {
         "label": "Mental",
-        "total": 0,
+        "total": 3,
         "tipos": []
+      }
+    ],
+    "regioesDeDefesa": [
+      {
+        "chave": "cabeca",
+        "label": "Cabeça",
+        "ativa": false
+      },
+      {
+        "chave": "torso",
+        "label": "Torso",
+        "ativa": true
+      },
+      {
+        "chave": "bracos",
+        "label": "Braços",
+        "ativa": false
+      },
+      {
+        "chave": "pernas",
+        "label": "Pernas",
+        "ativa": false
       }
     ],
     "biografiaHTML": "",
@@ -3958,6 +4045,23 @@
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
     "passoDaQuantidade": 1,
+    "armaduraDoItem": {
+      "pesa": true,
+      "tipos": {
+        "": "Não é armadura",
+        "bruta": "Bruta",
+        "ultraleve": "Ultraleve",
+        "leve": "Leve",
+        "semileve": "Semileve",
+        "media": "Média",
+        "semipesada": "Semipesada",
+        "pesada": "Pesada",
+        "ultrapesada": "Ultrapesada"
+      },
+      "pesoDoTipo": 0,
+      "regiao": "Cabeça",
+      "def": 1
+    },
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -4165,6 +4269,23 @@
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
     "passoDaQuantidade": 1,
+    "armaduraDoItem": {
+      "pesa": true,
+      "tipos": {
+        "": "Não é armadura",
+        "bruta": "Bruta",
+        "ultraleve": "Ultraleve",
+        "leve": "Leve",
+        "semileve": "Semileve",
+        "media": "Média",
+        "semipesada": "Semipesada",
+        "pesada": "Pesada",
+        "ultrapesada": "Ultrapesada"
+      },
+      "pesoDoTipo": 0,
+      "regiao": "Cabeça",
+      "def": 1
+    },
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -4288,7 +4409,7 @@
     "descricaoHTML": ""
   },
   "feiticeiroNpc": {
-    "inventarioHTML": "<div class=\"inv-root\" data-inventario>\n    <div class=\"inv-toolbar\"><label class=\"inv-money\">Dinheiro <input type=\"number\" name=\"system.dinheiro\" min=\"0\" value=\"0\"></label>\n      <label class=\"inv-toggle\" title=\"Mostrar área de organização\">Organizar <input type=\"checkbox\" role=\"switch\" data-inv-organize-toggle  ><span class=\"inv-toggle-track\"></span></label><button type=\"button\" class=\"inv-add\" data-inv-action=\"adicionar\" title=\"Adicionar item ou recipiente\" aria-label=\"Adicionar item ou recipiente\">+</button><strong class=\"inv-load\">Carga 0 / 32 kg</strong></div>\n    \n    \n    <div class=\"inv-hands\"><span class=\"inv-hand-state\"><strong>Mão direita:</strong> livre</span><span class=\"inv-hand-state\"><strong>Mão esquerda:</strong> livre</span></div><div class=\"inv-paperdoll\"><div class=\"inv-avatar\" aria-hidden=\"true\"><svg class=\"inv-silhouette\" width=\"160\" height=\"360\" style=\"fill:var(--pyro-texto,#e5dccb)\" viewBox=\"0 0 160 360\" aria-hidden=\"true\"><circle cx=\"80\" cy=\"34\" r=\"23\"/><path d=\"M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z\"/></svg></div><section class=\"inv-body-slot inv-body-cabeca \" data-inv-slot=\"cabeca\"><strong>Cabeça</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-peitoral \" data-inv-slot=\"peitoral\"><strong>Peitoral</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-costas \" data-inv-slot=\"costas\"><strong>Costas</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-cintura \" data-inv-slot=\"cintura\"><strong>Cintura</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pescoco \" data-inv-slot=\"pescoco\"><strong>Pescoço</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-aneis \" data-inv-slot=\"aneis\"><strong>Anéis</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-maos \" data-inv-slot=\"maos\"><strong>Mãos (vestuário)</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pes \" data-inv-slot=\"pes\"><strong>Pés</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section></div>\n    \n    <div class=\"inv-storage-layout\">\n    \n    <section class=\"inv-container\"><h3>Inventário pessoal <small>2×2</small></h3><div class=\"inv-grid-scroll\"><div class=\"inv-grid\" data-inv-grid=\"pessoal\" data-rows=\"2\" data-cols=\"2\" style=\"--inv-cols:2;--inv-rows:2\">\n    <span class=\"inv-cell\" style=\"grid-row:1;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:1;grid-column:2\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:2\"></span>\n    \n    <div class=\"inv-preview\" hidden></div></div></div></section>\n    \n    </div>\n    <section class=\"inv-container inv-desarmados\"><h3>Ataques desarmados</h3><div class=\"inv-list\"><button type=\"button\" class=\"inv-add\" data-inv-action=\"novoDesarmado\" title=\"Criar ataque desarmado\" aria-label=\"Criar ataque desarmado\">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>\n    <p class=\"inv-help\">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>\n  </div>",
+    "inventarioHTML": "<div class=\"inv-root\" data-inventario>\n    <div class=\"inv-toolbar\"><label class=\"inv-money\">Dinheiro <input type=\"number\" name=\"system.dinheiro\" min=\"0\" value=\"0\"></label>\n      <label class=\"inv-toggle\" title=\"Mostrar área de organização\">Organizar <input type=\"checkbox\" role=\"switch\" data-inv-organize-toggle  ><span class=\"inv-toggle-track\"></span></label><button type=\"button\" class=\"inv-add\" data-inv-action=\"adicionar\" title=\"Adicionar item ou recipiente\" aria-label=\"Adicionar item ou recipiente\">+</button><strong class=\"inv-load\">Carga 0 / 32 kg</strong></div>\n    \n    \n    <div class=\"inv-hands\"><span class=\"inv-hand-state\"><strong>Mão direita:</strong> livre</span><span class=\"inv-hand-state\"><strong>Mão esquerda:</strong> livre</span><span class=\"inv-hand-state inv-conjunto inv-conjunto-leve\" title=\"Peso de armadura 0 · Guarda AGI 100% · DEF 0 x0 &#x3D; 0 de Guarda · movimento 4 m · 0 desvantagem(ns) em AGI, DES e Furtividade\"><strong>Conjunto Leve</strong> · 0</span></div><div class=\"inv-paperdoll\"><div class=\"inv-avatar\" aria-hidden=\"true\"><svg class=\"inv-silhouette\" width=\"160\" height=\"360\" style=\"fill:var(--pyro-texto,#e5dccb)\" viewBox=\"0 0 160 360\" aria-hidden=\"true\"><circle cx=\"80\" cy=\"34\" r=\"23\"/><path d=\"M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z\"/></svg></div><section class=\"inv-body-slot inv-body-cabeca \" data-inv-slot=\"cabeca\"><strong>Cabeça</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-peitoral \" data-inv-slot=\"peitoral\"><strong>Peitoral</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-costas \" data-inv-slot=\"costas\"><strong>Costas</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-cintura \" data-inv-slot=\"cintura\"><strong>Cintura</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pescoco \" data-inv-slot=\"pescoco\"><strong>Pescoço</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-aneis \" data-inv-slot=\"aneis\"><strong>Anéis</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-maos \" data-inv-slot=\"maos\"><strong>Mãos (vestuário)</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pes \" data-inv-slot=\"pes\"><strong>Pés</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section></div>\n    \n    <div class=\"inv-storage-layout\">\n    \n    <section class=\"inv-container\"><h3>Inventário pessoal <small>2×2</small></h3><div class=\"inv-grid-scroll\"><div class=\"inv-grid\" data-inv-grid=\"pessoal\" data-rows=\"2\" data-cols=\"2\" style=\"--inv-cols:2;--inv-rows:2\">\n    <span class=\"inv-cell\" style=\"grid-row:1;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:1;grid-column:2\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:2\"></span>\n    \n    <div class=\"inv-preview\" hidden></div></div></div></section>\n    \n    </div>\n    <section class=\"inv-container inv-desarmados\"><h3>Ataques desarmados</h3><div class=\"inv-list\"><button type=\"button\" class=\"inv-add\" data-inv-action=\"novoDesarmado\" title=\"Criar ataque desarmado\" aria-label=\"Criar ataque desarmado\">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>\n    <p class=\"inv-help\">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>\n  </div>",
     "recuperacaoMana": 4,
     "tamanhoOpts": {
       "minusculo": "PYRO.Tamanhos.minusculo",
@@ -4624,6 +4745,7 @@
     "recursosVisiveis": [
       {
         "chave": "pv",
+        "dica": "",
         "value": 56,
         "max": 64,
         "pct": 88,
@@ -4632,6 +4754,7 @@
       },
       {
         "chave": "guarda",
+        "dica": "INT 9 + AGI 4 + DEF 0",
         "value": 13,
         "max": 13,
         "pct": 100,
@@ -4640,6 +4763,7 @@
       },
       {
         "chave": "estamina",
+        "dica": "",
         "value": 24,
         "max": 48,
         "pct": 50,
@@ -4648,6 +4772,7 @@
       },
       {
         "chave": "vontade",
+        "dica": "",
         "value": 0,
         "max": 20,
         "pct": 0,
@@ -4726,44 +4851,66 @@
     "defesaColunas": [
       {
         "label": "Físico",
-        "total": 0,
+        "total": 4,
         "tipos": [
           {
             "label": "Impacto",
-            "total": 0
+            "total": 4
           },
           {
             "label": "Cortante",
-            "total": 0
+            "total": 4
           },
           {
             "label": "Perfurante",
-            "total": 0
+            "total": 4
           }
         ]
       },
       {
         "label": "Energético",
-        "total": 0,
+        "total": 4,
         "tipos": [
           {
             "label": "Calor",
-            "total": 0
+            "total": 4
           },
           {
             "label": "Frio",
-            "total": 0
+            "total": 4
           },
           {
             "label": "Energia",
-            "total": 0
+            "total": 4
           }
         ]
       },
       {
         "label": "Mental",
-        "total": 0,
+        "total": 4,
         "tipos": []
+      }
+    ],
+    "regioesDeDefesa": [
+      {
+        "chave": "cabeca",
+        "label": "Cabeça",
+        "ativa": false
+      },
+      {
+        "chave": "torso",
+        "label": "Torso",
+        "ativa": true
+      },
+      {
+        "chave": "bracos",
+        "label": "Braços",
+        "ativa": false
+      },
+      {
+        "chave": "pernas",
+        "label": "Pernas",
+        "ativa": false
       }
     ],
     "biografiaHTML": "",
@@ -5005,7 +5152,7 @@
     }
   },
   "gigantePesado": {
-    "inventarioHTML": "<div class=\"inv-root\" data-inventario>\n    <div class=\"inv-toolbar\"><label class=\"inv-money\">Dinheiro <input type=\"number\" name=\"system.dinheiro\" min=\"0\" value=\"0\"></label>\n      <label class=\"inv-toggle\" title=\"Retire todos os itens de Organizar para poder fechar esta área.\">Organizar <input type=\"checkbox\" role=\"switch\" data-inv-organize-toggle checked disabled><span class=\"inv-toggle-track\"></span></label><button type=\"button\" class=\"inv-add\" data-inv-action=\"adicionar\" title=\"Adicionar item ou recipiente\" aria-label=\"Adicionar item ou recipiente\">+</button><strong class=\"inv-load\">Carga 80 / 24 kg</strong></div>\n    \n    \n    <div class=\"inv-hands\"><span class=\"inv-hand-state\"><strong>Mão direita:</strong> livre</span><span class=\"inv-hand-state\"><strong>Mão esquerda:</strong> livre</span></div><div class=\"inv-paperdoll\"><div class=\"inv-avatar\" aria-hidden=\"true\"><svg class=\"inv-silhouette\" width=\"160\" height=\"360\" style=\"fill:var(--pyro-texto,#e5dccb)\" viewBox=\"0 0 160 360\" aria-hidden=\"true\"><circle cx=\"80\" cy=\"34\" r=\"23\"/><path d=\"M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z\"/></svg></div><section class=\"inv-body-slot inv-body-cabeca \" data-inv-slot=\"cabeca\"><strong>Cabeça</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-peitoral \" data-inv-slot=\"peitoral\"><strong>Peitoral</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-costas \" data-inv-slot=\"costas\"><strong>Costas</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-cintura \" data-inv-slot=\"cintura\"><strong>Cintura</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pescoco \" data-inv-slot=\"pescoco\"><strong>Pescoço</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-aneis \" data-inv-slot=\"aneis\"><strong>Anéis</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-maos \" data-inv-slot=\"maos\"><strong>Mãos (vestuário)</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pes \" data-inv-slot=\"pes\"><strong>Pés</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section></div>\n    <section class=\"inv-organizar\" data-inv-organizar><h3>Organizar</h3><p>Área temporária para organização fora de combate. Estes itens continuam pesando.</p><div class=\"inv-list\"><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000003\" data-inv-action=\"item\" data-inv-id=\"id00000000000003\" style=\"\" title=\"Bigorna — 1×1 — 60 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Bigorna</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000004\" data-inv-action=\"item\" data-inv-id=\"id00000000000004\" style=\"\" title=\"Martelo — 1×1 — 20 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Martelo</span></button></div></section>\n    <div class=\"inv-storage-layout\">\n    \n    <section class=\"inv-container\"><h3>Inventário pessoal <small>2×2</small></h3><div class=\"inv-grid-scroll\"><div class=\"inv-grid\" data-inv-grid=\"pessoal\" data-rows=\"2\" data-cols=\"2\" style=\"--inv-cols:2;--inv-rows:2\">\n    <span class=\"inv-cell\" style=\"grid-row:1;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:1;grid-column:2\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:2\"></span>\n    \n    <div class=\"inv-preview\" hidden></div></div></div></section>\n    \n    </div>\n    <section class=\"inv-container inv-desarmados\"><h3>Ataques desarmados</h3><div class=\"inv-list\"><button type=\"button\" class=\"inv-add\" data-inv-action=\"novoDesarmado\" title=\"Criar ataque desarmado\" aria-label=\"Criar ataque desarmado\">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>\n    <p class=\"inv-help\">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>\n  </div>",
+    "inventarioHTML": "<div class=\"inv-root\" data-inventario>\n    <div class=\"inv-toolbar\"><label class=\"inv-money\">Dinheiro <input type=\"number\" name=\"system.dinheiro\" min=\"0\" value=\"0\"></label>\n      <label class=\"inv-toggle\" title=\"Retire todos os itens de Organizar para poder fechar esta área.\">Organizar <input type=\"checkbox\" role=\"switch\" data-inv-organize-toggle checked disabled><span class=\"inv-toggle-track\"></span></label><button type=\"button\" class=\"inv-add\" data-inv-action=\"adicionar\" title=\"Adicionar item ou recipiente\" aria-label=\"Adicionar item ou recipiente\">+</button><strong class=\"inv-load\">Carga 80 / 24 kg</strong></div>\n    \n    \n    <div class=\"inv-hands\"><span class=\"inv-hand-state\"><strong>Mão direita:</strong> livre</span><span class=\"inv-hand-state\"><strong>Mão esquerda:</strong> livre</span><span class=\"inv-hand-state inv-conjunto inv-conjunto-leve\" title=\"Peso de armadura 0 · Guarda AGI 100% · DEF 0 x0 &#x3D; 0 de Guarda · movimento 0 m · 0 desvantagem(ns) em AGI, DES e Furtividade\"><strong>Conjunto Leve</strong> · 0</span></div><div class=\"inv-paperdoll\"><div class=\"inv-avatar\" aria-hidden=\"true\"><svg class=\"inv-silhouette\" width=\"160\" height=\"360\" style=\"fill:var(--pyro-texto,#e5dccb)\" viewBox=\"0 0 160 360\" aria-hidden=\"true\"><circle cx=\"80\" cy=\"34\" r=\"23\"/><path d=\"M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z\"/></svg></div><section class=\"inv-body-slot inv-body-cabeca \" data-inv-slot=\"cabeca\"><strong>Cabeça</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-peitoral \" data-inv-slot=\"peitoral\"><strong>Peitoral</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-costas \" data-inv-slot=\"costas\"><strong>Costas</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-cintura \" data-inv-slot=\"cintura\"><strong>Cintura</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pescoco \" data-inv-slot=\"pescoco\"><strong>Pescoço</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-aneis \" data-inv-slot=\"aneis\"><strong>Anéis</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-maos \" data-inv-slot=\"maos\"><strong>Mãos (vestuário)</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pes \" data-inv-slot=\"pes\"><strong>Pés</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section></div>\n    <section class=\"inv-organizar\" data-inv-organizar><h3>Organizar</h3><p>Área temporária para organização fora de combate. Estes itens continuam pesando.</p><div class=\"inv-list\"><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000003\" data-inv-action=\"item\" data-inv-id=\"id00000000000003\" style=\"\" title=\"Bigorna — 1×1 — 60 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Bigorna</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000004\" data-inv-action=\"item\" data-inv-id=\"id00000000000004\" style=\"\" title=\"Martelo — 1×1 — 20 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Martelo</span></button></div></section>\n    <div class=\"inv-storage-layout\">\n    \n    <section class=\"inv-container\"><h3>Inventário pessoal <small>2×2</small></h3><div class=\"inv-grid-scroll\"><div class=\"inv-grid\" data-inv-grid=\"pessoal\" data-rows=\"2\" data-cols=\"2\" style=\"--inv-cols:2;--inv-rows:2\">\n    <span class=\"inv-cell\" style=\"grid-row:1;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:1;grid-column:2\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:2\"></span>\n    \n    <div class=\"inv-preview\" hidden></div></div></div></section>\n    \n    </div>\n    <section class=\"inv-container inv-desarmados\"><h3>Ataques desarmados</h3><div class=\"inv-list\"><button type=\"button\" class=\"inv-add\" data-inv-action=\"novoDesarmado\" title=\"Criar ataque desarmado\" aria-label=\"Criar ataque desarmado\">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>\n    <p class=\"inv-help\">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>\n  </div>",
     "recuperacaoMana": 4,
     "tamanhoOpts": {
       "minusculo": "PYRO.Tamanhos.minusculo",
@@ -5143,6 +5290,7 @@
     "recursosVisiveis": [
       {
         "chave": "pv",
+        "dica": "",
         "value": 56,
         "max": 100,
         "pct": 56,
@@ -5151,6 +5299,7 @@
       },
       {
         "chave": "guarda",
+        "dica": "INT 8 + AGI 4 + DEF 0",
         "value": 12,
         "max": 12,
         "pct": 100,
@@ -5159,6 +5308,7 @@
       },
       {
         "chave": "estamina",
+        "dica": "",
         "value": 24,
         "max": 60,
         "pct": 40,
@@ -5167,6 +5317,7 @@
       },
       {
         "chave": "vontade",
+        "dica": "",
         "value": 0,
         "max": 5,
         "pct": 0,
@@ -5241,44 +5392,66 @@
     "defesaColunas": [
       {
         "label": "Físico",
-        "total": 0,
+        "total": 1,
         "tipos": [
           {
             "label": "Impacto",
-            "total": 0
+            "total": 1
           },
           {
             "label": "Cortante",
-            "total": 0
+            "total": 1
           },
           {
             "label": "Perfurante",
-            "total": 0
+            "total": 1
           }
         ]
       },
       {
         "label": "Energético",
-        "total": 0,
+        "total": 1,
         "tipos": [
           {
             "label": "Calor",
-            "total": 0
+            "total": 1
           },
           {
             "label": "Frio",
-            "total": 0
+            "total": 1
           },
           {
             "label": "Energia",
-            "total": 0
+            "total": 1
           }
         ]
       },
       {
         "label": "Mental",
-        "total": 0,
+        "total": 1,
         "tipos": []
+      }
+    ],
+    "regioesDeDefesa": [
+      {
+        "chave": "cabeca",
+        "label": "Cabeça",
+        "ativa": false
+      },
+      {
+        "chave": "torso",
+        "label": "Torso",
+        "ativa": true
+      },
+      {
+        "chave": "bracos",
+        "label": "Braços",
+        "ativa": false
+      },
+      {
+        "chave": "pernas",
+        "label": "Pernas",
+        "ativa": false
       }
     ],
     "biografiaHTML": "",
@@ -5380,6 +5553,7 @@
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
     "passoDaQuantidade": 1,
+    "armaduraDoItem": null,
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -5635,6 +5809,7 @@
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
     "passoDaQuantidade": 1,
+    "armaduraDoItem": null,
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -5816,7 +5991,7 @@
     "descricaoHTML": ""
   },
   "humanoGuerreiro": {
-    "inventarioHTML": "<div class=\"inv-root\" data-inventario>\n    <div class=\"inv-toolbar\"><label class=\"inv-money\">Dinheiro <input type=\"number\" name=\"system.dinheiro\" min=\"0\" value=\"0\"></label>\n      <label class=\"inv-toggle\" title=\"Retire todos os itens de Organizar para poder fechar esta área.\">Organizar <input type=\"checkbox\" role=\"switch\" data-inv-organize-toggle checked disabled><span class=\"inv-toggle-track\"></span></label><button type=\"button\" class=\"inv-add\" data-inv-action=\"adicionar\" title=\"Adicionar item ou recipiente\" aria-label=\"Adicionar item ou recipiente\">+</button><strong class=\"inv-load\">Carga 14 / 28 kg</strong></div>\n    \n    \n    <div class=\"inv-hands\"><span class=\"inv-hand-state\"><strong>Mão direita:</strong> livre</span><span class=\"inv-hand-state\"><strong>Mão esquerda:</strong> livre</span></div><div class=\"inv-paperdoll\"><div class=\"inv-avatar\" aria-hidden=\"true\"><svg class=\"inv-silhouette\" width=\"160\" height=\"360\" style=\"fill:var(--pyro-texto,#e5dccb)\" viewBox=\"0 0 160 360\" aria-hidden=\"true\"><circle cx=\"80\" cy=\"34\" r=\"23\"/><path d=\"M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z\"/></svg></div><section class=\"inv-body-slot inv-body-cabeca \" data-inv-slot=\"cabeca\"><strong>Cabeça</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-peitoral \" data-inv-slot=\"peitoral\"><strong>Peitoral</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-costas \" data-inv-slot=\"costas\"><strong>Costas</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-cintura \" data-inv-slot=\"cintura\"><strong>Cintura</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pescoco \" data-inv-slot=\"pescoco\"><strong>Pescoço</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-aneis \" data-inv-slot=\"aneis\"><strong>Anéis</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-maos \" data-inv-slot=\"maos\"><strong>Mãos (vestuário)</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pes \" data-inv-slot=\"pes\"><strong>Pés</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section></div>\n    <section class=\"inv-organizar\" data-inv-organizar><h3>Organizar</h3><p>Área temporária para organização fora de combate. Estes itens continuam pesando.</p><div class=\"inv-list\"><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000004\" data-inv-action=\"item\" data-inv-id=\"id00000000000004\" style=\"\" title=\"Espada Longa — 1×1 — 3 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Espada Longa</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000005\" data-inv-action=\"item\" data-inv-id=\"id00000000000005\" style=\"\" title=\"Cota de Malha — 1×1 — 8 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Cota de Malha</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000006\" data-inv-action=\"item\" data-inv-id=\"id00000000000006\" style=\"\" title=\"Poção — 1×1 — 3 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Poção</span></button></div></section>\n    <div class=\"inv-storage-layout\">\n    \n    <section class=\"inv-container\"><h3>Inventário pessoal <small>2×2</small></h3><div class=\"inv-grid-scroll\"><div class=\"inv-grid\" data-inv-grid=\"pessoal\" data-rows=\"2\" data-cols=\"2\" style=\"--inv-cols:2;--inv-rows:2\">\n    <span class=\"inv-cell\" style=\"grid-row:1;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:1;grid-column:2\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:2\"></span>\n    \n    <div class=\"inv-preview\" hidden></div></div></div></section>\n    \n    </div>\n    <section class=\"inv-container inv-desarmados\"><h3>Ataques desarmados</h3><div class=\"inv-list\"><button type=\"button\" class=\"inv-add\" data-inv-action=\"novoDesarmado\" title=\"Criar ataque desarmado\" aria-label=\"Criar ataque desarmado\">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>\n    <p class=\"inv-help\">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>\n  </div>",
+    "inventarioHTML": "<div class=\"inv-root\" data-inventario>\n    <div class=\"inv-toolbar\"><label class=\"inv-money\">Dinheiro <input type=\"number\" name=\"system.dinheiro\" min=\"0\" value=\"0\"></label>\n      <label class=\"inv-toggle\" title=\"Retire todos os itens de Organizar para poder fechar esta área.\">Organizar <input type=\"checkbox\" role=\"switch\" data-inv-organize-toggle checked disabled><span class=\"inv-toggle-track\"></span></label><button type=\"button\" class=\"inv-add\" data-inv-action=\"adicionar\" title=\"Adicionar item ou recipiente\" aria-label=\"Adicionar item ou recipiente\">+</button><strong class=\"inv-load\">Carga 14 / 28 kg</strong></div>\n    \n    \n    <div class=\"inv-hands\"><span class=\"inv-hand-state\"><strong>Mão direita:</strong> livre</span><span class=\"inv-hand-state\"><strong>Mão esquerda:</strong> livre</span><span class=\"inv-hand-state inv-conjunto inv-conjunto-leve\" title=\"Peso de armadura 0 · Guarda AGI 100% · DEF 0 x0 &#x3D; 0 de Guarda · movimento 5 m · 0 desvantagem(ns) em AGI, DES e Furtividade\"><strong>Conjunto Leve</strong> · 0</span></div><div class=\"inv-paperdoll\"><div class=\"inv-avatar\" aria-hidden=\"true\"><svg class=\"inv-silhouette\" width=\"160\" height=\"360\" style=\"fill:var(--pyro-texto,#e5dccb)\" viewBox=\"0 0 160 360\" aria-hidden=\"true\"><circle cx=\"80\" cy=\"34\" r=\"23\"/><path d=\"M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z\"/></svg></div><section class=\"inv-body-slot inv-body-cabeca \" data-inv-slot=\"cabeca\"><strong>Cabeça</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-peitoral \" data-inv-slot=\"peitoral\"><strong>Peitoral</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-costas \" data-inv-slot=\"costas\"><strong>Costas</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-cintura \" data-inv-slot=\"cintura\"><strong>Cintura</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pescoco \" data-inv-slot=\"pescoco\"><strong>Pescoço</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-aneis \" data-inv-slot=\"aneis\"><strong>Anéis</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-maos \" data-inv-slot=\"maos\"><strong>Mãos (vestuário)</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pes \" data-inv-slot=\"pes\"><strong>Pés</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section></div>\n    <section class=\"inv-organizar\" data-inv-organizar><h3>Organizar</h3><p>Área temporária para organização fora de combate. Estes itens continuam pesando.</p><div class=\"inv-list\"><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000004\" data-inv-action=\"item\" data-inv-id=\"id00000000000004\" style=\"\" title=\"Espada Longa — 1×1 — 3 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Espada Longa</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000005\" data-inv-action=\"item\" data-inv-id=\"id00000000000005\" style=\"\" title=\"Cota de Malha — 1×1 — 8 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Cota de Malha</span></button><button type=\"button\" class=\"inv-item\" draggable=\"true\" data-inv-item=\"id00000000000006\" data-inv-action=\"item\" data-inv-id=\"id00000000000006\" style=\"\" title=\"Poção — 1×1 — 3 kg\">\n    <img src=\"icons/svg/item-bag.svg\" alt=\"\"><span>Poção</span></button></div></section>\n    <div class=\"inv-storage-layout\">\n    \n    <section class=\"inv-container\"><h3>Inventário pessoal <small>2×2</small></h3><div class=\"inv-grid-scroll\"><div class=\"inv-grid\" data-inv-grid=\"pessoal\" data-rows=\"2\" data-cols=\"2\" style=\"--inv-cols:2;--inv-rows:2\">\n    <span class=\"inv-cell\" style=\"grid-row:1;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:1;grid-column:2\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:2\"></span>\n    \n    <div class=\"inv-preview\" hidden></div></div></div></section>\n    \n    </div>\n    <section class=\"inv-container inv-desarmados\"><h3>Ataques desarmados</h3><div class=\"inv-list\"><button type=\"button\" class=\"inv-add\" data-inv-action=\"novoDesarmado\" title=\"Criar ataque desarmado\" aria-label=\"Criar ataque desarmado\">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>\n    <p class=\"inv-help\">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>\n  </div>",
     "recuperacaoMana": 4,
     "tamanhoOpts": {
       "minusculo": "PYRO.Tamanhos.minusculo",
@@ -6129,6 +6304,7 @@
     "recursosVisiveis": [
       {
         "chave": "pv",
+        "dica": "",
         "value": 56,
         "max": 48,
         "pct": 100,
@@ -6137,6 +6313,7 @@
       },
       {
         "chave": "guarda",
+        "dica": "INT 8 + AGI 10 + DEF 0",
         "value": 18,
         "max": 18,
         "pct": 100,
@@ -6145,6 +6322,7 @@
       },
       {
         "chave": "estamina",
+        "dica": "",
         "value": 24,
         "max": 48,
         "pct": 50,
@@ -6153,6 +6331,7 @@
       },
       {
         "chave": "vontade",
+        "dica": "",
         "value": 0,
         "max": 10,
         "pct": 0,
@@ -6225,44 +6404,66 @@
     "defesaColunas": [
       {
         "label": "Físico",
-        "total": 0,
+        "total": 2,
         "tipos": [
           {
             "label": "Impacto",
-            "total": 0
+            "total": 2
           },
           {
             "label": "Cortante",
-            "total": 0
+            "total": 2
           },
           {
             "label": "Perfurante",
-            "total": 0
+            "total": 2
           }
         ]
       },
       {
         "label": "Energético",
-        "total": 0,
+        "total": 2,
         "tipos": [
           {
             "label": "Calor",
-            "total": 0
+            "total": 2
           },
           {
             "label": "Frio",
-            "total": 0
+            "total": 2
           },
           {
             "label": "Energia",
-            "total": 0
+            "total": 2
           }
         ]
       },
       {
         "label": "Mental",
-        "total": 0,
+        "total": 2,
         "tipos": []
+      }
+    ],
+    "regioesDeDefesa": [
+      {
+        "chave": "cabeca",
+        "label": "Cabeça",
+        "ativa": false
+      },
+      {
+        "chave": "torso",
+        "label": "Torso",
+        "ativa": true
+      },
+      {
+        "chave": "bracos",
+        "label": "Braços",
+        "ativa": false
+      },
+      {
+        "chave": "pernas",
+        "label": "Pernas",
+        "ativa": false
       }
     ],
     "biografiaHTML": "",
@@ -6361,6 +6562,7 @@
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
     "passoDaQuantidade": 1,
+    "armaduraDoItem": null,
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -6590,6 +6792,7 @@
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
     "passoDaQuantidade": 1,
+    "armaduraDoItem": null,
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -6844,6 +7047,7 @@
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
     "passoDaQuantidade": 1,
+    "armaduraDoItem": null,
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -7070,6 +7274,7 @@
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
     "passoDaQuantidade": 1,
+    "armaduraDoItem": null,
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -7271,6 +7476,7 @@
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
     "passoDaQuantidade": 1,
+    "armaduraDoItem": null,
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -7538,6 +7744,7 @@
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
     "passoDaQuantidade": 1,
+    "armaduraDoItem": null,
     "recuperaOpts": {
       "guarda": "Guarda",
       "vida": "PV",
@@ -7721,7 +7928,7 @@
     "descricaoHTML": ""
   },
   "vazio": {
-    "inventarioHTML": "<div class=\"inv-root\" data-inventario>\n    <div class=\"inv-toolbar\"><label class=\"inv-money\">Dinheiro <input type=\"number\" name=\"system.dinheiro\" min=\"0\" value=\"0\"></label>\n      <label class=\"inv-toggle\" title=\"Mostrar área de organização\">Organizar <input type=\"checkbox\" role=\"switch\" data-inv-organize-toggle  ><span class=\"inv-toggle-track\"></span></label><button type=\"button\" class=\"inv-add\" data-inv-action=\"adicionar\" title=\"Adicionar item ou recipiente\" aria-label=\"Adicionar item ou recipiente\">+</button><strong class=\"inv-load\">Carga 0 / 16 kg</strong></div>\n    \n    \n    <div class=\"inv-hands\"><span class=\"inv-hand-state\"><strong>Mão direita:</strong> livre</span><span class=\"inv-hand-state\"><strong>Mão esquerda:</strong> livre</span></div><div class=\"inv-paperdoll\"><div class=\"inv-avatar\" aria-hidden=\"true\"><svg class=\"inv-silhouette\" width=\"160\" height=\"360\" style=\"fill:var(--pyro-texto,#e5dccb)\" viewBox=\"0 0 160 360\" aria-hidden=\"true\"><circle cx=\"80\" cy=\"34\" r=\"23\"/><path d=\"M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z\"/></svg></div><section class=\"inv-body-slot inv-body-cabeca \" data-inv-slot=\"cabeca\"><strong>Cabeça</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-peitoral \" data-inv-slot=\"peitoral\"><strong>Peitoral</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-costas \" data-inv-slot=\"costas\"><strong>Costas</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-cintura \" data-inv-slot=\"cintura\"><strong>Cintura</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pescoco \" data-inv-slot=\"pescoco\"><strong>Pescoço</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-aneis \" data-inv-slot=\"aneis\"><strong>Anéis</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-maos \" data-inv-slot=\"maos\"><strong>Mãos (vestuário)</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pes \" data-inv-slot=\"pes\"><strong>Pés</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section></div>\n    \n    <div class=\"inv-storage-layout\">\n    \n    <section class=\"inv-container\"><h3>Inventário pessoal <small>2×2</small></h3><div class=\"inv-grid-scroll\"><div class=\"inv-grid\" data-inv-grid=\"pessoal\" data-rows=\"2\" data-cols=\"2\" style=\"--inv-cols:2;--inv-rows:2\">\n    <span class=\"inv-cell\" style=\"grid-row:1;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:1;grid-column:2\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:2\"></span>\n    \n    <div class=\"inv-preview\" hidden></div></div></div></section>\n    \n    </div>\n    <section class=\"inv-container inv-desarmados\"><h3>Ataques desarmados</h3><div class=\"inv-list\"><button type=\"button\" class=\"inv-add\" data-inv-action=\"novoDesarmado\" title=\"Criar ataque desarmado\" aria-label=\"Criar ataque desarmado\">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>\n    <p class=\"inv-help\">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>\n  </div>",
+    "inventarioHTML": "<div class=\"inv-root\" data-inventario>\n    <div class=\"inv-toolbar\"><label class=\"inv-money\">Dinheiro <input type=\"number\" name=\"system.dinheiro\" min=\"0\" value=\"0\"></label>\n      <label class=\"inv-toggle\" title=\"Mostrar área de organização\">Organizar <input type=\"checkbox\" role=\"switch\" data-inv-organize-toggle  ><span class=\"inv-toggle-track\"></span></label><button type=\"button\" class=\"inv-add\" data-inv-action=\"adicionar\" title=\"Adicionar item ou recipiente\" aria-label=\"Adicionar item ou recipiente\">+</button><strong class=\"inv-load\">Carga 0 / 16 kg</strong></div>\n    \n    \n    <div class=\"inv-hands\"><span class=\"inv-hand-state\"><strong>Mão direita:</strong> livre</span><span class=\"inv-hand-state\"><strong>Mão esquerda:</strong> livre</span><span class=\"inv-hand-state inv-conjunto inv-conjunto-leve\" title=\"Peso de armadura 0 · Guarda AGI 100% · DEF 0 x0 &#x3D; 0 de Guarda · movimento 4 m · 0 desvantagem(ns) em AGI, DES e Furtividade\"><strong>Conjunto Leve</strong> · 0</span></div><div class=\"inv-paperdoll\"><div class=\"inv-avatar\" aria-hidden=\"true\"><svg class=\"inv-silhouette\" width=\"160\" height=\"360\" style=\"fill:var(--pyro-texto,#e5dccb)\" viewBox=\"0 0 160 360\" aria-hidden=\"true\"><circle cx=\"80\" cy=\"34\" r=\"23\"/><path d=\"M64 59h32l9 17 26 15 22 106-17 5-28-83-9 92 15 134H89l-9-109-9 109H46l15-134-9-92-28 83-17-5L29 91l26-15z\"/></svg></div><section class=\"inv-body-slot inv-body-cabeca \" data-inv-slot=\"cabeca\"><strong>Cabeça</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-peitoral \" data-inv-slot=\"peitoral\"><strong>Peitoral</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-costas \" data-inv-slot=\"costas\"><strong>Costas</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-cintura \" data-inv-slot=\"cintura\"><strong>Cintura</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pescoco \" data-inv-slot=\"pescoco\"><strong>Pescoço</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-aneis \" data-inv-slot=\"aneis\"><strong>Anéis</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-maos \" data-inv-slot=\"maos\"><strong>Mãos (vestuário)</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section><section class=\"inv-body-slot inv-body-pes \" data-inv-slot=\"pes\"><strong>Pés</strong><div class=\"inv-slot-items\"><span class=\"inv-empty\" aria-label=\"Espaço livre\"></span></div></section></div>\n    \n    <div class=\"inv-storage-layout\">\n    \n    <section class=\"inv-container\"><h3>Inventário pessoal <small>2×2</small></h3><div class=\"inv-grid-scroll\"><div class=\"inv-grid\" data-inv-grid=\"pessoal\" data-rows=\"2\" data-cols=\"2\" style=\"--inv-cols:2;--inv-rows:2\">\n    <span class=\"inv-cell\" style=\"grid-row:1;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:1;grid-column:2\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:1\"></span><span class=\"inv-cell\" style=\"grid-row:2;grid-column:2\"></span>\n    \n    <div class=\"inv-preview\" hidden></div></div></div></section>\n    \n    </div>\n    <section class=\"inv-container inv-desarmados\"><h3>Ataques desarmados</h3><div class=\"inv-list\"><button type=\"button\" class=\"inv-add\" data-inv-action=\"novoDesarmado\" title=\"Criar ataque desarmado\" aria-label=\"Criar ataque desarmado\">+</button></div><p>Soco, chute, mordida. Não ocupam espaço nem pesam, e aparecem no Atacar como qualquer arma. Clique para editar.</p></section>\n    <p class=\"inv-help\">Botão direito para mover, equipar ou dividir. Configurar armazenamento fica em Detalhes da ficha do item. Durante o arraste: R ou roda do mouse gira o item.</p>\n  </div>",
     "recuperacaoMana": 4,
     "tamanhoOpts": {
       "minusculo": "PYRO.Tamanhos.minusculo",
@@ -7826,6 +8033,7 @@
     "recursosVisiveis": [
       {
         "chave": "pv",
+        "dica": "",
         "value": 56,
         "max": 24,
         "pct": 100,
@@ -7834,6 +8042,7 @@
       },
       {
         "chave": "guarda",
+        "dica": "INT 8 + AGI 8 + DEF 0",
         "value": 16,
         "max": 16,
         "pct": 100,
@@ -7842,6 +8051,7 @@
       },
       {
         "chave": "estamina",
+        "dica": "",
         "value": 24,
         "max": 24,
         "pct": 100,
@@ -7850,6 +8060,7 @@
       },
       {
         "chave": "vontade",
+        "dica": "",
         "value": 0,
         "max": 5,
         "pct": 0,
@@ -7909,44 +8120,66 @@
     "defesaColunas": [
       {
         "label": "Físico",
-        "total": 0,
+        "total": 1,
         "tipos": [
           {
             "label": "Impacto",
-            "total": 0
+            "total": 1
           },
           {
             "label": "Cortante",
-            "total": 0
+            "total": 1
           },
           {
             "label": "Perfurante",
-            "total": 0
+            "total": 1
           }
         ]
       },
       {
         "label": "Energético",
-        "total": 0,
+        "total": 1,
         "tipos": [
           {
             "label": "Calor",
-            "total": 0
+            "total": 1
           },
           {
             "label": "Frio",
-            "total": 0
+            "total": 1
           },
           {
             "label": "Energia",
-            "total": 0
+            "total": 1
           }
         ]
       },
       {
         "label": "Mental",
-        "total": 0,
+        "total": 1,
         "tipos": []
+      }
+    ],
+    "regioesDeDefesa": [
+      {
+        "chave": "cabeca",
+        "label": "Cabeça",
+        "ativa": false
+      },
+      {
+        "chave": "torso",
+        "label": "Torso",
+        "ativa": true
+      },
+      {
+        "chave": "bracos",
+        "label": "Braços",
+        "ativa": false
+      },
+      {
+        "chave": "pernas",
+        "label": "Pernas",
+        "ativa": false
       }
     ],
     "biografiaHTML": "",

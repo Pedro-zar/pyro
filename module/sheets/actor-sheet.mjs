@@ -100,6 +100,7 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     form: { submitOnChange: true },
     actions: {
       rolarAtributo: PyroActorSheet.#rolarAtributo,
+      escolherRegiao: PyroActorSheet.#escolherRegiao,
       tomarAr: PyroActorSheet.#tomarAr,
       mover: PyroActorSheet.#mover,
       ajustarEconomia: PyroActorSheet.#ajustarEconomia,
@@ -400,13 +401,18 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       ].map(col => ({
         label: loc(PYRO.categoriasDano[col.categoria]),
         // Mental é categoria e tipo ao mesmo tempo: usa o total do tipo.
+        // Os números são os da região escolhida: a geral mais a local dela.
         total: col.tipos.length
           ? actor.system.defesas.categoriasTotais[col.categoria]
+            + (actor.system.defesas.locais?.[this.#regiaoDeDefesa]?.[col.categoria] ?? 0)
           : actor.system.defesas.totais[col.categoria],
         tipos: col.tipos.map(t => ({
           label: loc(PYRO.tiposDano[t].label),
-          total: actor.system.defesas.totais[t]
+          total: actor.system.defesaContra(t, this.#regiaoDeDefesa)
         }))
+      })),
+      regioesDeDefesa: PYRO.armadura.regioes.map(chave => ({
+        chave, label: loc(`PYRO.Armadura.Regiao.${chave}`), ativa: chave === this.#regiaoDeDefesa
       })),
       biografiaHTML: await enriquecer(actor.system.biografia, actor),
       notas: await this.#notasEnriquecidas(),
@@ -657,8 +663,13 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         ? game.i18n.format("PYRO.RecuperaPorCena", { valor: this.#recuperacaoNaRegiao(chave, rec) })
         : null;
 
+      // A Guarda diz de onde vem: INT, AGI já com a armadura, e a DEF das peças.
+      const p = chave === "guarda" ? rec.parcelas : null;
+      const inteiro = n => Math.floor(Number(n) || 0);
       out.push({
         chave,
+        dica: p ? game.i18n.format("PYRO.Armadura.GuardaDica",
+          { int: inteiro(p.int), agi: inteiro(p.agi), def: inteiro(p.def) }) : "",
         value: rec.value,
         max: rec.max,
         pct: rec.max > 0 ? Math.clamp(Math.round((rec.value / rec.max) * 100), 0, 100) : 0,
@@ -883,6 +894,15 @@ export class PyroActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   #getItem(target) {
     const li = target.closest("[data-item-id]");
     return this.actor.items.get(li?.dataset.itemId);
+  }
+
+  /** A região do corpo cujas defesas o painel mostra. Não é gravada: é só a vista. */
+  #regiaoDeDefesa = PYRO.armadura.regiaoPadrao;
+
+  static #escolherRegiao(event, target) {
+    if (!PYRO.armadura.regioes.includes(target.dataset.regiao)) return;
+    this.#regiaoDeDefesa = target.dataset.regiao;
+    this.render();
   }
 
   /** Abre e fecha o resumo da linha (clique com o botão esquerdo no nome). */

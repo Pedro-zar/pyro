@@ -316,5 +316,5 @@ export async function rolarMira(actor, { item = null, pericia = null, distancia 
     rolls,
     ...(rolls.length ? { sound: CONFIG.sounds.dice } : {})
   });
-  return true;
+  return { acertou: !!mira.acertou, parte: mira.acertou ? (mira.parte ?? null) : null };
 }

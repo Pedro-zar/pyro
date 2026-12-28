@@ -8,7 +8,8 @@
  * (ver PYRO.SEGUNDOS_POR_TURNO). Molhado é a exceção sem prazo: ele espera o
  * dano de frio que for chegar.
  */
-import { PYRO } from "./config.mjs";
+import { PYRO } from "./config.mjs";
+import { desvantagensDoConjunto, dicaDoConjunto } from "./armadura.mjs";
 import { nivelExaustao } from "./efeitos.mjs";
 import { SYSTEM_ID, flagsDe, naFila } from "./sistema.mjs";
 import { SEM_PRAZO, dadosDePrazo, updateDePrazo, rotuloDePrazo } from "./duracao.mjs";
@@ -372,17 +373,18 @@ export function dicaMentais(actor) {
     condicao: loc(PYRO.condicoes[chave]?.label ?? chave),
     atributo: loc(PYRO.atributos[PYRO.condicoesMentais[chave].atributo])
   }));
-  return linhas.join(" ");
+  return [...linhas, dicaDoConjunto(actor, { qualquer: true })].filter(Boolean).join(" ");
 }
 
 /** Linha do diálogo avisando de onde vem a desvantagem; vazia sem condição. */
 export function dicaMental(actor, atributo) {
   const chave = PYRO.mentalDoAtributo[atributo];
-  if (!chave || !pilhasDe(actor, chave)) return "";
-  return game.i18n.format("PYRO.Mental.DicaTeste", {
+  const doConjunto = dicaDoConjunto(actor, { atributo });
+  if (!chave || !pilhasDe(actor, chave)) return doConjunto;
+  return [game.i18n.format("PYRO.Mental.DicaTeste", {
     condicao: loc(PYRO.condicoes[chave]?.label ?? chave),
     atributo: loc(PYRO.atributos[atributo] ?? atributo)
-  });
+  }), doConjunto].filter(Boolean).join(" ");
 }
 
 /**
@@ -520,10 +522,16 @@ export function efeitosDetalhados(actor) {
  * (SRD 7.2). Vale no teste comum, no oposto e na resistência.
  * @returns {{vantagem: number, desvantagem: number}}
  */
-export function ajusteDeFurtividade(actor) {
+export function ajusteDeFurtividade(actor, atributo = null) {
   const doTamanho = PYRO.vantagensDoTamanho(actor?.system?.tamanho, actor?.system?.tamanhoExato);
+  /*
+   * A armadura pesa na Furtividade com qualquer atributo, uma vez só: com
+   * AGI ou DES ela já entrou pelo atributo (ver aplicarExaustaoNoTeste).
+   */
+  const doConjunto = PYRO.armadura.atributosPenalizados.includes(atributo)
+    ? 0 : desvantagensDoConjunto(actor, { furtividade: true });
   return {
     vantagem: (pilhasDe(actor, "invisivel") > 0 ? 1 : 0) + Math.max(0, doTamanho),
-    desvantagem: Math.max(0, -doTamanho)
+    desvantagem: Math.max(0, -doTamanho) + doConjunto
   };
 }

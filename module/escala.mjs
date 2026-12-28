@@ -19,6 +19,7 @@ import { esc, enriquecer, loc } from "./ui.mjs";
 import { htmlBotaoSobrecarga, htmlBotaoMira, conferirMira, motivoDaMira } from "./teste.mjs";
 import { htmlLinhaDeDT } from "./resistencia.mjs";
 import { dadosDaAreaNoCard, htmlBotaoArea } from "./area.mjs";
+import { rolarLocalDoGolpe } from "./armadura.mjs";
 import { flagsDoSistema } from "./sistema.mjs";
 import { htmlClasseDaRolagem, flagsDaClasse } from "./progressao.mjs";
 import { nomeDoRecurso, textosDoPagamento } from "./transformacao.mjs";
@@ -302,6 +303,15 @@ export async function usarEscala(actor, item, pontos = {}) {
   const area = feitico ? dadosDaAreaNoCard(item, dados) : null;
   if (area) partes.push(htmlBotaoArea(area));
 
+  // Onde o golpe pega: 1d10, como todo ataque. Em área vale o torso, sem rolar.
+  let parteDoGolpe = null;
+  if (danos.length && !area) {
+    const local = await rolarLocalDoGolpe();
+    rolls.push(local.roll);
+    parteDoGolpe = local.parte;
+    partes.push(local.html);
+  }
+
   // Ponto além do limite cobra o teste de sobrecarga, rolado no botão.
   if (calc.excesso > 0) partes.push(htmlSobrecargaDaEscala(actor, item, calc));
 
@@ -319,6 +329,7 @@ export async function usarEscala(actor, item, pontos = {}) {
     // Sem dano rolado o card não ganha os botões de aplicar: não há o que aplicar.
     flags: flagsDoSistema({
       variaveis, ...(danos.length ? { danos } : {}),
+      ...(parteDoGolpe ? { parteDoGolpe } : {}),
       // Com o que o alvo resiste, para o botão do card saber o que rolar.
       ...(dt ? { resistencia: { nd: dt, opcoes: feitico.resistencias ?? [] } } : {}),
       ...(area ? { area } : {}),

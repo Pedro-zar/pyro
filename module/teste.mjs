@@ -7,7 +7,8 @@
  */
 import { PYRO } from "./config.mjs";
 import { penalidadeExaustao, dicaExaustao, ajustesDePericia } from "./efeitos.mjs";
-import { desvantagemMental } from "./condicoes.mjs";
+import { desvantagemMental } from "./condicoes.mjs";
+import { desvantagensDoConjunto } from "./armadura.mjs";
 import { bonusPorNivel, classificarRolagem, poolDoTeste } from "./progressao.mjs";
 import { formulaTeste, poolDoAtributo } from "./dados.mjs";
 import { naFila } from "./sistema.mjs";
@@ -90,8 +91,8 @@ export function camposDeTeste(actor, {
 
 /**
  * Normaliza os números do formulário e desconta do teste o que o personagem
- * carrega: a exaustão (-1 por nível, SRD Atributos) e a condição mental que
- * pesa sobre o atributo deste teste.
+ * carrega: a exaustão (-1 por nível, SRD Atributos), a condição mental que
+ * pesa sobre o atributo deste teste e a armadura, nos testes de AGI e de DES.
  *
  * @param {string} [atributo] o atributo que a pool usa. Sem ele, só a
  *   exaustão entra — é o caso das reações, que rolam pool fixa.
@@ -101,7 +102,9 @@ export function aplicarExaustaoNoTeste(actor, opts, atributo = null) {
   opts.bonus = (Number(opts.bonus) || 0) + pen.bonus;
   opts.vantagem = Number(opts.vantagem) || 0;
   opts.desvantagem = (Number(opts.desvantagem) || 0)
-    + (atributo ? desvantagemMental(actor, atributo) : 0);
+    + (atributo ? desvantagemMental(actor, atributo) : 0)
+    // O conjunto vestido pesa em todo teste de AGI ou de DES (SRD 7.5).
+    + desvantagensDoConjunto(actor, { atributo });
 }
 
 /**

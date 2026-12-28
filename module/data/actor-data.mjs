@@ -1,5 +1,6 @@
 import { campoInventarioAtor } from './inventario-data.mjs';
 import { pesoTotal, capacidadeCarga, equipado, maosDisponiveis } from '../inventario-regras.mjs';
+import { conjuntoDe, movimentoDoConjunto } from '../armadura.mjs';
 /**
  * Data models dos atores (criatura, personagem, NPC): schema e valores
  * derivados — atributos em jogo, recursos, tamanho, carga, defesas e reações.
@@ -273,6 +274,8 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     // O cultivo vem primeiro: ele soma em atributo, vida, estamina e energia.
     this.cultivo = resumoDoCultivo(this.parent);
     this._prepararAtributos();
+    // A armadura vestida entra na Guarda, no movimento e nas defesas.
+    this.conjunto = conjuntoDe(this.parent.items);
     const caminhos = this._prepararTamanho();
     const doRecurso = this._prepararRecursos(caminhos);
     this._prepararCaminhos(caminhos, doRecurso);
@@ -418,10 +421,7 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     // O cultivo fortalece o corpo: +1 de vida ou de estamina por VIG a cada bônus.
     prepararRecurso("pv", null, { recuperacao: doSistema.pv?.recuperacao,
       porVig: this.pvPorVigBonus + (this.cultivo?.bonusVida ?? 0) });
-    prepararRecurso("guarda", null, { recuperacao: doSistema.guarda?.recuperacao,
-      porFora: this.atributos.int.total * this.guardaPorIntBonus + this.atributos.agi.total * (this.guardaPorAgiBonus + (this.cultivo?.bonusGuarda ?? 0)) });
-    // Guarda que ninguém escreveu ainda está cheia (ver o schema).
-    if (recursos.guarda.value === null) recursos.guarda.value = recursos.guarda.max;
+    this._prepararGuarda();
     prepararRecurso("estamina", null, { recuperacao: doSistema.estamina?.recuperacao,
       porVig: this.estaminaPorVigBonus + (this.cultivo?.bonusEstamina ?? 0) });
     prepararRecurso("mana", caminhos.find(c => c.system.usaMagia) ?? null,
@@ -565,13 +565,38 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
   }
 
   /**
+   * Guarda (SRD 2.6 e 7.5): três parcelas numa barra só, arredondadas para
+   * baixo apenas no fim.
+   *
+   *   INT   INT x (1 + bônus de Guarda por INT). Entra inteira.
+   *   AGI   AGI x (guarda por AGI do tamanho + bônus), vezes a eficiência da
+   *         categoria do conjunto vestido.
+   *   DEF   a DEF das peças vezes o multiplicador da categoria.
+   */
+  _prepararGuarda() {
+    const guarda = this.recursos.guarda;
+    const conjunto = this.conjunto;
+    const int = this.atributos.int.total * (1 + this.guardaPorIntBonus);
+    const agiCheia = this.atributos.agi.total
+      * (PYRO.guardaPorAgiTamanho(this.tamanho) + this.guardaPorAgiBonus + (this.cultivo?.bonusGuarda ?? 0));
+    const agi = agiCheia * conjunto.eficienciaAgi;
+    guarda.parcelas = { int, agi, agiCheia, def: conjunto.guardaDef };
+    guarda.max = Math.max(0, Math.floor(int + agi + conjunto.guardaDef) + guarda.bonus);
+    guarda.recuperacao = 0;
+    // Guarda que ninguém escreveu ainda está cheia (ver o schema).
+    if (guarda.value === null) guarda.value = guarda.max;
+  }
+
+  /**
    * Deslocamento, carga e o que o equipamento vestido soma.
    * @returns {object} as defesas e os dados de reação do equipamento.
    */
   _prepararCarga() {
     // Metros por ação de Mover, sem meio metro. Bônus entra antes do
     // multiplicador, então "+3m" e "metade" resultam em (base + 3) / 2.
-    this.velocidadeBase = Math.floor(this.atributos.agi.total / 2);
+    // A base sai da categoria do conjunto vestido (SRD 5.5).
+    this.velocidadeBase = movimentoDoConjunto(this.conjunto.categoria,
+      { agi: this.atributos.agi.total, forca: this.atributos.for.total });
     this.velocidade = Math.max(0, Math.floor(
       (this.velocidadeBase + (this.velocidadeBonus ?? 0)) * (this.velocidadeMult ?? 1)
     ));
@@ -653,8 +678,9 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
   _prepararDefesas({ equipBonus, equipTipos }) {
     const defesas = this.defesas;
     defesas.categoriasTotais = {};
+    // A defesa natural é a DET, nas três categorias (SRD 2.6).
     for (const cat of Object.keys(defesas.categorias)) {
-      defesas.categoriasTotais[cat] = defesas.categorias[cat] + equipBonus[cat];
+      defesas.categoriasTotais[cat] = defesas.categorias[cat] + this.det + equipBonus[cat];
     }
     // Total por tipo = categoria correspondente + defesa do tipo + equipamento (SRD §6).
     defesas.totais = {};
@@ -662,6 +688,26 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       defesas.totais[tipo] = defesas.categoriasTotais[cfg.categoria]
         + defesas.tipos[tipo] + equipTipos[tipo];
     }
+    /*
+     * Por cima do que vale no corpo todo, a Defesa local das peças: só na
+     * região que cada uma protege, e só Física e Energética.
+     */
+    defesas.locais = this.conjunto.locais;
+  }
+
+  /**
+   * A defesa contra um tipo de dano numa região do corpo: a geral mais a
+   * local da região. Sem região, vale a do torso; a Mental não tem região.
+   */
+  defesaContra(tipo, regiao = PYRO.armadura.regiaoPadrao) {
+    const categoria = PYRO.tiposDano[tipo]?.categoria;
+    const local = this.defesas.locais?.[regiao]?.[categoria] ?? 0;
+    return (this.defesas.totais[tipo] ?? 0) + local;
+  }
+
+  /** As defesas de todos os tipos numa região, para quem desconta dano por tipo. */
+  defesasNaRegiao(regiao = PYRO.armadura.regiaoPadrao) {
+    return Object.fromEntries(Object.keys(PYRO.tiposDano).map(tipo => [tipo, this.defesaContra(tipo, regiao)]));
   }
 
   /** Fórmulas de reação. */

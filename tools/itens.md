@@ -2,17 +2,30 @@
 
 ## Equipamentos 
 ### Brutos
-| Equipamento | Parte do Corpo | Peso | Custo | Efeito | Notas |
-|---|---|---:|---:|---|---|
-| Escudo Longo                    | Escudo         | 4 |    15 | +1d4 de Bloqueio                                                       | Requer 1 mão.  | 
-| Escudo Redondo                  | Escudo         | 3 |    15 | +1d12 de Esquiva                                                       | Requer 1 mão.  | 
-| Roupas | Peitoral | 1 | 20 | +1 Defesa Física | — |
-| Botas | Pés | 1.2 | 20 | Terreno áspero, cascalho e chão quente ou frio comum não causam ferimentos superficiais nos pés. Não protege de armadilhas ou perigos extremos. | — |
-| Luvas | Mãos | 0.2 | 20 | Manusear superfícies ásperas, cortantes ou moderadamente quentes não causa ferimentos superficiais nas mãos. Não protege de ataques ou perigos extremos. | — |
-| Touca/Chapéu | Cabeça | 0.2 | 18 | +1 Defesa Mental | — |
+| Equipamento | Parte do Corpo | Peso | Custo | Efeito | Notas | Armadura | Física geral | Energética geral | Mental | Física local | Energética local |
+|---|---|---:|---:|---|---|---|---:|---:|---:|---:|---:|
+| Roupas | Peitoral | 1 | 20 | +1 de Defesa Física geral. No torso, some também +1 de Defesa Física local e +1 de Defesa Energética local. | — | Bruta | 1 | 0 | 0 | 1 | 1 |
+| Botas | Pés | 1.2 | 20 | +1 de Defesa Energética nas pernas. | — | Bruta | 0 | 0 | 0 | 0 | 1 |
+| Luvas | Mãos | 0.2 | 20 | +1 de Defesa Energética nos braços. | — | Bruta | 0 | 0 | 0 | 0 | 1 |
+| Touca/Chapéu | Cabeça | 0.2 | 18 | +1 de Defesa Mental. | — | Bruta | 0 | 0 | 1 | 0 | 0 |
 ### Comuns
-| Equipamento | Parte do Corpo | Peso | Custo | Efeito | Notas |
-|---|---|---:|---:|---|---|
+| Equipamento | Parte do Corpo | Peso | Custo | Efeito | Notas | Armadura | Física geral | Energética geral | Mental | Física local | Energética local |
+|---|---|---:|---:|---|---|---|---:|---:|---:|---:|---:|
+| Broquel de Pulso | Mãos | 1 | 50 | +1d12 de Esquiva | Escudo de pulso: não ocupa mão. | Leve | 0 | 0 | 0 | 0 | 0 |
+| Escudo de Pipa | Escudo | 4 | 60 | +1d4 de Bloqueio | Requer 1 mão. | Média | 0 | 0 | 0 | 0 | 0 |
+| Escudo Castelo | Escudo | 8 | 80 | +1d4 de Bloqueio e +2 de Defesa Física geral | Requer 2 mãos. | Pesada | 2 | 0 | 0 | 0 | 0 |
+| Gibão de Couro | Peitoral | 2 | 50 | Geral: +1 Física. Local: +2 Física, +1 Energética. | — | Leve | 1 | 0 | 0 | 2 | 1 |
+| Capuz de Couro | Cabeça | 0.5 | 40 | Local: +1 Física. +1 Mental. | — | Leve | 0 | 0 | 1 | 1 | 0 |
+| Luvas de Couro | Mãos | 0.2 | 50 | Local: +1 Física, +1 Energética. | — | Leve | 0 | 0 | 0 | 1 | 1 |
+| Botas de Couro | Pés | 0.8 | 50 | Local: +1 Física, +1 Energética. | — | Leve | 0 | 0 | 0 | 1 | 1 |
+| Cota de Malha | Peitoral | 6 | 80 | Geral: +2 Física. Local: +2 Física, +2 Energética. | — | Média | 2 | 0 | 0 | 2 | 2 |
+| Capacete de Ferro | Cabeça | 1.2 | 60 | Local: +2 Física. +1 Mental. | — | Média | 0 | 0 | 1 | 2 | 0 |
+| Luvas de Malha | Mãos | 0.5 | 65 | Local: +2 Física, +1 Energética. | — | Média | 0 | 0 | 0 | 2 | 1 |
+| Botas de Malha | Pés | 1.5 | 65 | Local: +2 Física, +1 Energética. | — | Média | 0 | 0 | 0 | 2 | 1 |
+| Couraça de Placas | Peitoral | 15 | 100 | Geral: +2 Física, +1 Energética. Local: +3 Física, +2 Energética. | — | Pesada | 2 | 1 | 0 | 3 | 2 |
+| Elmo Fechado | Cabeça | 2 | 80 | Local: +2 Física, +1 Energética. +1 Mental. | — | Pesada | 0 | 0 | 1 | 2 | 1 |
+| Manoplas de Ferro | Mãos | 1 | 80 | Local: +2 Física, +2 Energética. | — | Pesada | 0 | 0 | 0 | 2 | 2 |
+| Grevas de Ferro | Pés | 2.5 | 80 | Local: +2 Física, +2 Energética. | — | Pesada | 0 | 0 | 0 | 2 | 2 |
 ### Incomuns
 | Equipamento                     | Parte do Corpo | Peso | Custo | Efeito                                                                                                                  | Notas          |
 |---------------------------------|----------------|-----:|------:|-------------------------------------------------------------------------------------------------------------------------|----------------|

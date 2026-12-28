@@ -2,7 +2,17 @@
 
   <div class="colunas">
     <div class="painel defesas">
-      <h3 class="titulo-secao">{{localize "PYRO.Defesas"}}</h3>
+      {{!-- A defesa muda com a região do corpo: o botão troca a que os números
+            mostram. A região à vista fica marcada e desligada. --}}
+      <div class="defesas-cabecalho">
+        <h3 class="titulo-secao">{{localize "PYRO.Defesas"}}</h3>
+        <div class="defesas-regioes">
+          {{#each regioesDeDefesa as |r|}}
+          <button type="button" class="defesas-regiao {{#if r.ativa}}ativa{{/if}}" data-action="escolherRegiao"
+                  data-regiao="{{r.chave}}" {{#if r.ativa}}disabled aria-pressed="true"{{/if}}>{{r.label}}</button>
+          {{/each}}
+        </div>
+      </div>
       <div class="defesas-colunas">
         {{#each defesaColunas as |col|}}
         <div class="def-col">

@@ -50,12 +50,18 @@ function linhaDeDano(indice, { valor = "", tipo = "" } = {}) {
  */
 export function camposDeDanoRecebido(danos = []) {
   const iniciais = danos.length ? danos : [{}];
+  // A região vem do card do ataque; à mão, parte do torso.
+  const regiao = PYRO.armadura.regioes.includes(danos.regiao) ? danos.regiao : PYRO.armadura.regiaoPadrao;
+  const regioes = PYRO.armadura.regioes.map(r =>
+    `<option value="${r}" ${r === regiao ? "selected" : ""}>${esc(loc(`PYRO.Armadura.Regiao.${r}`))}</option>`).join("");
   return `<fieldset class="pyro-dano-recebido">
     <legend>${loc("PYRO.Reacao.Dano")}
       <button type="button" class="icone" data-pyro-adicionar-dano title="${esc(loc("PYRO.Reacao.AdicionarTipo"))}">
         <i class="fa-solid fa-plus"></i></button>
     </legend>
     <div class="pyro-dano-recebido-linhas">${iniciais.map((d, i) => linhaDeDano(i, d)).join("")}</div>
+    <label class="pyro-regiao-do-golpe">${esc(loc("PYRO.Armadura.RegiaoDoGolpe"))}
+      <select name="regiaoDoGolpe">${regioes}</select></label>
     <p class="pyro-dano-aviso" hidden>${esc(loc("PYRO.Reacao.SemDano"))}</p>
   </fieldset>`;
 }
@@ -91,6 +97,10 @@ export function camposDaReacao(actor, tipo, { danos = [] } = {}) {
  * @param {Array<{tipo: string, total: number}>} danos as flags do card.
  * @returns {Array<{valor: number, tipo: string}>}
  */
+/** A região escolhida na janela da reação; sem ela, o torso. */
+export const regiaoDaResposta = resposta => (PYRO.armadura.regioes.includes(resposta?.regiaoDoGolpe)
+  ? resposta.regiaoDoGolpe : PYRO.armadura.regiaoPadrao);
+
 export function danosParaReagir(danos) {
   const porTipo = new Map();
   for (const d of danos ?? []) {

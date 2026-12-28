@@ -43,7 +43,7 @@ import { donosDe, temDonoJogador, executarTecnica } from "../tecnica.mjs";
 import { basicasQueFaltam, dadosDaBasica, tecnicaBasica, dadosDoDesarmado, temDesarmado, TIPOS_COM_BASICAS } from "../tecnicas-basicas.mjs";
 import { multRecuperacaoDoAtor, comDensidade } from "../regioes.mjs";
 import {
-  camposDaReacao, ligarCamposDeDano, lerDanoRecebido, htmlContaDoDano, htmlDanoRestante,
+  camposDaReacao, ligarCamposDeDano, lerDanoRecebido, regiaoDaResposta, htmlContaDoDano, htmlDanoRestante,
   danoQuePassa, htmlBotaoAplicarReacao
 } from "../reacao.mjs";
 import {
@@ -402,7 +402,7 @@ export class PyroActor extends Actor {
     const furtiva = ehPericiaDeRegra(pericia, PYRO.NOME_PERICIA_FURTIVIDADE);
     const invisivel = furtiva && pilhasDe(this, "invisivel") > 0;
     if (furtiva) {
-      const furtivo = ajusteDeFurtividade(this);
+      const furtivo = ajusteDeFurtividade(this, chave);
       opts.vantagem += furtivo.vantagem;
       opts.desvantagem += furtivo.desvantagem;
     }
@@ -717,7 +717,7 @@ export class PyroActor extends Actor {
       aoRenderizar: ligarCamposDeDano
     });
     if (!res) return;
-    const contaDoDano = lerDanoRecebido(res, this.system.defesas?.totais);
+    const contaDoDano = lerDanoRecebido(res, this.system.defesasNaRegiao(regiaoDaResposta(res)));
     // O campo já é obrigatório no formulário; isto cobre o que passar dele.
     if (!contaDoDano) return ui.notifications.warn(game.i18n.localize("PYRO.Reacao.SemDano"));
     const opts = {
@@ -1209,7 +1209,8 @@ export class PyroActor extends Actor {
       rolls: [roll],
       // Gravado como o dano dos ataques, para o menu do chat descontar a
       // defesa contra impacto de quem caiu.
-      flags: flagsDoSistema({ danos: [{ tipo, total: roll.total, formula }], cura: 0 }),
+      // A queda não é golpe: nenhuma defesa desconta dela (ignoraDefesa).
+      flags: flagsDoSistema({ danos: [{ tipo, total: roll.total, formula }], cura: 0, ignoraDefesa: true }),
       sound: CONFIG.sounds.dice
     });
   }
@@ -1745,13 +1746,17 @@ export class PyroActor extends Actor {
    * @param {number} [opcoes.multiplicador]  metade (0.5), dobro (2)...
    * @param {boolean} [opcoes.ignorarDefesa] força o valor cheio
    * @param {boolean} [opcoes.mental]        trata tudo como mental
+   * @param {string} [opcoes.regiao]         cabeca, torso, bracos ou pernas
    * @returns {Promise<string>} resumo com a conta feita
    */
   async aplicarDano(entradas, {
-    multiplicador = 1, ignorarDefesa = false, mental = false, recursoMental = "mana"
+    multiplicador = 1, ignorarDefesa = false, mental = false, recursoMental = "mana",
+    regiao = PYRO.armadura.regiaoPadrao
   } = {}) {
     const recursos = this.system.recursos;
-    const totais = this.system.defesas.totais;
+    // A defesa é a da região atingida: a geral mais a local dela. Golpe sem
+    // região declarada pega no torso.
+    const totais = this.system.defesasNaRegiao(regiao);
     /*
      * O recurso vem declarado no golpe, e é nele que o dano mental entra. Um
      * recurso próprio de caminho (Energia Natural e afins) existe no schema de
@@ -1839,7 +1844,10 @@ export class PyroActor extends Actor {
     }
     if (!partes.length) partes.push(game.i18n.localize("PYRO.Chat.DefesaAbsorveu"));
 
-    return `${this.name}: ${partes.join(" · ")} (${contas.join(" + ")})`;
+    // A região só interessa quando alguma defesa foi descontada.
+    const onde = !ignorarDefesa && !mental && contas.some(c => c.includes("="))
+      ? `${game.i18n.localize(`PYRO.Armadura.Regiao.${regiao}`)}: ` : "";
+    return `${this.name}: ${partes.join(" · ")} (${onde}${contas.join(" + ")})`;
   }
 
   /**

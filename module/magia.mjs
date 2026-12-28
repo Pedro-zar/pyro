@@ -22,6 +22,7 @@ import { flagsDoSistema } from "./sistema.mjs";
 import { htmlClasseDaRolagem, flagsDaClasse } from "./progressao.mjs";
 import { acoesComConfusao } from "./condicoes.mjs";
 import { htmlBotaoArea } from "./area.mjs";
+import { rolarLocalDoGolpe } from "./armadura.mjs";
 import { ndComEstresse } from "./estresse.mjs";
 
 
@@ -1324,6 +1325,15 @@ export async function conjurar(actor, frase, {
   const area = areaDaFrase(calc, nome || calc.porRuna.map(pr => pr.item.system.palavra || pr.item.name).join(" "));
   partes.push(htmlBotaoArea(area));
 
+  // Onde a magia pega: 1d10, como todo ataque. Em área vale o torso, sem rolar.
+  let parteDoGolpe = null;
+  if (danos.length && !area) {
+    const local = await rolarLocalDoGolpe();
+    rolls.push(local.roll);
+    parteDoGolpe = local.parte;
+    partes.push(local.html);
+  }
+
   // Botões dos efeitos de uso das runas e dos gestos da ficha.
   partes.push(htmlEfeitosDeUso(...itens));
   /*
@@ -1339,6 +1349,7 @@ export async function conjurar(actor, frase, {
     rolls,
     flags: flagsDoSistema({
       danos, cura: totalCura, ...(totalCuraVida ? { curaVida: totalCuraVida } : {}), variaveis, efeitosRegra,
+      ...(parteDoGolpe ? { parteDoGolpe } : {}),
       // Com o que o alvo resiste, para o botão do card saber o que rolar.
       ...(usaDt ? { resistencia: { nd: calc.dt, opcoes: resistencias } } : {}),
       // Qual recurso o dano mental drena é escolha da conjuração (SRD §6).

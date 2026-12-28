@@ -220,7 +220,9 @@ export async function descansar(actor, { qualidade, mensagemId, escolhas = {} })
    * melhores. Ajeitar o equipamento vem depois, num card próprio.
    */
   const guarda = actor.system.recursos.guarda;
-  const daQualidade = Math.floor(actor.system.atributos.agi.total * q.guarda);
+  // A armadura segura também o que o descanso devolve: a eficiência da categoria.
+  const daQualidade = Math.floor(actor.system.atributos.agi.total * q.guarda
+    * (actor.system.conjunto?.eficienciaAgi ?? 1));
   const voltou = Math.min(daQualidade, Math.max(0, guarda.max - guarda.value));
   if (voltou > 0) {
     await actor.update({ "system.recursos.guarda.value": guarda.value + voltou });
