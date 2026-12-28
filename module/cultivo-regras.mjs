@@ -312,6 +312,7 @@ export function resumoDoCultivo(actor) {
     multiplicador,
     energiaMax: Math.floor(energiaBase * multiplicador),
     bonusVida: alcancados.reduce((t, cfg) => t + cfg.vida, 0) + doPilar("vida"),
+    bonusGuarda: alcancados.reduce((t, cfg) => t + (cfg.guarda ?? 0), 0) + doPilar("guarda"),
     bonusEstamina: alcancados.reduce((t, cfg) => t + cfg.estamina, 0) + doPilar("estamina"),
     atributos,
     pendentes,

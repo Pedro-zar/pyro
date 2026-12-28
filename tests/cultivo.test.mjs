@@ -77,19 +77,21 @@ test("nível 0 não é feiticeiro; do 1 em diante tem energia, aba e tema", () =
   assert.equal(criarAtor({}).system.cultivo, null);
 });
 
-test("benefícios dos níveis: atributo, vida e estamina", () => {
+test("benefícios dos níveis: atributo, guarda e estamina", () => {
   const base = cultivador({ nivel: 0 }, { atributos: { vig: 10, for: 10 } });
   const nove = cultivador({ nivel: 9, atributos: { 3: "for", 4: "for", 6: "vig" } }, { atributos: { vig: 10, for: 10 } });
   assert.deepEqual(nove.system.cultivo.atributos, { for: 2, vig: 1 });
   assert.deepEqual(nove.system.cultivo.pendentes, [8]);
   assert.equal(nove.system.atributos.for.total, 12);
   assert.equal(nove.system.atributos.vig.total, 11);
-  // Vida nos níveis 5 e 9, estamina no 7: +1 por VIG cada.
-  assert.deepEqual([nove.system.cultivo.bonusVida, nove.system.cultivo.bonusEstamina], [2, 1]);
+  // Guarda por AGI nos níveis 5 e 9, estamina por VIG no 7. Vida só do 10 em diante.
+  assert.deepEqual([nove.system.cultivo.bonusVida, nove.system.cultivo.bonusGuarda, nove.system.cultivo.bonusEstamina], [0, 2, 1]);
+  assert.equal(base.system.recursos.guarda.max, 10 + 10);
+  assert.equal(nove.system.recursos.guarda.max, 10 + 10 * 3);
   const porVig = (ator, rec, mult) => ator.system.recursos[rec].max - ator.system.atributos.vig.total * mult;
   const multPv = PYRO.vidaPorVigTamanho(base.system.tamanho, 0) + 1;
   assert.equal(base.system.recursos.pv.max, 10 * multPv);
-  assert.equal(nove.system.recursos.pv.max, 11 * (multPv + 2));
+  assert.equal(nove.system.recursos.pv.max, 11 * multPv);
   assert.equal(base.system.recursos.estamina.max, 10 * 3);
   assert.equal(nove.system.recursos.estamina.max, 11 * 4);
   void porVig;
@@ -116,7 +118,7 @@ test("pilares: o multiplicador começa em 1 e cada pilar soma o valor dele", () 
   try {
     const perfeito = cultivador({ nivel: 10, pilares: dez }).system;
     assert.equal(perfeito.cultivo.multiplicador, 1 + 10 * 2);
-    assert.equal(perfeito.cultivo.bonusVida, 3 + 2, "níveis 5, 9 e 10, mais os pilares 4 e 10");
+    assert.equal(perfeito.cultivo.bonusVida, 1 + 1, "o nível 10 e o pilar 10");
     const comFalha = cultivador({ nivel: 10, pilares: [...dez.slice(0, 8), { rachaduras: 1 }, { rachaduras: 0 }] }).system;
     assert.equal(comFalha.cultivo.multiplicador, 1 + 8 * 2 + 1.5);
   } finally { PYRO.cultivo.habilidadePerdida = antes; }
@@ -306,16 +308,17 @@ test("energia que falta na barra só sai da acumulada com a confirmação de que
 test("benefícios dos pilares: recurso no 1, 4 e 7, atributo no 3, 6, 8 e 9", () => {
   const com = (n, escolhas = {}) => cultivador({ nivel: 9,
     pilares: Array.from({ length: n }, (x, i) => ({ rachaduras: 1, atributo: escolhas[i + 1] ?? "" })) }).system;
-  // [pilares, vida, estamina, estágio, pináculo]; a condensação 9 já dá 2 de vida e 1 de estamina.
+  // [pilares, guarda, estamina, estágio, pináculo]; a condensação 9 já dá 2 de guarda e 1 de estamina.
   const casos = [
     [1, 2, 2, "inicial", false], [2, 2, 2, "inicial", false], [3, 2, 2, "inicial", true],
     [4, 3, 2, "intermediario", false], [6, 3, 2, "intermediario", true],
     [7, 3, 3, "avancado", false], [8, 3, 3, "avancado", true], [9, 3, 3, "pseudoNucleo", false]
   ];
-  for (const [n, vida, estamina, estagio, pinaculo] of casos) {
+  for (const [n, guarda, estamina, estagio, pinaculo] of casos) {
     const c = com(n).cultivo;
-    assert.deepEqual([c.bonusVida, c.bonusEstamina, c.fundacao.estagio, c.fundacao.pinaculo, c.pilaresValendo],
-      [vida, estamina, estagio, pinaculo, n], `${n} pilares`);
+    assert.equal(c.bonusVida, 0, "na condensação 9 nenhum pilar dá vida: só o décimo");
+    assert.deepEqual([c.bonusGuarda, c.bonusEstamina, c.fundacao.estagio, c.fundacao.pinaculo, c.pilaresValendo],
+      [guarda, estamina, estagio, pinaculo, n], `${n} pilares`);
   }
   assert.equal(com(0).cultivo.fundacao, null);
   // Atributo: físico ou Presença, escolhido no pilar; sem escolha fica pendente.

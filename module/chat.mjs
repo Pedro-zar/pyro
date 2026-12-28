@@ -111,6 +111,8 @@ function totais(message) {
       cura: flags.cura ?? 0,
       // A cura que vai para a Vida, e não para a Guarda.
       curaVida: flags.curaVida ?? 0,
+      // Um recurso que o item devolve (estamina, energia): { recurso, total }.
+      recupera: flags.recupera ?? null,
       // Qual recurso o dano mental drena foi decidido por quem atacou, e vem
       // no card (SRD §6). Sem declaração, a mana.
       recursoMental: flags.recursoMental ?? "mana"
@@ -129,7 +131,7 @@ function temRolagem(li) {
 /** Aplica em todos os alvos e resume num único aviso. */
 async function aplicarEm(msg, tipo, multiplicador = 1) {
   if (!msg) return;
-  const { danos, cura, curaVida, recursoMental } = totais(msg);
+  const { danos, cura, curaVida, recupera, recursoMental } = totais(msg);
   const destinos = alvos();
 
   if (!destinos.length) {
@@ -145,6 +147,9 @@ async function aplicarEm(msg, tipo, multiplicador = 1) {
     const somaBruta = danos.reduce((soma, d) => soma + d.total, 0);
     if (tipo === "cura") resumos.push(await actor.aplicarCura(cura * multiplicador));
     else if (tipo === "curaVida") resumos.push(await actor.aplicarCura(curaVida * multiplicador, { em: "vida" }));
+    else if (tipo === "recurso") {
+      if (recupera) resumos.push(await actor.aplicarRecurso(recupera.recurso, recupera.total * multiplicador));
+    }
     else if (tipo === "estamina") resumos.push(await actor.aplicarEstamina(somaBruta * multiplicador));
     else if (tipo === "mental") {
       resumos.push(await actor.aplicarDano(danos, { multiplicador, mental: true, recursoMental }));
@@ -230,7 +235,8 @@ function injetarRodape(message, element) {
   const danos = flags.danos ?? [];
   const cura = flags.cura ?? 0;
   const curaVida = flags.curaVida ?? 0;
-  if (!danos.length && !cura && !curaVida) return;
+  const recupera = flags.recupera?.total ? flags.recupera : null;
+  if (!danos.length && !cura && !curaVida && !recupera) return;
 
 
   // Rolagem genérica (habilidade/feitiço sem tipo): um valor só, que pode
@@ -253,6 +259,11 @@ function injetarRodape(message, element) {
   }
   if (curaVida) {
     fichas.push(`<span class="ficha-dano dano-cura"><strong>${curaVida}</strong> ${loc("PYRO.Chat.CuraVidaChip")}</span>`);
+  }
+  const nomeDoRecuperado = recupera
+    ? esc(loc(CONFIG.PYRO.recursosCustom?.[recupera.recurso]?.label ?? `PYRO.Recursos.${recupera.recurso}`)) : "";
+  if (recupera) {
+    fichas.push(`<span class="ficha-dano dano-cura"><strong>${recupera.total}</strong> ${nomeDoRecuperado}</span>`);
   }
 
   /* --- Botões ------------------------------------------------------------ */
@@ -280,6 +291,10 @@ function injetarRodape(message, element) {
   }
   if (cura) {
     botoes.push(montarBotao("estamina", 1, "PYRO.Chat.AplicarEstamina", '<i class="fa-solid fa-wind"></i>'));
+  }
+  if (recupera) {
+    botoes.push(montarBotao("recurso", 1, "PYRO.Chat.AplicarRecurso",
+      `<i class="fa-solid fa-droplet"></i> ${nomeDoRecuperado}`));
   }
 
   /*

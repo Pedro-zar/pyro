@@ -1890,6 +1890,7 @@
           "perdido": false,
           "atributo": false,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         },
@@ -1898,6 +1899,7 @@
         "multiplicador": 1,
         "energiaMax": 0,
         "bonusVida": 0,
+        "bonusGuarda": 0,
         "bonusEstamina": 0,
         "atributos": {},
         "pendentes": [],

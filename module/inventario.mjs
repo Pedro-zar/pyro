@@ -1,5 +1,5 @@
 import { SYSTEM_ID, naFila } from './sistema.mjs';
-import { PONTOS, ROTULOS, fisico, invDe, localDe, formato, quantidade, filhos, grupoDe, carregado, capacidades, validarDestino, limitePilha, planoJuntar, presetItem, maosDoAtor, escudo, VERSAO_INVENTARIO } from './inventario-regras.mjs';
+import { PONTOS, ROTULOS, fisico, invDe, localDe, formato, quantidade, passoDaQuantidade, filhos, grupoDe, carregado, capacidades, validarDestino, limitePilha, planoJuntar, presetItem, maosDoAtor, escudo, VERSAO_INVENTARIO } from './inventario-regras.mjs';
 
 export const itensDe = actor => [...actor.items];
 export const pontosDoAtor = actor => capacidades(actor, Object.fromEntries(Object.keys(PONTOS).map(k => [k, game.settings.get(SYSTEM_ID, `inventarioPonto_${k}`)])));
@@ -53,7 +53,8 @@ export async function dividirPilha(actor, id, n) {
   dono(actor);
   return naFila(actor, async () => {
     const item = itemDe(actor, id); disponivel(item);
-    if (limitePilha(item) <= 1 || !Number.isInteger(n) || n < 1 || n >= quantidade(item)) throw Error('Escolha uma quantidade menor que a pilha e maior que zero.');
+    const passo = passoDaQuantidade(item);
+    if (limitePilha(item) <= 1 || !Number.isInteger(n / passo) || n < passo || n >= quantidade(item)) throw Error('Escolha uma quantidade menor que a pilha e maior que zero.');
     const dados = item.toObject(); delete dados._id;
     dados.system.quantidade = n; dados.system.equipado = false;
     dados.system.inventario.local = localLimpo({}); dados.system.inventario.empunhada = [];

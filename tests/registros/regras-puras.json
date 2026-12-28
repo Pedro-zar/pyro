@@ -6281,6 +6281,7 @@
           "perdido": false,
           "atributo": false,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         },
@@ -6291,6 +6292,7 @@
           "perdido": false,
           "atributo": false,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         },
@@ -6301,6 +6303,7 @@
           "perdido": false,
           "atributo": true,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         },
@@ -6311,6 +6314,7 @@
           "perdido": false,
           "atributo": true,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         },
@@ -6320,7 +6324,8 @@
           "gargalo": true,
           "perdido": false,
           "atributo": false,
-          "vida": 1,
+          "vida": 0,
+          "guarda": 1,
           "estamina": 0,
           "dobra": false
         },
@@ -6331,6 +6336,7 @@
           "perdido": false,
           "atributo": true,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         },
@@ -6341,6 +6347,7 @@
           "perdido": false,
           "atributo": false,
           "vida": 0,
+          "guarda": 0,
           "estamina": 1,
           "dobra": false
         },
@@ -6351,6 +6358,7 @@
           "perdido": false,
           "atributo": true,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         },
@@ -6360,7 +6368,8 @@
           "gargalo": true,
           "perdido": false,
           "atributo": false,
-          "vida": 1,
+          "vida": 0,
+          "guarda": 1,
           "estamina": 0,
           "dobra": false
         },
@@ -6371,6 +6380,7 @@
           "perdido": true,
           "atributo": false,
           "vida": 1,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         },
@@ -6381,6 +6391,7 @@
           "perdido": true,
           "atributo": false,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": true
         },
@@ -6391,6 +6402,7 @@
           "perdido": true,
           "atributo": false,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false,
           "cultivoAte": 20
@@ -6402,6 +6414,7 @@
           "perdido": true,
           "atributo": false,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         }
@@ -6424,6 +6437,7 @@
             "pinaculo": false,
             "atributo": false,
             "vida": 0,
+            "guarda": 0,
             "estamina": 1
           },
           {
@@ -6431,6 +6445,7 @@
             "pinaculo": false,
             "atributo": false,
             "vida": 0,
+            "guarda": 0,
             "estamina": 0
           },
           {
@@ -6438,13 +6453,7 @@
             "pinaculo": true,
             "atributo": true,
             "vida": 0,
-            "estamina": 0
-          },
-          {
-            "estagio": "intermediario",
-            "pinaculo": false,
-            "atributo": false,
-            "vida": 1,
+            "guarda": 0,
             "estamina": 0
           },
           {
@@ -6452,6 +6461,15 @@
             "pinaculo": false,
             "atributo": false,
             "vida": 0,
+            "guarda": 1,
+            "estamina": 0
+          },
+          {
+            "estagio": "intermediario",
+            "pinaculo": false,
+            "atributo": false,
+            "vida": 0,
+            "guarda": 0,
             "estamina": 0
           },
           {
@@ -6459,6 +6477,7 @@
             "pinaculo": true,
             "atributo": true,
             "vida": 0,
+            "guarda": 0,
             "estamina": 0
           },
           {
@@ -6466,6 +6485,7 @@
             "pinaculo": false,
             "atributo": false,
             "vida": 0,
+            "guarda": 0,
             "estamina": 1
           },
           {
@@ -6473,6 +6493,7 @@
             "pinaculo": true,
             "atributo": true,
             "vida": 0,
+            "guarda": 0,
             "estamina": 0
           },
           {
@@ -6480,6 +6501,7 @@
             "pinaculo": false,
             "atributo": true,
             "vida": 0,
+            "guarda": 0,
             "estamina": 0
           },
           {
@@ -6487,6 +6509,7 @@
             "pinaculo": false,
             "atributo": false,
             "vida": 1,
+            "guarda": 0,
             "estamina": 0
           }
         ]
@@ -6596,6 +6619,7 @@
           "perdido": false,
           "atributo": false,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         },
@@ -6606,6 +6630,7 @@
           "perdido": false,
           "atributo": false,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         },
@@ -6616,6 +6641,7 @@
           "perdido": false,
           "atributo": true,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         },
@@ -6626,6 +6652,7 @@
           "perdido": false,
           "atributo": true,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         },
@@ -6635,7 +6662,8 @@
           "gargalo": true,
           "perdido": false,
           "atributo": false,
-          "vida": 1,
+          "vida": 0,
+          "guarda": 1,
           "estamina": 0,
           "dobra": false
         },
@@ -6646,6 +6674,7 @@
           "perdido": false,
           "atributo": true,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         },
@@ -6656,6 +6685,7 @@
           "perdido": false,
           "atributo": false,
           "vida": 0,
+          "guarda": 0,
           "estamina": 1,
           "dobra": false
         },
@@ -6666,6 +6696,7 @@
           "perdido": false,
           "atributo": true,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         },
@@ -6675,7 +6706,8 @@
           "gargalo": true,
           "perdido": false,
           "atributo": false,
-          "vida": 1,
+          "vida": 0,
+          "guarda": 1,
           "estamina": 0,
           "dobra": false
         },
@@ -6686,6 +6718,7 @@
           "perdido": true,
           "atributo": false,
           "vida": 1,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         },
@@ -6696,6 +6729,7 @@
           "perdido": true,
           "atributo": false,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": true
         },
@@ -6706,6 +6740,7 @@
           "perdido": true,
           "atributo": false,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false,
           "cultivoAte": 20
@@ -6717,6 +6752,7 @@
           "perdido": true,
           "atributo": false,
           "vida": 0,
+          "guarda": 0,
           "estamina": 0,
           "dobra": false
         }
@@ -6739,6 +6775,7 @@
             "pinaculo": false,
             "atributo": false,
             "vida": 0,
+            "guarda": 0,
             "estamina": 1
           },
           {
@@ -6746,6 +6783,7 @@
             "pinaculo": false,
             "atributo": false,
             "vida": 0,
+            "guarda": 0,
             "estamina": 0
           },
           {
@@ -6753,13 +6791,7 @@
             "pinaculo": true,
             "atributo": true,
             "vida": 0,
-            "estamina": 0
-          },
-          {
-            "estagio": "intermediario",
-            "pinaculo": false,
-            "atributo": false,
-            "vida": 1,
+            "guarda": 0,
             "estamina": 0
           },
           {
@@ -6767,6 +6799,15 @@
             "pinaculo": false,
             "atributo": false,
             "vida": 0,
+            "guarda": 1,
+            "estamina": 0
+          },
+          {
+            "estagio": "intermediario",
+            "pinaculo": false,
+            "atributo": false,
+            "vida": 0,
+            "guarda": 0,
             "estamina": 0
           },
           {
@@ -6774,6 +6815,7 @@
             "pinaculo": true,
             "atributo": true,
             "vida": 0,
+            "guarda": 0,
             "estamina": 0
           },
           {
@@ -6781,6 +6823,7 @@
             "pinaculo": false,
             "atributo": false,
             "vida": 0,
+            "guarda": 0,
             "estamina": 1
           },
           {
@@ -6788,6 +6831,7 @@
             "pinaculo": true,
             "atributo": true,
             "vida": 0,
+            "guarda": 0,
             "estamina": 0
           },
           {
@@ -6795,6 +6839,7 @@
             "pinaculo": false,
             "atributo": true,
             "vida": 0,
+            "guarda": 0,
             "estamina": 0
           },
           {
@@ -6802,6 +6847,7 @@
             "pinaculo": false,
             "atributo": false,
             "vida": 1,
+            "guarda": 0,
             "estamina": 0
           }
         ]

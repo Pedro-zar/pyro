@@ -1857,6 +1857,17 @@ export class PyroActor extends Actor {
     return `${this.name}: ${texto}`;
   }
 
+  /** Devolve um recurso qualquer da ficha (energia, mana), até o máximo dele. */
+  async aplicarRecurso(chave, valor) {
+    if (chave === "estamina") return this.aplicarEstamina(valor);
+    const rec = this.system.recursos[chave];
+    const nome = game.i18n.localize(PYRO.recursosCustom?.[chave]?.label ?? `PYRO.Recursos.${chave}`);
+    if (!rec) return `${this.name}: ${game.i18n.format("PYRO.Chat.SemRecurso", { recurso: nome })}`;
+    const novo = Math.clamp(rec.value + Math.floor(valor), 0, rec.max);
+    await this.update({ [`system.recursos.${chave}.value`]: novo });
+    return `${this.name}: ${game.i18n.format("PYRO.Chat.AplicouRecurso", { valor: novo - rec.value, recurso: nome, agora: novo })}`;
+  }
+
   /** Devolve estamina (efeitos de fôlego, itens). */
   async aplicarEstamina(valor) {
     const estamina = this.system.recursos.estamina;

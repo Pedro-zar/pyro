@@ -18,6 +18,14 @@ export const escudo = i => i.type === 'equipamento' && (invDe(i).escudo || /^esc
 export const aceitaBainha = i => fisico(i) && (i.type === 'arma' || escudo(i));
 export const localDe = i => invDe(i).local ?? { tipo: 'organizar' };
 export const quantidade = i => Math.max(0, Number(i.system?.quantidade ?? 1));
+/**
+ * O item pode ter meia unidade ou um quarto? Só o artefato, que é coisa de
+ * guardar e trocar (uma pedra espiritual partida). O que se usa, se veste ou
+ * se empunha é contado inteiro.
+ */
+export const aceitaFracao = i => i?.type === 'equipamento' && i.system?.categoria === 'artefato';
+/** De quanto em quanto a quantidade do item anda. */
+export const passoDaQuantidade = i => (aceitaFracao(i) ? 0.25 : 1);
 export const filhos = (itens, id) => itens.filter(i => ['grade', 'suporte'].includes(localDe(i).tipo) && localDe(i).recipiente === id);
 export function grupoDe(itens, id, vistos = new Set()) {
   if (vistos.has(id)) throw Error('Vínculo circular entre recipientes.');

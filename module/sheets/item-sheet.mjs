@@ -1169,6 +1169,7 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         // O que o pilar dá além da energia, em poucas palavras.
         bonus: [
           p.beneficio?.vida ? loc("PYRO.Cultivo.PilarBonus.vida", { n: p.beneficio.vida }) : null,
+          p.beneficio?.guarda ? loc("PYRO.Cultivo.PilarBonus.guarda", { n: p.beneficio.guarda }) : null,
           p.beneficio?.estamina ? loc("PYRO.Cultivo.PilarBonus.estamina", { n: p.beneficio.estamina }) : null
         ].filter(Boolean).join(", "),
         // A lista do atributo só enquanto ele não foi escolhido.

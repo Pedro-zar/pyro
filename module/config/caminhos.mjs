@@ -37,6 +37,12 @@ PYRO.recursosBasePadrao = {
   vontade:  { formula: "[DET] * 5",                   recuperacao: "" }
 };
 
+/**
+ * O que a fórmula de um consumível pode devolver, e em que barra entra. A
+ * Guarda e a Vida são cura; estamina e energia são recurso que volta.
+ */
+PYRO.RECUPERA_DO_CONSUMIVEL = { guarda: "guarda", vida: "pv", estamina: "estamina", energia: "energia" };
+
 /** Quanto de PV um descanso devolve, de qualquer qualidade: DET + 1. */
 PYRO.pvNoDescanso = det => Math.max(0, (Number(det) || 0) + 1);
 

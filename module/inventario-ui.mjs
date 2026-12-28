@@ -1,5 +1,5 @@
 import { SYSTEM_ID } from './sistema.mjs';
-import { PONTOS, ROTULOS, fisico, invDe, localDe, formato, quantidade, filhos, pesoTotal, validarDestino, limitePilha, planoJuntar, grupoDe, maosDoAtor, armasDaBainha, carregado, escudo, aceitaBainha, VERSAO_INVENTARIO } from './inventario-regras.mjs';
+import { PONTOS, ROTULOS, fisico, invDe, localDe, formato, quantidade, passoDaQuantidade, filhos, pesoTotal, validarDestino, limitePilha, planoJuntar, grupoDe, maosDoAtor, armasDaBainha, carregado, escudo, aceitaBainha, VERSAO_INVENTARIO } from './inventario-regras.mjs';
 import { pontosDoAtor, contextoRegras, moverItem, empunharItem, dividirPilha, juntarPilhas, reconciliarPilha } from './inventario.mjs';
 import { pedirTransferencia, reconciliarTransferencias } from './inventario-transferencia.mjs';
 import { dadosDoDesarmado } from './tecnicas-basicas.mjs';
@@ -91,7 +91,7 @@ function abrirMenuItem(sheet, item, evento) {
     ['favorito',item.getFlag(SYSTEM_ID,'favorito')?'Desfavoritar':'Favoritar']] : [['usar','Usar / Atacar'],['editar','Abrir ficha'],
     ...destinos.map(l => [`equipar:${l.ponto}`, destinos.length === 1 ? 'Equipar' : `Equipar (${ROTULOS[l.ponto]})`]),
     ['empunhar',invDe(item).empunhada?.length?'Liberar mãos':'Empunhar'],['favorito',item.getFlag(SYSTEM_ID,'favorito')?'Desfavoritar':'Favoritar'],
-    ...(quantidade(item) > 1 && limitePilha(item) > 1 ? [['dividir','Dividir pilha']] : []),
+    ...(quantidade(item) > passoDaQuantidade(item) && limitePilha(item) > 1 ? [['dividir','Dividir pilha']] : []),
     ['separar','Separar da carga'],['transferir','Transferir'],['cena','Colocar na cena']]) : [];
   if (sheet.actor.isOwner) acoes.push(['apagar', 'Apagar']);
   menu.innerHTML = acoes.map(([k,n])=>`<button type="button" role="menuitem" data-menu-action="${k}">${n}</button>`).join('');
@@ -267,7 +267,7 @@ async function menuItem(actor, item, acao) {
       return;
     }
     case 'dividir': {
-      const q = await formulario('Dividir pilha', campo('n', 'Quantidade a separar', 1, { min: 1 }));
+      const q = await formulario('Dividir pilha', campo('n', 'Quantidade a separar', passoDaQuantidade(item), { min: passoDaQuantidade(item), step: passoDaQuantidade(item) }));
       if (q) return dividirPilha(actor, item.id, Number(q.get('n'))); return;
     }
     case 'juntar': {

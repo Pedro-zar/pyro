@@ -232,7 +232,8 @@ export class EquipamentoData extends BaseItemData {
       inventario: campoInventario(),
       peso: dec(0, { min: 0 }),
       custo: num(0, { min: 0 }),
-      quantidade: num(1, { min: 0 })
+      // Só o artefato aceita meio e um quarto (ver aceitaFracao).
+      quantidade: dec(1, { min: 0 })
     };
   }
 }
@@ -245,7 +246,7 @@ export class ConsumivelData extends BaseItemData {
       ...super.defineSchema(),
       acoes: num(2, { min: 0 }),
       formula: str(""), // ex: "2d8" (cura) ou dano da munição ("2d10")
-      // Onde a cura da fórmula entra: "guarda" ou "vida".
+      // O que a fórmula devolve: "guarda", "vida", "estamina" ou "energia".
       recupera: str("guarda"),
       municao: new fields.BooleanField({ initial: false }),
       tipoDano: str("perfurante"), // usado quando é munição

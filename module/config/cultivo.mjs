@@ -81,16 +81,17 @@ PYRO.niveisDeSucesso = [
  *   perdido    só com as técnicas perdidas (ver cultivo.habilidadePerdida).
  *   atributo   +1 num atributo físico, à escolha.
  *   vida       +N de vida por VIG.
+ *   guarda     +N de guarda por AGI.
  *   estamina   +N de estamina por VIG.
  *   dobra      daqui em diante a energia da condensação vale em dobro.
  *   cultivoAte a perícia Cultivo passa a poder subir até este nível.
  */
 const nivel = (energia, nd, extras = {}) => ({
-  energia, nd, gargalo: false, perdido: false, atributo: false, vida: 0, estamina: 0, dobra: false, ...extras
+  energia, nd, gargalo: false, perdido: false, atributo: false, vida: 0, guarda: 0, estamina: 0, dobra: false, ...extras
 });
 
 const pilar = (estagio, extras = {}) => ({
-  estagio, pinaculo: false, atributo: false, vida: 0, estamina: 0, ...extras
+  estagio, pinaculo: false, atributo: false, vida: 0, guarda: 0, estamina: 0, ...extras
 });
 
 /**
@@ -176,11 +177,11 @@ PYRO.cultivoPadrao = {
     nivel(330, 17),
     nivel(700, 19, { atributo: true }),
     nivel(900, 21, { atributo: true }),
-    nivel(1350, 26, { gargalo: true, vida: 1 }),
+    nivel(1350, 26, { gargalo: true, guarda: 1 }),
     nivel(1400, 28, { atributo: true }),
     nivel(2100, 33, { gargalo: true, estamina: 1 }),
     nivel(2200, 35, { atributo: true }),
-    nivel(3300, 40, { gargalo: true, vida: 1 }),
+    nivel(3300, 40, { gargalo: true, guarda: 1 }),
     nivel(3350, 45, { perdido: true, vida: 1 }),
     nivel(3400, 50, { perdido: true, dobra: true }),
     nivel(3450, 55, { perdido: true, cultivoAte: 20 }),
@@ -202,12 +203,13 @@ PYRO.cultivoPadrao = {
      * Formação do Núcleo.
      *   atributo  +1 num atributo físico ou em Presença, à escolha.
      *   vida, estamina  +N por VIG.
+     *   guarda    +N de guarda por AGI.
      */
     beneficios: [
       pilar("inicial", { estamina: 1 }),
       pilar("inicial"),
       pilar("inicial", { pinaculo: true, atributo: true }),
-      pilar("intermediario", { vida: 1 }),
+      pilar("intermediario", { guarda: 1 }),
       pilar("intermediario"),
       pilar("intermediario", { pinaculo: true, atributo: true }),
       pilar("avancado", { estamina: 1 }),

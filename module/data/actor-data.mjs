@@ -419,7 +419,7 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
     prepararRecurso("pv", null, { recuperacao: doSistema.pv?.recuperacao,
       porVig: this.pvPorVigBonus + (this.cultivo?.bonusVida ?? 0) });
     prepararRecurso("guarda", null, { recuperacao: doSistema.guarda?.recuperacao,
-      porFora: this.atributos.int.total * this.guardaPorIntBonus + this.atributos.agi.total * this.guardaPorAgiBonus });
+      porFora: this.atributos.int.total * this.guardaPorIntBonus + this.atributos.agi.total * (this.guardaPorAgiBonus + (this.cultivo?.bonusGuarda ?? 0)) });
     // Guarda que ninguém escreveu ainda está cheia (ver o schema).
     if (recursos.guarda.value === null) recursos.guarda.value = recursos.guarda.max;
     prepararRecurso("estamina", null, { recuperacao: doSistema.estamina?.recuperacao,
