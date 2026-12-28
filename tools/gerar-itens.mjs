@@ -254,6 +254,12 @@ function efeitosDoTexto(nome, texto, idBase) {
   return efeitos;
 }
 
+/** O nome da pasta de cada tipo de armadura, na ordem em que aparecem. */
+const PASTA_DO_TIPO = {
+  ultraleve: "Ultraleve", leve: "Leve", semileve: "Semileve", media: "Médio",
+  semipesada: "Semipesado", pesada: "Pesado", ultrapesada: "Ultrapesado"
+};
+
 /** A coluna Armadura do markdown, para a chave do tipo (PYRO.armadura.tipos). */
 const TIPO_DE_ARMADURA = {
   bruta: "bruta", ultraleve: "ultraleve", leve: "leve", semileve: "semileve", media: "media",
@@ -579,13 +585,40 @@ function main() {
     });
   });
 
+  /*
+   * Dentro da raridade, as armaduras e os escudos se separam pelo tipo
+   * (Leve, Médio, Pesado...). As peças Brutas não têm tipo próprio e ficam
+   * soltas na pasta da raridade.
+   */
+  const tipoDaPasta = item => {
+    const tipo = item.doc.system.armadura?.tipo;
+    return item.doc.type === "equipamento" && tipo && tipo !== "bruta" ? tipo : null;
+  };
+  const ordemDosTipos = Object.keys(PASTA_DO_TIPO);
+  for (const item of itens) {
+    const tipo = tipoDaPasta(item);
+    if (!tipo) continue;
+    const cat = chaveDaCategoria(item);
+    const raridade = item.raridade ?? "bruto";
+    const chave = `${cat}/${raridade}/${tipo}`;
+    if (idPasta[chave]) continue;
+    const id = idEstavel("pasta", cat, raridade, tipo);
+    idPasta[chave] = id;
+    escrever(`_pasta-${cat}-${raridade}-${tipo}.json`, {
+      _id: id, _key: `!folders!${id}`, name: PASTA_DO_TIPO[tipo], type: "Item",
+      folder: idPasta[`${cat}/${raridade}`], sorting: "a",
+      sort: (ordemDosTipos.indexOf(tipo) + 1) * 100000, color: null
+    });
+  }
+
   /* --- Itens -------------------------------------------------------------- */
   for (const item of itens) {
     const cat = chaveDaCategoria(item);
     const doc = {
       ...item.doc,
       _key: `!items!${item.doc._id}`,
-      folder: idPasta[`${cat}/${item.raridade ?? "bruto"}`] ?? idPasta[cat],
+      folder: idPasta[`${cat}/${item.raridade ?? "bruto"}/${tipoDaPasta(item)}`]
+        ?? idPasta[`${cat}/${item.raridade ?? "bruto"}`] ?? idPasta[cat],
       effects: item.efeitos,
       flags: {},
       ownership: { default: 0 }
