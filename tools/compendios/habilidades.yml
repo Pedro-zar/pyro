@@ -427,21 +427,20 @@
   pasta: Raça/Feitiçaria
   system:
     ehBase: true
-    descricao: <p>Transmutação 100%</p><p>Fortificação e Conjuração 80%</p><p>Emissão 60%</p><p>Manipulação 40%</p>
+    descricao: <p>Define a afinidade de Energia do feiticeiro. Os seis tipos são Emissão, Fortificação, Transmutação, Conjuração, Especialização e Manipulação.</p>
     categoria: passiva
 
 - nome: Fortificar Ataque
   id: kcXT8z3mWoZDoWGl
   pasta: Raça/Feitiçaria
   system:
-    ehBase: true
     escala:
       ativa: true
       rotulo: Intenção
       atributo: pre
       custos:
         - recurso: energia
-          base: 1.25
+          base: 1
       escalamentos:
         - nome: Dano
           base: 1
