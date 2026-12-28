@@ -2704,14 +2704,14 @@
         },
         "ultrapesada": {
           "label": "PYRO.Armadura.Tipo.ultrapesada",
-          "peso": 8
+          "peso": 9
         }
       },
       "parteEmDobro": "peitoral",
       "categorias": {
         "leve": {
           "label": "PYRO.Armadura.Categoria.leve",
-          "ate": 19,
+          "ate": 18,
           "eficienciaAgi": 1,
           "multiplicadorDef": 0,
           "movimento": "metade",
@@ -2719,7 +2719,7 @@
         },
         "media": {
           "label": "PYRO.Armadura.Categoria.media",
-          "ate": 29,
+          "ate": 30,
           "eficienciaAgi": 0.75,
           "multiplicadorDef": 1,
           "movimento": "metade",
@@ -2727,7 +2727,7 @@
         },
         "pesada": {
           "label": "PYRO.Armadura.Categoria.pesada",
-          "ate": 35,
+          "ate": 42,
           "eficienciaAgi": 0.5,
           "multiplicadorDef": 2,
           "movimento": "tresOitavos",
@@ -2735,7 +2735,7 @@
         },
         "ultrapesada": {
           "label": "PYRO.Armadura.Categoria.ultrapesada",
-          "ate": 45,
+          "ate": "$Infinity",
           "eficienciaAgi": 0,
           "multiplicadorDef": 5,
           "movimento": "menorPorQuatro",
@@ -2767,7 +2767,7 @@
         "agi",
         "des"
       ],
-      "contaEscudoEmpunhado": false
+      "contaEscudoEmpunhado": true
     },
     "partesMunicao": [
       "costas",
