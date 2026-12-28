@@ -4179,6 +4179,12 @@
         "recuperacao": ""
       }
     },
+    "RECUPERA_DO_CONSUMIVEL": {
+      "guarda": "guarda",
+      "vida": "pv",
+      "estamina": "estamina",
+      "energia": "energia"
+    },
     "recursosBase": {
       "pv": {
         "formula": "[VIG] * ([VIDAVIG] + [DET])",

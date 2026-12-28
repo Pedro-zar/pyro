@@ -221,18 +221,6 @@
       "vagas": 1
     }
   },
-  "Elmo de Poder": {
-    "peso": 2,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "cabeca"
-      ],
-      "vagas": 1
-    }
-  },
   "Roupas": {
     "peso": 1,
     "inventario": {
@@ -245,43 +233,7 @@
       "vagas": 1
     }
   },
-  "Armadura de Poder": {
-    "peso": 18,
-    "inventario": {
-      "linhas": 3,
-      "colunas": 4,
-      "limitePilha": 1,
-      "pontos": [
-        "peitoral"
-      ],
-      "vagas": 1
-    }
-  },
-  "Cota Élfica": {
-    "peso": 4,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 3,
-      "limitePilha": 1,
-      "pontos": [
-        "peitoral"
-      ],
-      "vagas": 1
-    }
-  },
   "Botas": {
-    "peso": 1.2,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "pes"
-      ],
-      "vagas": 1
-    }
-  },
-  "Botas de Poder": {
     "peso": 1.2,
     "inventario": {
       "linhas": 2,
@@ -305,41 +257,6 @@
       "vagas": 2
     }
   },
-  "Braçadeiras de Poder": {
-    "peso": 1,
-    "inventario": {
-      "linhas": 1,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "maos"
-      ],
-      "vagas": 2
-    }
-  },
-  "Manto do Viajante": {
-    "peso": 1,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "costas"
-      ],
-      "vagas": 1
-    }
-  },
-  "Broquel": {
-    "peso": 1,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [],
-      "vagas": 1,
-      "escudo": true
-    }
-  },
   "Escudo Redondo": {
     "peso": 3,
     "inventario": {
@@ -361,52 +278,6 @@
       "vagas": 1,
       "escudo": true
     }
-  },
-  "Escudo de Pipa": {
-    "peso": 4,
-    "inventario": {
-      "linhas": 3,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [],
-      "vagas": 1,
-      "escudo": true
-    }
-  },
-  "Escudo de Titânia": {
-    "peso": 4,
-    "inventario": {
-      "linhas": 3,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [],
-      "vagas": 1,
-      "escudo": true
-    }
-  },
-  "Escudo Castelo": {
-    "peso": 8,
-    "inventario": {
-      "linhas": 4,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [],
-      "vagas": 1,
-      "escudo": true
-    },
-    "maos": 2
-  },
-  "Pavês": {
-    "peso": 8,
-    "inventario": {
-      "linhas": 4,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [],
-      "vagas": 1,
-      "escudo": true
-    },
-    "maos": 2
   },
   "Amuleto Arcano": {
     "peso": 0.1,
@@ -936,147 +807,200 @@
       "vagas": 1
     }
   },
-  "Roupa acolchoada leve": {
-    "peso": 2,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "peitoral"
-      ],
-      "vagas": 1
-    }
-  },
-  "Armadura corporal média": {
-    "peso": 6,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "peitoral"
-      ],
-      "vagas": 1
-    }
-  },
-  "Armadura de placas pesada": {
-    "peso": 15,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "peitoral"
-      ],
-      "vagas": 1
-    }
-  },
-  "Botas leves de viagem": {
-    "peso": 0.8,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "pes"
-      ],
-      "vagas": 1
-    }
-  },
-  "Botas médias de marcha": {
-    "peso": 1.5,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "pes"
-      ],
-      "vagas": 1
-    }
-  },
-  "Botas pesadas de apoio": {
-    "peso": 2.5,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "pes"
-      ],
-      "vagas": 1
-    }
-  },
-  "Luvas comuns leves": {
-    "peso": 0.2,
+  "Pílula de Coagulação Sanguínea": {
+    "peso": 0.02,
     "inventario": {
       "linhas": 1,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "maos"
-      ],
-      "vagas": 2
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
+      "vagas": 1
     }
   },
-  "Luvas médias de manejo": {
-    "peso": 0.5,
+  "Pílula de Crescimento de Medula": {
+    "peso": 0.02,
     "inventario": {
       "linhas": 1,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "maos"
-      ],
-      "vagas": 2
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
+      "vagas": 1
     }
   },
-  "Manoplas pesadas": {
+  "Pílula de Relaxamento Esquelético": {
+    "peso": 0.02,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Pílula de Refrescamento Espiritual": {
+    "peso": 0.02,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Pílula de Condensação de QI": {
+    "peso": 0.02,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Pílula do Espírito Seco": {
+    "peso": 0.02,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Núcleo de 1º Nível de Condensação de QI": {
+    "peso": 0.02,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Núcleo de 2º Nível de Condensação de QI": {
+    "peso": 0.02,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Núcleo de 3º Nível de Condensação de QI": {
+    "peso": 0.02,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Núcleo de 4º Nível de Condensação de QI": {
+    "peso": 0.02,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Núcleo de 5º Nível de Condensação de QI": {
+    "peso": 0.02,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Núcleo de 6º Nível de Condensação de QI": {
+    "peso": 0.02,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Núcleo de 7º Nível de Condensação de QI": {
+    "peso": 0.02,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Núcleo de 8º Nível de Condensação de QI": {
+    "peso": 0.02,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Núcleo de 9º Nível de Condensação de QI": {
+    "peso": 0.02,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Pedra Espiritual": {
+    "peso": 0.4,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 30,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Saco Espacial Pequeno": {
     "peso": 1,
     "inventario": {
+      "linhas": 2,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [
+        "cintura"
+      ],
+      "vagas": 1,
+      "recipiente": true,
+      "internasLinhas": 5,
+      "internasColunas": 4,
+      "multiplicadorPeso": 0
+    },
+    "img": "icons/containers/bags/pack-leather-brown.webp"
+  },
+  "Pílula de Jejum": {
+    "peso": 0.02,
+    "inventario": {
       "linhas": 1,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "maos"
-      ],
-      "vagas": 2
-    }
-  },
-  "Proteção leve de cabeça": {
-    "peso": 0.5,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "cabeca"
-      ],
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
       "vagas": 1
     }
   },
-  "Capacete médio": {
-    "peso": 1.2,
+  "Pílula de Cosmética de Cultivação": {
+    "peso": 0.02,
     "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "cabeca"
-      ],
-      "vagas": 1
-    }
-  },
-  "Elmo fechado pesado": {
-    "peso": 2,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 2,
-      "limitePilha": 1,
-      "pontos": [
-        "cabeca"
-      ],
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 50,
+      "pontos": [],
       "vagas": 1
     }
   }

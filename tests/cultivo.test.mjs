@@ -731,6 +731,42 @@ test("Vontade de Viver: volta com 1 de PV e a Guarda inteira", async () => {
   assert.match(mensagens.lista.at(-1).content, /voltou com 1 PV e a Guarda inteira \(14\)/);
 });
 
+test("consumível que devolve estamina ou energia: o card leva o recurso, e a ficha recebe até o máximo", async () => {
+  const ator = cultivador({ nivel: 3 }, { atributos: { int: 7 } });
+  const usar = async (nome, system) => {
+    const item = darItem(ator, "consumivel", { name: nome, system: { quantidade: 1, ...system } });
+    mensagens.limpar();
+    await item.usar();
+    return mensagens.lista.at(-1).flags[SYSTEM_ID];
+  };
+  const energia = await usar("Refrescamento", { formula: "[INT]", recupera: "energia" });
+  assert.deepEqual([energia.cura, energia.recupera], [0, { recurso: "energia", total: 7 }]);
+  const estamina = await usar("Relaxamento", { formula: "4", recupera: "estamina" });
+  assert.deepEqual(estamina.recupera, { recurso: "estamina", total: 4 });
+
+  await ator.update({ "system.recursos.energia.value": 0, "system.recursos.estamina.value": 1 });
+  const maxima = ator.system.recursos.energia.max;
+  assert.match(await ator.aplicarRecurso("energia", 7), new RegExp(`\\+${maxima} de Energia \\(agora ${maxima}\\)`));
+  assert.equal(ator.system.recursos.energia.value, maxima);
+  await ator.aplicarRecurso("estamina", 4);
+  assert.equal(ator.system.recursos.estamina.value, 5);
+});
+
+test("quantidade com fração: o artefato guarda meio e um quarto, o resto arredonda para inteiro", async () => {
+  const ator = cultivador();
+  const gravar = async (item, quantidade) => {
+    const mudanca = { system: { quantidade } };
+    await item._preUpdate(mudanca, {}, game.user);
+    return mudanca.system.quantidade;
+  };
+  const pedra = darItem(ator, "equipamento", { name: "Pedra", system: { categoria: "artefato" } });
+  assert.deepEqual([await gravar(pedra, 0.5), await gravar(pedra, 0.75), await gravar(pedra, 0.3)], [0.5, 0.75, 0.25]);
+  const pocao = darItem(ator, "consumivel", { name: "Poção", system: { formula: "1d4" } });
+  assert.deepEqual([await gravar(pocao, 0.5), await gravar(pocao, 0.25)], [1, 0]);
+  const elmo = darItem(ator, "equipamento", { name: "Elmo", system: { categoria: "equipamento" } });
+  assert.equal(await gravar(elmo, 0.75), 1);
+});
+
 test("Tratar ferimentos rola 1d4 de Vida, e o card cura a Vida", async () => {
   const ator = cultivador();
   mensagens.limpar();

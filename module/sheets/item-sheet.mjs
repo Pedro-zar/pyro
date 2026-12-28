@@ -1,4 +1,4 @@
-import { equipado } from '../inventario-regras.mjs';
+import { equipado, passoDaQuantidade } from '../inventario-regras.mjs';
 import { botaoConfigItem } from '../inventario-ui.mjs';
 /*
  * Ficha de item: contexto de cada tipo (runa, caminho, habilidade…) e
@@ -489,7 +489,9 @@ export class PyroItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       ...this.#afinidadesDoCaminho(),
       cultivoDoCaminho: this.#cultivoDoCaminho(),
       niveisDaPilula: this.item.type === "consumivel" ? PyroItemSheet.#niveisDaPilula() : null,
-      recuperaOpts: { guarda: loc("PYRO.Recursos.guarda"), vida: loc("PYRO.Recursos.pv") },
+      passoDaQuantidade: passoDaQuantidade(this.item),
+      recuperaOpts: Object.fromEntries(Object.entries(PYRO.RECUPERA_DO_CONSUMIVEL)
+        .map(([chave, recurso]) => [chave, loc(`PYRO.Recursos.${recurso}`)])),
       categoriasDaPilula: this.#categoriasDaPilula(),
       // A segunda afinidade só chega no nível 5 da habilidade base (SRD 3.3).
       podeAdicionarAfinidade: (sys.afinidades?.length ?? 0) < afinidadesPermitidas(item.actor, item),

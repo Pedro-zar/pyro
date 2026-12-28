@@ -300,9 +300,12 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -508,9 +511,12 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -2437,9 +2443,12 @@
       "podeTerPilar": false
     },
     "niveisDaPilula": null,
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -2765,9 +2774,12 @@
       "podeTerPilar": false
     },
     "niveisDaPilula": null,
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -2996,9 +3008,12 @@
       "separacao": "Separação Espiritual",
       "dao": "Busca do Dao"
     },
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -3208,9 +3223,12 @@
       "separacao": "Separação Espiritual",
       "dao": "Busca do Dao"
     },
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -3939,9 +3957,12 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -4143,9 +4164,12 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -5355,9 +5379,12 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -5607,9 +5634,12 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -6330,9 +6360,12 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -6556,9 +6589,12 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -6807,9 +6843,12 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -7030,9 +7069,12 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -7228,9 +7270,12 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,
@@ -7492,9 +7537,12 @@
     "rotuloPalavra": "PYRO.Item.Palavra",
     "cultivoDoCaminho": null,
     "niveisDaPilula": null,
+    "passoDaQuantidade": 1,
     "recuperaOpts": {
       "guarda": "Guarda",
-      "vida": "PV"
+      "vida": "PV",
+      "estamina": "Estamina",
+      "energia": "Energia"
     },
     "categoriasDaPilula": null,
     "podeAdicionarAfinidade": true,

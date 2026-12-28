@@ -90,3 +90,15 @@ test('mover inválido mantém origem; empunhar não altera posição',async()=>{
  await empunharItem(a,'e',[0]);assert.deepEqual(a.items.get('e').system.inventario.local,antes);
  await moverItem(a,'e',{tipo:'separado'});assert.deepEqual(a.items.get('e').system.inventario.empunhada,[]);
 });
+test('dividir pilha: meio e um quarto só no artefato; o resto é inteiro',async()=>{
+ const pedra=antigo('p','Pedra Espiritual',2);pedra.type='equipamento';pedra.system.categoria='artefato';
+ pedra.system.inventario={...presetItem(pedra),linhas:1,colunas:1,limitePilha:30};
+ const flecha=antigo('f','Flechas',10);flecha.system.inventario=presetItem(flecha);
+ const a=new ActorMock([pedra,flecha]);
+ await dividirPilha(a,'p',0.5);
+ assert.deepEqual([...a.items].filter(i=>i.name==='Pedra Espiritual').map(i=>i.system.quantidade).sort(),[0.5,1.5]);
+ await assert.rejects(dividirPilha(a,'p',0.3));
+ await assert.rejects(dividirPilha(a,'f',0.5));
+ await dividirPilha(a,'f',4);
+ assert.deepEqual([...a.items].filter(i=>i.name==='Flechas').map(i=>i.system.quantidade).sort(),[4,6]);
+});

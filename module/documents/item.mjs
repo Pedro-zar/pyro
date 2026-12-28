@@ -8,6 +8,7 @@ import { scalingsPadrao, abrirConjurador } from "../magia.mjs";
 import { executarTecnica } from "../tecnica.mjs";
 import { ehBasica, tecnicaBasica } from "../tecnicas-basicas.mjs";
 import { formulaPool, rolarFormula, comUnidade } from "../dados.mjs";
+import { aceitaFracao } from "../inventario-regras.mjs";
 import {
   htmlEfeitosDeUso, ajustesDeAtributo, ajustesDeCusto, custoAjustado
 } from "../efeitos.mjs";
@@ -153,6 +154,12 @@ export class PyroItem extends Item {
     if (permitido === false) return false;
 
     const sys = changed.system ?? {};
+    // Meia unidade só no item que aceita fração; nos outros a conta é inteira.
+    if (typeof sys.quantidade === "number" && !Number.isInteger(sys.quantidade)) {
+      const depois = { type: this.type, system: { categoria: sys.categoria ?? this.system.categoria } };
+      sys.quantidade = aceitaFracao(depois)
+        ? Math.round(sys.quantidade * 4) / 4 : Math.round(sys.quantidade);
+    }
     const etapa = {
       runa: this.#antesDeGravarRuna,
       arma: this.#antesDeGravarArma,
@@ -463,9 +470,10 @@ export class PyroItem extends Item {
       rolls: [roll],
       // O rodapé do card decide: o valor pode virar cura ou estamina. A cura
       // vai para a Guarda, ou para a Vida no item que diz isso.
-      flags: flagsDoSistema(sys.recupera === "vida"
-        ? { danos: [], cura: 0, curaVida: roll.total }
-        : { danos: [], cura: roll.total }),
+      flags: flagsDoSistema(sys.recupera === "vida" ? { danos: [], cura: 0, curaVida: roll.total }
+        : ["estamina", "energia"].includes(sys.recupera)
+          ? { danos: [], cura: 0, recupera: { recurso: sys.recupera, total: roll.total } }
+          : { danos: [], cura: roll.total }),
       sound: CONFIG.sounds.dice
     });
   }

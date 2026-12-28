@@ -34,7 +34,8 @@ const CATEGORIAS = [
   { chave: "mochila",     titulo: "Mochilas",      pasta: "Mochilas" },
   { chave: "consumivel",  titulo: "Consumíveis",   pasta: "Consumíveis" },
   // Fica dentro de Consumíveis, numa pasta só, sem divisão por raridade.
-  { chave: "pilula",      titulo: "Pílulas de Cultivo", pasta: "Pílulas de Cultivo", dentroDe: "consumivel" }
+  { chave: "pilula",      titulo: "Pílulas de Cultivo", pasta: "Pílulas de Cultivo", dentroDe: "consumivel" },
+  { chave: "nucleo",      titulo: "Núcleos de Condensação de QI", pasta: "Núcleos de Condensação de QI", dentroDe: "consumivel" }
 ];
 
 /** Raridades canônicas, da mais comum para a mais rara. */
@@ -379,6 +380,9 @@ function converterMunicao(cab, linha) {
   };
 }
 
+/** A coluna Recupera do markdown, para a chave que o item guarda. */
+const RECUPERA_POR_TEXTO = { guarda: "guarda", pv: "vida", vida: "vida", estamina: "estamina", energia: "energia" };
+
 function converterConsumivel(cab, linha) {
   const nome = linha[coluna(cab, "Item")];
   const efeito = linha[coluna(cab, "Efeito")] ?? "";
@@ -389,8 +393,12 @@ function converterConsumivel(cab, linha) {
   // Só a recuperação clara vira fórmula; dano de duas naturezas e efeitos
   // narrativos ficam no texto, senão a ficha rolaria a coisa errada.
   const cura = efeito.match(/recupera\s+\*{0,2}([\dd\s+]+?)(?:\s*\+\s*(VIG|FOR|DES|AGI|INT|SAB|PRE))?\s*(?:de\s+)?(?:PV|Estamina)/i);
+  // As colunas Fórmula e Recupera, quando preenchidas, valem mais que o texto.
+  const formulaEscrita = String(linha[coluna(cab, "Fórmula")] ?? "").trim();
+  const recupera = RECUPERA_POR_TEXTO[semAcento(linha[coluna(cab, "Recupera")] ?? "")] ?? "guarda";
   let formula = "";
-  if (cura) {
+  if (formulaEscrita) formula = formulaEscrita;
+  else if (cura) {
     formula = cura[1].trim().replace(/\s*\+\s*$/, "");
     if (cura[2]) formula += ` + [${cura[2]}]`;
   } else anotar(nome, efeito);
@@ -400,6 +408,7 @@ function converterConsumivel(cab, linha) {
     descricao: paragrafos(efeito),
     acoes,
     formula,
+    recupera,
     municao: false,
     tipoDano: "perfurante",
     equipado: false,
@@ -427,7 +436,7 @@ const NIVEL_DA_PILULA = {
 };
 
 /** Pílula de cultivo: um consumível que só dá Qi (ver cultivo-regras.mjs). */
-function converterPilula(cab, linha) {
+function converterPilula(cab, linha, categoria = "pilula") {
   const nome = linha[coluna(cab, "Item")];
   const efeito = linha[coluna(cab, "Efeito")] ?? "";
   const nivelTexto = semAcento(linha[coluna(cab, "Nível")] ?? "");
@@ -454,7 +463,7 @@ function converterPilula(cab, linha) {
     doc: { _id: idEstavel("pilula", nome), name: nome, type: "consumivel", img: ICONES.consumivel, system },
     efeitos: [],
     raridade: null,
-    categoria: "pilula"
+    categoria
   };
 }
 
@@ -470,6 +479,7 @@ function converter(bloco) {
       case "municao": return converterMunicao(cab, linha);
       case "consumivel": return converterConsumivel(cab, linha);
       case "pilula": return converterPilula(cab, linha);
+      case "nucleo": return converterPilula(cab, linha, "nucleo");
       default: {
         const item = converterEquipamento(cab, linha, categoria, raridade);
         // Mochila e consumível trazem a raridade em coluna, não em subtítulo.
@@ -590,6 +600,8 @@ function main() {
 
 /** Categoria de um item já convertido, deduzida do tipo e da classificação. */
 function chaveDaCategoria(item) {
+  // A seção do markdown manda quando o conversor a anotou (pílulas e núcleos).
+  if (item.categoria) return item.categoria;
   const { type, system } = item.doc;
   if (type === "arma") return "arma";
   if (type === "consumivel") return system.pilula?.ativa ? "pilula" : system.municao ? "municao" : "consumivel";
