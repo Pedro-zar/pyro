@@ -1092,6 +1092,9 @@ export async function usarTecnica(actor, item, {
   const area = dadosDaAreaNoCard(item, { ...item.getRollData(), ...variaveis });
   partes.push(htmlBotaoArea(area));
 
+  if (ataque?.item?.system.ignoraGuarda) {
+    partes.push(`<p class="pyro-nota">${loc("PYRO.Item.IgnoraGuardaAviso")}</p>`);
+  }
   // Os efeitos de uso da arma do golpe também entram no card da técnica.
   partes.push(htmlEfeitosDeUso(item, ataque?.item));
   partes.push(htmlClasseDaRolagem(classe, item));
@@ -1104,6 +1107,8 @@ export async function usarTecnica(actor, item, {
       danos, cura: 0, efeitosRegra, variaveis,
       // Onde o golpe pegou: é a defesa dessa região que desconta o dano.
       ...(parteDoGolpe ? { parteDoGolpe } : {}),
+      // A arma que ignora a Guarda manda o que passar direto para a Vida.
+      ...(ataque?.item?.system.ignoraGuarda ? { ignoraGuarda: true } : {}),
       // O recurso que o dano mental da arma drena, como no ataque comum.
       ...(ataque?.item?.system.recursoMental ? { recursoMental: ataque.item.system.recursoMental } : {}),
       ...(area ? { area } : {}),

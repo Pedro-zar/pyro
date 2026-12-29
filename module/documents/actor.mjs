@@ -762,7 +762,7 @@ export class PyroActor extends Actor {
     if (formula === null) {
       // Sem rolagem a reação não segurou nada: o golpe inteiro passa.
       return this.#falhaAutomatica(flavor, conta + htmlVontadeGasta(vontade) + avisoFriagem
-        + htmlBotaoAplicarReacao(this, danoQuePassa(tipo, contaDoDano.total, 0)));
+        + htmlBotaoAplicarReacao(this, danoQuePassa(tipo, contaDoDano.total, 0), { ignoraGuarda: res.ignoraGuarda === "1" }));
     }
 
     const dados = this.getRollData();
@@ -799,7 +799,7 @@ export class PyroActor extends Actor {
       flavor,
       html: conta + notaDoFator + resultado + avisoFriagem + htmlVontadeGasta(vontade)
         // O que passou sai da ficha num clique, já com defesa e reação descontadas.
-        + htmlBotaoAplicarReacao(this, danoQuePassa(tipo, contaDoDano.total, total))
+        + htmlBotaoAplicarReacao(this, danoQuePassa(tipo, contaDoDano.total, total), { ignoraGuarda: res.ignoraGuarda === "1" })
     });
   }
 
@@ -879,11 +879,12 @@ export class PyroActor extends Actor {
    * o resto chega ao PV. Vale para o golpe e para o custo pago com vida.
    * @returns {{update: object, naGuarda: number, noPv: number, guarda: number, pv: number}}
    */
-  perdaDeVida(valor) {
+  perdaDeVida(valor, { semGuarda = false } = {}) {
     const recursos = this.system.recursos;
     const perda = Math.max(0, Number(valor) || 0);
     const guardaAntes = Math.max(0, recursos.guarda?.value ?? 0);
-    const naGuarda = Math.min(guardaAntes, perda);
+    // O golpe que ignora a Guarda passa por ela sem gastá-la (SRD 7.6).
+    const naGuarda = semGuarda ? 0 : Math.min(guardaAntes, perda);
     const noPv = perda - naGuarda;
     const pv = Math.max(0, recursos.pv.value - noPv);
     const update = { "system.recursos.pv.value": pv };
@@ -1747,11 +1748,12 @@ export class PyroActor extends Actor {
    * @param {boolean} [opcoes.ignorarDefesa] força o valor cheio
    * @param {boolean} [opcoes.mental]        trata tudo como mental
    * @param {string} [opcoes.regiao]         cabeca, torso, bracos ou pernas
+   * @param {boolean} [opcoes.ignorarGuarda] o que passar vai direto para a Vida
    * @returns {Promise<string>} resumo com a conta feita
    */
   async aplicarDano(entradas, {
     multiplicador = 1, ignorarDefesa = false, mental = false, recursoMental = "mana",
-    regiao = PYRO.armadura.regiaoPadrao
+    regiao = PYRO.armadura.regiaoPadrao, ignorarGuarda = false
   } = {}) {
     const recursos = this.system.recursos;
     // A defesa é a da região atingida: a geral mais a local dela. Golpe sem
@@ -1820,7 +1822,7 @@ export class PyroActor extends Actor {
     }
 
     // O golpe bate primeiro na Guarda; só o que passa dela chega ao PV.
-    const { update, naGuarda, noPv, guarda: guardaNova, pv: pvNovo } = this.perdaDeVida(emPv);
+    const { update, naGuarda, noPv, guarda: guardaNova, pv: pvNovo } = this.perdaDeVida(emPv, { semGuarda: ignorarGuarda });
     if (emRecurso && temRecurso) {
       update[`system.recursos.${recursoMental}.value`] =
         Math.max(0, recursos[recursoMental].value - emRecurso);

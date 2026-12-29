@@ -204,10 +204,11 @@ function lerEfeitoDefensivo(texto) {
     if (!t) continue;
     let casou = false;
 
-    const bloq = t.match(/\+\s*(\d+d\d+)\s*de\s*bloqueio/i);
-    if (bloq) { saida.bloqueio = bloq[1]; casou = true; }
-    const esq = t.match(/\+\s*(\d+d\d+)\s*de\s*esquiva/i);
-    if (esq) { saida.esquiva = esq[1]; casou = true; }
+    // Os dados podem vir somados: "+1d12+1d4 de Esquiva".
+    const bloq = t.match(/\+\s*(\d+d\d+(?:\s*\+\s*\d+d\d+)*)\s*de\s*bloqueio/i);
+    if (bloq) { saida.bloqueio = bloq[1].replace(/\s*\+\s*/g, " + "); casou = true; }
+    const esq = t.match(/\+\s*(\d+d\d+(?:\s*\+\s*\d+d\d+)*)\s*de\s*esquiva/i);
+    if (esq) { saida.esquiva = esq[1].replace(/\s*\+\s*/g, " + "); casou = true; }
 
     // Categoria: "Defesa Física", "Defesa Energética", "Defesa Mental".
     for (const [rotulo, chave] of [["fisica", "fisico"], ["energetica", "energetico"], ["mental", "mental"]]) {
@@ -331,9 +332,38 @@ function converterEquipamento(cab, linha, categoria, raridade) {
   };
 }
 
-function converterArma(cab, linha, raridade) {
+/**
+ * As categorias de arma do SRD 7.6, na ordem em que aparecem: a pasta do
+ * compêndio e a classe da arma (PYRO.classesArma), que é o que as técnicas
+ * exigem na especificidade Tipo.
+ */
+const CATEGORIAS_DE_ARMA = {
+  "facas e adagas": { pasta: "Facas e Adagas", classe: "adagas" },
+  "espadas": { pasta: "Espadas", classe: "espadas" },
+  "machados": { pasta: "Machados", classe: "machados" },
+  "macas e martelos": { pasta: "Maças e Martelos", classe: "macas" },
+  "porretes e bastoes": { pasta: "Porretes e Bastões", classe: "porretes" },
+  "lancas": { pasta: "Lanças", classe: "lancas" },
+  "armas de haste": { pasta: "Armas de Haste", classe: "haste" },
+  "chicotes e correntes": { pasta: "Chicotes e Correntes", classe: "chicotes" },
+  "armas de punho": { pasta: "Armas de Punho", classe: "punho" },
+  "arcos": { pasta: "Arcos", classe: "arcos" },
+  "bestas": { pasta: "Bestas", classe: "bestas" },
+  "fundas": { pasta: "Fundas", classe: "fundas" },
+  "armas de arremesso": { pasta: "Armas de Arremesso", classe: "arremesso" },
+  "exoticas": { pasta: "Exóticas", classe: "exoticas" },
+  "improvisadas": { pasta: "Improvisadas", classe: "improvisadas" },
+  // Fora do SRD 7.6 por enquanto: ficam numa pasta própria, sem classe.
+  "rifles": { pasta: "Rifles", classe: "" }
+};
+
+function converterArma(cab, linha, raridadeDoBloco) {
   const nome = linha[coluna(cab, "Arma")];
   const notas = linha[coluna(cab, "Notas")] ?? "";
+  const categoria = CATEGORIAS_DE_ARMA[semAcento(linha[coluna(cab, "Categoria")] ?? "")] ?? null;
+  const propriedade = semAcento(linha[coluna(cab, "Propriedade")] ?? "");
+  // A raridade vem da coluna; a do subtítulo vale para a tabela antiga.
+  const raridade = RARIDADE_POR_TEXTO[semAcento(linha[coluna(cab, "Raridade")] ?? "")] ?? raridadeDoBloco ?? "bruto";
   // "2d8 + DES" vira "2d8 + [DES]", que é a sintaxe que o sistema expande.
   const dano = String(linha[coluna(cab, "Dano")] ?? "")
     .replace(/\b(FOR|VIG|DES|AGI|INT|SAB|PRE)\b/g, "[$1]");
@@ -359,6 +389,11 @@ function converterArma(cab, linha, raridade) {
     // Só as armas que gastam projétil do inventário; a que fabrica a própria
     // munição fica de fora de propósito.
     usaMunicao: /consome\s+\d+\s+(flecha|virote)/i.test(notas),
+    classe: categoria?.classe ?? "",
+    // A arma que é lançada: as de arremesso e as que dizem isso na nota.
+    arremesso: categoria?.classe === "arremesso" || /arremessad/i.test(notas),
+    ignoraGuarda: propriedade === "ignora guarda",
+    recarga: numero(linha[coluna(cab, "Recarga")]),
     acoes: numero(linha[coluna(cab, "Ações")]),
     maos: numero(linha[coluna(cab, "Mãos")]) || 1,
     alcanceMenor: alcance[0] ?? 0,
@@ -370,8 +405,10 @@ function converterArma(cab, linha, raridade) {
     quantidade: 1
   };
 
-  // Recarga, munição própria e conversões para magia continuam só no texto.
-  if (notas && !/^consome \d+ (flecha|virote)\.?$/i.test(notas.trim())) anotar(nome, notas);
+  // Munição própria e conversões para magia continuam só no texto. As notas
+  // de categoria (flecha, virote, recarga, arremesso) já viraram campo.
+  if (notas && !categoria) anotar(nome, notas);
+  if (system.ignoraGuarda) system.descricao = paragrafos(notas, "Ignora Guarda.");
 
   const id = idEstavel("arma", nome);
   return {
@@ -381,7 +418,9 @@ function converterArma(cab, linha, raridade) {
       system
     },
     efeitos: [],
-    raridade
+    raridade,
+    // A arma mora na pasta da categoria dela, e dentro dela na da raridade.
+    pastaDaArma: categoria?.pasta ?? null
   };
 }
 
@@ -559,7 +598,8 @@ function main() {
   for (const item of itens) {
     const cat = CATEGORIAS.find(c => c.chave === chaveDaCategoria(item));
     if (!usadas.has(cat.chave)) usadas.set(cat.chave, new Set());
-    usadas.get(cat.chave).add(item.raridade ?? "bruto");
+    // A arma com categoria não usa a pasta de raridade solta em Armas.
+    if (!item.pastaDaArma) usadas.get(cat.chave).add(item.raridade ?? "bruto");
   }
 
   const idPasta = {};
@@ -584,6 +624,37 @@ function main() {
       });
     });
   });
+
+  /*
+   * Armas: a categoria primeiro (Espadas, Machados...), na ordem do SRD, e
+   * dentro dela as raridades que têm arma.
+   */
+  const ordemDasArmas = Object.values(CATEGORIAS_DE_ARMA).map(c => c.pasta);
+  const slugDe = texto => semAcento(texto).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  for (const item of itens) {
+    if (!item.pastaDaArma) continue;
+    const slug = slugDe(item.pastaDaArma);
+    const raridade = item.raridade ?? "bruto";
+    if (!idPasta[`arma:${slug}`]) {
+      const id = idEstavel("pasta", "arma", slug);
+      idPasta[`arma:${slug}`] = id;
+      escrever(`_pasta-arma-${slug}.json`, {
+        _id: id, _key: `!folders!${id}`, name: item.pastaDaArma, type: "Item",
+        folder: idPasta.arma, sorting: "m",
+        sort: (ordemDasArmas.indexOf(item.pastaDaArma) + 1) * 100000, color: null
+      });
+    }
+    if (!idPasta[`arma:${slug}/${raridade}`]) {
+      const sub = idEstavel("pasta", "arma", slug, raridade);
+      idPasta[`arma:${slug}/${raridade}`] = sub;
+      const r = RARIDADES.find(x => x.chave === raridade);
+      escrever(`_pasta-arma-${slug}-${raridade}.json`, {
+        _id: sub, _key: `!folders!${sub}`, name: r.pasta, type: "Item",
+        folder: idPasta[`arma:${slug}`], sorting: "a",
+        sort: (RARIDADES.indexOf(r) + 1) * 100000, color: null
+      });
+    }
+  }
 
   /*
    * Dentro da raridade, as armaduras e os escudos se separam pelo tipo
@@ -617,7 +688,9 @@ function main() {
     const doc = {
       ...item.doc,
       _key: `!items!${item.doc._id}`,
-      folder: idPasta[`${cat}/${item.raridade ?? "bruto"}/${tipoDaPasta(item)}`]
+      folder: (item.pastaDaArma
+        ? idPasta[`arma:${slugDe(item.pastaDaArma)}/${item.raridade ?? "bruto"}`] : null)
+        ?? idPasta[`${cat}/${item.raridade ?? "bruto"}/${tipoDaPasta(item)}`]
         ?? idPasta[`${cat}/${item.raridade ?? "bruto"}`] ?? idPasta[cat],
       effects: item.efeitos,
       flags: {},

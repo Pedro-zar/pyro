@@ -60,6 +60,8 @@ export function camposDeDanoRecebido(danos = []) {
         <i class="fa-solid fa-plus"></i></button>
     </legend>
     <div class="pyro-dano-recebido-linhas">${iniciais.map((d, i) => linhaDeDano(i, d)).join("")}</div>
+    ${danos.ignoraGuarda ? `<input type="hidden" name="ignoraGuarda" value="1" />
+    <p class="pyro-nota">${esc(loc("PYRO.Item.IgnoraGuardaAviso"))}</p>` : ""}
     <label class="pyro-regiao-do-golpe">${esc(loc("PYRO.Armadura.RegiaoDoGolpe"))}
       <select name="regiaoDoGolpe">${regioes}</select></label>
     <p class="pyro-dano-aviso" hidden>${esc(loc("PYRO.Reacao.SemDano"))}</p>
@@ -129,10 +131,11 @@ export function danoQuePassa(tipo, nd, resultado) {
  * passando não há botão. Os dados moram no próprio botão, como no teste de
  * sobrecarga: o card de falha automática também o carrega.
  */
-export function htmlBotaoAplicarReacao(actor, dano) {
+export function htmlBotaoAplicarReacao(actor, dano, { ignoraGuarda = false } = {}) {
   if (!(dano > 0)) return "";
   return `<div class="pyro-contar-botoes">
-    <button type="button" class="pyro-aplicar-reacao" data-ator-uuid="${actor.uuid}" data-dano="${dano}">
+    <button type="button" class="pyro-aplicar-reacao" data-ator-uuid="${actor.uuid}" data-dano="${dano}"
+            ${ignoraGuarda ? 'data-ignora-guarda="1"' : ""}>
       <i class="fa-solid fa-heart-crack"></i> ${loc("PYRO.Reacao.Aplicar", { dano })}</button>
   </div>`;
 }

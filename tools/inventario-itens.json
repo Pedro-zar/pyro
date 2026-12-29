@@ -70,7 +70,7 @@
     }
   },
   "Glaive": {
-    "peso": 3,
+    "peso": 3.0,
     "inventario": {
       "linhas": 1,
       "colunas": 5,
@@ -110,7 +110,7 @@
     }
   },
   "Marreta": {
-    "peso": 4,
+    "peso": 4.0,
     "inventario": {
       "linhas": 2,
       "colunas": 3,
@@ -159,18 +159,8 @@
       "vagas": 1
     }
   },
-  "Besta Leve": {
-    "peso": 3,
-    "inventario": {
-      "linhas": 2,
-      "colunas": 3,
-      "limitePilha": 1,
-      "pontos": [],
-      "vagas": 1
-    }
-  },
   "Arbalesta de Pedra": {
-    "peso": 5,
+    "peso": 5.0,
     "inventario": {
       "linhas": 2,
       "colunas": 4,
@@ -200,7 +190,7 @@
     }
   },
   "Rifle de Rajada de Ar": {
-    "peso": 5,
+    "peso": 5.0,
     "inventario": {
       "linhas": 2,
       "colunas": 4,
@@ -1158,6 +1148,1097 @@
       "pontos": [
         "pes"
       ],
+      "vagas": 1
+    }
+  },
+  "Gibão de Couro Reforçado": {
+    "peso": 2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Capuz de Couro Reforçado": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cabeca"
+      ],
+      "vagas": 1
+    }
+  },
+  "Luvas de Couro Reforçado": {
+    "peso": 0.2,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 2
+    }
+  },
+  "Botas de Couro Reforçado": {
+    "peso": 0.8,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "pes"
+      ],
+      "vagas": 1
+    }
+  },
+  "Cota de Malha Fina": {
+    "peso": 4.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Coifa de Malha Fina": {
+    "peso": 0.9,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cabeca"
+      ],
+      "vagas": 1
+    }
+  },
+  "Luvas de Malha Fina": {
+    "peso": 0.4,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 2
+    }
+  },
+  "Botas de Malha Fina": {
+    "peso": 1.1,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "pes"
+      ],
+      "vagas": 1
+    }
+  },
+  "Cota de Malha Reforçada": {
+    "peso": 6,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Coifa de Malha Reforçada": {
+    "peso": 1.2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cabeca"
+      ],
+      "vagas": 1
+    }
+  },
+  "Luvas de Malha Reforçada": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 2
+    }
+  },
+  "Botas de Malha Reforçada": {
+    "peso": 1.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "pes"
+      ],
+      "vagas": 1
+    }
+  },
+  "Couraça de Placas Aliviadas": {
+    "peso": 12,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Elmo de Placas Aliviadas": {
+    "peso": 1.6,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cabeca"
+      ],
+      "vagas": 1
+    }
+  },
+  "Manoplas de Placas Aliviadas": {
+    "peso": 0.8,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 2
+    }
+  },
+  "Grevas de Placas Aliviadas": {
+    "peso": 2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "pes"
+      ],
+      "vagas": 1
+    }
+  },
+  "Couraça de Placas Reforçadas": {
+    "peso": 15,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "peitoral"
+      ],
+      "vagas": 1
+    }
+  },
+  "Elmo de Placas Reforçadas": {
+    "peso": 2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "cabeca"
+      ],
+      "vagas": 1
+    }
+  },
+  "Manoplas de Placas Reforçadas": {
+    "peso": 1,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 2
+    }
+  },
+  "Grevas de Placas Reforçadas": {
+    "peso": 2.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "pes"
+      ],
+      "vagas": 1
+    }
+  },
+  "Broquel de Pulso Reforçado": {
+    "peso": 1,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [
+        "maos"
+      ],
+      "vagas": 0
+    }
+  },
+  "Escudo de Pipa Aliviado": {
+    "peso": 3,
+    "inventario": {
+      "linhas": 3,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1,
+      "escudo": true
+    }
+  },
+  "Escudo de Pipa Reforçado": {
+    "peso": 4,
+    "inventario": {
+      "linhas": 3,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1,
+      "escudo": true
+    }
+  },
+  "Escudo Castelo Aliviado": {
+    "peso": 6,
+    "inventario": {
+      "linhas": 4,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1,
+      "escudo": true
+    },
+    "maos": 2
+  },
+  "Escudo Castelo Reforçado": {
+    "peso": 8,
+    "inventario": {
+      "linhas": 4,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1,
+      "escudo": true
+    },
+    "maos": 2
+  },
+  "Escudo de Pipa Torre": {
+    "peso": 7,
+    "inventario": {
+      "linhas": 4,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1,
+      "escudo": true
+    }
+  },
+  "Escudo Castelo Torre": {
+    "peso": 12,
+    "inventario": {
+      "linhas": 4,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1,
+      "escudo": true
+    },
+    "maos": 2
+  },
+  "Faca de Cozinha": {
+    "peso": 0.2,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Faca de Caça": {
+    "peso": 0.3,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Cutelo de Açougueiro": {
+    "peso": 0.8,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Estilete": {
+    "peso": 0.2,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Faca de Combate": {
+    "peso": 0.3,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Punhal de Rondel": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Kukri": {
+    "peso": 0.9,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Espada Curta": {
+    "peso": 0.8,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Florete": {
+    "peso": 0.6,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Sabre": {
+    "peso": 0.9,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Rapieira": {
+    "peso": 1.1,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Espada Bastarda": {
+    "peso": 2.1,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Montante": {
+    "peso": 3.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Machadinha de Lenha": {
+    "peso": 0.9,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Machado de Lenhador": {
+    "peso": 2.2,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Machadinha": {
+    "peso": 0.6,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Machado de Guerra": {
+    "peso": 1.6,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Machado Barbado": {
+    "peso": 1.8,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Machado de Batalha": {
+    "peso": 3.2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Machado de Duas Lâminas": {
+    "peso": 5.0,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Martelinho": {
+    "peso": 0.4,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Martelo de Carpinteiro": {
+    "peso": 0.7,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Maça Curta": {
+    "peso": 0.7,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Maça de Armas": {
+    "peso": 1.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Martelo de Guerra": {
+    "peso": 1.6,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Bico de Corvo": {
+    "peso": 1.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Maça Pesada": {
+    "peso": 2.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Malho de Guerra": {
+    "peso": 3.8,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Martelo de Cerco": {
+    "peso": 6.0,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Cajado de Caminhada": {
+    "peso": 1.0,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Porrete Curto": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Bastão Longo": {
+    "peso": 1.7,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Clava de Guerra": {
+    "peso": 2.7,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Estaca de Madeira": {
+    "peso": 0.3,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Vara Afiada": {
+    "peso": 1.3,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Lança Curta": {
+    "peso": 1.0,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Lança": {
+    "peso": 1.6,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Tridente": {
+    "peso": 2.0,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Lança Longa": {
+    "peso": 2.6,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 5,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Pique": {
+    "peso": 4.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 5,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Forquilha": {
+    "peso": 2.0,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Foice de Guerra": {
+    "peso": 1.8,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Alabarda": {
+    "peso": 2.6,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Martelo de Lucerna": {
+    "peso": 3.2,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Bardiche": {
+    "peso": 4.8,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 5,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Chicote de Couro Cru": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Chicote Curto": {
+    "peso": 0.4,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Chicote de Guerra": {
+    "peso": 0.8,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Corrente de Combate": {
+    "peso": 2.0,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Mangual": {
+    "peso": 2.2,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Mangual de Duas Mãos": {
+    "peso": 3.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Soco-Inglês": {
+    "peso": 0.2,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Garra de Aço": {
+    "peso": 0.35,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Katar": {
+    "peso": 0.45,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Manopla de Combate": {
+    "peso": 1.2,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Arco de Caça": {
+    "peso": 0.6,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Arco Recurvo": {
+    "peso": 0.9,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Arco de Guerra": {
+    "peso": 1.8,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Besta de Mão": {
+    "peso": 1.0,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Besta de Caça": {
+    "peso": 3,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Besta Pesada": {
+    "peso": 4.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Arbalesta": {
+    "peso": 6.5,
+    "inventario": {
+      "linhas": 2,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Funda de Guerra": {
+    "peso": 0.2,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Funda de Bastão": {
+    "peso": 1.1,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Faca de Arremesso": {
+    "peso": 0.2,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 1,
+      "limitePilha": 5,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Machado de Arremesso": {
+    "peso": 0.9,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 3,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Azagaia": {
+    "peso": 0.8,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 3,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Pilum": {
+    "peso": 1.8,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 3,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Sai": {
+    "peso": 0.4,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Tonfa": {
+    "peso": 0.6,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Nunchaku": {
+    "peso": 0.7,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Chakram": {
+    "peso": 0.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 5,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Kusarigama": {
+    "peso": 2.2,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 5,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Garrafa Quebrada": {
+    "peso": 0.4,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 2,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Tijolo": {
+    "peso": 1.8,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Pé de Cabra": {
+    "peso": 1.5,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 3,
+      "limitePilha": 1,
+      "pontos": [],
+      "vagas": 1
+    }
+  },
+  "Pá": {
+    "peso": 1.8,
+    "inventario": {
+      "linhas": 1,
+      "colunas": 4,
+      "limitePilha": 1,
+      "pontos": [],
       "vagas": 1
     }
   }

@@ -13,7 +13,7 @@ import {
 import { ajusteDeFurtividade, dicaMental } from "../module/condicoes.mjs";
 import { aplicarExaustaoNoTeste } from "../module/teste.mjs";
 import { descansar } from "../module/descanso.mjs";
-import { regiaoDaResposta, camposDeDanoRecebido } from "../module/reacao.mjs";
+import { regiaoDaResposta, camposDeDanoRecebido, htmlBotaoAplicarReacao } from "../module/reacao.mjs";
 
 const atrib = v => Object.fromEntries(
   ["for", "vig", "des", "agi", "int", "sab", "pre"].map(k => [k, { valor: v[k] ?? 10 }]));
@@ -203,4 +203,23 @@ test("janela de reação: a região vem do golpe e escolhe a defesa", () => {
   assert.match(camposDeDanoRecebido([]), /value="torso" selected/);
   assert.equal(regiaoDaResposta({ regiaoDoGolpe: "cabeca" }), "cabeca");
   assert.equal(regiaoDaResposta({}), "torso");
+});
+
+test("Ignora Guarda: o que passa das defesas vai direto para a Vida, e a Guarda fica", async () => {
+  const ator = vestido([BRUTAS[0]], { det: 2, atributos: { int: 5, agi: 5 } });
+  await ator.update({ "system.recursos.guarda.value": 10, "system.recursos.pv.value": 30 });
+  const resumo = await ator.aplicarDano([{ tipo: "impacto", total: 10 }], { ignorarGuarda: true });
+  // A defesa do torso (4) ainda desconta; os 6 que passam não tocam a Guarda.
+  assert.deepEqual([ator.system.recursos.guarda.value, ator.system.recursos.pv.value], [10, 24]);
+  assert.doesNotMatch(resumo, /de Guarda/);
+  // O golpe comum gasta a Guarda antes.
+  await ator.aplicarDano([{ tipo: "impacto", total: 10 }]);
+  assert.deepEqual([ator.system.recursos.guarda.value, ator.system.recursos.pv.value], [4, 24]);
+  // Na reação: o golpe leva a marca até o botão de aplicar o dano.
+  const golpe = [{ valor: 10, tipo: "impacto" }];
+  golpe.ignoraGuarda = true;
+  assert.match(camposDeDanoRecebido(golpe), /name="ignoraGuarda" value="1"/);
+  assert.doesNotMatch(camposDeDanoRecebido([{ valor: 10, tipo: "impacto" }]), /ignoraGuarda/);
+  assert.match(htmlBotaoAplicarReacao(ator, 6, { ignoraGuarda: true }), /data-ignora-guarda="1"/);
+  assert.doesNotMatch(htmlBotaoAplicarReacao(ator, 6), /ignora-guarda/);
 });

@@ -158,6 +158,14 @@ export class ArmaData extends BaseItemData {
       // Arma de arremesso: é uma família da especificidade (SRD 9.3).
       arremesso: new fields.BooleanField({ initial: false }),
       /*
+       * Ignora Guarda (SRD 7.6): o dano que sobra das defesas e da reação vai
+       * direto para a Vida do alvo, e a Guarda dele fica como estava.
+       */
+      ignoraGuarda: new fields.BooleanField({ initial: false }),
+      // Ações de recarga depois de cada disparo (bestas). Só anotado: a
+      // recarga é paga à parte, pelo jogador.
+      recarga: num(0, { min: 0 }),
+      /*
        * Ataque desarmado: soco, chute, mordida. É uma arma como as outras na
        * ficha — a marca existe para as técnicas poderem exigir "só desarmado"
        * na especificidade, sem o sistema ter que adivinhar pelo nome.

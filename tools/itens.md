@@ -11,24 +11,51 @@
 ### Comuns
 | Equipamento | Parte do Corpo | Peso | Custo | Efeito | Notas | Armadura | Física geral | Energética geral | Mental | Física local | Energética local |
 |---|---|---:|---:|---|---|---|---:|---:|---:|---:|---:|
-| Broquel de Pulso | Mãos | 1 | 50 | +1d12 de Esquiva | Escudo de pulso: não ocupa mão. | Leve | 0 | 0 | 0 | 0 | 0 |
-| Escudo de Pipa | Escudo | 4 | 60 | +1d4 de Bloqueio | Requer 1 mão. | Média | 0 | 0 | 0 | 0 | 0 |
-| Escudo Castelo | Escudo | 8 | 80 | +1d4 de Bloqueio e +2 de Defesa Física geral | Requer 2 mãos. | Pesada | 2 | 0 | 0 | 0 | 0 |
-| Gibão de Couro | Peitoral | 2 | 50 | Geral: +1 Física. Local: +2 Física, +1 Energética. | — | Leve | 1 | 0 | 0 | 2 | 1 |
-| Capuz de Couro | Cabeça | 0.5 | 40 | Local: +1 Física. +1 Mental. | — | Leve | 0 | 0 | 1 | 1 | 0 |
-| Luvas de Couro | Mãos | 0.2 | 50 | Local: +1 Física, +1 Energética. | — | Leve | 0 | 0 | 0 | 1 | 1 |
-| Botas de Couro | Pés | 0.8 | 50 | Local: +1 Física, +1 Energética. | — | Leve | 0 | 0 | 0 | 1 | 1 |
-| Cota de Malha | Peitoral | 6 | 80 | Geral: +2 Física. Local: +2 Física, +2 Energética. | — | Média | 2 | 0 | 0 | 2 | 2 |
-| Capacete de Ferro | Cabeça | 1.2 | 60 | Local: +2 Física. +1 Mental. | — | Média | 0 | 0 | 1 | 2 | 0 |
-| Luvas de Malha | Mãos | 0.5 | 65 | Local: +2 Física, +1 Energética. | — | Média | 0 | 0 | 0 | 2 | 1 |
-| Botas de Malha | Pés | 1.5 | 65 | Local: +2 Física, +1 Energética. | — | Média | 0 | 0 | 0 | 2 | 1 |
-| Couraça de Placas | Peitoral | 15 | 100 | Geral: +2 Física, +1 Energética. Local: +3 Física, +2 Energética. | — | Pesada | 2 | 1 | 0 | 3 | 2 |
-| Elmo Fechado | Cabeça | 2 | 80 | Local: +2 Física, +1 Energética. +1 Mental. | — | Pesada | 0 | 0 | 1 | 2 | 1 |
-| Manoplas de Ferro | Mãos | 1 | 80 | Local: +2 Física, +2 Energética. | — | Pesada | 0 | 0 | 0 | 2 | 2 |
-| Grevas de Ferro | Pés | 2.5 | 80 | Local: +2 Física, +2 Energética. | — | Pesada | 0 | 0 | 0 | 2 | 2 |
+| Broquel de Pulso | Mãos | 1 | 180 | +1d12 de Esquiva | Escudo de pulso: não ocupa mão. | Leve | 0 | 0 | 0 | 0 | 0 |
+| Escudo de Pipa | Escudo | 4 | 210 | +1d4 de Bloqueio | Requer 1 mão. | Média | 0 | 0 | 0 | 0 | 0 |
+| Escudo Castelo | Escudo | 8 | 280 | +1d4 de Bloqueio e +2 de Defesa Física geral | Requer 2 mãos. | Pesada | 2 | 0 | 0 | 0 | 0 |
+| Gibão de Couro | Peitoral | 2 | 180 | Geral: +1 Física. Local: +2 Física, +1 Energética. | — | Leve | 1 | 0 | 0 | 2 | 1 |
+| Capuz de Couro | Cabeça | 0.5 | 140 | Local: +1 Física. +1 Mental. | — | Leve | 0 | 0 | 1 | 1 | 0 |
+| Luvas de Couro | Mãos | 0.2 | 180 | Local: +1 Física, +1 Energética. | — | Leve | 0 | 0 | 0 | 1 | 1 |
+| Botas de Couro | Pés | 0.8 | 180 | Local: +1 Física, +1 Energética. | — | Leve | 0 | 0 | 0 | 1 | 1 |
+| Cota de Malha | Peitoral | 6 | 280 | Geral: +2 Física. Local: +2 Física, +2 Energética. | — | Média | 2 | 0 | 0 | 2 | 2 |
+| Capacete de Ferro | Cabeça | 1.2 | 210 | Local: +2 Física. +1 Mental. | — | Média | 0 | 0 | 1 | 2 | 0 |
+| Luvas de Malha | Mãos | 0.5 | 230 | Local: +2 Física, +1 Energética. | — | Média | 0 | 0 | 0 | 2 | 1 |
+| Botas de Malha | Pés | 1.5 | 230 | Local: +2 Física, +1 Energética. | — | Média | 0 | 0 | 0 | 2 | 1 |
+| Couraça de Placas | Peitoral | 15 | 350 | Geral: +2 Física, +1 Energética. Local: +3 Física, +2 Energética. | — | Pesada | 2 | 1 | 0 | 3 | 2 |
+| Elmo Fechado | Cabeça | 2 | 280 | Local: +2 Física, +1 Energética. +1 Mental. | — | Pesada | 0 | 0 | 1 | 2 | 1 |
+| Manoplas de Ferro | Mãos | 1 | 280 | Local: +2 Física, +2 Energética. | — | Pesada | 0 | 0 | 0 | 2 | 2 |
+| Grevas de Ferro | Pés | 2.5 | 280 | Local: +2 Física, +2 Energética. | — | Pesada | 0 | 0 | 0 | 2 | 2 |
 ### Incomuns
-| Equipamento                     | Parte do Corpo | Peso | Custo | Efeito                                                                                                                  | Notas          |
-|---------------------------------|----------------|-----:|------:|-------------------------------------------------------------------------------------------------------------------------|----------------|
+| Equipamento | Parte do Corpo | Peso | Custo | Efeito | Notas | Armadura | Física geral | Energética geral | Mental | Física local | Energética local |
+|---|---|---:|---:|---|---|---|---:|---:|---:|---:|---:|
+| Broquel de Pulso Reforçado | Mãos | 1 | 950 | +1d12+1d4 de Esquiva | Escudo de pulso: não ocupa mão. | Leve | 0 | 0 | 0 | 0 | 0 |
+| Escudo de Pipa Aliviado | Escudo | 3 | 1000 | +1d4 de Bloqueio | Requer 1 mão. | Semileve | 0 | 0 | 0 | 0 | 0 |
+| Escudo de Pipa Reforçado | Escudo | 4 | 1100 | +1d6 de Bloqueio | Requer 1 mão. | Média | 0 | 0 | 0 | 0 | 0 |
+| Escudo Castelo Aliviado | Escudo | 6 | 1150 | +1d4 de Bloqueio e +2 de Defesa Física geral | Requer 2 mãos. | Semipesada | 2 | 0 | 0 | 0 | 0 |
+| Escudo Castelo Reforçado | Escudo | 8 | 1300 | +1d4 de Bloqueio e +3 de Defesa Física geral | Requer 2 mãos. | Pesada | 3 | 0 | 0 | 0 | 0 |
+| Escudo de Pipa Torre | Escudo | 7 | 1250 | +1d4 de Bloqueio. Permite Tomar cobertura | Requer 1 mão. Torre. | Pesada | 0 | 0 | 0 | 0 | 0 |
+| Escudo Castelo Torre | Escudo | 12 | 1500 | +1d4 de Bloqueio e +2 de Defesa Física geral. Permite Tomar cobertura | Requer 2 mãos. Torre. | Ultrapesada | 2 | 0 | 0 | 0 | 0 |
+| Gibão de Couro Reforçado | Peitoral | 2 | 1050 | Geral: +1 Física. Local: +3 Física, +1 Energética. | — | Leve | 1 | 0 | 0 | 3 | 1 |
+| Capuz de Couro Reforçado | Cabeça | 0.5 | 900 | Local: +2 Física. +1 Mental. | — | Leve | 0 | 0 | 1 | 2 | 0 |
+| Luvas de Couro Reforçado | Mãos | 0.2 | 950 | Local: +2 Física, +1 Energética. | — | Leve | 0 | 0 | 0 | 2 | 1 |
+| Botas de Couro Reforçado | Pés | 0.8 | 950 | Local: +2 Física, +1 Energética. | — | Leve | 0 | 0 | 0 | 2 | 1 |
+| Cota de Malha Fina | Peitoral | 4.5 | 1150 | Geral: +2 Física. Local: +2 Física, +2 Energética. | — | Semileve | 2 | 0 | 0 | 2 | 2 |
+| Coifa de Malha Fina | Cabeça | 0.9 | 950 | Local: +2 Física. +1 Mental. | — | Semileve | 0 | 0 | 1 | 2 | 0 |
+| Luvas de Malha Fina | Mãos | 0.4 | 1000 | Local: +2 Física, +1 Energética. | — | Semileve | 0 | 0 | 0 | 2 | 1 |
+| Botas de Malha Fina | Pés | 1.1 | 1000 | Local: +2 Física, +1 Energética. | — | Semileve | 0 | 0 | 0 | 2 | 1 |
+| Cota de Malha Reforçada | Peitoral | 6 | 1250 | Geral: +2 Física. Local: +3 Física, +2 Energética. | — | Média | 2 | 0 | 0 | 3 | 2 |
+| Coifa de Malha Reforçada | Cabeça | 1.2 | 1000 | Local: +3 Física. +1 Mental. | — | Média | 0 | 0 | 1 | 3 | 0 |
+| Luvas de Malha Reforçada | Mãos | 0.5 | 1050 | Local: +3 Física, +1 Energética. | — | Média | 0 | 0 | 0 | 3 | 1 |
+| Botas de Malha Reforçada | Pés | 1.5 | 1050 | Local: +3 Física, +1 Energética. | — | Média | 0 | 0 | 0 | 3 | 1 |
+| Couraça de Placas Aliviadas | Peitoral | 12 | 1350 | Geral: +2 Física, +1 Energética. Local: +3 Física, +2 Energética. | — | Semipesada | 2 | 1 | 0 | 3 | 2 |
+| Elmo de Placas Aliviadas | Cabeça | 1.6 | 1050 | Local: +2 Física, +1 Energética. +1 Mental. | — | Semipesada | 0 | 0 | 1 | 2 | 1 |
+| Manoplas de Placas Aliviadas | Mãos | 0.8 | 1100 | Local: +2 Física, +2 Energética. | — | Semipesada | 0 | 0 | 0 | 2 | 2 |
+| Grevas de Placas Aliviadas | Pés | 2 | 1100 | Local: +2 Física, +2 Energética. | — | Semipesada | 0 | 0 | 0 | 2 | 2 |
+| Couraça de Placas Reforçadas | Peitoral | 15 | 1500 | Geral: +2 Física, +1 Energética. Local: +4 Física, +2 Energética. | — | Pesada | 2 | 1 | 0 | 4 | 2 |
+| Elmo de Placas Reforçadas | Cabeça | 2 | 1100 | Local: +3 Física, +1 Energética. +1 Mental. | — | Pesada | 0 | 0 | 1 | 3 | 1 |
+| Manoplas de Placas Reforçadas | Mãos | 1 | 1200 | Local: +3 Física, +2 Energética. | — | Pesada | 0 | 0 | 0 | 3 | 2 |
+| Grevas de Placas Reforçadas | Pés | 2.5 | 1200 | Local: +3 Física, +2 Energética. | — | Pesada | 0 | 0 | 0 | 3 | 2 |
 ### Raros
 
 ### Lendários
@@ -38,40 +65,106 @@
 
 
 ## Armas
-### Brutas
-| Arma                  | Dano                          | Ações | Mãos | Alcance | Tipo               | Peso | Custo | Notas                                    |
-|-----------------------|------------------------------:|------:|-----:|--------:|--------------------|-----:|------:|------------------------------------------|
-| Lasca                 | 1d4 |     1 |    1 |      0m | Cortante           | 0.15 |    20 | Arma improvisada pequena.                |
-| Cacetete              | 1d8 |     2 |    1 |      0m | Impacto            | 0.8 |    20 | Arma improvisada de uma mão.             |
-| Marreta               | 2d8 |     3 |    2 |      0m | Impacto            | 4 |    17 | Arma improvisada pesada.                 |
-| Funda                 | 1d6 |     2 |    2 |   5/10m | Impacto            | 0.1 |    19 | Usa pedras ou outros projéteis pequenos. |
-### Comuns
-| Arma                  | Dano                          | Ações | Mãos | Alcance | Tipo               | Peso | Custo | Notas                                    |
-|-----------------------|------------------------------:|------:|-----:|--------:|--------------------|-----:|------:|------------------------------------------|
-| Adaga                 | 2d4 |     1 |    1 |      0m | Cortante           | 0.4 |    80 |                                          |
-| Bastão                | 2d8 |     2 |    1 |      1m | Impacto            | 1.5 |    64 |                                          |
-| Katana                | 3d6 |     2 |    2 |      1m | Cortante           | 1.3 |    70 |                                          |
-| Espada Longa          | 2d8 |     2 |    1 |      1m | Cortante           | 1.3 |    68 |                                          |
-| Claymore              | 4d8 |     3 |    2 |      2m | Cortante           | 2.8 |    60 |                                          |
-| Glaive                | 3d10 |     3 |    2 |      3m | Cortante           | 3 |    72 | Arma de haste.                           |
-| Arco Curto            | 2d8 |     2 |    2 |  15/30m | Perfurante         | 0.8 |    74 | Consome 1 flecha.                        |
-| Arco Longo            | 3d10 |     3 |    2 |  20/40m | Perfurante         | 1.2 |    64 | Consome 1 flecha.                        |
-| Besta Leve            | 3d8 |     2 |    2 |  20/40m | Perfurante         | 3 |    52 | Consome 1 virote e exige 1 ação de recarga após cada ataque. |
-| Rifle de Rajada de Ar | 8d4 |     2 |    2 |  10/20m | Impacto            | 5 |    78 | Após 4 ataques, exige 4 ações de recarga. Considere esse ataque como uma magia de Vento Intenção 2. |
-| Rifle de Precisão     | 3d10 |     3 |    2 | 60/120m | Impacto            | 4.5 |    64 | Consome 15 mana. A dificuldade do teste de mira é reduzida pela metade. |
-### Incomuns
-| Arma                  | Dano                          | Ações | Mãos | Alcance | Tipo               | Peso | Custo | Notas                                    |
-|-----------------------|------------------------------:|------:|-----:|--------:|--------------------|-----:|------:|------------------------------------------|
-| Adaga Serrilhada      | 2d6 |     1 |    1 |      0m | Cortante           | 0.4 |   240 | Ao acertar, o alvo recebe Sangramento 1 por 1 minuto. |
-| Lâmina de Raio        | 1d4 + 2d10 de Energia |     1 |    1 |      0m | Cortante + Energia | 0.7 |   284 | O dano de Energia é uma magia de Raio Intenção 1. |
-| Bastão Ferrado        | 2d10 |     2 |    1 |      1m | Impacto            | 2.5 |   230 | +1 dado em testes para Derrubar.         |
-| Katana Temperada      | 4d6 |     2 |    2 |      1m | Cortante           | 1.3 |   260 | Quebra-guarda 1.                         |
-| Claymore de Titânio   | 5d8 |     3 |    2 |      2m | Cortante           |   12 |   280 | Ao acertar, empurra o alvo 1m.           |
-| Arco do Rastreador    | 2d10 |     3 |    2 |  20/40m | Perfurante         | 0.8 |   240 | Usa SAB no teste de mira. Consome 1 flecha. |
-| Arbalesta de Pedra    | 4d12 |     2 |    2 |  20/40m | Impacto            | 5 |   280 | Produz a própria munição de Pedra, não consome virotes e não exige recarga. Dano é considerado como magia de terra intenção 1 |
-### Raros
-### Lendários
-### Míticos
+| Arma | Categoria | Raridade | Dano | Ações | Recarga | Mãos | Alcance | Tipo | Peso | Custo | Propriedade | Notas |
+|---|---|---|---|---:|---:|---:|---:|---|---:|---:|---|---|
+| Lasca | Facas e Adagas | Bruto | 1d4 | 1 |  | 1 | 0m | Cortante | 0.15 | 20 |  |  |
+| Faca de Cozinha | Facas e Adagas | Bruto | 1d4 | 1 |  | 1 | 0m | Cortante | 0.2 | 15 |  |  |
+| Faca de Caça | Facas e Adagas | Bruto | 1d4 | 1 |  | 1 | 0m | Perfurante | 0.3 | 25 |  |  |
+| Cutelo de Açougueiro | Facas e Adagas | Bruto | 1d10 | 2 |  | 1 | 0m | Cortante | 0.8 | 25 |  |  |
+| Estilete | Facas e Adagas | Comum | 1d8 | 1 |  | 1 | 0m | Perfurante | 0.2 | 160 |  |  |
+| Faca de Combate | Facas e Adagas | Comum | 1d8 | 1 |  | 1 | 0m | Cortante | 0.3 | 170 |  |  |
+| Adaga | Facas e Adagas | Comum | 2d4 | 1 |  | 1 | 0m | Cortante | 0.4 | 280 |  |  |
+| Punhal de Rondel | Facas e Adagas | Comum | 2d4 | 1 |  | 1 | 0m | Perfurante | 0.5 | 260 |  |  |
+| Kukri | Facas e Adagas | Comum | 3d6 | 2 |  | 1 | 0m | Cortante | 0.9 | 230 |  |  |
+| Espada Curta | Espadas | Comum | 1d8 | 1 |  | 1 | 1m | Cortante | 0.8 | 250 |  |  |
+| Florete | Espadas | Comum | 1d8 | 1 |  | 1 | 1m | Perfurante | 0.6 | 260 |  |  |
+| Sabre | Espadas | Comum | 2d6 | 2 |  | 1 | 1m | Cortante | 0.9 | 190 |  |  |
+| Rapieira | Espadas | Comum | 2d8 | 2 |  | 1 | 1m | Perfurante | 1.1 | 270 |  |  |
+| Espada Longa | Espadas | Comum | 2d8 | 2 |  | 1 | 1m | Cortante | 1.3 | 240 |  |  |
+| Katana | Espadas | Comum | 3d6 | 2 |  | 2 | 1m | Cortante | 1.3 | 250 |  |  |
+| Espada Bastarda | Espadas | Comum | 3d10 | 3 |  | 1 | 1m | Cortante | 2.1 | 310 |  |  |
+| Claymore | Espadas | Comum | 4d8 | 3 |  | 2 | 2m | Cortante | 2.8 | 210 |  |  |
+| Montante | Espadas | Comum | 5d8 | 4 |  | 2 | 2m | Cortante | 3.5 | 320 |  |  |
+| Machadinha de Lenha | Machados | Bruto | 1d8 | 2 |  | 1 | 0m | Cortante | 0.9 | 18 |  |  |
+| Machado de Lenhador | Machados | Bruto | 2d6 | 3 |  | 2 | 1m | Cortante | 2.2 | 25 |  |  |
+| Machadinha | Machados | Comum | 1d8 | 1 |  | 1 | 0m | Cortante | 0.6 | 160 |  |  |
+| Machado de Guerra | Machados | Comum | 2d10 | 2 |  | 1 | 0m | Cortante | 1.6 | 260 |  |  |
+| Machado Barbado | Machados | Comum | 3d6 | 2 |  | 2 | 1m | Cortante | 1.8 | 220 |  |  |
+| Machado de Batalha | Machados | Comum | 3d12 | 3 |  | 2 | 1m | Cortante | 3.2 | 290 |  |  |
+| Machado de Duas Lâminas | Machados | Comum | 3d12 | 5 |  | 2 | 1m | Cortante | 5 | 350 | Ignora Guarda |  |
+| Martelinho | Maças e Martelos | Bruto | 1d4 | 1 |  | 1 | 0m | Impacto | 0.4 | 15 |  |  |
+| Martelo de Carpinteiro | Maças e Martelos | Bruto | 1d8 | 2 |  | 1 | 0m | Impacto | 0.7 | 20 |  |  |
+| Marreta | Maças e Martelos | Bruto | 2d8 | 3 |  | 2 | 0m | Impacto | 4 | 17 |  |  |
+| Maça Curta | Maças e Martelos | Comum | 2d4 | 1 |  | 1 | 0m | Impacto | 0.7 | 220 |  |  |
+| Maça de Armas | Maças e Martelos | Comum | 2d8 | 2 |  | 1 | 1m | Impacto | 1.5 | 240 |  |  |
+| Martelo de Guerra | Maças e Martelos | Comum | 2d10 | 2 |  | 1 | 0m | Impacto | 1.6 | 260 |  |  |
+| Bico de Corvo | Maças e Martelos | Comum | 2d10 | 2 |  | 1 | 0m | Perfurante | 1.5 | 280 |  |  |
+| Maça Pesada | Maças e Martelos | Comum | 3d10 | 3 |  | 1 | 1m | Impacto | 2.5 | 320 |  |  |
+| Malho de Guerra | Maças e Martelos | Comum | 3d12 | 3 |  | 2 | 1m | Impacto | 3.8 | 290 |  |  |
+| Martelo de Cerco | Maças e Martelos | Comum | 4d12 | 6 |  | 2 | 1m | Impacto | 6 | 350 | Ignora Guarda |  |
+| Cacetete | Porretes e Bastões | Bruto | 1d8 | 2 |  | 1 | 0m | Impacto | 0.8 | 20 |  |  |
+| Cajado de Caminhada | Porretes e Bastões | Bruto | 1d8 | 2 |  | 2 | 1m | Impacto | 1 | 15 |  |  |
+| Porrete Curto | Porretes e Bastões | Comum | 1d8 | 1 |  | 1 | 0m | Impacto | 0.5 | 140 |  |  |
+| Bastão | Porretes e Bastões | Comum | 2d8 | 2 |  | 1 | 1m | Impacto | 1.5 | 220 |  |  |
+| Bastão Longo | Porretes e Bastões | Comum | 2d8 | 2 |  | 2 | 2m | Impacto | 1.7 | 240 |  |  |
+| Clava de Guerra | Porretes e Bastões | Comum | 4d8 | 3 |  | 2 | 1m | Impacto | 2.7 | 190 |  |  |
+| Estaca de Madeira | Lanças | Bruto | 1d4 | 1 |  | 1 | 0m | Perfurante | 0.3 | 15 |  |  |
+| Vara Afiada | Lanças | Bruto | 1d8 | 2 |  | 2 | 2m | Perfurante | 1.3 | 20 |  |  |
+| Lança Curta | Lanças | Comum | 1d8 | 1 |  | 1 | 1m | Perfurante | 1 | 210 |  |  |
+| Lança | Lanças | Comum | 2d6 | 2 |  | 1 | 2m | Perfurante | 1.6 | 220 |  |  |
+| Tridente | Lanças | Comum | 2d8 | 2 |  | 2 | 2m | Perfurante | 2 | 230 |  |  |
+| Lança Longa | Lanças | Comum | 3d10 | 3 |  | 2 | 3m | Perfurante | 2.6 | 260 |  |  |
+| Pique | Lanças | Comum | 4d10 | 4 |  | 2 | 4m | Perfurante | 4.5 | 320 |  |  |
+| Forquilha | Armas de Haste | Bruto | 2d6 | 3 |  | 2 | 2m | Perfurante | 2 | 25 |  |  |
+| Foice de Guerra | Armas de Haste | Comum | 2d8 | 2 |  | 2 | 2m | Cortante | 1.8 | 200 |  |  |
+| Glaive | Armas de Haste | Comum | 3d10 | 3 |  | 2 | 3m | Cortante | 3 | 250 |  |  |
+| Alabarda | Armas de Haste | Comum | 5d8 | 6 |  | 2 | 2m | Cortante | 2.6 | 270 | Ignora Guarda |  |
+| Martelo de Lucerna | Armas de Haste | Comum | 4d8 | 5 |  | 2 | 2m | Impacto | 3.2 | 290 | Ignora Guarda |  |
+| Bardiche | Armas de Haste | Comum | 4d12 | 4 |  | 2 | 2m | Cortante | 4.8 | 340 |  |  |
+| Chicote de Couro Cru | Chicotes e Correntes | Bruto | 1d6 | 2 |  | 1 | 2m | Cortante | 0.5 | 25 |  |  |
+| Chicote Curto | Chicotes e Correntes | Comum | 1d6 | 1 |  | 1 | 2m | Cortante | 0.4 | 210 |  |  |
+| Chicote de Guerra | Chicotes e Correntes | Comum | 2d6 | 2 |  | 1 | 3m | Cortante | 0.8 | 270 |  |  |
+| Corrente de Combate | Chicotes e Correntes | Comum | 2d8 | 2 |  | 2 | 2m | Impacto | 2 | 210 |  |  |
+| Mangual | Chicotes e Correntes | Comum | 3d10 | 3 |  | 1 | 1m | Impacto | 2.2 | 290 |  |  |
+| Mangual de Duas Mãos | Chicotes e Correntes | Comum | 4d8 | 3 |  | 2 | 2m | Impacto | 3.5 | 260 |  |  |
+| Soco-Inglês | Armas de Punho | Comum | 1d8 | 1 |  | 1 | 0m | Impacto | 0.2 | 150 |  |  |
+| Garra de Aço | Armas de Punho | Comum | 2d4 | 1 |  | 1 | 0m | Cortante | 0.35 | 240 |  |  |
+| Katar | Armas de Punho | Comum | 2d4 | 1 |  | 1 | 0m | Perfurante | 0.45 | 230 |  |  |
+| Manopla de Combate | Armas de Punho | Comum | 2d10 | 2 |  | 1 | 0m | Impacto | 1.2 | 240 |  |  |
+| Arco de Caça | Arcos | Comum | 1d8 | 1 |  | 2 | 10/20m | Perfurante | 0.6 | 200 |  | Consome 1 flecha. |
+| Arco Curto | Arcos | Comum | 2d8 | 2 |  | 2 | 15/30m | Perfurante | 0.8 | 260 |  | Consome 1 flecha. |
+| Arco Recurvo | Arcos | Comum | 2d6 | 2 |  | 2 | 20/40m | Perfurante | 0.9 | 240 |  | Consome 1 flecha. |
+| Arco Longo | Arcos | Comum | 3d10 | 3 |  | 2 | 20/40m | Perfurante | 1.2 | 220 |  | Consome 1 flecha. |
+| Arco de Guerra | Arcos | Comum | 4d10 | 4 |  | 2 | 25/50m | Perfurante | 1.8 | 330 |  | Consome 1 flecha. |
+| Besta de Mão | Bestas | Comum | 2d6 | 1 | 1 | 1 | 10/20m | Perfurante | 1 | 240 |  | Consome 1 virote. Exige 1 ação de recarga após cada disparo. |
+| Besta de Caça | Bestas | Comum | 3d8 | 2 | 1 | 2 | 20/40m | Perfurante | 3 | 180 |  | Consome 1 virote. Exige 1 ação de recarga após cada disparo. |
+| Besta Pesada | Bestas | Comum | 4d10 | 3 | 1 | 2 | 25/50m | Perfurante | 4.5 | 300 |  | Consome 1 virote. Exige 1 ação de recarga após cada disparo. |
+| Arbalesta | Bestas | Comum | 5d12 | 4 | 2 | 2 | 30/60m | Perfurante | 6.5 | 350 |  | Consome 1 virote. Exige 2 ações de recarga após cada disparo. |
+| Funda | Fundas | Bruto | 1d6 | 2 |  | 2 | 5/10m | Impacto | 0.1 | 19 |  | Usa pedras ou outros projéteis pequenos. |
+| Funda de Guerra | Fundas | Comum | 1d8 | 1 |  | 2 | 5/10m | Impacto | 0.2 | 140 |  | Usa pedras ou outros projéteis pequenos. |
+| Funda de Bastão | Fundas | Comum | 3d6 | 2 |  | 2 | 10/20m | Impacto | 1.1 | 220 |  | Usa pedras ou outros projéteis pequenos. |
+| Faca de Arremesso | Armas de Arremesso | Comum | 2d4 | 1 |  | 1 | 5/10m | Perfurante | 0.2 | 140 |  | A própria arma é lançada, e precisa ser recuperada. |
+| Machado de Arremesso | Armas de Arremesso | Comum | 2d10 | 2 |  | 1 | 5/10m | Cortante | 0.9 | 190 |  | A própria arma é lançada, e precisa ser recuperada. |
+| Azagaia | Armas de Arremesso | Comum | 2d8 | 2 |  | 1 | 10/20m | Perfurante | 0.8 | 160 |  | A própria arma é lançada, e precisa ser recuperada. |
+| Pilum | Armas de Arremesso | Comum | 3d12 | 3 |  | 1 | 10/20m | Perfurante | 1.8 | 250 |  | A própria arma é lançada, e precisa ser recuperada. |
+| Sai | Exóticas | Comum | 1d8 | 1 |  | 1 | 0m | Perfurante | 0.4 | 140 |  |  |
+| Tonfa | Exóticas | Comum | 1d8 | 1 |  | 1 | 1m | Impacto | 0.6 | 220 |  |  |
+| Nunchaku | Exóticas | Comum | 3d6 | 2 |  | 1 | 0m | Impacto | 0.7 | 220 |  |  |
+| Chakram | Exóticas | Comum | 2d6 | 2 |  | 1 | 15/30m | Cortante | 0.5 | 200 |  | É arremessado e precisa ser recuperado. |
+| Kusarigama | Exóticas | Comum | 4d6 | 3 |  | 2 | 4m | Cortante | 2.2 | 290 |  |  |
+| Garrafa Quebrada | Improvisadas | Bruto | 1d4 | 1 |  | 1 | 0m | Cortante | 0.4 | 15 |  |  |
+| Tijolo | Improvisadas | Bruto | 1d8 | 2 |  | 1 | 0m | Impacto | 1.8 | 15 |  |  |
+| Pé de Cabra | Improvisadas | Bruto | 1d10 | 2 |  | 1 | 0m | Impacto | 1.5 | 25 |  |  |
+| Pá | Improvisadas | Bruto | 2d6 | 3 |  | 2 | 1m | Impacto | 1.8 | 20 |  |  |
+| Rifle de Rajada de Ar | Rifles | Comum | 8d4 | 2 |  | 2 | 10/20m | Impacto | 5 | 270 |  | Após 4 ataques, exige 4 ações de recarga. Considere esse ataque como uma magia de Vento Intenção 2. |
+| Rifle de Precisão | Rifles | Comum | 3d10 | 3 |  | 2 | 60/120m | Impacto | 4.5 | 220 |  | Consome 15 mana. A dificuldade do teste de mira é reduzida pela metade. |
+| Adaga Serrilhada | Facas e Adagas | Incomum | 2d6 | 1 |  | 1 | 0m | Cortante | 0.4 | 1200 |  | Ao acertar, o alvo recebe Sangramento 1 por 1 minuto. |
+| Lâmina de Raio | Espadas | Incomum | 1d4 + 2d10 de Energia | 1 |  | 1 | 0m | Cortante + Energia | 0.7 | 1420 |  | O dano de Energia é uma magia de Raio Intenção 1. |
+| Bastão Ferrado | Porretes e Bastões | Incomum | 2d10 | 2 |  | 1 | 1m | Impacto | 2.5 | 1150 |  | +1 dado em testes para Derrubar. |
+| Katana Temperada | Espadas | Incomum | 4d6 | 2 |  | 2 | 1m | Cortante | 1.3 | 1300 |  | Quebra-guarda 1. |
+| Claymore de Titânio | Espadas | Incomum | 5d8 | 3 |  | 2 | 2m | Cortante | 2.8 | 1400 |  | Ao acertar, empurra o alvo 1m. |
+| Arco do Rastreador | Arcos | Incomum | 2d10 | 3 |  | 2 | 20/40m | Perfurante | 0.8 | 1200 |  | Usa SAB no teste de mira. Consome 1 flecha. |
+| Arbalesta de Pedra | Bestas | Incomum | 4d12 | 2 |  | 2 | 20/40m | Impacto | 5 | 1400 |  | Produz a própria munição de Pedra, não consome virotes e não exige recarga. Dano é considerado como magia de terra intenção 1 |
 
 ## Munições
 | Item | Raridade | Peso | Custo | Efeito | Quantidade |

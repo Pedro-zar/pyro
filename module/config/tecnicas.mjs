@@ -141,15 +141,21 @@ PYRO.filtrosEspecificidade = {
  * e cada arma escolhe a sua.
  */
 PYRO.classesArmaPadrao = {
+  adagas: "Facas e Adagas",
   espadas: "Espadas",
-  adagas: "Adagas",
   machados: "Machados",
+  macas: "Maças e Martelos",
+  porretes: "Porretes e Bastões",
   lancas: "Lanças",
-  macas: "Maças e martelos",
-  haste: "Armas de haste",
+  haste: "Armas de Haste",
+  chicotes: "Chicotes e Correntes",
+  punho: "Armas de Punho",
   arcos: "Arcos",
   bestas: "Bestas",
-  chicotes: "Chicotes",
+  fundas: "Fundas",
+  arremesso: "Armas de Arremesso",
+  exoticas: "Exóticas",
+  improvisadas: "Improvisadas",
   escudos: "Escudos"
 };
 PYRO.classesArma = { ...PYRO.classesArmaPadrao };

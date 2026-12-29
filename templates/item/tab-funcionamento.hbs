@@ -47,6 +47,8 @@
         <input type="number" name="system.alcanceMenor" value="{{system.alcanceMenor}}" min="0" /></label>
       <label class="campo"><span class="rotulo">{{localize "PYRO.Item.AlcanceMaximo"}}</span>
         <input type="number" name="system.alcanceMaximo" value="{{system.alcanceMaximo}}" min="0" /></label>
+      <label class="campo"><span class="rotulo">{{localize "PYRO.Item.Recarga"}}</span>
+        <input type="number" name="system.recarga" value="{{system.recarga}}" min="0" /></label>
     </div>
   </div>
 {{/if}}
@@ -818,6 +820,9 @@
       <label class="check-linha" title="{{localize 'PYRO.Item.ArremessoDica'}}">
         <input type="checkbox" name="system.arremesso" {{checked system.arremesso}} />
         <span>{{localize "PYRO.Item.Arremesso"}}</span></label>
+      <label class="check-linha" title="{{localize 'PYRO.Item.IgnoraGuardaDica'}}">
+        <input type="checkbox" name="system.ignoraGuarda" {{checked system.ignoraGuarda}} />
+        <span>{{localize "PYRO.Item.IgnoraGuarda"}}</span></label>
       {{/if}}
       {{#if isEquipamento}}
       <p class="pyro-nota">Equipe e mova este item pela aba Inventário do personagem.</p>

@@ -115,6 +115,8 @@ function totais(message) {
       // Onde o golpe pegou, e se ele passa por cima de toda defesa (queda).
       regiao: regiaoDoGolpe(flags.parteDoGolpe),
       ignoraDefesa: flags.ignoraDefesa === true,
+      // Arma que ignora a Guarda: o que passa vai direto para a Vida.
+      ignoraGuarda: flags.ignoraGuarda === true,
       // Um recurso que o item devolve (estamina, energia): { recurso, total }.
       recupera: flags.recupera ?? null,
       // Qual recurso o dano mental drena foi decidido por quem atacou, e vem
@@ -125,7 +127,7 @@ function totais(message) {
   const soma = (message?.rolls ?? []).reduce((t, r) => t + (r.total ?? 0), 0);
   // Rolagem solta: o mesmo número serve para curar a Guarda ou a Vida.
   return { danos: [{ tipo: "", total: soma }], cura: soma, curaVida: soma, recursoMental: "mana",
-    regiao: PYRO.armadura.regiaoPadrao, ignoraDefesa: false };
+    regiao: PYRO.armadura.regiaoPadrao, ignoraDefesa: false, ignoraGuarda: false };
 }
 
 function temRolagem(li) {
@@ -136,7 +138,7 @@ function temRolagem(li) {
 /** Aplica em todos os alvos e resume num único aviso. */
 async function aplicarEm(msg, tipo, multiplicador = 1) {
   if (!msg) return;
-  const { danos, cura, curaVida, recupera, recursoMental, regiao, ignoraDefesa } = totais(msg);
+  const { danos, cura, curaVida, recupera, recursoMental, regiao, ignoraDefesa, ignoraGuarda } = totais(msg);
   const destinos = alvos();
 
   if (!destinos.length) {
@@ -160,9 +162,9 @@ async function aplicarEm(msg, tipo, multiplicador = 1) {
       resumos.push(await actor.aplicarDano(danos, { multiplicador, mental: true, recursoMental }));
     }
     else if (tipo === "cheio") {
-      resumos.push(await actor.aplicarDano(danos, { multiplicador, ignorarDefesa: true, recursoMental }));
+      resumos.push(await actor.aplicarDano(danos, { multiplicador, ignorarDefesa: true, recursoMental, ignorarGuarda: ignoraGuarda }));
     }
-    else resumos.push(await actor.aplicarDano(danos, { multiplicador, recursoMental, regiao, ignorarDefesa: ignoraDefesa }));
+    else resumos.push(await actor.aplicarDano(danos, { multiplicador, recursoMental, regiao, ignorarDefesa: ignoraDefesa, ignorarGuarda: ignoraGuarda }));
   }
   if (resumos.length) ui.notifications.info(resumos.join(" · "));
 }
@@ -310,6 +312,7 @@ function injetarRodape(message, element) {
   const golpe = generico ? [] : danosParaReagir(danos);
   // A região vai junto com o golpe: a janela da reação já abre nela.
   golpe.regiao = regiaoDoGolpe(flags.parteDoGolpe);
+  golpe.ignoraGuarda = flags.ignoraGuarda === true;
   const reacoes = !golpe.length ? "" : `<div class="pyro-acoes-card pyro-reagir">
       <button type="button" class="pyro-reagir-botao" data-basica="esquivar">
         <i class="fa-solid fa-person-running"></i> ${loc("PYRO.Esquivar")}</button>
@@ -364,7 +367,8 @@ function prepararBotaoAplicarReacao(message, element) {
       }
       // Trava antes de aplicar: um segundo clique tiraria a vida duas vezes.
       botao.disabled = true;
-      const resumo = await actor.aplicarDano([{ tipo: "", total: Number(botao.dataset.dano) || 0 }]);
+      const resumo = await actor.aplicarDano([{ tipo: "", total: Number(botao.dataset.dano) || 0 }],
+        { ignorarGuarda: botao.dataset.ignoraGuarda === "1" });
       if (resumo) ui.notifications.info(resumo);
       marcarFeito(botao, "PYRO.Reacao.Aplicado");
       await gravarMarca(message, "danoDaReacaoAplicado", true);

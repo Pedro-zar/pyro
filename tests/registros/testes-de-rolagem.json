@@ -338,7 +338,7 @@
     "mensagens": [
       {
         "flavor": "Esquivar (2d12 + bônus) (ND 28) · 1 reação",
-        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d12\">3</div><p class=\"pyro-nota pyro-conta-dano\">Cortante 30 − 2 = 28 · ND 28</p><p class=\"pyro-resultado falha\"> Falha</p><div class=\"pyro-contar-botoes\"> <button type=\"button\" class=\"pyro-aplicar-reacao\" data-ator-uuid=\"Actor.id00000000000001\" data-dano=\"28\"> <i class=\"fa-solid fa-heart-crack\"></i> Aplicar 28 de dano</button> </div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
+        "content": "<div class=\"pyro-chat pyro-teste\"><div class=\"dice-roll\" data-formula=\"3d12\">3</div><p class=\"pyro-nota pyro-conta-dano\">Cortante 30 − 2 = 28 · ND 28</p><p class=\"pyro-resultado falha\"> Falha</p><div class=\"pyro-contar-botoes\"> <button type=\"button\" class=\"pyro-aplicar-reacao\" data-ator-uuid=\"Actor.id00000000000001\" data-dano=\"28\" > <i class=\"fa-solid fa-heart-crack\"></i> Aplicar 28 de dano</button> </div><div class=\"pyro-sorte-linha\"> <button type=\"button\" class=\"pyro-sorte\"> <i class=\"fa-solid fa-clover\"></i> Sorte </button> </div></div>",
         "rolls": [
           {
             "formula": "3d12",
